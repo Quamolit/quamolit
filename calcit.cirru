@@ -127,16 +127,24 @@
         '>> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn >> (states k)
             let
-                states $ if (map? states) states $ raise |Expected-state-map
+                states $ match
+                  try-decode-map-as states $ Map Dynamic Dynamic
+                  (:ok checked) checked
+                  (:err _) (raise |Expected-state-map)
                 parent-cursor $ decode-map-as
                   .unwrap-or (&map:get states :cursor) ([])
                   List Dynamic
                 branch $ match (&map:get states k)
                   (:some legacy-value)
-                    if (nil? legacy-value) ({}) legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) ({})
                   (:none) ({})
               &map:assoc
-                if (map? branch) branch $ raise |Expected-state-map
+                match
+                  try-decode-map-as branch $ Map Dynamic Dynamic
+                  (:ok checked) checked
+                  (:err _) (raise |Expected-state-map)
                 , :cursor $ append parent-cursor k
           :examples $ []
           :schema $ quote $ Fn State Key (-> Dynamic) (:generics State Key)
@@ -177,7 +185,7 @@
                   , nil
                 , :children children
           :examples $ []
-          :schema $ quote $ Fn Tag P C (-> Shape) (:generics P C) (:features :js-ffi)
+          :schema $ quote $ Fn Tag P C (-> Shape) (:generics P C) (:features :js-ffi) (:open :reflect)
         'create-shape $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-shape (shape-name props children)
             if
@@ -189,7 +197,7 @@
                 , nil
               , :children $ arrange-children children
           :examples $ []
-          :schema $ quote $ Fn Tag P (List C) (-> Shape) (:generics P C) (:features :js-ffi)
+          :schema $ quote $ Fn Tag P (List C) (-> Shape) (:generics P C) (:features :js-ffi) (:open :reflect)
         'defcomp $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro defcomp (comp-name args & body)
             quasiquote $ defn ~comp-name ~args $ quamolit.alias/normalize-component
@@ -267,7 +275,7 @@
                     , nil
               true $ raise |unknown-component
           :examples $ []
-          :schema $ quote $ Fn Tag Value (-> Component) (:generics Value)
+          :schema $ quote $ Fn Tag Value (-> Component) (:generics Value) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-component-inputs)
             :code $ quote $ let
                 shape $ Shape :name :rect :style ({}) :event nil :children $ []
@@ -1067,7 +1075,8 @@
                       elapsed $ decode-map-as elapsed 'Number
                     match
                       .unwrap-or (get state :stage) :hidden
-                      :hidden $ when (non-nil? p1)
+                      :hidden $ when
+                        .some? $ nil->option p1
                         if (fn? d!)
                           d! cursor $ merge state $ {} (:stage :showing)
                             :opacity $ + (* elapsed v) 0
@@ -1091,7 +1100,8 @@
                                   + x $ * elapsed v
                             raise |Expected-fade-callback-function
                         write-node-cache! cursor f1
-                      :show $ if (nil? p1)
+                      :show $ if
+                        .none? $ nil->option p1
                         if (fn? d!)
                           d! cursor $ {} (:stage :hiding)
                             :opacity $ - 1 $ * elapsed v
@@ -1122,7 +1132,8 @@
                     :hidden nil
                     _ $ match (get-node! cursor)
                       (:some old-f)
-                        if (nil? p1)
+                        if
+                          .none? $ nil->option p1
                           if (fn? old-f)
                             old-f (>> states :renderer)
                               .unwrap-or (get state :opacity) 0
@@ -1131,7 +1142,7 @@
                           , p1
                       (:none) p1
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state) (:open :reflect)
         'comp-fade-in-out $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-fade-in-out (states props p1)
             let
@@ -1147,7 +1158,8 @@
                       elapsed $ decode-map-as elapsed 'Number
                     match
                       .unwrap-or (get state :stage) :hidden
-                      :hidden $ when (non-nil? p1)
+                      :hidden $ when
+                        .some? $ nil->option p1
                         if (fn? d!)
                           d! cursor $ merge state $ {} (:stage :showing)
                             :opacity $ + (* elapsed v) 0
@@ -1170,7 +1182,8 @@
                                 x $ decode-map-as x 'Number
                               + x $ * elapsed v
                           raise |Expected-fade-callback-function
-                      :show $ if (nil? p1)
+                      :show $ if
+                        .none? $ nil->option p1
                         if (fn? d!)
                           d! cursor $ {} (:stage :hiding)
                             :opacity $ - 1 $ * elapsed v
@@ -1201,10 +1214,12 @@
                     :hidden nil
                     _ $ match (get-node! cursor)
                       (:some old-node)
-                        if (nil? p1) old-node p1
+                        if
+                          .none? $ nil->option p1
+                          , old-node p1
                       (:none) p1
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state) (:open :reflect)
         'delete-node-cache! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn delete-node-cache! (path)
             swap! *nodes-cache $ fn (nodes) (dissoc nodes path)
@@ -1236,27 +1251,34 @@
                 position $ decode-map-as
                   match (get options :position)
                     (:some v)
-                      if (nil? v) ([] 0 0) v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) ([] 0 0)
                     (:none) ([] 0 0)
                   List Number
                 state $ get states :data
                 v-max $ decode-map-as
                   match (get options :max)
                     (:some v)
-                      if (nil? v) 1000 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 1000
                     (:none) 1000
                   , 'Number
                 v-min $ decode-map-as
                   match (get options :min)
                     (:some v)
-                      if (nil? v) 1000 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 1000
                     (:none) 1000
                   , 'Number
               []
                 fn (elapsed d!)
                   if
                     match (get states :data)
-                      (:some v) (nil? v)
+                      (:some v)
+                        .none? $ nil->option v
                       (:none) true
                     if (fn? d!)
                       d! cursor $ {} $ :local
@@ -1319,18 +1341,22 @@
                     :text $ str
                       match (get options :title)
                         (:some v)
-                          if (nil? v) |Val v
+                          match (nil->option v)
+                            (:some present) present
+                            (:none) |Val
                         (:none) |Val
                       , "|: " $ .!toFixed
                         decode-map-as
                           match (get options :value)
                             (:some v)
-                              if (nil? v) 0 v
+                              match (nil->option v)
+                                (:some present) present
+                                (:none) 0
                             (:none) 0
                           , 'Number
                         , 2
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi) (:open :reflect)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.comp.slider
           :require
@@ -1525,11 +1551,13 @@
                 let
                     maybe-listener $ match target
                       (quamolit.types/Shape shape)
-                        if
-                          nil? $ :event shape
-                          , None $ get
-                            decode-map-as (:event shape) (Map Dynamic Dynamic)
-                            , event-name
+                        match
+                          nil->option $ :event shape
+                          (:none) None
+                          (:some event-value)
+                            get
+                              decode-map-as event-value $ Map Dynamic Dynamic
+                              , event-name
                       (quamolit.types/Component component) None
                   match maybe-listener
                     (:some listener) (Some listener)
@@ -1639,10 +1667,12 @@
           :schema $ quote $ Fn Number (-> Number) (:features :state)
         'cache-element-tree! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn cache-element-tree! (tree)
-            reset! *element-tree $ if (nil? tree) (LegacyRoot :empty)
-              match (quamolit.types/read-legacy-node tree)
-                (quamolit.types/Shape shape) (LegacyRoot :shape shape)
-                (quamolit.types/Component component) (LegacyRoot :component component)
+            reset! *element-tree $ match (nil->option tree)
+              (:none) (LegacyRoot :empty)
+              (:some present)
+                match (quamolit.types/read-legacy-node present)
+                  (quamolit.types/Shape shape) (LegacyRoot :shape shape)
+                  (quamolit.types/Component component) (LegacyRoot :component component)
             , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic (-> Unit) (:features :state)
@@ -1782,7 +1812,10 @@
           :code $ quote $ defn handle-event (coord event-name event dispatch)
             let
                 path $ decode-map-as
-                  if (nil? coord) ([]) coord
+                  if
+                    .none? $ nil->option coord
+                    []
+                    , coord
                   List Dynamic
               if-let
                 maybe-listener $ match @*element-tree
@@ -1794,7 +1827,7 @@
                   raise |invalid-legacy-listener
                 ; js/console.log "|no target"
           :examples $ []
-          :schema $ quote $ Fn Dynamic Tag EventHost Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn Dynamic Tag EventHost Dynamic (-> Dynamic) (:features :js-ffi :state) (:open :reflect)
         'on-control-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-control-event (elapsed states delta)
             if
@@ -1939,8 +1972,10 @@
                   ; js/console.log |target target
                   let
                       coord $ .unwrap $ get target :coord
-                    reset! *clicked-focus $ if (nil? coord) None $ Some
-                      decode-map-as coord $ List Dynamic
+                    reset! *clicked-focus $ if
+                      .none? $ nil->option coord
+                      , None $ Some
+                        decode-map-as coord $ List Dynamic
                     handle-event coord :mousedown event dispatch
                 , &unit
               .addEventListener root |mousemove $ fn (event)
@@ -2304,10 +2339,13 @@
           :schema $ quote $ Fn RecoveryState Number (-> RecoveryState)
         'valid-resource-version? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn valid-resource-version? (version)
-            and (number? version)
-              = 0 $ - version version
-              >= version 0
-              = version $ round version
+            match (try-decode-map-as version Number)
+              (:ok n)
+                and
+                  = 0 $ - n n
+                  >= n 0
+                  = n $ round n
+              (:err _) false
           :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
       :ns $ %{} 'NsEntry (:doc |)
@@ -8665,22 +8703,25 @@
         'tick-tree $ %{} 'CodeEntry
           :doc "|Invoke component on-tick callbacks in tree order without drawing; callers rebuild the scene after updates."
           :code $ quote $ defn tick-tree (tree dispatch! elapsed)
-            if (nil? tree) &unit $ match (quamolit.types/read-legacy-node tree)
-              (quamolit.types/Component component)
-                let
-                    on-tick $ :on-tick component
-                  when (fn? on-tick) (on-tick elapsed dispatch!)
-                  tick-tree (:tree component) dispatch! elapsed
-              (quamolit.types/Shape shape)
-                do
-                  &doseq
-                    cursor $ :children shape
-                    tick-tree
-                      .unwrap $ last cursor
-                      , dispatch! elapsed
-                  , &unit
+            match (nil->option tree)
+              (:none) &unit
+              (:some present-tree)
+                match (quamolit.types/read-legacy-node present-tree)
+                  (quamolit.types/Component component)
+                    let
+                        on-tick $ :on-tick component
+                      when (fn? on-tick) (on-tick elapsed dispatch!)
+                      tick-tree (:tree component) dispatch! elapsed
+                  (quamolit.types/Shape shape)
+                    do
+                      &doseq
+                        cursor $ :children shape
+                        tick-tree
+                          .unwrap $ last cursor
+                          , dispatch! elapsed
+                      , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic Dynamic Number (-> Unit)
+          :schema $ quote $ Fn Dynamic Dynamic Number (-> Unit) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |parent-before-child)
             :code $ quote $ let
                 seen $ ref $ assert-type ([]) (List Tag)
@@ -10354,8 +10395,12 @@
           :schema $ quote $ Fn load-queue/ResourceLoadQueue Number (List resource/RegistryAction) (-> ImageActionQueueResult)
         'image-descriptor $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn image-descriptor (id version url width height)
-            assert |invalid-image-resource-width $ and (number? width) (> width 0)
-            assert |invalid-image-resource-height $ and (number? height) (> height 0)
+            assert |invalid-image-resource-width $ match (try-decode-map-as width Number)
+              (:ok value) (> value 0)
+              (:err _) false
+            assert |invalid-image-resource-height $ match (try-decode-map-as height Number)
+              (:ok value) (> value 0)
+              (:err _) false
             ImageResourceDescriptor :identity (resource/image-resource id version) :url url :width width :height height
           :examples $ []
           :schema $ quote $ Fn String Number String Number Number (-> ImageResourceDescriptor)
@@ -10817,7 +10862,7 @@
                   true x
               true $ js/console.warn "|invalid value to bound:" x
           :examples $ []
-          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:features :js-ffi)
+          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:features :js-ffi) (:open :reflect)
         'bound-opacity $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn bound-opacity (x) (bound-01 x)
           :examples $ []
@@ -13857,29 +13902,41 @@
             let
                 guide-text $ match (get style :text)
                   (:some v)
-                    if (nil? v) |button v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) |button
                   (:none) |button
                 x $ match (get style :x)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 y $ match (get style :y)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 w $ match (get style :w)
                   (:some v)
-                    if (nil? v) 100 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 100
                   (:none) 100
                 h $ match (get style :h)
                   (:some v)
-                    if (nil? v) 40 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 40
                   (:none) 40
                 style-bg $ merge
                   {} (:x x) (:y y)
                     :fill-style $ match (get style :surface-color)
                       (:some v)
-                        if (nil? v) (hsl 0 80 80) v
+                        match (nil->option v)
+                          (:some present) present
+                          (:none) (hsl 0 80 80)
                       (:none) (hsl 0 80 80)
                     :w w
                     :h h
@@ -13890,16 +13947,22 @@
                 style-text $ {}
                   :fill-style $ match (get style :text-color)
                     (:some v)
-                      if (nil? v) (hsl 0 0 10) v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) (hsl 0 0 10)
                     (:none) (hsl 0 0 10)
                   :text guide-text
                   :size $ match (get style :font-size)
                     (:some v)
-                      if (nil? v) 20 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 20
                     (:none) 20
                   :font-family $ match (get style :font-family)
                     (:some v)
-                      if (nil? v) |Optima v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) |Optima
                     (:none) |Optima
                   :text-align |center
                   :x x
@@ -13920,11 +13983,15 @@
                     :line-width 2
                     :x $ match (get style :x)
                       (:some v)
-                        if (nil? v) 0 v
+                        match (nil->option v)
+                          (:some present) present
+                          (:none) 0
                       (:none) 0
                     :y $ match (get style :y)
                       (:some v)
-                        if (nil? v) 0 v
+                        match (nil->option v)
+                          (:some present) present
+                          (:none) 0
                       (:none) 0
                     :w w
                     :h h
@@ -13942,7 +14009,9 @@
                   :y 0
                   :max-width $ match (get style :w)
                     (:some v)
-                      if (nil? v) 400 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 400
                     (:none) 400
               group ({}) (rect style-bg)
                 translate style-place-text $ text style-text
@@ -13999,7 +14068,7 @@
                       d! cursor $ assoc state :text next-text
                     raise |Expected-textbox-dispatch-function
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi) (:open :reflect)
         'translate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp translate (props & children)
             group ({}) & $ .append
@@ -14041,7 +14110,7 @@
                 and (bool? value) (not value)
               , fallback $ if (number? value) value $ raise |invalid-legacy-style-number
           :examples $ []
-          :schema $ quote $ Fn Input Number (-> Number) (:generics Input)
+          :schema $ quote $ Fn Input Number (-> Number) (:generics Input) (:open :reflect)
         'paint $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn paint (ctx tree coord dispatch! elapsed tick?) (; js/console.log |paint tree)
             paint-tree-with ctx tree coord dispatch! elapsed tick? $ fn (a b c) (paint-one a b c)
@@ -14080,7 +14149,8 @@
                 miter-limit $ .unwrap-or (&map:get style :miter-limit) 8
               .!beginPath ctx
               .!arc ctx x y r s-angle e-angle counterclockwise
-              when (non-nil? event)
+              when
+                .some? $ nil->option event
                 reset! *touch-event-areas $ prepend @*touch-event-areas $ {} (:kind :arc) (:r r)
                   :transform $ match (&map:get @*tracked-transform :transform)
                     (:some legacy-value) legacy-value
@@ -14108,35 +14178,51 @@
             let
                 sx $ match (get style :sx)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 sy $ match (get style :sy)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 sw $ match (get style :sw)
                   (:some v)
-                    if (nil? v) 40 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 40
                   (:none) 40
                 sh $ match (get style :sh)
                   (:some v)
-                    if (nil? v) 40 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 40
                   (:none) 40
                 dx $ match (get style :dx)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 dy $ match (get style :dy)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 dw $ match (get style :dw)
                   (:some v)
-                    if (nil? v) 40 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 40
                   (:none) 40
                 dh $ match (get style :dh)
                   (:some v)
-                    if (nil? v) 40 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 40
                   (:none) 40
                 image $ get-image $ decode-map-as
                   .unwrap $ get style :src
@@ -14153,23 +14239,33 @@
                 y1 $ .unwrap-or (&map:get style :y1) 40
                 line-width $ match (&map:get style :line-width)
                   (:some legacy-value)
-                    if (nil? legacy-value) 4 legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) 4
                   (:none) 4
                 stroke-style $ match (&map:get style :stroke-style)
                   (:some legacy-value)
-                    if (nil? legacy-value) (hsl 200 70 50) legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) (hsl 200 70 50)
                   (:none) (hsl 200 70 50)
                 line-cap $ match (&map:get style :line-cap)
                   (:some legacy-value)
-                    if (nil? legacy-value) |round legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) |round
                   (:none) |round
                 line-join $ match (&map:get style :line-join)
                   (:some legacy-value)
-                    if (nil? legacy-value) |round legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) |round
                   (:none) |round
                 miter-limit $ match (&map:get style :miter-limit)
                   (:some legacy-value)
-                    if (nil? legacy-value) 8 legacy-value
+                    match (nil->option legacy-value)
+                      (:some present) present
+                      (:none) 8
                   (:none) 8
               .!beginPath ctx
               .!moveTo ctx x0 y0
@@ -14279,7 +14375,8 @@
                   (:none) 2
               .!beginPath ctx
               .!rect ctx x y w h
-              when (non-nil? event)
+              when
+                .some? $ nil->option event
                 reset! *touch-event-areas $ prepend @*touch-event-areas $ {} (:kind :rect)
                   :half-w $ &* 0.5 w
                   :half-h $ &* 0.5 h
@@ -14320,7 +14417,9 @@
                 angle $ decode-map-as
                   match (get style :angle)
                     (:some v)
-                      if (nil? v) 30 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 30
                     (:none) 30
                   , 'Number
               .!rotate ctx angle
@@ -14342,7 +14441,9 @@
                 ratio $ decode-map-as
                   match (get style :ratio)
                     (:some v)
-                      if (nil? v) 1.2 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 1.2
                     (:none) 1.2
                   , 'Number
               .!scale ctx ratio ratio
@@ -14357,57 +14458,79 @@
             set! (.-fillStyle ctx)
               match (get style :fill-style)
                 (:some v)
-                  if (nil? v) (hsl 0 0 0) v
+                  match (nil->option v)
+                    (:some present) present
+                    (:none) (hsl 0 0 0)
                 (:none) (hsl 0 0 0)
             set! (.-textAlign ctx)
               match (get style :text-align)
                 (:some v)
-                  if (nil? v) |center v
+                  match (nil->option v)
+                    (:some present) present
+                    (:none) |center
                 (:none) |center
             set! (.-textBaseline ctx)
               match (get style :base-line)
                 (:some v)
-                  if (nil? v) |middle v
+                  match (nil->option v)
+                    (:some present) present
+                    (:none) |middle
                 (:none) |middle
             set! (.-font ctx)
               str
                 match (get style :size)
                   (:some v)
-                    if (nil? v) 20 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 20
                   (:none) 20
                 , "|px " $ match (get style :font-family)
                   (:some v)
-                    if (nil? v) |Optima v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) |Optima
                   (:none) |Optima
             when (contains? style :fill-style)
               .!fillText ctx
                 .unwrap-or (get style :text) |
                 match (get style :x)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 match (get style :y)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 match (get style :max-width)
                   (:some v)
-                    if (nil? v) 400 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 400
                   (:none) 400
             when (contains? style :stroke-style)
               .!strokeText ctx
                 .unwrap-or (get style :text) |
                 match (get style :x)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 match (get style :y)
                   (:some v)
-                    if (nil? v) 0 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 0
                   (:none) 0
                 match (get style :max-width)
                   (:some v)
-                    if (nil? v) 400 v
+                    match (nil->option v)
+                      (:some present) present
+                      (:none) 400
                   (:none) 400
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
@@ -14417,13 +14540,17 @@
                 x $ decode-map-as
                   match (get style :x)
                     (:some v)
-                      if (nil? v) 0 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 0
                     (:none) 0
                   , 'Number
                 y $ decode-map-as
                   match (get style :y)
                     (:some v)
-                      if (nil? v) 0 v
+                      match (nil->option v)
+                        (:some present) present
+                        (:none) 0
                     (:none) 0
                   , 'Number
                 transform $ decode-map-as
@@ -14440,20 +14567,23 @@
         'paint-tree-only-with $ %{} 'CodeEntry
           :doc "|Paint a scene without invoking on-tick callbacks or advancing frame time."
           :code $ quote $ defn paint-tree-only-with (ctx tree coord paint-leaf)
-            if (nil? tree) &unit $ match (quamolit.types/read-legacy-node tree)
-              (quamolit.types/Component component)
-                paint-tree-only-with ctx (:tree component)
-                  conj coord $ :name component
-                  , paint-leaf
-              (quamolit.types/Shape shape)
-                do (paint-leaf ctx shape coord)
-                  &doseq
-                    cursor $ :children shape
-                    paint-tree-only-with ctx
-                      .unwrap $ last cursor
-                      append coord $ .unwrap $ first cursor
+            match (nil->option tree)
+              (:none) &unit
+              (:some present-tree)
+                match (quamolit.types/read-legacy-node present-tree)
+                  (quamolit.types/Component component)
+                    paint-tree-only-with ctx (:tree component)
+                      conj coord $ :name component
                       , paint-leaf
-                  , &unit
+                  (quamolit.types/Shape shape)
+                    do (paint-leaf ctx shape coord)
+                      &doseq
+                        cursor $ :children shape
+                        paint-tree-only-with ctx
+                          .unwrap $ last cursor
+                          append coord $ .unwrap $ first cursor
+                          , paint-leaf
+                      , &unit
           :examples $ []
           :schema $ quote $ Fn C Dynamic (List Dynamic)
             Fn C Shape (List Dynamic) (-> R) (:features :js-ffi)
@@ -15004,8 +15134,10 @@
           :schema $ quote $ Fn ResourceState ResourceIdentity (-> ResourceTransition)
         'resource $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn resource (kind id version)
-            assert |invalid-resource-id $ and (string? id)
-              > (.len id) 0
+            assert |invalid-resource-id $ match (try-decode-map-as id String)
+              (:ok text)
+                > (.len text) 0
+              (:err _) false
             assert |invalid-resource-version $ valid-version? version
             ResourceIdentity :kind kind :id id :version version
           :examples $ []
@@ -15062,10 +15194,13 @@
           :schema $ quote $ Fn ResourceState (List ResourceAction) (-> ResourceTransition)
         'valid-version? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn valid-version? (version)
-            and (number? version)
-              = 0 $ - version version
-              >= version 0
-              = version $ round version
+            match (try-decode-map-as version Number)
+              (:ok n)
+                and
+                  = 0 $ - n n
+                  >= n 0
+                  = n $ round n
+              (:err _) false
           :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
         'wrap-actions $ %{} 'CodeEntry (:doc |)
@@ -15156,8 +15291,12 @@
           :schema $ quote $ Fn ResourceLoadQueue Number (-> ResourceLoadQueue)
         'enqueue-load $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn enqueue-load (queue device-generation descriptor resource-generation priority)
-            assert |invalid-load-device-generation $ and (number? device-generation) (> device-generation 0)
-            assert |invalid-load-resource-generation $ and (number? resource-generation) (> resource-generation 0)
+            assert |invalid-load-device-generation $ match (try-decode-map-as device-generation Number)
+              (:ok value) (> value 0)
+              (:err _) false
+            assert |invalid-load-resource-generation $ match (try-decode-map-as resource-generation Number)
+              (:ok value) (> value 0)
+              (:err _) false
             let
                 pending-match $ find-pending-load (:pending queue) device-generation descriptor resource-generation
                 running-match $ find-running-load (:running queue) device-generation descriptor resource-generation
@@ -15245,8 +15384,12 @@
           :schema $ quote $ Fn ResourceLoadQueue Number (-> ResourceLoadFinish)
         'initial-load-queue $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn initial-load-queue (concurrency-limit pending-limit)
-            assert |invalid-resource-load-concurrency $ and (number? concurrency-limit) (> concurrency-limit 0)
-            assert |invalid-resource-load-pending-limit $ and (number? pending-limit) (> pending-limit 0)
+            assert |invalid-resource-load-concurrency $ match (try-decode-map-as concurrency-limit Number)
+              (:ok value) (> value 0)
+              (:err _) false
+            assert |invalid-resource-load-pending-limit $ match (try-decode-map-as pending-limit Number)
+              (:ok value) (> value 0)
+              (:err _) false
             ResourceLoadQueue :concurrency-limit concurrency-limit :pending-limit pending-limit :next-token 1 :next-sequence 1 :pending ([]) :running $ []
           :examples $ []
           :schema $ quote $ Fn Number Number (-> ResourceLoadQueue)
@@ -19379,6 +19522,7 @@
           :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
+            :open :reflect
         'presence-document $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn presence-document (mode)
             let
@@ -21087,7 +21231,7 @@
                 assert-type tree Component
               true $ raise "|Expected a Quamolit Shape or Component"
           :examples $ []
-          :schema $ quote $ Fn T (-> LegacyNode) (:generics T)
+          :schema $ quote $ Fn T (-> LegacyNode) (:generics T) (:open :reflect)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.types
     'quamolit.ui-motion $ %{} 'FileEntry
@@ -21218,7 +21362,7 @@
               (string? x) 2
               true 3
           :examples $ []
-          :schema $ quote $ Fn T (-> Number) (:generics T)
+          :schema $ quote $ Fn T (-> Number) (:generics T) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |legacy-type-rank)
             :code $ quote $ do
               assert= 0 $ type-as-int 17
@@ -22222,8 +22366,12 @@
           :schema $ quote $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
         'texture-descriptor $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn texture-descriptor (id version url width height format)
-            assert |invalid-texture-width $ and (number? width) (> width 0)
-            assert |invalid-texture-height $ and (number? height) (> height 0)
+            assert |invalid-texture-width $ match (try-decode-map-as width Number)
+              (:ok value) (> value 0)
+              (:err _) false
+            assert |invalid-texture-height $ match (try-decode-map-as height Number)
+              (:ok value) (> value 0)
+              (:err _) false
             assert |unsupported-texture-format $ = format |rgba8unorm
             TextureResourceDescriptor :identity
               resource/resource (resource/ResourceKind :texture) id version
