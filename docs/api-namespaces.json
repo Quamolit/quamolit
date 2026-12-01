@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "calcitVersion": "0.52.0",
+  "calcitVersion": "0.53.0",
   "stableTypes": ["quamolit.motion/Easing"],
   "groups": [
     {

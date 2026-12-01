@@ -278,7 +278,7 @@
                     , :font spec
                 , :motions $ []
               , :transforms $ retained/TransformSampler :cpu $ fn (time)
-                hint-fn $ Fn Number $ -> (List quamolit.scene-ir/Matrix2D)
+                hint-fn $ Fn Number $ -> (List scene/Matrix2D)
                 [] $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e
                   * 40 $ if (<= time 0) 0 $ if (>= time 1) 1 time
                   , :f 0
@@ -354,7 +354,7 @@
             let
                 base $ declare props model input ready viewport
                 tween $ fn (id from to)
-                  hint-fn $ Fn String Number Number $ -> quamolit.motion/ScalarDescriptor
+                  hint-fn $ Fn String Number Number $ -> motion/ScalarDescriptor
                   motion/ScalarDescriptor :id id :version 1 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 0 :duration 1 :from from :to to :easing (motion/Easing :smoothstep)
                 width $ + 80 $ / viewport 10
                 y $ + props model input
@@ -652,7 +652,7 @@
           :schema $ quote $ Fn resource/InstanceTableHost (-> Number) (:features :js-ffi)
         'load-font! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-font! (spec source)
-            hint-fn $ Fn quamolit.scene-ir/FontSpec String (-> quamolit.font-resource/FontLoadOutcome) (:features :js-ffi) (:async)
+            hint-fn $ Fn scene/FontSpec String (-> font/FontLoadOutcome) (:features :js-ffi) (:async)
             let
                 resource-id $ lifecycle/resource (lifecycle/ResourceKind :font) |consumer-font $ :version spec
                 state $ :state $ lifecycle/request-resource (lifecycle/initial-state resource-id) resource-id
@@ -885,7 +885,7 @@
         'shared-font-cycle! $ %{} 'CodeEntry
           :doc "|消费方用Calcit获取两个lease，共享一次原生加载，idle重入不重载，显式close释放；不依赖JS registry。"
           :code $ quote $ defn shared-font-cycle! (spec source)
-            hint-fn $ Fn quamolit.scene-ir/FontSpec String (-> quamolit.font-resource/FontRegistryCompletion) (:features :js-ffi) (:async)
+            hint-fn $ Fn scene/FontSpec String (-> font/FontRegistryCompletion) (:features :js-ffi) (:async)
             let
                 document $ :scene $ :component (declare-font 0 0 0 spec 0)
                 model $ presence/start-presence document
@@ -998,7 +998,7 @@
           :code $ quote $ defn start-transform-color (time model ready viewport scale-end)
             retained/build-execution-plan (request time model ready viewport)
               fn (props model input ready viewport)
-                hint-fn $ Fn Number Number Number Bool Number $ -> quamolit.retained-component/ExecutionDeclaration
+                hint-fn $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 declare-transform-color props model input ready viewport scale-end
           :examples $ []
           :schema $ quote $ Fn Number Number Bool Number Number (-> retained/ComponentPlan)
@@ -1006,7 +1006,7 @@
           :code $ quote $ defn start-transform-scale (time model ready viewport scale-end)
             retained/build-execution-plan (request time model ready viewport)
               fn (props model input ready viewport)
-                hint-fn $ Fn Number Number Number Bool Number $ -> quamolit.retained-component/ExecutionDeclaration
+                hint-fn $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 declare-transform-scale props model input ready viewport scale-end
           :examples $ []
           :schema $ quote $ Fn Number Number Bool Number Number (-> retained/ComponentPlan)
