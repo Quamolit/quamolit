@@ -8404,7 +8404,7 @@
             if
               = (:spec loaded) expected
               let
-                  set $ unsafe-coerce (raw-font-set) 'quamolit.font-resource/FontSetHost
+                  set $ js-cast (raw-font-set) 'quamolit.font-resource/FontSetHost
                 set .add! $ :face loaded
                 , true
               , false
@@ -8430,7 +8430,7 @@
                 not $ empty? source
               try
                 let
-                    face $ unsafe-coerce
+                    face $ js-cast
                       contract/expect-object |FontFace.load $ js-await $ raw-load! (scene/font-host-family spec) source
                       , 'quamolit.font-resource/FontFaceHost
                   if
@@ -8479,7 +8479,7 @@
         'release-font! $ %{} 'CodeEntry (:doc "|删除该确切原生FontFace；重复删除返回false，不按family误删新版本。")
           :code $ quote $ defn release-font! (loaded)
             let
-                set $ unsafe-coerce (raw-font-set) 'quamolit.font-resource/FontSetHost
+                set $ js-cast (raw-font-set) 'quamolit.font-resource/FontSetHost
               set .delete! $ :face loaded
           :examples $ []
           :schema $ quote $ Fn LoadedFont (-> Bool) (:features :js-ffi)
@@ -10669,7 +10669,7 @@
                 base-version $ contract/expect-number |InstancePatch.baseVersion $ contract/object-field |InstancePatch raw |baseVersion
                 start $ contract/expect-number |InstancePatch.start $ contract/object-field |InstancePatch raw |start
                 amount $ contract/expect-number |InstancePatch.count $ contract/object-field |InstancePatch raw |count
-                positions $ unsafe-coerce (contract/object-field |InstancePatch raw |positions) js-ffi.typed-arrays/Float32ArrayHost
+                positions $ js-cast (contract/object-field |InstancePatch raw |positions) js-ffi.typed-arrays/Float32ArrayHost
               PatchInfo :available? available :base-version base-version :start start :count amount :positions positions
           :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> PatchInfo) (:features :js-ffi)
