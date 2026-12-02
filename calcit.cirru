@@ -10669,7 +10669,7 @@
                 base-version $ contract/expect-number |InstancePatch.baseVersion $ contract/object-field |InstancePatch raw |baseVersion
                 start $ contract/expect-number |InstancePatch.start $ contract/object-field |InstancePatch raw |start
                 amount $ contract/expect-number |InstancePatch.count $ contract/object-field |InstancePatch raw |count
-                positions $ unsafe-coerce (contract/object-field |InstancePatch raw |positions) js-ffi.typed-arrays/Float32ArrayHost
+                positions $ js-cast (contract/object-field |InstancePatch raw |positions) js-ffi.typed-arrays/Float32ArrayHost
               PatchInfo :available? available :base-version base-version :start start :count amount :positions positions
           :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> PatchInfo) (:features :js-ffi)
