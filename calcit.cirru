@@ -174,7 +174,7 @@
           :code $ quote $ defn create-list-shape (shape-name props children)
             if
               not $ map? props
-              raise $ new js/Error |Props-expected-to-be-a-map
+              raise $ calcit.js/new js/Error |Props-expected-to-be-a-map
             Shape :name shape-name :style
               if (&map:contains? props :style)
                 .unwrap $ &map:get props :style
@@ -190,7 +190,7 @@
           :code $ quote $ defn create-shape (shape-name props children)
             if
               not $ map? props
-              raise $ new js/Error "|Props expeced to be a map!"
+              raise $ calcit.js/new js/Error "|Props expeced to be a map!"
             Shape :name shape-name :style (&map:dissoc props :event) :event
               if (&map:contains? props :event)
                 .unwrap $ &map:get props :event
@@ -413,9 +413,9 @@
             when
               > (:width arc) 0
               context .save!
-              js-set context :stroke-style $ color-css $ :stroke arc
-              js-set context :line-width $ :width arc
-              js-set context :line-cap |round
+              calcit.js/js-set context :stroke-style $ color-css $ :stroke arc
+              calcit.js/js-set context :line-width $ :width arc
+              calcit.js/js-set context :line-cap |round
               context .begin-path!
               context .arc! (:cx arc) (:cy arc) (:radius arc) (:start-angle arc) (:end-angle arc) (:counterclockwise arc)
               context .stroke!
@@ -427,9 +427,9 @@
           :code $ quote $ defn draw-circle! (context circle)
             assert |invalid-scene-circle $ scene/valid-circle? circle
             context .save!
-            js-set context :fill-style $ color-css $ :fill circle
-            js-set context :stroke-style $ color-css $ :stroke circle
-            js-set context :line-width $ :width circle
+            calcit.js/js-set context :fill-style $ color-css $ :fill circle
+            calcit.js/js-set context :stroke-style $ color-css $ :stroke circle
+            calcit.js/js-set context :line-width $ :width circle
             context .begin-path!
             context .arc! (:cx circle) (:cy circle) (:radius circle) 0 (* 2 &PI) false
             context .close-path!
@@ -464,11 +464,11 @@
           :code $ quote $ defn draw-cubic-path! (context path)
             assert |invalid-scene-cubic-path $ scene/valid-cubic-path? path
             context .save!
-            js-set context :stroke-style $ color-css $ :stroke path
-            js-set context :line-width $ :width path
-            js-set context :line-cap |butt
-            js-set context :line-join |miter
-            js-set context :miter-limit 10
+            calcit.js/js-set context :stroke-style $ color-css $ :stroke path
+            calcit.js/js-set context :line-width $ :width path
+            calcit.js/js-set context :line-cap |butt
+            calcit.js/js-set context :line-join |miter
+            calcit.js/js-set context :miter-limit 10
             context .begin-path!
             let
                 start $ :start path
@@ -507,12 +507,12 @@
           :code $ quote $ defn draw-polygon! (context polygon)
             assert |invalid-scene-polygon $ scene/valid-polygon? polygon
             context .save!
-            js-set context :fill-style $ color-css $ :fill polygon
-            js-set context :stroke-style $ color-css $ :stroke polygon
-            js-set context :line-width $ :width polygon
-            js-set context :line-cap |butt
-            js-set context :line-join |miter
-            js-set context :miter-limit 10
+            calcit.js/js-set context :fill-style $ color-css $ :fill polygon
+            calcit.js/js-set context :stroke-style $ color-css $ :stroke polygon
+            calcit.js/js-set context :line-width $ :width polygon
+            calcit.js/js-set context :line-cap |butt
+            calcit.js/js-set context :line-join |miter
+            calcit.js/js-set context :miter-limit 10
             context .begin-path!
             let
                 start $ &list:nth (:points polygon) 0
@@ -569,10 +569,10 @@
             when
               > (:width path) 0
               context .save!
-              js-set context :stroke-style $ color-css $ :stroke path
-              js-set context :line-width $ :width path
-              js-set context :line-cap |round
-              js-set context :line-join |round
+              calcit.js/js-set context :stroke-style $ color-css $ :stroke path
+              calcit.js/js-set context :line-width $ :width path
+              calcit.js/js-set context :line-cap |round
+              calcit.js/js-set context :line-join |round
               context .begin-path!
               let
                   start $ &list:nth (:points path) 0
@@ -592,11 +592,11 @@
             context .save!
             try
               do
-                js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
-                js-set context :text-align |left
-                js-set context :text-baseline |middle
-                js-set context :direction |ltr
-                js-set context :fill-style $ color-css $ :fill text
+                calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
+                calcit.js/js-set context :text-align |left
+                calcit.js/js-set context :text-baseline |middle
+                calcit.js/js-set context :direction |ltr
+                calcit.js/js-set context :fill-style $ color-css $ :fill text
                 context .fill-text! (:text text) (:x text) (:y text)
               fn (error) (context .restore!) (raise error)
             context .restore!
@@ -641,10 +641,10 @@
             let
                 metrics $ try
                   do
-                    js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
-                    js-set context :text-align |left
-                    js-set context :text-baseline |middle
-                    js-set context :direction |ltr
+                    calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
+                    calcit.js/js-set context :text-align |left
+                    calcit.js/js-set context :text-baseline |middle
+                    calcit.js/js-set context :direction |ltr
                     let
                         native $ js-cast
                           context .measure-text $ :text text
@@ -1030,7 +1030,7 @@
           :code $ quote $ defcomp comp-debug (data more-style)
             let
                 style $ -> default-style (merge more-style)
-                  assoc :text $ if (instance? js/Date data) (js/JSON.stringify data) (to-lispy-string data)
+                  assoc :text $ if (calcit.js/instance? js/Date data) (js/JSON.stringify data) (to-lispy-string data)
               text style
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
@@ -1741,10 +1741,10 @@
                 height $ decode-map-as js/window.innerHeight 'Number
                 style $ canvas :style
                 ctx $ js-cast (canvas .get-context |2d) 'quamolit.core/CanvasContextHost
-              js-set canvas :width $ * dpr width
-              js-set canvas :height $ * dpr height
-              js-set style :width $ str width |px
-              js-set style :height $ str height |px
+              calcit.js/js-set canvas :width $ * dpr width
+              calcit.js/js-set canvas :height $ * dpr height
+              calcit.js/js-set style :width $ str width |px
+              calcit.js/js-set style :height $ str height |px
               ctx .scale dpr dpr
           :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi)
@@ -1869,10 +1869,10 @@
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Number (-> Unit) (:features :js-ffi :state)
         'paint-logs! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn paint-logs! (ctx logs)
-            set! (.-fillStyle ctx) "|hsla(0,0%,0%,0.5)"
-            set! (.-textAlign ctx) |left
-            set! (.-textBaseline ctx) |middle
-            set! (.-font ctx) "|12px Monlo, monospace"
+            calcit.js/set! (.-fillStyle ctx) "|hsla(0,0%,0%,0.5)"
+            calcit.js/set! (.-textAlign ctx) |left
+            calcit.js/set! (.-textBaseline ctx) |middle
+            calcit.js/set! (.-font ctx) "|12px Monlo, monospace"
             if
               > (.len logs) 80
               .!fillText ctx
@@ -5514,9 +5514,9 @@
             match
               :kind $ :identity task
               (:font)
-                DashboardLoadResult :font $ js-await $ font/run-font-load-task! (:font-spec state) source task
+                DashboardLoadResult :font $ calcit.js/js-await $ font/run-font-load-task! (:font-spec state) source task
               (:image)
-                DashboardLoadResult :image $ js-await $ image/run-image-load-task! (:descriptor state) task
+                DashboardLoadResult :image $ calcit.js/js-await $ image/run-image-load-task! (:descriptor state) task
               _ $ raise |unsupported-dashboard-resource
           :examples $ []
           :schema $ quote $ Fn String DashboardMedia queue/ResourceLoadTask (-> DashboardLoadResult) (:features :js-ffi) (:async)
@@ -8431,7 +8431,7 @@
               try
                 let
                     face $ js-cast
-                      contract/expect-object |FontFace.load $ js-await $ raw-load! (scene/font-host-family spec) source
+                      contract/expect-object |FontFace.load $ calcit.js/js-await $ raw-load! (scene/font-host-family spec) source
                       , 'quamolit.font-resource/FontFaceHost
                   if
                     = (face :status) |loaded
@@ -8491,7 +8491,7 @@
               :kind $ :identity task
             assert |font-load-task-version-mismatch $ = (:version spec)
               :version $ :identity task
-            QueuedFontLoadResult :task task :outcome $ js-await $ load-font! spec source
+            QueuedFontLoadResult :task task :outcome $ calcit.js/js-await $ load-font! spec source
           :examples $ []
           :schema $ quote $ Fn scene/FontSpec String load-queue/ResourceLoadTask (-> QueuedFontLoadResult) (:features :js-ffi) (:async)
         'sync-font-leases $ %{} 'CodeEntry (:doc |)
@@ -10490,7 +10490,7 @@
                 image $ browser/image-create
                 handle $ ImageResourceHandle :identity (:identity task) :resource-generation (:resource-generation task) :image image :installed? false
                 _ $ browser/image-src! image $ :url descriptor
-                decoded $ js-await $ browser/image-decode! image
+                decoded $ calcit.js/js-await $ browser/image-decode! image
                 outcome $ match decoded
                   (:err error)
                     ImageLoadOutcome :failed $ :message error
@@ -13655,7 +13655,7 @@
             match action
               (:resource device-generation registry-action)
                 if (= device-generation active-device-generation)
-                  js-await $ execute-presence-resource-action! host device-generation canvas device format table references registry-action
+                  calcit.js/js-await $ execute-presence-resource-action! host device-generation canvas device format table references registry-action
                   , host
               (:device device-action)
                 match device-action
@@ -13674,7 +13674,7 @@
                   let
                       _ $ assert |mismatched-presence-resource-load $ = resource-id requested
                       source $ .unwrap $ source-for-identity references resource-id
-                    js-await $ load-presence-buffer! host device-generation canvas device format table source generation
+                    calcit.js/js-await $ load-presence-buffer! host device-generation canvas device format table source generation
                 (:install generation installed)
                   let
                       _ $ assert |mismatched-presence-resource-install $ = resource-id installed
@@ -13730,7 +13730,7 @@
           :code $ quote $ defn load-presence-buffer! (host device-generation canvas device format table source generation)
             hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
             let
-                loaded $ js-await $ load-presence-buffer-safe! host device-generation canvas device format table source generation
+                loaded $ calcit.js/js-await $ load-presence-buffer-safe! host device-generation canvas device format table source generation
               match loaded
                 (:ready handle uploaded-bytes) (accept-presence-gpu-handle host handle uploaded-bytes)
                 (:failed message) (raise message)
@@ -13746,7 +13746,7 @@
                 _ $ instances/resolve table source
               try
                 let
-                    batch $ js-await $ gpu/create! canvas device format (:count source)
+                    batch $ calcit.js/js-await $ gpu/create! canvas device format (:count source)
                   try
                     let
                         upload $ instance-gpu/upload-source! -1 batch table source
@@ -13826,7 +13826,7 @@
                 PresenceLoadTaskResult :device-generation device-generation :identity resource-id :resource-generation resource-generation :outcome $ PresenceLoadTaskOutcome :ignored
                 let
                     source $ .unwrap $ source-for-identity references resource-id
-                    loaded $ js-await $ load-presence-buffer-safe! host device-generation canvas device format table source resource-generation
+                    loaded $ calcit.js/js-await $ load-presence-buffer-safe! host device-generation canvas device format table source resource-generation
                   match loaded
                     (:ready handle uploaded-bytes)
                       PresenceLoadTaskResult :device-generation device-generation :identity resource-id :resource-generation resource-generation :outcome $ PresenceLoadTaskOutcome :ready handle uploaded-bytes
@@ -13839,7 +13839,7 @@
             hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
             let
                 request $ PresenceLoadRequest :device-generation (:device-generation task) :identity (:identity task) :resource-generation $ :resource-generation task
-                result $ js-await $ run-presence-load-request! host active-device-generation canvas device format table references request
+                result $ calcit.js/js-await $ run-presence-load-request! host active-device-generation canvas device format table references request
               PresenceQueuedLoadResult :token (:token task) :result result
           :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
@@ -14127,7 +14127,7 @@
                     (:some legacy-value) (bound-opacity legacy-value)
                     (:none) 1
                   , 'Number
-              set! (.-globalAlpha ctx) opacity
+              calcit.js/set! (.-globalAlpha ctx) opacity
               swap! *tracked-transform assoc :alpha opacity
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
@@ -14161,15 +14161,15 @@
                   :coord coord
                   :position $ [] x y
               when (&map:contains? style :fill-style)
-                set! (.-fillStyle ctx)
+                calcit.js/set! (.-fillStyle ctx)
                   .unwrap $ &map:get style :fill-style
                 .!fill ctx
               when (&map:contains? style :stroke-style)
-                set! (.-lineWidth ctx) line-width
-                set! (.-strokeStyle ctx)
+                calcit.js/set! (.-lineWidth ctx) line-width
+                calcit.js/set! (.-strokeStyle ctx)
                   .unwrap $ &map:get style :stroke-style
-                set! (.-lineCap ctx) line-cap
-                set! (.-miterLimit ctx) miter-limit
+                calcit.js/set! (.-lineCap ctx) line-cap
+                calcit.js/set! (.-miterLimit ctx) miter-limit
                 .!stroke ctx
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
@@ -14270,10 +14270,10 @@
               .!beginPath ctx
               .!moveTo ctx x0 y0
               .!lineTo ctx x1 y1
-              set! (.-lineWidth ctx) line-width
-              set! (.-strokeStyle ctx) stroke-style
-              set! (.-lineCap ctx) line-cap
-              set! (.-miterLimit ctx) miter-limit
+              calcit.js/set! (.-lineWidth ctx) line-width
+              calcit.js/set! (.-strokeStyle ctx) stroke-style
+              calcit.js/set! (.-lineCap ctx) line-cap
+              calcit.js/set! (.-miterLimit ctx) miter-limit
               .!stroke ctx
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
@@ -14333,19 +14333,19 @@
                     .unwrap $ nth coords 5
                   _ $ raise |not-supported-coords
               when (&map:contains? style :stroke-style)
-                set! (.-lineWidth ctx)
+                calcit.js/set! (.-lineWidth ctx)
                   .unwrap-or (&map:get style :line-width) 4
-                set! (.-strokeStyle ctx)
+                calcit.js/set! (.-strokeStyle ctx)
                   .unwrap $ &map:get style :stroke-style
-                set! (.-lineCap ctx)
+                calcit.js/set! (.-lineCap ctx)
                   .unwrap-or (&map:get style :line-cap) |round
-                set! (.-lineJoin ctx)
+                calcit.js/set! (.-lineJoin ctx)
                   .unwrap-or (&map:get style :line-join) |round
-                set! (.-milterLimit ctx)
+                calcit.js/set! (.-milterLimit ctx)
                   .unwrap-or (&map:get style :milter-limit) 8
                 .!stroke ctx
               when (&map:contains? style :fill-style)
-                set! (.-fillStyle ctx)
+                calcit.js/set! (.-fillStyle ctx)
                   .unwrap $ &map:get style :fill-style
                 .!closePath ctx
                 .!fill ctx
@@ -14391,13 +14391,13 @@
                     &+ x $ &* 0.5 w
                     &+ y $ &* 0.5 h
               when (&map:contains? style :fill-style)
-                set! (.-fillStyle ctx)
+                calcit.js/set! (.-fillStyle ctx)
                   .unwrap $ &map:get style :fill-style
                 .!fill ctx
               when (&map:contains? style :stroke-style)
-                set! (.-strokeStyle ctx)
+                calcit.js/set! (.-strokeStyle ctx)
                   .unwrap $ &map:get style :stroke-style
-                set! (.-lineWidth ctx) line-width
+                calcit.js/set! (.-lineWidth ctx) line-width
                 .!stroke ctx
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
@@ -14455,28 +14455,28 @@
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
         'paint-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn paint-text (ctx style)
-            set! (.-fillStyle ctx)
+            calcit.js/set! (.-fillStyle ctx)
               match (get style :fill-style)
                 (:some v)
                   match (nil->option v)
                     (:some present) present
                     (:none) (hsl 0 0 0)
                 (:none) (hsl 0 0 0)
-            set! (.-textAlign ctx)
+            calcit.js/set! (.-textAlign ctx)
               match (get style :text-align)
                 (:some v)
                   match (nil->option v)
                     (:some present) present
                     (:none) |center
                 (:none) |center
-            set! (.-textBaseline ctx)
+            calcit.js/set! (.-textBaseline ctx)
               match (get style :base-line)
                 (:some v)
                   match (nil->option v)
                     (:some present) present
                     (:none) |middle
                 (:none) |middle
-            set! (.-font ctx)
+            calcit.js/set! (.-font ctx)
               str
                 match (get style :size)
                   (:some v)
@@ -21389,7 +21389,7 @@
     'quamolit.util.ref $ %{} 'FileEntry
       :defs $ {}
         'new-ref $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn new-ref (x) (js-array x)
+          :code $ quote $ defn new-ref (x) (calcit.js/js-array x)
           :examples $ []
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
         'ref-get $ %{} 'CodeEntry (:doc |)
@@ -21398,7 +21398,7 @@
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
         'ref-set! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ref-set! (o v)
-            set! (.-0 o) v
+            calcit.js/set! (.-0 o) v
           :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
@@ -21508,7 +21508,7 @@
           :code $ quote $ defn create! (canvas device format capacity)
             hint-fn $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
             unsafe-coerce
-              js-await $ raw-create! (unsafe-coerce canvas JsObject) (unsafe-coerce device JsObject) format capacity
+              calcit.js/js-await $ raw-create! (unsafe-coerce canvas JsObject) (unsafe-coerce device JsObject) format capacity
               , quamolit.webgpu-batches/RectBatchHost
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
@@ -21586,7 +21586,7 @@
           :code $ quote $ defn read-pixel! (batch x y)
             hint-fn $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
             let
-                raw $ js-await $ batch .read-pixel x y
+                raw $ calcit.js/js-await $ batch .read-pixel x y
                 r $ contract/expect-number |RectBatch.pixel.r $ contract/object-field |RectBatch.pixel raw |0
                 g $ contract/expect-number |RectBatch.pixel.g $ contract/object-field |RectBatch.pixel raw |1
                 b $ contract/expect-number |RectBatch.pixel.b $ contract/object-field |RectBatch.pixel raw |2
@@ -21599,7 +21599,7 @@
           :code $ quote $ defn read-translation! (batch)
             hint-fn $ Fn RectBatchHost (-> RectTranslationSample) (:features :js-ffi) (:async)
             let
-                raw $ js-await $ batch .read-translation
+                raw $ calcit.js/js-await $ batch .read-translation
                 x $ contract/expect-number |RectBatch.translation.x $ contract/object-field |RectBatch.translation raw |x
                 y $ contract/expect-number |RectBatch.translation.y $ contract/object-field |RectBatch.translation raw |y
               RectTranslationSample :x x :y y
@@ -21641,7 +21641,7 @@
         %{} 'CodeEntry (:doc "|获取上游封闭能力结果；调用方只在 ready 分支使用并最终释放设备。")
           :code $ quote $ defn probe! (navigator-host)
             hint-fn $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
-            js-await $ capabilities/probe-device! navigator-host
+            calcit.js/js-await $ capabilities/probe-device! navigator-host
           :examples $ []
           :schema $ quote $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
       :ns $ %{} 'NsEntry
@@ -21760,7 +21760,7 @@
               each commands $ fn (command)
                 host .image (:texture command)
                   unsafe-coerce
-                    to-js-data $ :parameters command
+                    calcit.js/to-js-data $ :parameters command
                     , JsObject
               metrics $ host .submit
           :examples $ []
@@ -21843,7 +21843,7 @@
                 queued $ textures/enqueue-texture-actions (load-queue/initial-load-queue 1 4) generation $ :actions acquired
                 taken $ load-queue/take-load $ :queue queued
                 task $ -> (:task taken) .unwrap
-                result $ js-await $ textures/run-texture-load-task! descriptor device task
+                result $ calcit.js/js-await $ textures/run-texture-load-task! descriptor device task
                 completed $ textures/complete-texture-load! (textures/initial-texture-resource-host) (:registry acquired) (:queue taken) result
                 host $ :host completed
                 registry $ :registry $ :transition completed
@@ -21914,8 +21914,8 @@
                           source $ :source image
                           texture $ lookup (:id source) (:version source)
                         assert |texture-size-mismatch $ and
-                          &= (js-get texture :width) (:width source)
-                          &= (js-get texture :height) (:height source)
+                          &= (calcit.js/js-get texture :width) (:width source)
+                          &= (calcit.js/js-get texture :height) (:height source)
                         BoundImage :texture texture :parameters $ checked-parameters image scope width height
                     _ $ raise |unsupported-webgpu-image-node
           :examples $ []
@@ -22333,7 +22333,7 @@
             let
                 image $ browser/image-create
                 _ $ browser/image-src! image $ :url descriptor
-                decoded $ js-await $ browser/image-decode! image
+                decoded $ calcit.js/js-await $ browser/image-decode! image
                 outcome $ match decoded
                   (:err error)
                     TextureLoadOutcome :failed None $ :message error
