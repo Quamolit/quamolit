@@ -81,7 +81,7 @@ export function mountDemo() {
     }
     const intent = intentModel();
     fonts = dashboard.sync_media_$x_(fonts, intent);
-    const displayModel = dashboard.image_ready_$q_(fonts) ? intent : dashboard.with_font(model, fontEnabled, fonts.get(tags["font-spec"]));
+    const displayModel = dashboard.image_ready_$q_(fonts) ? intent : dashboard.with_font(model, fontEnabled, fonts["font-spec"]);
     scene = dashboard.frame_at(displayModel, time, width, height);
     dashboard.commit_scene_$x_(canvas, context, scene, bounds.width / width, bounds.height / height);
     fontPromise = pumpMedia();
@@ -154,7 +154,7 @@ export function mountDemo() {
     const capture = pointer.capture;
     return { time, width: canvas.width, height: canvas.height, nodeCount: data.nodes.length, playing, paints, pending: scheduler.pending,
       visible: prior?.visible ?? true, chartVisible: prior?.["chart-visible"] ?? true, lineChart: prior?.["line-chart"] ?? false, events: log, scene: data, pointer,
-      fontEnabled, fontVersion: to_js_data(fonts.get(tags["font-spec"])).version, imagesEnabled, imageVersion: to_js_data(dashboard.media_image_source(fonts)).version,
+      fontEnabled, fontVersion: to_js_data(fonts["font-spec"]).version, imagesEnabled, imageVersion: to_js_data(dashboard.media_image_source(fonts)).version,
       imageReady: dashboard.image_ready_$q_(fonts), imageError: dashboard.image_error(fonts), mediaError: dashboard.media_error(fonts), fonts: to_js_data(fonts),
       captured: capture[0] === "captured" ? capture[1] : null };
   }

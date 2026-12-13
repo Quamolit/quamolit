@@ -178,7 +178,7 @@ export function mountDemo() {
   function onPointerUp(event) {
     const bounds = canvas.getBoundingClientRect();
     const outcome = plain(layers.hit_at(hitPlans, view, event.clientX - bounds.left, event.clientY - bounds.top));
-    lastHit = outcome[0] === "some" ? outcome[1] : null;
+    lastHit = outcome ?? null;
     if (lastHit?.hit.target === "toggle-play") {
       if (playing) stop(); else play();
     }

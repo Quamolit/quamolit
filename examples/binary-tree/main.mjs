@@ -34,7 +34,7 @@ function draw() {
   else draw_plan_$x_(context, plan);
   paints++;
   slider.value = String(time);
-  status.textContent = `t = ${time.toFixed(2)} s\n${2 ** (depth + 1) - 1} paths · ${referenceMode ? "全量参考" : "统一组件计划"}\n结构构建 ${builds} / 变换采样 ${plan.get(tags["transform-samples"])}\n采样 ${samples} / 绘制 ${paints}`;
+  status.textContent = `t = ${time.toFixed(2)} s\n${2 ** (depth + 1) - 1} paths · ${referenceMode ? "全量参考" : "统一组件计划"}\n结构构建 ${builds} / 变换采样 ${plan["transform-samples"]}\n采样 ${samples} / 绘制 ${paints}`;
   status.dataset.result = "pass";
 }
 function sample(t) {
