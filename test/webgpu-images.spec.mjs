@@ -106,7 +106,7 @@ test("Scene 图片裁剪、90 度旋转与透明层序，1000 帧复用 GPU 资�
     ]);
     const R = (type, fields) =>
       core._$n__PCT__$M_(type, ...Object.entries(fields).flatMap(([key, value]) => [tags[key], value]));
-    const L = (values) => new core.CalcitSliceList(values);
+    const L = (values) => values;
     const E = (type, tag, ...args) => core._PCT__$o__$o_(type, tags[tag], ...args);
     const svg =
       '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="4" height="8" fill="red"/><rect x="4" width="4" height="8" fill="blue" fill-opacity="0.5"/></svg>';
@@ -118,22 +118,18 @@ test("Scene 图片裁剪、90 度旋转与透明层序，1000 帧复用 GPU 资�
       8,
       "rgba8unorm",
     );
-    const identity = descriptor.get(tags.identity);
+    const identity = descriptor.identity;
     const acquired = lifecycle.acquire_registry(lifecycle.initial_registry(256), identity, 256);
-    const queued = textures.enqueue_texture_actions(queues.initial_load_queue(1, 4), 1, acquired.get(tags.actions));
-    const taken = queues.take_load(queued.get(tags.queue));
-    const loaded = await textures.run_texture_load_task_$x_(
-      descriptor,
-      device,
-      core.option_$o_unwrap(taken.get(tags.task)),
-    );
+    const queued = textures.enqueue_texture_actions(queues.initial_load_queue(1, 4), 1, acquired.actions);
+    const taken = queues.take_load(queued.queue);
+    const loaded = await textures.run_texture_load_task_$x_(descriptor, device, core.option_$o_unwrap(taken.task));
     const completion = textures.complete_texture_load_$x_(
       textures.initial_texture_resource_host(),
-      acquired.get(tags.registry),
-      taken.get(tags.queue),
+      acquired.registry,
+      taken.queue,
       loaded,
     );
-    let textureHost = completion.get(tags.host);
+    let textureHost = completion.host;
     const texture = core.option_$o_unwrap(textures.installed_texture(textureHost, identity));
     const source = R(scene.ImageSource, { id: "checker", version: 1, width: 8, height: 8 });
     const matrix = (a, b, c, d, e, f) => R(scene.Matrix2D, { a, b, c, d, e, f });
@@ -207,7 +203,7 @@ test("Scene 图片裁剪、90 度旋转与透明层序，1000 帧复用 GPU 资�
         nodes: L([
           group("outer", "", matrix(1, 0, 0, 1, 4, 4), 20),
           group("inner", "outer", matrix(1, 0, 0, 1, 4, 4), 8),
-          node("scoped-red", image(0, matrix(1, 0, 0, 1, 0, 0))).assoc(tags.parent, "inner"),
+          Object.freeze({ ...node("scoped-red", image(0, matrix(1, 0, 0, 1, 0, 0))), parent: "inner" }),
         ]),
       });
       images.draw_document_$x_(host, scopedDocument, () => texture, view, 48, 48, clear);
@@ -240,8 +236,8 @@ test("Scene 图片裁剪、90 度旋转与透明层序，1000 帧复用 GPU 资�
       const staleTextureCommand = staleTextureEncoder.finish();
       const disposed = images.dispose_$x_(host);
       const disposedAgain = images.dispose_$x_(host);
-      const closed = lifecycle.close_registry(completion.get(tags.transition).get(tags.registry));
-      textureHost = textures.apply_texture_actions_$x_(textureHost, closed.get(tags.actions));
+      const closed = lifecycle.close_registry(completion.transition.registry);
+      textureHost = textures.apply_texture_actions_$x_(textureHost, closed.actions);
       const released = core.to_js_data(textures.texture_resource_metrics(textureHost));
       let afterCloseError;
       try {
@@ -295,8 +291,8 @@ test("Scene 图片裁剪、90 度旋转与透明层序，1000 帧复用 GPU 资�
     } finally {
       await device.queue.onSubmittedWorkDone();
       images.dispose_$x_(host);
-      const closed = lifecycle.close_registry(completion.get(tags.transition).get(tags.registry));
-      textureHost = textures.apply_texture_actions_$x_(textureHost, closed.get(tags.actions));
+      const closed = lifecycle.close_registry(completion.transition.registry);
+      textureHost = textures.apply_texture_actions_$x_(textureHost, closed.actions);
       readback?.destroy();
       device.destroy();
     }

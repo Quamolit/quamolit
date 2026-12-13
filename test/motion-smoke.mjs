@@ -73,7 +73,7 @@ test("小数起点 tween 精确终点及乱序邻域不越出端点包络 (#213)
 });
 
 test("motion fixture samples arbitrary times without mutable clock", () => {
-  assert.equal(main_$x_().toString(), "([] 20 10 15 12.5 20)");
+  assert.deepEqual(main_$x_(), [20, 10, 15, 12.5, 20]);
   for (const [time, value] of [
     [0, 10],
     [0.25, 12.5],
@@ -111,7 +111,7 @@ test("typed Vec2 motion samples the same positions in generated JavaScript", () 
   ]) {
     assert.equal(sample_vec2_x_at(time), x);
     assert.equal(sample_vec2_y_at(time), y);
-    assert.equal(sample_vec2_at(time).toString(), `(%{} 'Vec2 (:x ${x}) (:y ${y}))`);
+    assert.deepEqual(core.to_js_data(sample_vec2_at(time)), { x, y });
   }
 });
 

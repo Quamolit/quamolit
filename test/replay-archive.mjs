@@ -31,7 +31,7 @@ function renderAt(tick, budget = 6) {
 }
 
 function renderHost(clock, hostTime, tick, budget = 6) {
-  const value = sampleArchiveAtHost(clock, hostTime, saved, budget, updateState).get("state");
+  const value = sampleArchiveAtHost(clock, hostTime, saved, budget, updateState).state;
   if (value !== expected.get(tick)) throw new Error(`tick ${tick} 的重放值错误: ${value}`);
   const x = Math.round(80 + value * 40);
   context.fillStyle = "#ffffff";

@@ -11,26 +11,19 @@ for (const dpr of [1, 2])
         const execution = await import("/target/js/retained-component/quamolit.retained-component.mjs");
         const core = await import("/target/js/retained-component/calcit.core.mjs");
         const presence = await import("/target/js/retained-component/quamolit.presence.mjs");
-        const tags = core.init_tags([
-          "slots",
-          "scene",
-          "declarations",
-          "plan-builds",
-          "items",
-          "alpha",
-          "easing",
-          "nodes",
-          "model",
-        ]);
         const arcDocument = fixture.arc_presence_document(),
           initialModel = presence.start_presence(arcDocument);
-        const easing = initialModel.get(tags.items).get(0).get(tags.alpha).get(tags.easing);
-        const empty = arcDocument.assoc(tags.nodes, core.arrayToList([]));
-        const exiting = presence.reconcile_presence(initialModel, empty, 0, 1, easing).get(tags.model);
-        const entering = presence
-          .reconcile_presence(presence.settle_presence(exiting, 1).get(tags.model), arcDocument, 2, 1, easing)
-          .get(tags.model);
-        const revived = presence.reconcile_presence(exiting, arcDocument, 0.5, 1, easing).get(tags.model);
+        const easing = initialModel.items[0].alpha.easing;
+        const empty = Object.freeze({ ...arcDocument, nodes: [] });
+        const exiting = presence.reconcile_presence(initialModel, empty, 0, 1, easing).model;
+        const entering = presence.reconcile_presence(
+          presence.settle_presence(exiting, 1).model,
+          arcDocument,
+          2,
+          1,
+          easing,
+        ).model;
+        const revived = presence.reconcile_presence(exiting, arcDocument, 0.5, 1, easing).model;
         const clamp = (time) => Math.max(0, Math.min(1, time));
         const scenarios = [
           {
@@ -72,8 +65,8 @@ for (const dpr of [1, 2])
         const results = [];
         for (const scenario of scenarios) {
           let plan = scenario.plan;
-          const slots = plan.get(tags.slots),
-            initial = core.to_js_data(plan.get(tags.scene));
+          const slots = plan.slots,
+            initial = core.to_js_data(plan.scene);
           for (const time of scenario.times) {
             const actual = create(),
               expected = create();
@@ -95,9 +88,9 @@ for (const dpr of [1, 2])
               alpha,
               differences: a.reduce((sum, value, index) => sum + Number(value !== b[index]), 0),
               nonempty: a.some((value) => value !== 0),
-              sameSlots: plan.get(tags.slots) === slots,
-              declarations: plan.get(tags.declarations),
-              builds: plan.get(tags["plan-builds"]),
+              sameSlots: plan.slots === slots,
+              declarations: plan.declarations,
+              builds: plan["plan-builds"],
               initialAlpha: initial.nodes[0].content[1].stroke.a,
               png: actual.canvas.toDataURL(),
             });

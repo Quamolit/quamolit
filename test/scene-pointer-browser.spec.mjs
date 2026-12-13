@@ -68,7 +68,10 @@ for (const dpr of [1, 2])
           record(ir.SceneDocument, {
             nodes: core.arrayToList([
               root,
-              leaf.assoc(tags.interaction, core._PCT__$o__$o_(ir.SceneInteraction, tags.disabled)),
+              Object.freeze({
+                ...leaf,
+                interaction: core._PCT__$o__$o_(ir.SceneInteraction, tags.disabled),
+              }),
             ]),
           }),
         );

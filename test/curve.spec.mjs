@@ -163,7 +163,9 @@ for (const dpr of [1, 2])
           measured += calls;
           const disabled = canvas.measure_text_hit_plan_$x_(
             context,
-            hit.compile_hit_plan(documentOf(root.assoc(tags.interaction, value(ir.SceneInteraction, "disabled")))),
+            hit.compile_hit_plan(
+              documentOf(Object.freeze({ ...root, interaction: value(ir.SceneInteraction, "disabled") })),
+            ),
           );
           if (calls !== 1) throw Error("disabled text measured");
           if (core.to_js_data(hit.hit_test_plan(disabled, 180, 60))[0] !== "miss") mismatches++;
@@ -203,14 +205,9 @@ for (const dpr of [1, 2])
       const results = [];
       for (const version of [1, 2]) {
         const sceneDocument = fixture.instance_hit_document(version);
-        const instances = sceneDocument.getRequired(tags.nodes).toArray()[1].getRequired(tags.content).extra[0];
-        const source = fixture.instance_hit_source(instances.getRequired(tags.source));
-        const positions = new Float32Array(
-          source
-            .getRequired(tags.points)
-            .toArray()
-            .flatMap((p) => [p.getRequired(tags.x), p.getRequired(tags.y)]),
-        );
+        const instances = sceneDocument.nodes[1].content.fields[0];
+        const source = fixture.instance_hit_source(instances.source);
+        const positions = new Float32Array(source.points.flatMap((p) => [p.x, p.y]));
         const plan = hit.compile_hit_plan_with_positions(sceneDocument, fixture.instance_hit_source);
         const surface = () => {
           const canvas = document.createElement("canvas");
@@ -248,8 +245,8 @@ for (const dpr of [1, 2])
                   index = i;
                   break;
                 }
-            const got = core.to_js_data(hit.instance_hit_index(plan, "dots", x, y));
-            if ((got[0] === "some" ? got[1] : -1) !== index) mismatches++;
+            const got = hit.instance_hit_index(plan, "dots", x, y);
+            if ((got.tag === "some" ? got.fields[0] : -1) !== index) mismatches++;
             if ((core.to_js_data(hit.hit_test_plan(plan, x, y))[0] === "hit") !== index >= 0) mismatches++;
             queries++;
           }
@@ -467,7 +464,7 @@ for (const dpr of [1, 2])
         const disabled = hit.compile_hit_plan(
           record(ir.SceneDocument, {
             nodes: core.arrayToList([
-              root.assoc(tags.interaction, core._PCT__$o__$o_(ir.SceneInteraction, tags.disabled)),
+              Object.freeze({ ...root, interaction: core._PCT__$o__$o_(ir.SceneInteraction, tags.disabled) }),
               leaf,
             ]),
           }),

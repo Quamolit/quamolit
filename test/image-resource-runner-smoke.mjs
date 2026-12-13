@@ -57,8 +57,8 @@ const tags = initTags([
   "token",
 ]);
 const plain = toJsData;
-const stateOf = (transition) => transition.get(tags.state);
-const actionsOf = (transition) => transition.get(tags.actions);
+const stateOf = (transition) => transition.state;
+const actionsOf = (transition) => transition.actions;
 
 class MockImage {
   constructor() {
@@ -82,21 +82,21 @@ class MockImage {
 globalThis.Image = MockImage;
 
 function enqueueTransition(queue, runtimeGeneration, transition) {
-  return enqueueImageActions(queue, runtimeGeneration, actionsOf(transition)).get(tags.queue);
+  return enqueueImageActions(queue, runtimeGeneration, actionsOf(transition)).queue;
 }
 
 async function finishOne({ host, state, queue, url }) {
   const taken = takeLoad(queue);
-  queue = taken.get(tags.queue);
-  const task = unwrapOption(taken.get(tags.task));
+  queue = taken.queue;
+  const task = unwrapOption(taken.task);
   const identity = plain(task).identity;
   const descriptor = imageDescriptor(identity.id, identity.version, url, 650, 432);
   const result = await runImageLoadTask(descriptor, task);
   const completion = completeImageLoad(host, state, queue, result);
   return {
-    host: completion.get(tags.host),
-    queue: completion.get(tags.queue),
-    transition: completion.get(tags.transition),
+    host: completion.host,
+    queue: completion.queue,
+    transition: completion.transition,
   };
 }
 
@@ -164,20 +164,20 @@ test("runtime generation 切换后，迟到图片只计为已创建并释放", a
   state = stateOf(requested);
   queue = enqueueTransition(queue, 1, requested);
   const taken = takeLoad(queue);
-  queue = taken.get(tags.queue);
-  const task = unwrapOption(taken.get(tags.task));
+  queue = taken.queue;
+  const task = unwrapOption(taken.task);
   const result = await runImageLoadTask(imageDescriptor("lotus", 1, "https://example.test/lotus.jpg", 650, 432), task);
   queue = cancelStaleDeviceLoads(queue, 2);
   const completion = completeImageLoad(host, state, queue, result);
 
-  assert.deepEqual(plain(imageMetrics(completion.get(tags.host))), {
+  assert.deepEqual(plain(imageMetrics(completion.host)), {
     created: 1,
     released: 1,
     live: 0,
     "decoded-bytes": 650 * 432 * 4,
   });
-  assert.equal(plain(stateOf(completion.get(tags.transition))).phase[0], "loading");
-  assert.equal(plain(actionsOf(completion.get(tags.transition))).length, 0);
+  assert.equal(plain(stateOf(completion.transition)).phase[0], "loading");
+  assert.equal(plain(actionsOf(completion.transition)).length, 0);
 });
 
 test("100 次图片装卸保持单句柄上限并最终 created=released", async () => {
@@ -217,23 +217,23 @@ function registryRuntime(capacity = imageBytes * 2) {
   return { registry: initialRegistry(capacity), host: initialImageHost(), queue: initialLoadQueue(2, 4) };
 }
 function commitRegistry(runtime, transition) {
-  runtime.registry = transition.get(tags.registry);
+  runtime.registry = transition.registry;
   runtime.host = applyRegistryActions(runtime.host, actionsOf(transition));
-  runtime.queue = enqueueRegistryActions(runtime.queue, 1, actionsOf(transition)).get(tags.queue);
+  runtime.queue = enqueueRegistryActions(runtime.queue, 1, actionsOf(transition)).queue;
 }
 async function runRegistryTask(runtime, url = "https://example.test/lotus.jpg") {
   const taken = takeLoad(runtime.queue);
-  runtime.queue = taken.get(tags.queue);
-  const task = unwrapOption(taken.get(tags.task));
+  runtime.queue = taken.queue;
+  const task = unwrapOption(taken.task);
   const identity = plain(task).identity;
   return runImageLoadTask(imageDescriptor(identity.id, identity.version, url, 650, 432), task);
 }
 function completeRegistryTask(runtime, result) {
   const completed = completeRegistryLoad(runtime.host, runtime.registry, runtime.queue, result);
-  runtime.host = completed.get(tags.host);
-  runtime.queue = completed.get(tags.queue);
-  const transition = completed.get(tags.transition);
-  runtime.registry = transition.get(tags.registry);
+  runtime.host = completed.host;
+  runtime.queue = completed.queue;
+  const transition = completed.transition;
+  runtime.registry = transition.registry;
   return plain(actionsOf(transition));
 }
 
@@ -265,7 +265,7 @@ test("两张同 generation 图片独立安装、共享 lease、idle 重入和精
   runtime.host = releaseImageResource(runtime.host, lotus, 999);
   assert.equal(plain(imageMetrics(runtime.host)).live, 2, "错误 generation 不误释放");
   runtime.host = releaseImageResource(runtime.host, lotus, 1);
-  assert.deepEqual(plain(installedImageResource(runtime.host, lotus)), ["none"]);
+  assert.equal(plain(installedImageResource(runtime.host, lotus)), null);
   assert.equal(unwrapOption(installedImageResource(runtime.host, chart)), chartImage, "同代另一身份仍已安装");
   commitRegistry(runtime, closeRegistry(runtime.registry));
   commitRegistry(runtime, closeRegistry(runtime.registry));
@@ -297,7 +297,7 @@ test("版本驱逐后的旧结果、关闭后的结果和 runtime 取消均不�
       actions.some((wrapped) => wrapped[2][0] === "wake-frame"),
       false,
     );
-    assert.deepEqual(plain(installedImageResource(runtime.host, old)), ["none"]);
+    assert.equal(plain(installedImageResource(runtime.host, old)), null);
     if (mode === "version") assert.equal(unwrapOption(installedImageResource(runtime.host, next)).naturalWidth, 650);
     commitRegistry(runtime, closeRegistry(runtime.registry));
     assert.equal(plain(imageMetrics(runtime.host)).live, 0);
@@ -320,7 +320,7 @@ test("图片失败后原 identity 可重试，未知 token 不安装也不唤醒
   commitRegistry(foreign, acquireRegistry(foreign.registry, imageResource("foreign", 1), imageBytes));
   const foreignResult = await runRegistryTask(foreign);
   assert.deepEqual(completeRegistryTask(runtime, foreignResult), []);
-  assert.deepEqual(plain(installedImageResource(runtime.host, imageResource("foreign", 1))), ["none"]);
+  assert.equal(plain(installedImageResource(runtime.host, imageResource("foreign", 1))), null);
   assert.equal(plain(imageMetrics(runtime.host)).live, 1);
   commitRegistry(runtime, closeRegistry(runtime.registry));
   assert.deepEqual(plain(imageMetrics(runtime.host)), {
@@ -355,7 +355,7 @@ test("有效 token 但错误 identity/generation 的结果被拒绝，不推进�
   const runtime = registryRuntime();
   commitRegistry(runtime, acquireRegistry(runtime.registry, imageResource("lotus", 1), imageBytes));
   const result = await runRegistryTask(runtime);
-  const handle = result.get(tags.handle);
+  const handle = result.handle;
   for (const [identity, generation, expected] of [
     [imageResource("foreign", 1), 1, /image-load-identity-mismatch/],
     [imageResource("lotus", 1), 99, /image-load-generation-mismatch/],
@@ -367,18 +367,18 @@ test("有效 token 但错误 identity/generation 的结果被拒绝，不推进�
       tags["resource-generation"],
       generation,
       tags.image,
-      handle.get(tags.image),
+      handle.image,
       tags["installed?"],
       false,
     );
     const forged = struct(
       QueuedImageLoadResult,
       tags.token,
-      result.get(tags.token),
+      result.token,
       tags.handle,
       changed,
       tags.outcome,
-      result.get(tags.outcome),
+      result.outcome,
     );
     assert.throws(() => completeRegistryLoad(runtime.host, runtime.registry, runtime.queue, forged), expected);
     assert.equal(plain(runtime.queue).running.length, 1);

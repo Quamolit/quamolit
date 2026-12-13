@@ -1,5 +1,5 @@
 // 历史参考夹具，不是 Quamolit 公共运行时；允许依赖测试 entry 的生成模块。
-import { CalcitSliceList, to_js_data as toJsData } from "../../target/js/motion/calcit.core.mjs";
+import { to_js_data as toJsData } from "../../target/js/motion/calcit.core.mjs";
 import {
   revision_reasons as revisionReasons,
   sampled_value_valid_$q_ as sampledValueValid,
@@ -56,7 +56,7 @@ function compileDocument(document, samplers) {
   return { nodes, slots };
 }
 
-const revisionValues = (revisions) => new CalcitSliceList(REVISION_KEYS.map((key) => revisions[key]));
+const revisionValues = (revisions) => REVISION_KEYS.map((key) => revisions[key]);
 
 /**
  * Host execution cache for a serialized, already validated SceneDocument.
@@ -106,7 +106,7 @@ export class RetainedScenePlan {
         initial,
         time,
         initial ? 0 : this.#lastTime,
-        initial ? new CalcitSliceList([]) : revisionValues(this.#lastRevisions),
+        initial ? [] : revisionValues(this.#lastRevisions),
         revisionValues(current),
       ),
     );

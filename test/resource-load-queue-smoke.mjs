@@ -45,9 +45,9 @@ const plain = core.to_js_data;
 const unwrap = core.option_$o_unwrap;
 const priority = (name) => E(ResourceLoadPriority, name);
 const identity = (kind, id, version = 1) => resource(E(ResourceKind, kind), id, version);
-const queueOf = (result) => result.get(tags.queue);
-const outcomeOf = (result) => plain(result.get(tags.outcome));
-const takeTask = (result) => unwrap(result.get(tags.task));
+const queueOf = (result) => result.queue;
+const outcomeOf = (result) => plain(result.outcome);
+const takeTask = (result) => unwrap(result.task);
 const metrics = (queue) => plain(queueMetrics(queue));
 
 test("交互资源优先，等优先级保持 FIFO，且并发上限形成实际背压", () => {
@@ -59,31 +59,31 @@ test("交互资源优先，等优先级保持 FIFO，且并发上限形成实际
 
   let taken = takeLoad(queue);
   const first = takeTask(taken);
-  assert.equal(first.get(tags.identity).get(tags.id), "interactive");
+  assert.equal(first.identity.id, "interactive");
   queue = queueOf(taken);
   assert.deepEqual(metrics(queue), { pending: 3, running: 1, "cancelled-running": 0, available: 0 });
-  assert.deepEqual(plain(takeLoad(queue).get(tags.task)), ["none"]);
+  assert.equal(takeLoad(queue).task.tag, "none");
 
-  queue = queueOf(finishLoad(queue, first.get(tags.token)));
+  queue = queueOf(finishLoad(queue, first.token));
   taken = takeLoad(queue);
   const normalA = takeTask(taken);
-  assert.equal(normalA.get(tags.identity).get(tags.id), "normal-a");
-  queue = queueOf(finishLoad(queueOf(taken), normalA.get(tags.token)));
-  assert.equal(takeTask(takeLoad(queue)).get(tags.identity).get(tags.id), "normal-b");
+  assert.equal(normalA.identity.id, "normal-a");
+  queue = queueOf(finishLoad(queueOf(taken), normalA.token));
+  assert.equal(takeTask(takeLoad(queue)).identity.id, "normal-b");
 });
 
 test("相同请求去重并提升优先级，不消耗第二个 token", () => {
   const descriptor = identity("texture", "atlas");
   let result = enqueueLoad(initialQueue(2, 4), 1, descriptor, 1, priority("background"));
   let queue = queueOf(result);
-  const firstToken = plain(result.get(tags.outcome))[1].token;
+  const firstToken = plain(result.outcome)[1].token;
 
   result = enqueueLoad(queue, 1, descriptor, 1, priority("interactive"));
   queue = queueOf(result);
   assert.equal(outcomeOf(result)[0], "deduplicated");
   const task = takeTask(takeLoad(queue));
-  assert.equal(task.get(tags.token), firstToken);
-  assert.equal(plain(task.get(tags.priority))[0], "interactive");
+  assert.equal(task.token, firstToken);
+  assert.equal(plain(task.priority)[0], "interactive");
 });
 
 test("运行中资源被新版本取代后仍占槽，迟到完成只能 discarded", () => {
@@ -96,12 +96,12 @@ test("运行中资源被新版本取代后仍占槽，迟到完成只能 discard
 
   queue = queueOf(enqueueLoad(queue, 1, v2, 2, priority("interactive")));
   assert.deepEqual(metrics(queue), { pending: 1, running: 1, "cancelled-running": 1, available: 0 });
-  assert.deepEqual(plain(takeLoad(queue).get(tags.task)), ["none"]);
+  assert.equal(takeLoad(queue).task.tag, "none");
 
-  const finished = finishLoad(queue, oldTask.get(tags.token));
+  const finished = finishLoad(queue, oldTask.token);
   assert.equal(outcomeOf(finished)[0], "discarded");
   taken = takeLoad(queueOf(finished));
-  assert.equal(takeTask(taken).get(tags.identity).get(tags.version), 2);
+  assert.equal(takeTask(taken).identity.version, 2);
 });
 
 test("pending 上限拒绝新任务；显式资源取消和 device generation 切换均可判定迟到结果", () => {
@@ -121,15 +121,15 @@ test("pending 上限拒绝新任务；显式资源取消和 device generation �
   assert.equal(outcomeOf(retry)[0], "queued", "同身份/generation的重入不能去重到已取消任务");
   queue = queueOf(retry);
   assert.deepEqual(metrics(queue), { pending: 1, running: 1, "cancelled-running": 1, available: 0 });
-  assert.deepEqual(plain(takeLoad(queue).get(tags.task)), ["none"], "取消仍占并发槽直到返回");
-  const oldFinished = finishLoad(queue, task.get(tags.token));
+  assert.equal(takeLoad(queue).task.tag, "none", "取消仍占并发槽直到返回");
+  const oldFinished = finishLoad(queue, task.token);
   assert.equal(outcomeOf(oldFinished)[0], "discarded");
   taken = takeLoad(queueOf(oldFinished));
   const freshTask = takeTask(taken);
-  assert.notEqual(freshTask.get(tags.token), task.get(tags.token));
+  assert.notEqual(freshTask.token, task.token);
   queue = queueOf(taken);
   queue = cancelStaleDeviceLoads(queue, 2);
-  const finished = finishLoad(queue, freshTask.get(tags.token));
+  const finished = finishLoad(queue, freshTask.token);
   assert.equal(outcomeOf(finished)[0], "discarded");
   assert.equal(outcomeOf(finishLoad(queueOf(finished), 999))[0], "unknown");
 });

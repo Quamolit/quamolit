@@ -58,10 +58,10 @@ test("10k 实例版本只复制脏范围，跳版本解析与释放后仍正确"
   assert.equal(registerPatch(table, next, 1, 5000, segment), 8);
   segment[0] = 99;
   const patch = patchInfo(table, next);
-  assert.equal(patch.get(tags["available?"]), true);
-  assert.equal(patch.get(tags["base-version"]), 1);
-  assert.equal(patch.get(tags.start), 5000);
-  const borrowed = patch.get(tags.positions);
+  assert.equal(patch["available?"], true);
+  assert.equal(patch["base-version"], 1);
+  assert.equal(patch.start, 5000);
+  const borrowed = patch.positions;
   assert.deepEqual(Array.from(borrowed), [42, 43]);
   borrowed[0] = 77;
   assert.deepEqual(Array.from(resolve(table, next).slice(10000, 10002)), [42, 43]);
@@ -79,7 +79,7 @@ test("补丁越界、错误基版、非有限或共享输入不得登记版本",
     base = source("grid", 1, 2),
     next = source("grid", 2, 2);
   register(table, base, new Float32Array([0, 0, 1, 1]));
-  assert.equal(patchInfo(table, base).get(tags["available?"]), false);
+  assert.equal(patchInfo(table, base)["available?"], false);
   assert.throws(() => registerPatch(table, next, 0, 0, new Float32Array([2, 2])), /unavailable/);
   assert.throws(() => registerPatch(table, next, 1, 2, new Float32Array([2, 2])), /exceeds/);
   assert.throws(() => registerPatch(table, next, 1, 0, new Float32Array([NaN, 2])), /non-finite/);

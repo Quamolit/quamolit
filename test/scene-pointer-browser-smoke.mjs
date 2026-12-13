@@ -60,35 +60,30 @@ test("无输入的几何协调更新hover而不因移开释放有效capture", ()
   const document = routingScene(),
     plan = compilePlan(document);
   const down = routePointer(plan, initialState(), pointerInput(7, enumValue(PointerPhase, tags.down), 20, 20));
-  const hovered = down.getRequired(tags.state),
-    captured = captureDispatch(hovered, down.getRequired(tags.dispatch));
-  const nodes = document.getRequired(tags.nodes).toArray();
-  const movedRoot = nodes[0].assoc(
-    tags.content,
-    enumValue(
+  const hovered = down.state,
+    captured = captureDispatch(hovered, down.dispatch);
+  const nodes = document.nodes;
+  const movedRoot = Object.freeze({
+    ...nodes[0],
+    content: enumValue(
       SceneContent,
       tags.group,
-      nodes[0].getRequired(tags.content).extra[0].assoc(tags.transform, matrix(1, 0, 0, 1, 100, 0)),
+      Object.freeze({ ...nodes[0].content.fields[0], transform: matrix(1, 0, 0, 1, 100, 0) }),
     ),
-  );
-  const moved = compilePlan(document.assoc(tags.nodes, arrayToList([movedRoot, ...nodes.slice(1)])));
-  const state = (result) => toJsData(result.getRequired(tags.state));
+  });
+  const moved = compilePlan(Object.freeze({ ...document, nodes: arrayToList([movedRoot, ...nodes.slice(1)]) }));
+  const state = (result) => toJsData(result.state);
   assert.equal(state(reconcileAt(moved, hovered, at(20, 20)))["hover-node"], "");
   assert.equal(state(reconcileAt(moved, initialState(), at(120, 20)))["hover-node"], "a");
   assert.equal(state(reconcileAt(plan, hovered, none()))["hover-node"], "", "未知位置不能猜0,0重新命中");
   const kept = reconcileAt(moved, captured, at(20, 20));
   assert.deepEqual(state(kept).capture, ["captured", 7, "a-action", "a"]);
   assert.equal(state(kept)["hover-node"], "");
-  assert.equal(kept.getRequired(tags["capture-released"]), false);
+  assert.equal(kept["capture-released"], false);
   const ended = reconcileAt(compilePlan(withoutA()), captured, at(20, 20));
-  assert.equal(ended.getRequired(tags["capture-released"]), true);
+  assert.equal(ended["capture-released"], true);
   assert.deepEqual(state(ended).capture, ["none"]);
-  assert.equal(
-    reconcileAt(compilePlan(withoutA()), ended.getRequired(tags.state), at(20, 20)).getRequired(
-      tags["capture-released"],
-    ),
-    false,
-  );
+  assert.equal(reconcileAt(compilePlan(withoutA()), ended.state, at(20, 20))["capture-released"], false);
   assert.equal(toJsData(hovered)["hover-node"], "a", "旧状态保持不可变");
   for (const value of [NaN, Infinity, -Infinity]) assert.throws(() => reconcileAt(plan, hovered, at(value, 20)));
 });
@@ -116,36 +111,26 @@ test("静止client位置按元素最新边界重投影，未知位置不读取�
     },
   };
   const first = reconcileSurfaceAt(surface, plan, initialState(), position);
-  assert.equal(toJsData(first.getRequired(tags.state))["hover-node"], "a");
+  assert.equal(toJsData(first.state)["hover-node"], "a");
   left = 200;
-  const moved = reconcileSurfaceAt(surface, plan, first.getRequired(tags.state), position);
-  assert.equal(toJsData(moved.getRequired(tags.state))["hover-node"], "");
+  const moved = reconcileSurfaceAt(surface, plan, first.state, position);
+  assert.equal(toJsData(moved.state)["hover-node"], "");
   assert.equal(reads, 2);
   left = 100;
-  assert.equal(
-    toJsData(reconcileSurfaceAt(surface, plan, moved.getRequired(tags.state), position).getRequired(tags.state))[
-      "hover-node"
-    ],
-    "a",
-  );
+  assert.equal(toJsData(reconcileSurfaceAt(surface, plan, moved.state, position).state)["hover-node"], "a");
   const beforeNone = reads;
-  assert.equal(
-    toJsData(reconcileSurfaceAt(surface, plan, first.getRequired(tags.state), none()).getRequired(tags.state))[
-      "hover-node"
-    ],
-    "",
-  );
+  assert.equal(toJsData(reconcileSurfaceAt(surface, plan, first.state, none()).state)["hover-node"], "");
   assert.equal(reads, beforeNone);
   const down = routePointer(plan, initialState(), pointerInput(7, enumValue(PointerPhase, tags.down), 20, 20));
-  const captured = captureDispatch(down.getRequired(tags.state), down.getRequired(tags.dispatch));
+  const captured = captureDispatch(down.state, down.dispatch);
   left = 200;
   const kept = reconcileSurfaceAt(surface, plan, captured, position);
-  assert.equal(kept.getRequired(tags["capture-released"]), false);
+  assert.equal(kept["capture-released"], false);
   assert.equal(releases, 0);
   const removed = compilePlan(withoutA());
-  const ended = reconcileSurfaceAt(surface, removed, kept.getRequired(tags.state), position);
-  assert.equal(ended.getRequired(tags["capture-released"]), true);
-  reconcileSurfaceAt(surface, removed, ended.getRequired(tags.state), position);
+  const ended = reconcileSurfaceAt(surface, removed, kept.state, position);
+  assert.equal(ended["capture-released"], true);
+  reconcileSurfaceAt(surface, removed, ended.state, position);
   assert.equal(releases, 1);
 });
 
@@ -153,7 +138,7 @@ test("提交实例计划立即协调原生捕获；保留、释放与重复提�
   const tags = initTags(["state", "dispatch", "down", "capture-released", "capture"]);
   const plan = instancePlan(1, true, true);
   const down = routePointer(plan, initialState(), pointerInput(7, enumValue(PointerPhase, tags.down), 80, 130));
-  const captured = captureDispatch(down.getRequired(tags.state), down.getRequired(tags.dispatch));
+  const captured = captureDispatch(down.state, down.dispatch);
   let nativeOwner = 7,
     releases = 0;
   const surface = {
@@ -165,21 +150,18 @@ test("提交实例计划立即协调原生捕获；保留、释放与重复提�
     },
   };
   const kept = reconcileSurface(surface, instancePlan(2, true, true), captured);
-  assert.equal(kept.getRequired(tags["capture-released"]), false);
+  assert.equal(kept["capture-released"], false);
   assert.equal(nativeOwner, 7);
   assert.equal(releases, 0);
   for (const mounted of [true, false]) {
     nativeOwner = 7;
     const removed = instancePlan(2, false, mounted);
     const ended = reconcileSurface(surface, removed, captured);
-    assert.equal(ended.getRequired(tags["capture-released"]), true);
-    assert.deepEqual(toJsData(ended.getRequired(tags.state).getRequired(tags.capture)), ["none"]);
+    assert.equal(ended["capture-released"], true);
+    assert.deepEqual(toJsData(ended.state.capture), ["none"]);
     assert.equal(nativeOwner, null);
     const before = releases;
-    assert.equal(
-      reconcileSurface(surface, removed, ended.getRequired(tags.state)).getRequired(tags["capture-released"]),
-      false,
-    );
+    assert.equal(reconcileSurface(surface, removed, ended.state)["capture-released"], false);
     assert.equal(releases, before);
   }
   assert.equal(releases, 2);

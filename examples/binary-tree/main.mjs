@@ -34,7 +34,7 @@ function draw() {
   else draw_plan_$x_(context, plan);
   paints++;
   slider.value = String(time);
-  status.textContent = `t = ${time.toFixed(2)} s\n${2 ** (depth + 1) - 1} paths · ${referenceMode ? "全量参考" : "统一组件计划"}\n结构构建 ${builds} / 变换采样 ${plan.get(tags["transform-samples"])}\n采样 ${samples} / 绘制 ${paints}`;
+  status.textContent = `t = ${time.toFixed(2)} s\n${2 ** (depth + 1) - 1} paths · ${referenceMode ? "全量参考" : "统一组件计划"}\n结构构建 ${builds} / 变换采样 ${plan["transform-samples"]}\n采样 ${samples} / 绘制 ${paints}`;
   status.dataset.result = "pass";
 }
 function sample(t) {
@@ -60,7 +60,7 @@ function start() {
   wake("animation");
 }
 function seek(t) { stop(); sample(t); return snapshot(); }
-function snapshot() { return { pending: scheduler.pending, time, playing, samples, paints, builds, depth, referenceMode, planSamples: plan.get(tags["transform-samples"]), scene: to_js_data(plan.get(tags.scene)), transforms: to_js_data(plan.get(tags.transforms)), width: canvas.width, height: canvas.height }; }
+function snapshot() { return { pending: scheduler.pending, time, playing, samples, paints, builds, depth, referenceMode, planSamples: plan["transform-samples"], scene: to_js_data(plan.scene), transforms: to_js_data(plan.transforms), width: canvas.width, height: canvas.height }; }
 document.querySelector("#depth").onchange = event => {
   const nextDepth = Number(event.target.value), next = update_component(plan, time, nextDepth);
   depth = nextDepth; plan = next; builds++; draw();

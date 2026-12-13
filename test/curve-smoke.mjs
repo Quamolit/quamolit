@@ -3,8 +3,6 @@ import { test } from "node:test";
 import {
   to_js_data as toJsData,
   init_tags as initTags,
-  assoc,
-  CalcitSliceList,
   _$n__PCT__$M_ as recordValue,
 } from "../target/js/curve/calcit.core.mjs";
 import {
@@ -98,28 +96,27 @@ test("Calcit文字测量原生调用一次，成功与缺字段/非法值/异常
 });
 
 test("实例命中复用不可变位置快照，逆变换、祖先裁剪和倒序索引保持一致", () => {
-  const tags = initTags(["candidates", "instance-points", "version"]);
   let calls = 0;
   const lookup = (source) => {
     calls++;
     return instanceSource(source);
   };
   const plan = compileWithPositions(instanceDocument(1), lookup);
-  const points = plan.getRequired(tags.candidates).toArray()[0].getRequired(tags["instance-points"]);
+  const points = plan.candidates[0]["instance-points"];
   const index = (x, y) => toJsData(instanceHitIndex(plan, "dots", x, y));
-  assert.deepEqual(index(80, 130), ["some", 1], "重叠处选最后绘制的实例");
-  assert.deepEqual(index(80, 110), ["some", 0]);
-  assert.deepEqual(index(80, 150), ["none"], "局部x=25仍在实例内，但在祖先clip外");
-  assert.deepEqual(toJsData(instanceHitIndex(plan, "absent", 80, 130)), ["none"]);
+  assert.equal(index(80, 130), 1, "重叠处选最后绘制的实例");
+  assert.equal(index(80, 110), 0);
+  assert.equal(index(80, 150), null, "局部x=25仍在实例内，但在祖先clip外");
+  assert.equal(toJsData(instanceHitIndex(plan, "absent", 80, 130)), null);
   for (let frame = 0; frame < 1000; frame++) {
     assert.equal(toJsData(hitTestPlan(plan, 80, 130))[1].target, "dots-action");
-    assert.deepEqual(index(80, 130), ["some", 1]);
+    assert.equal(index(80, 130), 1);
   }
   assert.equal(calls, 1, "查询不得重新读取资源源或构建位置");
-  assert.equal(plan.getRequired(tags.candidates).toArray()[0].getRequired(tags["instance-points"]), points);
+  assert.equal(plan.candidates[0]["instance-points"], points);
   const next = compileWithPositions(instanceDocument(2), lookup);
   assert.deepEqual(toJsData(hitTestPlan(next, 80, 130)), ["miss", 1]);
-  assert.deepEqual(index(80, 130), ["some", 1], "新版本不改变旧计划");
+  assert.equal(index(80, 130), 1, "新版本不改变旧计划");
   assert.equal(calls, 2);
   assert.deepEqual(toJsData(hitTestPlan(compileHitPlan(instanceDocument(1)), 80, 130)), ["miss", 0]);
   for (const invalid of [NaN, Infinity, -Infinity]) {
@@ -129,18 +126,20 @@ test("实例命中复用不可变位置快照，逆变换、祖先裁剪和倒�
 });
 
 test("实例源拒绝身份、版本、数量与非有限坐标不匹配，失败不改变旧计划", () => {
-  const tags = initTags(["source", "points", "id", "version", "count", "x", "y"]);
   const document = instanceDocument(1);
   const old = compileWithPositions(document, instanceSource);
   const invalidSources = [
-    (resolved) => assoc(resolved, tags.source, assoc(resolved.getRequired(tags.source), tags.id, "other")),
-    (resolved) => assoc(resolved, tags.source, assoc(resolved.getRequired(tags.source), tags.version, 2)),
-    (resolved) => assoc(resolved, tags.source, assoc(resolved.getRequired(tags.source), tags.count, 3)),
-    (resolved) => assoc(resolved, tags.points, new CalcitSliceList([])),
+    (resolved) => Object.freeze({ ...resolved, source: Object.freeze({ ...resolved.source, id: "other" }) }),
+    (resolved) => Object.freeze({ ...resolved, source: Object.freeze({ ...resolved.source, version: 2 }) }),
+    (resolved) => Object.freeze({ ...resolved, source: Object.freeze({ ...resolved.source, count: 3 }) }),
+    (resolved) => Object.freeze({ ...resolved, points: [] }),
     ...[NaN, Infinity, -Infinity].flatMap((value) =>
-      [tags.x, tags.y].map((axis) => (resolved) => {
-        const points = resolved.getRequired(tags.points);
-        return assoc(resolved, tags.points, assoc(points, 0, assoc(points.toArray()[0], axis, value)));
+      ["x", "y"].map((axis) => (resolved) => {
+        const points = resolved.points;
+        return Object.freeze({
+          ...resolved,
+          points: [Object.freeze({ ...points[0], [axis]: value }), ...points.slice(1)],
+        });
       }),
     ),
   ];
@@ -154,15 +153,14 @@ test("实例源拒绝身份、版本、数量与非有限坐标不匹配，失�
 });
 
 test("三次曲线命中计划只在编译时准备几何，查询不重新读取原始控制段", () => {
-  const tags = initTags(["nodes", "content", "segments", "candidates", "curve-parts"]);
   const scene = cubicScene("arch"),
     plan = compileHitPlan(scene);
-  const content = scene.getRequired(tags.nodes).toArray()[0].getRequired(tags.content);
-  const segments = content.extra[0].getRequired(tags.segments).toArray();
-  const parts = plan.getRequired(tags.candidates).toArray()[0].getRequired(tags["curve-parts"]);
-  for (const segment of segments)
-    Object.defineProperty(segment, "nthAt", {
-      value() {
+  const content = scene.nodes[0].content;
+  const segments = content.fields[0].segments;
+  const parts = plan.candidates[0]["curve-parts"];
+  for (let i = 0; i < segments.length; i++)
+    Object.defineProperty(segments, i, {
+      get() {
         throw Error("unexpected-curve-refinement");
       },
     });
@@ -170,7 +168,7 @@ test("三次曲线命中计划只在编译时准备几何，查询不重新读�
     assert.equal(toJsData(hitTestPlan(plan, 50, 30))[0], "hit");
     assert.equal(toJsData(hitTestPlan(plan, 1000, 1000))[0], "miss");
   }
-  assert.equal(plan.getRequired(tags.candidates).toArray()[0].getRequired(tags["curve-parts"]), parts);
+  assert.equal(plan.candidates[0]["curve-parts"], parts);
   assert.throws(() => localHit(content, 50, 30), /unexpected-curve-refinement/, "负例证明读取保护实际生效");
 });
 

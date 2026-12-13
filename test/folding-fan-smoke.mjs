@@ -1,13 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  to_js_data as data,
-  assoc,
-  init_tags as tags,
-  _$n_list_$o_nth as listNth,
-  _$n_enum_$o_assoc as enumAssoc,
-  _$n_enum_$o_nth as enumNth,
-} from "../target/js/folding-fan/calcit.core.mjs";
+import { to_js_data as data } from "../target/js/folding-fan/calcit.core.mjs";
 import {
   initial,
   toggle,
@@ -25,16 +18,15 @@ import { validate_scene as validateScene } from "../target/js/folding-fan/quamol
 import { diff_scene as diffScene } from "../target/js/folding-fan/quamolit.scene-diff.mjs";
 import { draw_document_$x_ as drawDocument } from "../target/js/folding-fan/quamolit.canvas-images.mjs";
 
-const field = tags(["nodes", "content", "source", "version"]);
 function withFirstImageVersion(document, version) {
-  const nodes = document.nthAt(0, field.nodes);
-  const node = listNth(nodes, 0);
-  const content = node.nthAt(1, field.content);
-  const image = enumNth(content, 1);
-  const source = image.nthAt(6, field.source);
-  const changedImage = assoc(image, field.source, assoc(source, field.version, version));
-  const changedNode = assoc(node, field.content, enumAssoc(content, 1, changedImage));
-  return assoc(document, field.nodes, assoc(nodes, 0, changedNode));
+  const nodes = document.nodes;
+  const node = nodes[0];
+  const content = node.content;
+  const image = content.fields[0];
+  const source = image.source;
+  const changedImage = Object.freeze({ ...image, source: Object.freeze({ ...source, version }) });
+  const changedNode = Object.freeze({ ...node, content: Object.freeze({ ...content, fields: [changedImage] }) });
+  return Object.freeze({ ...document, nodes: [changedNode, ...nodes.slice(1)] });
 }
 
 test("原图 24 个纵向切片覆盖 650 像素，顺序和角度对称", () => {

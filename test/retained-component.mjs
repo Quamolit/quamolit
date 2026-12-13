@@ -1,4 +1,4 @@
-import { to_js_data as toJsData, init_tags as initTags } from "../target/js/retained-component/calcit.core.mjs";
+import { to_js_data as toJsData } from "../target/js/retained-component/calcit.core.mjs";
 import {
   start,
   update_plan as updatePlan,
@@ -11,19 +11,6 @@ import * as gpuScalar from "../target/js/retained-component/quamolit.gpu-scalar-
 import { readScalarSample } from "./host/gpu-scalar-readback.mjs";
 import { probe_$x_ as probeDevice } from "../target/js/retained-component/quamolit.webgpu-capabilities.mjs";
 
-const tags = initTags([
-  "declarations",
-  "plan-builds",
-  "binding-samples",
-  "node-writes",
-  "skipped-updates",
-  "prepared",
-  "delta",
-  "full-builds",
-  "candidates",
-  "instances",
-  "uploaded-bytes",
-]);
 const state = {
   time: Number(new URLSearchParams(location.search).get("time") ?? 0.5),
   model: 40,
@@ -72,12 +59,12 @@ function paintGpu() {
       parametersBefore = gpuHost.parameterBytes;
     if (!scalarProgram || !gpuScalar.reusable_$q_(scalarProgram, plan)) {
       const candidate = gpuScalar.prepare_program(plan);
-      if (candidate.tag.value === "fallback") {
-        stopGpu(candidate.extra[0]);
+      if (candidate.tag === "fallback") {
+        stopGpu(candidate.fields[0]);
         paintGpu();
         return;
       }
-      scalarProgram = candidate.extra[0];
+      scalarProgram = candidate.fields[0];
       gpuScalar.install_program_$x_(gpuHost, scalarProgram);
     } else {
       if (!gpuScalar.time_supported_$q_(scalarProgram, state.time)) {
@@ -94,20 +81,20 @@ function paintGpu() {
   }
   gpuStatus.dataset.motion = "cpu";
   gpuBatch = gpuBatch ? gpuComponent.update_batch(gpuBatch, plan) : gpuComponent.build_batch(plan);
-  const prepared = gpuBatch.get(tags.prepared);
-  if (prepared.tag.value === "fallback" && gpuHost) stopGpu(prepared.extra[0]);
+  const prepared = gpuBatch.prepared;
+  if (prepared.tag === "fallback" && gpuHost) stopGpu(prepared.fields[0]);
   if (gpuHost) {
     gpuComponent.submit_batch_$x_(gpuHost, gpuBatch);
-    const delta = gpuBatch.get(tags.delta);
+    const delta = gpuBatch.delta;
     gpuStatus.dataset.backend = "webgpu";
-    gpuStatus.textContent = `WebGPU · ${gpuAdapter} · ${delta.get(tags.instances)} instances · 本帧记录上传 ${delta.get(tags["uploaded-bytes"])} B + 16 B viewport · 累计记录 ${gpuHost.uploadedBytes} B · draw ${gpuHost.draws} · pipeline 1 / buffers 2 · 批次构建 ${gpuBatch.get(tags["full-builds"])} · 候选记录 ${gpuBatch.get(tags.candidates)}`;
+    gpuStatus.textContent = `WebGPU · ${gpuAdapter} · ${delta.instances} instances · 本帧记录上传 ${delta["uploaded-bytes"]} B + 16 B viewport · 累计记录 ${gpuHost.uploadedBytes} B · draw ${gpuHost.draws} · pipeline 1 / buffers 2 · 批次构建 ${gpuBatch["full-builds"]} · 候选记录 ${gpuBatch.candidates}`;
   } else {
     const context = gpuCanvas.getContext("2d");
     context.fillStyle = "white";
     context.fillRect(0, 0, 320, 180);
     drawPlan(context, plan);
     gpuStatus.dataset.backend = "canvas";
-    gpuStatus.textContent = `Canvas 整层回退 · ${prepared.tag.value === "fallback" ? prepared.extra[0] : gpuReason}`;
+    gpuStatus.textContent = `Canvas 整层回退 · ${prepared.tag === "fallback" ? prepared.fields[0] : gpuReason}`;
   }
 }
 async function enableGpu(motion = false) {
@@ -116,14 +103,14 @@ async function enableGpu(motion = false) {
   paintGpu();
   const generation = gpuGeneration;
   const result = await probeDevice(navigator);
-  if (result.tag.value !== "ready") {
+  if (result.tag !== "ready") {
     if (generation === gpuGeneration) {
       gpuReason = JSON.stringify(toJsData(result));
       paintGpu();
     }
     return;
   }
-  const ready = result.extra[0],
+  const ready = result.fields[0],
     device = ready.device;
   if (generation !== gpuGeneration) {
     device.destroy();
@@ -259,7 +246,13 @@ function paint() {
   const actual = contexts[1].getImageData(0, 0, 320, 180).data;
   if (!expected.every((value, i) => value === actual[i])) throw new Error("保留画面与全量参考不一致");
   const rect = toJsData(planScene(plan)).nodes.at(-1).content[1];
-  const counts = Object.fromEntries(Object.entries(tags).map(([name, tag]) => [name, plan.get(tag)]));
+  const counts = {
+    declarations: plan.declarations,
+    "plan-builds": plan["plan-builds"],
+    "binding-samples": plan["binding-samples"],
+    "node-writes": plan["node-writes"],
+    "skipped-updates": plan["skipped-updates"],
+  };
   document.getElementById("time").value = state.time;
   document.getElementById("time-label").value = `${state.time.toFixed(2)} s`;
   document.getElementById("counts").textContent =

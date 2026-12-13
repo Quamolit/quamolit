@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { init_tags as initTags, to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
+import { to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
 import {
   instance_presence_document as instanceDocument,
   instance_presence_reconcile as reconcile,
@@ -13,9 +13,8 @@ import {
 import { InstanceSourceRegistry } from "./host/instance-sources.mjs";
 import { PresenceInstanceResources } from "./host/presence-resources.mjs";
 
-const { model: modelTag } = initTags(["model"]);
 const sourceAt = (version) => toJsData(instanceDocument(version, true)).nodes[1].content[1].source;
-const nextModel = (update) => update.nthAt(0, modelTag);
+const nextModel = (update) => update.model;
 
 test("100 mount/exit cycles return typed model and host resources to baseline", () => {
   const registry = new InstanceSourceRegistry();

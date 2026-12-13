@@ -28,10 +28,10 @@ const tags = core.init_tags([
 const plain = core.to_js_data;
 const make = (type, values) =>
   core._$n__PCT__$M_(type, ...Object.entries(values).flatMap(([key, value]) => [tags[key], value]));
-const list = (...values) => new core.CalcitSliceList(values);
+const list = (...values) => values;
 const policy = (name) => core._PCT__$o__$o_(layers.LayerPolicy, tags[name]);
 const document = scene_document_at(0.5);
-const instances = make(scene.SceneDocument, { nodes: list(document.get(tags.nodes).get(2).assoc(tags.parent, "")) });
+const instances = make(scene.SceneDocument, { nodes: list(Object.freeze({ ...document.nodes[2], parent: "" })) });
 const layer = (id, name, content = instances) => make(layers.RenderLayer, { id, policy: policy(name), scene: content });
 const frame = (
   view = layers.viewport(800, 600, 1),
@@ -96,8 +96,8 @@ test("文档能力矩阵覆盖全部真实 Scene 标签，专用后端明确整�
       stroke: color,
     }),
   };
-  // 固定的0.29.3 runtime枚举元数据：新增标签不能悄悄漏出本矩阵。
-  const kinds = scene.SceneContent.prototype.fields.map((field) => field.value).sort();
+  // 固定的runtime枚举元数据：新增标签不能悄悄漏出本矩阵。
+  const kinds = scene.SceneContent.variants.map(([name]) => name).sort();
   assert.deepEqual(Object.keys(payloads).sort(), kinds);
   const markdown = readFileSync(new URL("../docs/layer-composition.md", import.meta.url), "utf8");
   const section = markdown.match(/<!-- scene-capabilities:start -->([\s\S]*?)<!-- scene-capabilities:end -->/);
@@ -118,8 +118,8 @@ test("文档能力矩阵覆盖全部真实 Scene 标签，专用后端明确整�
     documents.set(kind, doc);
     const before = plain(doc);
     assert.equal(scene.validate_scene(doc), true, kind);
-    assert.equal(canvas.content_supported_$q_(node.get(tag("content"))), cpu === "Y", `Canvas:${kind}`);
-    const plan = start(0, 40, false, 100).assoc(tag("scene"), doc).assoc(tag("transforms"), list());
+    assert.equal(canvas.content_supported_$q_(node.content), cpu === "Y", `Canvas:${kind}`);
+    const plan = Object.freeze({ ...start(0, 40, false, 100), scene: doc, transforms: list() });
     const result = plain(rectangles.prepare_plan(plan));
     assert.equal(result[0] === "rects", rectGpu === "Y", `矩形:${kind}`);
     assert.deepEqual(
@@ -144,7 +144,7 @@ test("文档能力矩阵覆盖全部真实 Scene 标签，专用后端明确整�
     assert.deepEqual(plain(doc), before, kind);
   }
   const mixed = record(scene.SceneDocument, {
-    nodes: list(documents.get("image").get(tags.nodes).get(0), documents.get("arc").get(tags.nodes).get(0)),
+    nodes: list(documents.get("image").nodes[0], documents.get("arc").nodes[0]),
   });
   assert.equal(images.supported_document_$q_(mixed), false, "支持的图片不能掩盖同层Arc");
   assert.deepEqual(plain(images.render_decision(mixed, identity, true)), ["canvas", "unsupported-image-layer"]);
@@ -172,17 +172,18 @@ test("同一帧的层序、时间和声明不被校验或后端选择改写", ()
   const before = plain(model);
   layers.validate_frame_$x_(model);
   assert.deepEqual(plain(layers.plan_for(model, true)), [["webgpu"], ["canvas", "declared-canvas"]]);
-  const entries = model.get(tags.layers);
-  assert.deepEqual(plain(layers.backend_for(entries.get(0), true)), ["webgpu"]);
-  assert.deepEqual(plain(layers.backend_for(entries.get(0), false)), ["canvas", "webgpu-unavailable"]);
-  assert.deepEqual(plain(layers.backend_for(entries.get(1), true)), ["canvas", "declared-canvas"]);
+  const entries = model.layers;
+  assert.deepEqual(plain(layers.backend_for(entries[0], true)), ["webgpu"]);
+  assert.deepEqual(plain(layers.backend_for(entries[0], false)), ["canvas", "webgpu-unavailable"]);
+  assert.deepEqual(plain(layers.backend_for(entries[1], true)), ["canvas", "declared-canvas"]);
   assert.deepEqual(plain(model), before);
   assert.deepEqual(
     before.layers.map((entry) => entry.id),
     ["instances", "ui"],
   );
-  for (const dpr of [2, 1, 2]) layers.validate_frame_$x_(model.assoc(tags.viewport, layers.viewport(700, 500, dpr)));
-  assert.equal(model.get(tags.time), 0.5, "暂停 resize 不改变逻辑时间");
+  for (const dpr of [2, 1, 2])
+    layers.validate_frame_$x_(Object.freeze({ ...model, viewport: layers.viewport(700, 500, dpr) }));
+  assert.equal(model.time, 0.5, "暂停 resize 不改变逻辑时间");
 });
 
 test("整层能力判定拒绝混合 Scene，不将支持节点单独送入 GPU", () => {
@@ -204,11 +205,11 @@ test("跨层命中保持逆绘制层序，逻辑节点 ID 可在不同层复用"
     ["top", "bottom"],
   );
   const result = plain(layers.hit_test_layers(plans, 108, 50));
-  assert.deepEqual(result, [
-    "some",
-    { "layer-id": "top", hit: { target: "badge-click", "node-id": "badge", visited: 1 } },
-  ]);
-  assert.deepEqual(plain(layers.hit_test_layers(plans, 20, 20)), ["none"]);
+  assert.deepEqual(result, {
+    "layer-id": "top",
+    hit: { target: "badge-click", "node-id": "badge", visited: 1 },
+  });
+  assert.equal(plain(layers.hit_test_layers(plans, 20, 20)), null);
   assert.deepEqual(plain(layers.hit_at(plans, layers.viewport(800, 600, 2), 54, 25)), result);
   assert.throws(() => layers.hit_test_layers(plans, NaN, 50), /invalid-layer-pointer/);
 });
@@ -221,10 +222,10 @@ test("重复层 ID、空 ID、非法 Scene、时间和伪造物理视口在提�
   assert.throws(() => layers.validate_frame_$x_(frame(undefined, list(layer("", "canvas")))), /empty-layer-id/);
   assert.throws(() => layers.validate_frame_$x_(frame(undefined, undefined, NaN)), /invalid-layer-time/);
   assert.throws(
-    () => layers.validate_frame_$x_(frame(layers.viewport(800, 600, 2).assoc(tags.width, 800))),
+    () => layers.validate_frame_$x_(frame(Object.freeze({ ...layers.viewport(800, 600, 2), width: 800 }))),
     /inconsistent-layer-viewport/,
   );
-  const invalid = make(scene.SceneDocument, { nodes: list(document.get(tags.nodes).get(2)) });
+  const invalid = make(scene.SceneDocument, { nodes: list(document.nodes[2]) });
   assert.throws(
     () => layers.backend_for(layer("invalid", "gpu-instances", invalid), true),
     /missing-or-non-group-parent/,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as drag from "../target/js/drag-demo/quamolit.examples.drag-demo.mjs";
-import { to_js_data, init_tags } from "../target/js/drag-demo/calcit.core.mjs";
+import { to_js_data } from "../target/js/drag-demo/calcit.core.mjs";
 
 test("Calcit 拖动状态保持锚点，非拥有者不能移动或释放", () => {
   const start = drag.initial();
@@ -41,9 +41,8 @@ test("滑块沿原 0.2 单位映射，并在 -4 至 40 夹取；Scene 身份稳�
 });
 
 test("禁用交互只屏蔽目标，不删除或简化原有图形", () => {
-  const tags = init_tags(["enabled?"]),
-    enabled = drag.initial(),
-    disabled = enabled.assoc(tags["enabled?"], false);
+  const enabled = drag.initial(),
+    disabled = Object.freeze({ ...enabled, "enabled?": false });
   assert.equal(drag.hit_at(disabled, 0, 0), "none");
   assert.equal(drag.hit_at(disabled, 100, 40), "none");
   assert.equal(drag.begin_pointer(disabled, 7, 0, 0), disabled);

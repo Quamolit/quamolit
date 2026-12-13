@@ -129,6 +129,7 @@ try {
     await assert.rejects(() => collect(name), /消费产物不可包含测试\/演示命名空间/);
   assert.equal(modules.size, 0);
   await collect("app.main.mjs");
+  await collect("calcit.core.mjs");
   const asset = join(source, ".calcit/modules/js-ffi/js-ffi-assets/document-available.js");
   assert.match(await readFile(asset, "utf8"), /typeof document/);
   assert.match(await readFile(join(runtime, "target/js/app/js-ffi.browser.mjs"), "utf8"), /typeof document/);
@@ -300,7 +301,7 @@ try {
       "arc-exit": app.arc_presence_plan(app.arc_presence_model("exit"), 0),
       "arc-reenter": app.arc_presence_plan(app.arc_presence_model("reenter"), 0.5),
     };
-    const slots = Object.fromEntries(Object.entries(lifecycle).map(([key, plan]) => [key, plan.get(tags.slots)]));
+    const slots = Object.fromEntries(Object.entries(lifecycle).map(([key, plan]) => [key, plan.slots]));
     const frames = [];
     for (const [kind, time] of [
       ...[0, 0.5, 3].map((time) => ["curve", time]),
@@ -316,7 +317,7 @@ try {
         kind === "arc-exit" ? 0.6 * (1 - clamp(time)) : kind === "arc-reenter" ? 0.3 + 0.3 * clamp(time - 0.5) : 1;
       if (isLifecycle) lifecycle[kind] = app.arc_presence_sample(lifecycle[kind], time);
       const sceneDocument = isLifecycle
-        ? lifecycle[kind].get(tags.scene)
+        ? lifecycle[kind].scene
         : isArc
           ? app.arc_document(time)
           : app.curve_document(time);
@@ -406,7 +407,7 @@ try {
         kind,
         time,
         alpha,
-        sameSlots: !isLifecycle || lifecycle[kind].get(tags.slots) === slots[kind],
+        sameSlots: !isLifecycle || lifecycle[kind].slots === slots[kind],
         differingChannels,
         blankDifferingChannels,
         directDifferingChannels,

@@ -140,8 +140,8 @@ export async function measureConsumerFrames(options) {
       const format = navigator.gpu.getPreferredCanvasFormat();
       if (options.backend === "gpu-scalar") {
         const prepared = independent ? app.prepare_independent_gpu(motions, 0) : app.prepare_gpu(plan);
-        if (prepared.tag.value !== "ready") throw Error(`scalar fallback: ${prepared.extra[0]}`);
-        program = prepared.extra[0];
+        if (prepared.tag !== "ready") throw Error(`scalar fallback: ${prepared.fields[0]}`);
+        program = prepared.fields[0];
         host = app.create_gpu_$x_(canvas, device, format, sourceCount);
       } else if (independent) {
         host = await app.create_instances_gpu_$x_(canvas, device, format);
@@ -311,9 +311,7 @@ export async function measureConsumerFrames(options) {
       errors,
       planCounts: independent
         ? null
-        : Object.fromEntries(
-            ["declarations", "plan-builds", "binding-samples"].map((key) => [key, plan.get(tags[key])]),
-          ),
+        : Object.fromEntries(["declarations", "plan-builds", "binding-samples"].map((key) => [key, plan[key]])),
       beforeDispose: { ...counters },
       afterDispose: counters,
     };

@@ -26,10 +26,10 @@ test("公共 Calcit 字体薄桥：真实加载、失败、过期拒绝与原生
       "actions",
       "interactive",
     ]);
-    const spec = scene.default_font().assoc(tags.family, "QuamolitFontFixture").assoc(tags.version, 1);
+    const spec = Object.freeze({ ...scene.default_font(), family: "QuamolitFontFixture", version: 1 });
     const identity = resource.resource(core._PCT__$o__$o_(resource.ResourceKind, tags.font), "ui-font", 1);
     const begin = () => {
-      const state = resource.request_resource(resource.initial_state(identity), identity).get(tags.state);
+      const state = resource.request_resource(resource.initial_state(identity), identity).state;
       const enqueued = loadQueue.enqueue_load(
         loadQueue.initial_load_queue(1, 4),
         1,
@@ -37,32 +37,32 @@ test("公共 Calcit 字体薄桥：真实加载、失败、过期拒绝与原生
         1,
         core._PCT__$o__$o_(loadQueue.ResourceLoadPriority, tags.interactive),
       );
-      const taken = loadQueue.take_load(enqueued.get(tags.queue));
-      return { state, queue: taken.get(tags.queue), task: core.option_$o_unwrap(taken.get(tags.task)) };
+      const taken = loadQueue.take_load(enqueued.queue);
+      return { state, queue: taken.queue, task: core.option_$o_unwrap(taken.task) };
     };
     const source = "local('Arial'), local('Liberation Sans')";
     const active = begin();
     const queued = await font.run_font_load_task_$x_(spec, source, active.task);
-    const result = queued.get(tags.outcome);
-    const kind = core.to_js_data(result.get(0));
-    if (kind !== "ready") return { kind, error: result.get(1) };
+    const result = queued.outcome;
+    const kind = result.tag;
+    if (kind !== "ready") return { kind, error: result.fields[0] };
     const completed = font.complete_font_load(active.state, active.queue, queued);
-    const loaded = core.option_$o_unwrap(completed.get(tags.loaded)),
-      face = loaded.getRequired(tags.face);
-    const queueState = core.to_js_data(completed.get(tags.transition).get(tags.state)).phase[0];
+    const loaded = core.option_$o_unwrap(completed.loaded),
+      face = loaded.face;
+    const queueState = core.to_js_data(completed.transition.state).phase[0];
     const cancelled = begin();
     const latePending = font.run_font_load_task_$x_(spec, source, cancelled.task);
     cancelled.queue = loadQueue.cancel_resource_loads(cancelled.queue, identity);
     const lateResult = await latePending;
-    const lateFace = lateResult.get(tags.outcome).get(1).getRequired(tags.face);
+    const lateFace = lateResult.outcome.fields[0].face;
     const ignored = font.complete_font_load(cancelled.state, cancelled.queue, lateResult);
     const late = {
-      delivered: core.to_js_data(ignored.get(tags.loaded))[0],
+      delivered: core.to_js_data(ignored.loaded) === null ? "none" : core.to_js_data(ignored.loaded)[0],
       installed: document.fonts.has(lateFace),
-      actions: core.to_js_data(ignored.get(tags.transition).get(tags.actions)),
+      actions: core.to_js_data(ignored.transition.actions),
     };
     const autoInstalled = document.fonts.has(face);
-    const stale = font.install_font_$x_(loaded, spec.assoc(tags.version, 2));
+    const stale = font.install_font_$x_(loaded, Object.freeze({ ...spec, version: 2 }));
     const afterStale = document.fonts.has(face);
     font.install_font_$x_(loaded, spec);
     let failure,
@@ -80,7 +80,7 @@ test("公共 Calcit 字体薄桥：真实加载、失败、过期拒绝与原生
       a.translate(0, 50);
       b.translate(0, 50);
       const content = todo.text(20, "Chart UI / 2026", 24, todo.color(1, 0, 0, 1));
-      canvas.draw_text_$x_(a, content.get(1).assoc(tags.font, spec));
+      canvas.draw_text_$x_(a, Object.freeze({ ...content.fields[0], font: spec }));
       b.font = '24px "QuamolitFont:1:QuamolitFontFixture", monospace';
       b.textBaseline = "middle";
       b.fillStyle = "rgb(255,0,0)";
@@ -93,8 +93,8 @@ test("公共 Calcit 字体薄桥：真实加载、失败、过期拒绝与原生
       }
       a.clearRect(0, -50, 320, 100);
       b.clearRect(0, -50, 320, 100);
-      const missing = spec.assoc(tags.family, "QuamolitMissingFontFixtureNeverInstalled");
-      canvas.draw_text_$x_(a, content.get(1).assoc(tags.font, missing));
+      const missing = Object.freeze({ ...spec, family: "QuamolitMissingFontFixtureNeverInstalled" });
+      canvas.draw_text_$x_(a, Object.freeze({ ...content.fields[0], font: missing }));
       b.font = "24px monospace";
       b.fillText("Chart UI / 2026", 20, 0);
       const fallbackActual = a.getImageData(0, 0, 320, 100).data;
@@ -151,7 +151,7 @@ test("同名字体不同来源版本共存，安装顺序和释放旧版不改�
     const tags = core.init_tags(["family", "version", "font", "face"]);
     const sources = ["local('Arial'), local('Liberation Sans')", "local('Courier New'), local('Liberation Mono')"];
     const specs = [1, 2].map((version) =>
-      scene.default_font().assoc(tags.family, "QuamolitVersionFixture").assoc(tags.version, version),
+      Object.freeze({ ...scene.default_font(), family: "QuamolitVersionFixture", version }),
     );
     const loaded = [];
     const references = [];
@@ -161,13 +161,13 @@ test("同名字体不同来源版本共存，安装顺序和释放旧版不改�
     actual.height = reference.height = 100;
     const a = actual.getContext("2d"),
       b = reference.getContext("2d");
-    const text = todo.text(20, "WWWWiiii2026", 24, todo.color(1, 0, 0, 1)).get(1);
+    const text = todo.text(20, "WWWWiiii2026", 24, todo.color(1, 0, 0, 1)).fields[0];
     const pixels = (index) => {
       a.clearRect(0, 0, 320, 100);
       b.clearRect(0, 0, 320, 100);
       a.save();
       a.translate(0, 50);
-      canvas.draw_text_$x_(a, text.assoc(tags.font, specs[index]));
+      canvas.draw_text_$x_(a, Object.freeze({ ...text, font: specs[index] }));
       a.restore();
       b.font = `24px "QuamolitVersionReference${index}", monospace`;
       b.textBaseline = "middle";
@@ -180,8 +180,8 @@ test("同名字体不同来源版本共存，安装顺序和释放旧版不改�
     try {
       for (let i = 0; i < 2; i++) {
         const result = await font.load_font_$x_(specs[i], sources[i]);
-        if (core.to_js_data(result.get(0)) !== "ready") throw Error(JSON.stringify(core.to_js_data(result)));
-        loaded.push(result.get(1));
+        if (result.tag !== "ready") throw Error(JSON.stringify(core.to_js_data(result)));
+        loaded.push(result.fields[0]);
         const ref = await new FontFace(`QuamolitVersionReference${i}`, sources[i]).load();
         references.push(ref);
         document.fonts.add(ref);
@@ -218,8 +218,8 @@ test("同名字体不同来源版本共存，安装顺序和释放旧版不改�
         checks,
         distinctPixels,
         nativeCollision: nativeBefore !== nativeBoth,
-        families: loaded.map((item) => item.getRequired(tags.face).family),
-        newVersionInstalled: document.fonts.has(loaded[1].getRequired(tags.face)),
+        families: loaded.map((item) => item.face.family),
+        newVersionInstalled: document.fonts.has(loaded[1].face),
       };
     } finally {
       for (const item of loaded) font.release_font_$x_(item);

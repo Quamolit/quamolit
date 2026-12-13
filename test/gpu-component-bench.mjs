@@ -5,22 +5,20 @@ import { execFileSync } from "node:child_process";
 import * as gpu from "../target/js/gpu-component/quamolit.gpu-component.mjs";
 import { start } from "../target/js/gpu-component/quamolit.test.retained-component-fixture.mjs";
 import { sample_plan_at as sample } from "../target/js/gpu-component/quamolit.retained-component.mjs";
-import { init_tags } from "../target/js/gpu-component/calcit.core.mjs";
-const tags = init_tags(["delta", "uploaded-bytes", "candidates"]);
 const plans = Array.from({ length: 501 }, (_, i) => sample(start(0, 40, false, 100), (i % 101) / 100));
 function measure(cached) {
   let batch = gpu.build_batch(plans[0]),
-    previous = gpu.frame_of(batch.get(init_tags(["prepared"]).prepared));
+    previous = gpu.frame_of(batch.prepared);
   const times = [];
   let bytes = 0;
   for (let i = 1; i <= 500; i++) {
     const before = performance.now();
     if (cached) {
       batch = gpu.update_batch(batch, plans[i]);
-      bytes += batch.get(tags.delta).get(tags["uploaded-bytes"]);
+      bytes += batch.delta["uploaded-bytes"];
     } else {
       const next = gpu.frame_of(gpu.prepare_plan(plans[i]));
-      bytes += gpu.update_frame(previous, next).get(tags["uploaded-bytes"]);
+      bytes += gpu.update_frame(previous, next)["uploaded-bytes"];
       previous = next;
     }
     times.push(performance.now() - before);
@@ -32,7 +30,7 @@ function measure(cached) {
     p95Ms: at(0.95),
     p99Ms: at(0.99),
     recordBytes: bytes,
-    candidates: cached ? batch.get(tags.candidates) : 65 * 501,
+    candidates: cached ? batch.candidates : 65 * 501,
     samples: times,
   };
 }

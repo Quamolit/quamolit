@@ -102,7 +102,7 @@ export function mountDemo() {
     status.textContent = mode === "interactive"
       ? `交互切换 · ${position < 0.01 ? "概览" : position > 0.99 ? "图表分析" : `过渡 ${(position * 100).toFixed(0)}%`} · ${seriesPosition < 0.01 ? "访客" : seriesPosition > 0.99 ? "营收" : `数据渐变 ${(seriesPosition * 100).toFixed(0)}%`} · 绘制 ${paints}`
       : `t = ${time.toFixed(2)} s · ${time < 3.55 ? "概览" : time < 4.16 ? "视图切换" : "图表分析"} · 绘制 ${paints}`;
-    status.textContent += ` · 保留声明 ${flowPlan.get(planFields.declarations)} / 构建 ${flowPlan.get(planFields["plan-builds"])}`;
+    status.textContent += ` · 保留声明 ${flowPlan.declarations} / 构建 ${flowPlan["plan-builds"]}`;
     status.dataset.result = "pass";
   }
 

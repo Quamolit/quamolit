@@ -2,14 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { to_js_data as data } from "../target/js/finder/calcit.core.mjs";
 import * as finder from "../target/js/finder/quamolit.examples.finder.mjs";
-import { CalcitSliceList, newTag } from "@calcit/procs";
-
-const tags = Object.fromEntries(
-  ["nodes", "candidates", "content", "id", "interaction", "x", "y", "width", "height"].map((name) => [
-    name,
-    newTag(name),
-  ]),
-);
 
 test("同次采样 Scene 命中保留原操作政策，乱序/打断与卡片禁用不修改声明", () => {
   const initial = finder.initial();
@@ -57,14 +49,14 @@ test("同次采样 Scene 命中保留原操作政策，乱序/打断与卡片禁
 test("命中读取移动/缩小后的实际 Scene，不按 Model 初始几何猜测", () => {
   const model = finder.initial(),
     document = finder.scene_at(model, 0);
-  const nodes = document.get(tags.nodes);
+  const nodes = document.nodes;
   const moved = finder.rect_node("folder-0", 550, 350, 50, 44, 0.2, 0.3, 0.4, 1);
-  const changed = document.assoc(
-    tags.nodes,
-    new CalcitSliceList(Array.from({ length: nodes.len() }, (_, i) => (i === 0 ? moved : nodes.get(i)))),
-  );
+  const changed = Object.freeze({
+    ...document,
+    nodes: nodes.map((node, i) => (i === 0 ? moved : node)),
+  });
   const plan = finder.hit_plan(model, 0, changed);
-  assert.equal(plan.get(tags.candidates).len(), 5);
+  assert.equal(plan.candidates.length, 5);
   assert.deepEqual(data(finder.hit_with_plan(model, 0, plan, 550, 350)), { kind: "folder", folder: 0, card: -1 });
   assert.equal(data(finder.hit_with_plan(model, 0, plan, -340, -20)).kind, "none");
   assert.equal(data(finder.hit_with_plan(model, 0, plan, 576, 350)).kind, "none");

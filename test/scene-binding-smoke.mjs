@@ -14,7 +14,7 @@ test("文字 x/y 绑定保留字体与内容，重复或不支持的目标仍拒
   const tag = (name) => core.init_tags([name])[name];
   const make = (type, fields) => core._$n__PCT__$M_(type, ...Object.entries(fields).flatMap(([k, v]) => [tag(k), v]));
   const en = (type, name, ...values) => core._PCT__$o__$o_(type, tag(name), ...values);
-  const list = (values) => new core.CalcitSliceList(values);
+  const list = (values) => values;
   const shape = make(scene.TextNode, {
     x: 12,
     y: 34,
@@ -72,10 +72,10 @@ test("矩形线性RGB通道用原标量声明乱序采样，不改alpha、几何
   const tag = (name) => core.init_tags([name])[name];
   const make = (type, fields) =>
     core._$n__PCT__$M_(type, ...Object.entries(fields).flatMap(([key, value]) => [tag(key), value]));
-  const list = (values) => new core.CalcitSliceList(values);
+  const list = (values) => values;
   const E = (type, name, ...values) => core._PCT__$o__$o_(type, tag(name), ...values);
   const original = sceneDocumentAt(0),
-    nodes = original.get(tag("nodes"));
+    nodes = original.nodes;
   const references = ["linear-red", "linear-green", "linear-blue"].map((channel) =>
     make(scene.ScalarBinding, {
       target: E(scene.ScalarTarget, channel),
@@ -104,8 +104,8 @@ test("矩形线性RGB通道用原标量声明乱序采样，不改alpha、几何
       ),
     }),
   );
-  const rect = nodes.get(1).assoc(tag("parent"), "").assoc(tag("bindings"), list(references));
-  const document = original.assoc(tag("nodes"), list([rect]));
+  const rect = Object.freeze({ ...nodes[1], parent: "", bindings: list(references) });
+  const document = Object.freeze({ ...original, nodes: list([rect]) });
   const before = toJsData(document),
     descriptors = list(tweens);
   const encode = (value) =>
@@ -120,13 +120,13 @@ test("矩形线性RGB通道用原标量声明乱序采样，不改alpha、几何
     });
   }
   for (const reference of references) {
-    assert.equal(scene.valid_binding_$q_(reference, rect.get(tag("content"))), true);
-    assert.equal(scene.valid_binding_$q_(reference, nodes.get(0).get(tag("content"))), false);
+    assert.equal(scene.valid_binding_$q_(reference, rect.content), true);
+    assert.equal(scene.valid_binding_$q_(reference, nodes[0].content), false);
   }
-  const duplicate = document.assoc(
-    tag("nodes"),
-    list([rect.assoc(tag("bindings"), list([references[0], references[0]]))]),
-  );
+  const duplicate = Object.freeze({
+    ...document,
+    nodes: list([Object.freeze({ ...rect, bindings: list([references[0], references[0]]) })]),
+  });
   assert.throws(() => binding.resolve_scene(duplicate, descriptors, 0.5));
   const invalid = make(motion.ScalarDescriptor, {
     id: "linear-red",
@@ -141,9 +141,9 @@ test("sRGB通道保留原编码渐变，拒绝与线性光目标重复写入同�
   const tag = (name) => core.init_tags([name])[name];
   const make = (type, fields) => core._$n__PCT__$M_(type, ...Object.entries(fields).flatMap(([k, v]) => [tag(k), v]));
   const en = (type, name, ...values) => core._PCT__$o__$o_(type, tag(name), ...values);
-  const list = (values) => new core.CalcitSliceList(values);
+  const list = (values) => values;
   const original = sceneDocumentAt(0),
-    rect = original.get(tag("nodes")).get(1);
+    rect = original.nodes[1];
   const references = ["red", "green", "blue"].map((channel) =>
     make(scene.ScalarBinding, { target: en(scene.ScalarTarget, `srgb-${channel}`), "motion-id": channel, version: 0 }),
   );
@@ -155,7 +155,7 @@ test("sRGB通道保留原编码渐变，拒绝与线性光目标重复写入同�
     }),
   );
   const document = make(scene.SceneDocument, {
-    nodes: list([rect.assoc(tag("parent"), "").assoc(tag("bindings"), list(references))]),
+    nodes: list([Object.freeze({ ...rect, parent: "", bindings: list(references) })]),
   });
   for (const time of [0, 1, 0.5, 0.25, 0.73, 0]) {
     const actual = toJsData(binding.resolve_scene(document, list(descriptors), time)).nodes[0].content[1];
@@ -175,10 +175,10 @@ test("sRGB通道保留原编码渐变，拒绝与线性光目标重复写入同�
       [linear, references[index]],
       [references[index], linear],
     ]) {
-      assert.equal(scene.valid_bindings_$q_(list(pair), rect.get(tag("content"))), false);
+      assert.equal(scene.valid_bindings_$q_(list(pair), rect.content), false);
     }
   }
-  const invalid = descriptors[0].assoc(tag("motion"), en(motion.ScalarMotion, "constant", 1.1));
+  const invalid = Object.freeze({ ...descriptors[0], motion: en(motion.ScalarMotion, "constant", 1.1) });
   assert.throws(() => binding.resolve_scene(document, list([invalid, ...descriptors.slice(1)]), 0));
   assert.deepEqual(toJsData(original), toJsData(sceneDocumentAt(0)));
 });

@@ -72,11 +72,10 @@ const tags = initTags([
   "transition",
 ]);
 const E = (type, variant, ...values) => enumValue(type, tags[variant], ...values);
-const listValues = (list) => list.value.slice(list.start, list.end);
-const stateOf = (transition) => transition.get(tags.state);
-const actionsOf = (transition) => listValues(transition.get(tags.actions));
-const referencesOf = (resources) => resources.get(tags.plan).get(tags.references);
-const sourceOf = (resources) => listValues(referencesOf(resources))[0].get(tags.source);
+const stateOf = (transition) => transition.state;
+const actionsOf = (transition) => transition.actions;
+const referencesOf = (resources) => resources.plan.references;
+const sourceOf = (resources) => referencesOf(resources)[0].source;
 
 function mockGpu({ writeError, pipelineGate } = {}) {
   const calls = { buffers: [], writes: [], draws: [], submits: 0, configurations: 0, unconfigurations: 0 };
@@ -171,7 +170,7 @@ async function applyActions(host, deviceGeneration, gpu, table, resources, actio
 }
 
 async function applyDeviceActions(host, activeDeviceGeneration, gpu, table, coordinatorState, actions) {
-  const resources = coordinatorState.get(tags.resources);
+  const resources = coordinatorState.resources;
   for (const action of actions) {
     host = await executeDeviceAction(
       host,
@@ -196,7 +195,7 @@ test("Presence registry 动作创建、安装、绘制并在 device rebuild 后�
   let transition = syncResources(resources, model);
   resources = stateOf(transition);
   const load = actionsOf(transition);
-  const descriptor = load[0].extra[0];
+  const descriptor = load[0].fields[0];
   const table = createTable();
   registerSource(table, sourceOf(resources), positions);
 
@@ -268,7 +267,7 @@ test("100 次 device rebuild 始终只有一个实际 WebGPU batch，关闭后�
   let resources = initialResources(80000);
   let transition = syncResources(resources, model);
   resources = stateOf(transition);
-  const descriptor = actionsOf(transition)[0].extra[0];
+  const descriptor = actionsOf(transition)[0].fields[0];
   const table = createTable();
   registerSource(table, sourceOf(resources), positions);
   const devices = [mockGpu()];
@@ -281,7 +280,7 @@ test("100 次 device rebuild 始终只有一个实际 WebGPU batch，关闭后�
     transition = rebuildResources(resources);
     resources = stateOf(transition);
     const actions = actionsOf(transition);
-    const generation = actions.find((action) => action.extra[1].tag.value === "load").extra[1].extra[0];
+    const generation = actions.find((action) => action.fields[1].tag === "load").fields[1].fields[0];
     const gpu = mockGpu();
     devices.push(gpu);
     host = await applyActions(host, cycle + 1, gpu, table, resources, actions);
@@ -318,7 +317,7 @@ test("组合状态机动作自动关闭旧 GPU host、重建新 generation 并�
   let coordinator = initialCoordinator(80000, 1);
   let transition = syncCoordinator(coordinator, model);
   coordinator = stateOf(transition);
-  const resources = coordinator.get(tags.resources);
+  const resources = coordinator.resources;
   const source = sourceOf(resources);
   const descriptor = instanceResourceIdentity(source);
   registerSource(table, source, positions);
@@ -377,7 +376,7 @@ function prepareCoordinatorLoad(id) {
   const table = createTable();
   let coordinator = initialCoordinator(80000, 1);
   coordinator = stateOf(syncCoordinator(coordinator, model));
-  const resources = coordinator.get(tags.resources);
+  const resources = coordinator.resources;
   registerSource(table, sourceOf(resources), positions);
   coordinator = stateOf(coordinatorRequestOpen(coordinator, 1));
   coordinator = stateOf(coordinatorProbeResolved(coordinator, 1, probeReady()));
@@ -404,12 +403,12 @@ test("异步 load runner 成功后提交到最新 coordinator，再安装实际 
     gpu.device,
     "bgra8unorm",
     table,
-    referencesOf(coordinator.get(tags.resources)),
+    referencesOf(coordinator.resources),
     request,
   );
   const completion = completeLoad(host, coordinator, result);
-  host = completion.get(tags.host);
-  const transition = completion.get(tags.transition);
+  host = completion.host;
+  const transition = completion.transition;
   coordinator = stateOf(transition);
   assert.deepEqual(
     actionsOf(transition).map((action) => toJsData(action)?.[2]?.[2]?.[0]),
@@ -433,18 +432,18 @@ test("upload 抛错时 runner 销毁已创建 batch，并把失败提交给 regi
     gpu.device,
     "bgra8unorm",
     table,
-    referencesOf(coordinator.get(tags.resources)),
+    referencesOf(coordinator.resources),
     request,
   );
   const completion = completeLoad(host, coordinator, result);
-  assert.deepEqual(toJsData(gpuMetrics(completion.get(tags.host))), {
+  assert.deepEqual(toJsData(gpuMetrics(completion.host)), {
     created: 0,
     released: 0,
     live: 0,
     "live-bytes": 0,
     "uploaded-bytes": 0,
   });
-  const failureActions = actionsOf(completion.get(tags.transition)).map((action) => toJsData(action));
+  const failureActions = actionsOf(completion.transition).map((action) => toJsData(action));
   assert.deepEqual(
     failureActions.map((action) => action[2][2][0]),
     ["release", "show-error", "wake-frame"],
@@ -469,16 +468,16 @@ test("load 等待期间 device loss，任务完成时按最新状态丢弃并销
     gpu.device,
     "bgra8unorm",
     table,
-    referencesOf(loadingCoordinator.get(tags.resources)),
+    referencesOf(loadingCoordinator.resources),
     request,
   );
   const latestCoordinator = stateOf(coordinatorDeviceLost(loadingCoordinator, 1, "lost-during-load"));
   releasePipeline();
   const result = await task;
   const completion = completeLoad(host, latestCoordinator, result);
-  assert.equal(toJsData(gpuMetrics(completion.get(tags.host))).live, 0);
+  assert.equal(toJsData(gpuMetrics(completion.host)).live, 0);
   assert.deepEqual(
-    actionsOf(completion.get(tags.transition)).map((action) => toJsData(action)?.[2]?.[2]?.[0]),
+    actionsOf(completion.transition).map((action) => toJsData(action)?.[2]?.[2]?.[0]),
     ["release"],
   );
   assert.ok(gpu.calls.buffers.every((buffer) => buffer.destroyed));
@@ -489,10 +488,10 @@ test("Presence load action 经过有界队列启动并在 accepted 后安装 bat
   let { coordinator, table, loadAction } = prepareCoordinatorLoad(24);
   let queue = initialLoadQueue(1, 4);
   const enqueued = unwrapOption(enqueuePresenceLoad(queue, loadAction, E(ResourceLoadPriority, "interactive")));
-  queue = enqueued.get(tags.queue);
+  queue = enqueued.queue;
   const taken = takeLoad(queue);
-  queue = taken.get(tags.queue);
-  const task = unwrapOption(taken.get(tags.task));
+  queue = taken.queue;
+  const task = unwrapOption(taken.task);
   const gpu = mockGpu();
   let host = initialGpuHost();
 
@@ -503,13 +502,13 @@ test("Presence load action 经过有界队列启动并在 accepted 后安装 bat
     gpu.device,
     "bgra8unorm",
     table,
-    referencesOf(coordinator.get(tags.resources)),
+    referencesOf(coordinator.resources),
     task,
   );
   const completion = completeQueuedLoad(host, coordinator, queue, result);
-  queue = completion.get(tags.queue);
-  host = completion.get(tags.host);
-  const transition = completion.get(tags.transition);
+  queue = completion.queue;
+  host = completion.host;
+  const transition = completion.transition;
   coordinator = stateOf(transition);
 
   assert.deepEqual(toJsData(loadQueueMetrics(queue)), {
@@ -531,10 +530,10 @@ test("Presence load action 经过有界队列启动并在 accepted 后安装 bat
 test("队列切换 device generation 后，迟到 Presence 结果只销毁孤儿 batch", async () => {
   const { coordinator, table, loadAction } = prepareCoordinatorLoad(25);
   let queue = initialLoadQueue(1, 4);
-  queue = unwrapOption(enqueuePresenceLoad(queue, loadAction, E(ResourceLoadPriority, "interactive"))).get(tags.queue);
+  queue = unwrapOption(enqueuePresenceLoad(queue, loadAction, E(ResourceLoadPriority, "interactive"))).queue;
   const taken = takeLoad(queue);
-  queue = taken.get(tags.queue);
-  const task = unwrapOption(taken.get(tags.task));
+  queue = taken.queue;
+  const task = unwrapOption(taken.task);
   let releasePipeline;
   const pipelineGate = new Promise((resolve) => {
     releasePipeline = resolve;
@@ -548,7 +547,7 @@ test("队列切换 device generation 后，迟到 Presence 结果只销毁孤儿
     gpu.device,
     "bgra8unorm",
     table,
-    referencesOf(coordinator.get(tags.resources)),
+    referencesOf(coordinator.resources),
     task,
   );
 
@@ -556,14 +555,14 @@ test("队列切换 device generation 后，迟到 Presence 结果只销毁孤儿
   releasePipeline();
   const result = await pending;
   const completion = completeQueuedLoad(host, coordinator, queue, result);
-  assert.deepEqual(toJsData(loadQueueMetrics(completion.get(tags.queue))), {
+  assert.deepEqual(toJsData(loadQueueMetrics(completion.queue)), {
     pending: 0,
     running: 0,
     "cancelled-running": 0,
     available: 1,
   });
-  assert.equal(toJsData(gpuMetrics(completion.get(tags.host))).live, 0);
-  assert.equal(actionsOf(completion.get(tags.transition)).length, 0);
+  assert.equal(toJsData(gpuMetrics(completion.host)).live, 0);
+  assert.equal(actionsOf(completion.transition).length, 0);
   assert.ok(gpu.calls.buffers.every((buffer) => buffer.destroyed));
   assert.equal(gpu.calls.unconfigurations, 1);
 });

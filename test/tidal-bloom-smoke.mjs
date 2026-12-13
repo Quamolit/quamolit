@@ -91,9 +91,8 @@ test("完整概览和分析各1000时间帧只声明/构建一次，静态节点
     assert.equal(result.declarations, 1);
     assert.equal(result["plan-builds"], 1);
     assert.equal(declarationCalls, 1, "核对真实声明回调，不只信计划中的计数");
-    const keys = core.init_tags(["slots", "scene", "nodes"]);
-    assert.equal(plan.get(keys.slots), initial.get(keys.slots));
-    assert.equal(plan.get(keys.scene).get(keys.nodes).get(0), initial.get(keys.scene).get(keys.nodes).get(0));
+    assert.equal(plan.slots, initial.slots);
+    assert.equal(plan.scene.nodes[0], initial.scene.nodes[0]);
     const same = samplePlanAt(plan, result.time);
     assert.equal(toJsData(same)["binding-samples"], result["binding-samples"]);
   }
@@ -154,14 +153,13 @@ test("完整交互概览及动态图表各1000帧实际声明一次，时间帧�
       return declareFlow(...args);
     };
     let plan = buildExecution(interactiveRequest(view, series, start, 1, 0), declare);
-    const initial = plan,
-      keys = core.init_tags(["slots", "scene", "nodes"]);
+    const initial = plan;
     for (let index = 0; index < 1000; index++) {
       const time = start + ((index * 37) % 1000) * step;
       plan = updateExecution(plan, interactiveRequest(view, series, time, 1, 0), declare);
       assertTimelineReference(plan, time, seriesFrame(view, series, time));
-      assert.equal(plan.get(keys.slots), initial.get(keys.slots));
-      assert.equal(plan.get(keys.scene).get(keys.nodes).get(0), initial.get(keys.scene).get(keys.nodes).get(0));
+      assert.equal(plan.slots, initial.slots);
+      assert.equal(plan.scene.nodes[0], initial.scene.nodes[0]);
     }
     assert.equal(calls, 1);
     assert.equal(toJsData(plan).declarations, 1);

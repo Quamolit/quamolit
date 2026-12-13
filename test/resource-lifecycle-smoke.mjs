@@ -18,14 +18,13 @@ import {
   resource_ready as resourceReady,
 } from "../target/js/folding-fan/quamolit.resource-lifecycle.mjs";
 
-const tags = init_tags(["state", "registry", "actions"]);
 const unpack = (transition) => ({
-  state: transition.get(tags.state),
-  actions: to_js_data(transition.get(tags.actions)),
+  state: transition.state,
+  actions: to_js_data(transition.actions),
 });
 const unpackRegistry = (transition) => ({
-  registry: transition.get(tags.registry),
-  actions: to_js_data(transition.get(tags.actions)),
+  registry: transition.registry,
+  actions: to_js_data(transition.actions),
 });
 
 test("图片资源按 logical id/version 经历 loading、ready 和幂等复用", () => {

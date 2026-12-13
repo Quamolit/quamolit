@@ -4,7 +4,6 @@ import * as table from "../target/js/table/quamolit.examples.table.mjs";
 import {
   to_js_data,
   init_tags,
-  CalcitSliceList,
   _$n_enum_$o_nth as enumNth,
   _PCT__$o__$o_ as enumNew,
 } from "../target/js/table/calcit.core.mjs";
@@ -51,8 +50,8 @@ test("同次 Scene 的公共 HitPlan 符合历史九格范围，标签不遮挡�
   const document = table.scene_at(table.initial(), 4);
   const before = to_js_data(document);
   const plan = table.hit_plan(document);
-  assert.equal(plan.get(tags.nodes), document.get(tags.nodes));
-  assert.equal(plan.get(tags.candidates).len(), 9, "文字标签没有独立交互候选");
+  assert.equal(plan.nodes, document.nodes);
+  assert.equal(plan.candidates.length, 9, "文字标签没有独立交互候选");
   const oracle = (x, y) => {
     for (let index = 0; index < 9; index++) {
       const cx = ((index % 3) - 1) * 200,
@@ -81,23 +80,25 @@ test("同次 Scene 的公共 HitPlan 符合历史九格范围，标签不遮挡�
 
 test("命中跟随实际 Scene 几何与层序，禁用不遮挡兄弟；旧九格坐标不能冒充当前计划", () => {
   const document = table.scene_at(table.initial(), -1);
-  const nodes = document.get(tags.nodes);
+  const nodes = document.nodes;
   const moved = (node) =>
-    node.assoc(
-      tags.content,
-      enumNew(
+    Object.freeze({
+      ...node,
+      content: enumNew(
         SceneContent,
         tags.rect,
-        enumNth(node.get(tags.content), 1)
-          .assoc(tags.x, 500)
-          .assoc(tags.y, 100)
-          .assoc(tags.width, 80)
-          .assoc(tags.height, 40),
+        Object.freeze({
+          ...enumNth(node.content, 1),
+          x: 500,
+          y: 100,
+          width: 80,
+          height: 40,
+        }),
       ),
-    );
-  const lower = moved(nodes.get(0)),
-    upper = moved(nodes.get(8));
-  const doc = (list) => document.assoc(tags.nodes, new CalcitSliceList(list));
+    });
+  const lower = moved(nodes[0]),
+    upper = moved(nodes[8]);
+  const doc = (list) => Object.freeze({ ...document, nodes: list });
   const forward = table.hit_plan(doc([lower, upper]));
   const reverse = table.hit_plan(doc([upper, lower]));
   assert.equal(table.hit_with_plan(forward, 540, 120), 4);
@@ -106,7 +107,7 @@ test("命中跟随实际 Scene 几何与层序，禁用不遮挡兄弟；旧九�
   assert.equal(table.hit_with_plan(forward, 0, 0), -1, "不能沿用旧几何位置");
   assert.equal(
     table.hit_with_plan(
-      table.hit_plan(doc([lower, upper.assoc(tags.interaction, enumNew(SceneInteraction, tags.disabled))])),
+      table.hit_plan(doc([lower, Object.freeze({ ...upper, interaction: enumNew(SceneInteraction, tags.disabled) })])),
       540,
       120,
     ),
@@ -114,7 +115,9 @@ test("命中跟随实际 Scene 几何与层序，禁用不遮挡兄弟；旧九�
   );
   assert.equal(
     table.hit_with_plan(
-      table.hit_plan(doc([upper.assoc(tags.interaction, enumNew(SceneInteraction, tags.target, "external"))])),
+      table.hit_plan(
+        doc([Object.freeze({ ...upper, interaction: enumNew(SceneInteraction, tags.target, "external") })]),
+      ),
       540,
       120,
     ),

@@ -11,7 +11,6 @@ import {
   _PCT__$o__$o_ as enumNew,
   option_$o_unwrap as unwrapOption,
   count,
-  CalcitSliceList,
 } from "../target/js/todolist/calcit.core.mjs";
 import * as lifecycle from "../target/js/todolist/quamolit.resource-lifecycle.mjs";
 import * as queueApi from "../target/js/todolist/quamolit.resource-load-queue.mjs";
@@ -95,7 +94,8 @@ const tags = init_tags([
   "sans-serif",
   "buffer",
 ]);
-const field = (x, k) => x.get(tags[k]);
+const withField = (x, k, v) => Object.freeze({ ...x, [k]: v });
+const field = (x, k) => x[k];
 const rows = (m) => js(m).rows;
 const live = () => todo.replay(todo.events_through(todo.demo_log(), 0), 1);
 const scene = (p) => js(field(p, "scene"));
@@ -135,8 +135,8 @@ test("窄屏 Calcit Scene 保留文字、44px 操作和同次采样命中；视�
 test("实际采样 Scene 命中对照历史按钮范围，乱序、重排和退出均一致", () => {
   const oracle = (model, time, x, y) => {
     const source = field(model, "rows");
-    for (let i = source.len() - 1; i >= 0; i--) {
-      const row = source.get(i),
+    for (let i = source.length - 1; i >= 0; i--) {
+      const row = source[i],
         value = js(row);
       const alpha = todo.row_alpha(model, row, time);
       const localX = x + 40 * (1 - alpha),
@@ -170,12 +170,10 @@ test("命中消费计划里的实际矩阵，不重新按 Model 推算位置；�
   const model = live(),
     plan = todo.start_plan(model, 1),
     transforms = field(plan, "transforms");
-  const moved = new CalcitSliceList(
-    Array.from({ length: count(transforms) }, (_, i) =>
-      transforms.get(i).assoc(tags.a, 2).assoc(tags.d, 0.5).assoc(tags.e, 120).assoc(tags.f, 20),
-    ),
+  const moved = Array.from({ length: count(transforms) }, (_, i) =>
+    Object.freeze({ ...transforms[i], a: 2, d: 0.5, e: 120, f: 20 }),
   );
-  const altered = plan.assoc(tags.transforms, moved),
+  const altered = withField(plan, "transforms", moved),
     hits = todo.hit_plan(altered);
   assert.equal(js(todo.hit_with_plan(model, hits, -420, 20)).action, "toggle");
   assert.equal(js(todo.hit_with_plan(model, hits, 120, 20)).action, "edit");
@@ -184,36 +182,34 @@ test("命中消费计划里的实际矩阵，不重新按 Model 推算位置；�
   assert.equal(js(todo.hit_with_plan(model, hits, 120, 33)).id, "");
   assert.equal(js(todo.hit_with_plan(model, hits, 705, 20)).id, "");
   assert.equal(js(todo.hit_with_plan(model, todo.hit_plan(plan), 550, 20)).id, "", "旧 Model 推算位置不能冒充实际计划");
-  assert.throws(
-    () => todo.hit_plan(plan.assoc(tags.transforms, new CalcitSliceList([]))),
-    /invalid-todo-hit-transforms/,
-  );
+  assert.throws(() => todo.hit_plan(withField(plan, "transforms", [])), /invalid-todo-hit-transforms/);
   assert.throws(() => todo.hit_with_plan(model, hits, NaN, 0), /invalid-todo-hit/);
 });
 
 test("Presence 字体按 family/version 共享，退出持有到终点；重入、百次装卸与非法输入", () => {
-  const empty = new CalcitSliceList([]);
+  const empty = [];
   const base = field(todo.start_plan(live(), 1), "scene");
-  const template = field(base, "nodes").get(0);
-  const spec = defaultFont().assoc(tags.family, "ChartFont").assoc(tags.version, 1);
+  const template = field(base, "nodes")[0];
+  const spec = Object.freeze({ ...defaultFont(), family: "ChartFont", version: 1 });
   const document = (specs) =>
-    base.assoc(
-      tags.nodes,
-      new CalcitSliceList(
-        specs.map((font, index) => {
-          const payload = enumNth(todo.text(0, "图表收入", 18, todo.color(1, 0, 0, 1)), 1).assoc(tags.font, font);
-          return template
-            .assoc(tags.id, `label-${index}`)
-            .assoc(tags.key, `label-${index}`)
-            .assoc(tags.parent, "")
-            .assoc(tags.bindings, empty)
-            .assoc(tags.content, enumNew(SceneContent, tags.text, payload));
-        }),
-      ),
+    withField(
+      base,
+      "nodes",
+      specs.map((font, index) => {
+        const payload = withField(enumNth(todo.text(0, "图表收入", 18, todo.color(1, 0, 0, 1)), 1), "font", font);
+        return Object.freeze({
+          ...template,
+          id: `label-${index}`,
+          key: `label-${index}`,
+          parent: "",
+          bindings: empty,
+          content: enumNew(SceneContent, tags.text, payload),
+        });
+      }),
     );
-  const same = spec.assoc(tags.fallback, enumNew(FontFallback, tags["sans-serif"]));
+  const same = withField(spec, "fallback", enumNew(FontFallback, tags["sans-serif"]));
   const full = document([spec, same, defaultFont()]);
-  const blank = base.assoc(tags.nodes, empty);
+  const blank = withField(base, "nodes", empty);
   const start = presence.start_presence(full);
   const refs = fonts.presence_font_references(start);
   assert.deepEqual(js(refs), [{ kind: ["font"], id: "ChartFont", version: 1 }]);
@@ -253,7 +249,7 @@ test("Presence 字体按 family/version 共享，退出持有到终点；重入�
     assert.equal(js(lifecycle.registry_metrics(registry)).idle, 1);
     assert.equal(js(registry).loads, 1);
   }
-  const newer = fonts.presence_font_references(presence.start_presence(document([spec.assoc(tags.version, 2)])));
+  const newer = fonts.presence_font_references(presence.start_presence(document([withField(spec, "version", 2)])));
   const switched = fonts.sync_font_leases(registry, empty, newer, 1);
   assert.equal(js(field(switched, "actions"))[0][1].version, 1, "先驱逐 idle 旧版本，再加载新版本");
   assert.equal(js(registryOf(switched)).entries[0].state.identity.version, 2);
@@ -261,16 +257,13 @@ test("Presence 字体按 family/version 共享，退出持有到终点；重入�
   for (const budget of [0, -1, NaN, Infinity])
     assert.throws(() => fonts.sync_font_leases(registry, empty, empty, budget), /invalid-font-budget/);
   assert.throws(() => fonts.font_identity(defaultFont()), /invalid-external-font/);
-  assert.throws(
-    () => fonts.sync_font_leases(registry, refs, new CalcitSliceList([refs.get(0), refs.get(0)]), 1),
-    /duplicate-font-reference/,
-  );
+  assert.throws(() => fonts.sync_font_leases(registry, refs, [refs[0], refs[0]], 1), /duplicate-font-reference/);
   assert.throws(
     () =>
       fonts.sync_font_leases(
         registry,
         empty,
-        new CalcitSliceList([lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.buffer), "x", 1)]),
+        [lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.buffer), "x", 1)],
         1,
       ),
     /invalid-font-reference/,
@@ -315,12 +308,12 @@ test("完成宽度手算中间帧，稳定内容跨 1000 时间帧共享", () =>
   const model = todo.dispatch(live(), 1, "toggle", "2", "");
   let plan = todo.start_plan(model, 1),
     nodes = field(field(plan, "scene"), "nodes");
-  const stable = nodes.get(0),
+  const stable = nodes[0],
     slots = field(plan, "slots");
   for (let i = 0; i < 1000; i++) {
     const t = 1 + (i % 401) / 1000;
     plan = sample(plan, t);
-    assert.equal(field(field(plan, "scene"), "nodes").get(0), stable);
+    assert.equal(field(field(plan, "scene"), "nodes")[0], stable);
     assert.equal(field(plan, "slots"), slots);
   }
   const middle = scene(sample(plan, 1.2)).nodes.find((n) => n.id === "presence/rect/2/checked");
@@ -441,20 +434,21 @@ test("文字 diff 分类与宿主状态恢复；非法字号在绘制前拒绝",
   assert.throws(() => drawText(context, text), /host-failure/);
   assert.deepEqual(calls, ["save", "fillText", "restore"]);
   for (const size of [0, -1, NaN, Infinity])
-    assert.throws(() => drawText(context, text.assoc(tags.size, size)), /invalid-scene-text/);
+    assert.throws(() => drawText(context, withField(text, "size", size)), /invalid-scene-text/);
   assert.deepEqual(calls, ["save", "fillText", "restore"]);
 });
 
 test("字体版本独立失效，命名字体安全引用且绘制不启动加载", () => {
   const font = defaultFont();
-  const named = font.assoc(tags.family, '图表"UI\\字体').assoc(tags.version, 1);
+  const named = Object.freeze({ ...font, family: '图表"UI\\字体', version: 1 });
   assert.equal(fontFamilyCss(font), "monospace");
   assert.equal(fontFamilyCss(named), '"QuamolitFont:1:图表\\"UI\\\\字体", "图表\\"UI\\\\字体", monospace');
   const content = todo.text(0, "中文图表", 18, todo.color(1, 0, 0, 1));
   const text = enumNth(content, 1);
-  const changedFont = text.assoc(tags.font, font.assoc(tags.version, 1));
-  assert.deepEqual(js(geometry(content)), js(geometry(content.assoc(1, changedFont))));
-  assert.notDeepEqual(js(resources(content)), js(resources(content.assoc(1, changedFont))));
+  const changedFont = withField(text, "font", withField(font, "version", 1));
+  const changedContent = enumNew(SceneContent, tags.text, changedFont);
+  assert.deepEqual(js(geometry(content)), js(geometry(changedContent)));
+  assert.notDeepEqual(js(resources(content)), js(resources(changedContent)));
   const calls = [];
   const context = {
     save() {
@@ -467,11 +461,11 @@ test("字体版本独立失效，命名字体安全引用且绘制不启动加�
       calls.push([value, x, y, this.font]);
     },
   };
-  drawText(context, text.assoc(tags.font, named));
+  drawText(context, withField(text, "font", named));
   assert.deepEqual(calls, ["save", ["中文图表", 0, 0, `18px ${fontFamilyCss(named)}`], "restore"]);
   for (const family of [" bad ", "bad\nfont", "bad\tfont", "bad\0font"]) {
     assert.throws(
-      () => drawText(context, text.assoc(tags.font, font.assoc(tags.family, family))),
+      () => drawText(context, withField(text, "font", withField(font, "family", family))),
       /invalid-scene-text/,
     );
   }
@@ -484,7 +478,15 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
   let creates = 0,
     reads = 0;
   const installed = new Set();
-  const spec = defaultFont().assoc(tags.family, "ChartFont").assoc(tags.version, 1);
+  const fontSet = {
+    add: (face) => installed.add(face),
+    delete: (face) => installed.delete(face),
+    has: (face) => installed.has(face),
+    get size() {
+      return installed.size;
+    },
+  };
+  const spec = Object.freeze({ ...defaultFont(), family: "ChartFont", version: 1 });
   globalThis.FontFace = class {
     constructor(family, source) {
       creates++;
@@ -503,7 +505,7 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
   globalThis.document = {
     get fonts() {
       reads++;
-      return installed;
+      return fontSet;
     },
   };
   try {
@@ -516,19 +518,19 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
     }
     const result = await fonts.load_font_$x_(spec, "ok");
     const loaded = enumNth(result, 1);
-    assert.equal(loaded.getRequired(tags.face).family, "QuamolitFont:1:ChartFont");
+    assert.equal(loaded.face.family, "QuamolitFont:1:ChartFont");
     assert.equal(installed.size, 0, "加载不自动安装或修改可见字体集合");
-    assert.equal(fonts.install_font_$x_(loaded, spec.assoc(tags.version, 2)), false);
+    assert.equal(fonts.install_font_$x_(loaded, withField(spec, "version", 2)), false);
     assert.equal(reads, 0, "过期结果不访问document.fonts");
     assert.equal(fonts.install_font_$x_(loaded, spec), true);
     assert.equal(installed.size, 1);
-    assert.equal(installed.has(loaded.getRequired(tags.face)), true);
+    assert.equal(installed.has(loaded.face), true);
     assert.equal(fonts.release_font_$x_(loaded), true);
     assert.equal(fonts.release_font_$x_(loaded), false);
     assert.equal(installed.size, 0);
     const identity = lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.font), "ui-font", 1);
     const begin = () => {
-      const state = lifecycle.request_resource(lifecycle.initial_state(identity), identity).get(tags.state);
+      const state = lifecycle.request_resource(lifecycle.initial_state(identity), identity).state;
       const enqueued = queueApi.enqueue_load(
         queueApi.initial_load_queue(1, 4),
         1,
@@ -536,66 +538,66 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
         1,
         enumNew(queueApi.ResourceLoadPriority, tags.interactive),
       );
-      const taken = queueApi.take_load(enqueued.get(tags.queue));
-      return { state, queue: taken.get(tags.queue), task: unwrapOption(taken.get(tags.task)) };
+      const taken = queueApi.take_load(enqueued.queue);
+      return { state, queue: taken.queue, task: unwrapOption(taken.task) };
     };
     for (const mode of ["cancel", "runtime", "closed", "replaced", "unknown"]) {
       let { state, queue, task } = begin();
       const pending = fonts.run_font_load_task_$x_(spec, "ok", task);
       if (mode === "cancel") queue = queueApi.cancel_resource_loads(queue, identity);
       if (mode === "runtime") queue = queueApi.cancel_stale_device_loads(queue, 2);
-      if (mode === "closed") state = lifecycle.close_resource(state).get(tags.state);
+      if (mode === "closed") state = lifecycle.close_resource(state).state;
       if (mode === "replaced") {
         const next = lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.font), "ui-font", 2);
-        state = lifecycle.request_resource(state, next).get(tags.state);
+        state = lifecycle.request_resource(state, next).state;
       }
       if (mode === "unknown") queue = queueApi.initial_load_queue(1, 4);
       const result = await pending;
       const completion = fonts.complete_font_load(state, queue, result);
-      assert.equal(js(completion.get(tags.loaded))[0], "none", mode);
-      assert.equal(completion.get(tags.transition).get(tags.state), state, mode);
-      assert.deepEqual(js(completion.get(tags.transition).get(tags.actions)), [], mode);
+      assert.equal(completion.loaded.tag, "none", mode);
+      assert.equal(completion.transition.state, state, mode);
+      assert.deepEqual(js(completion.transition.actions), [], mode);
       assert.equal(installed.size, 0, "迟到结果不自动安装");
-      assert.equal(js(queueApi.load_queue_metrics(completion.get(tags.queue))).running, 0);
+      assert.equal(js(queueApi.load_queue_metrics(completion.queue)).running, 0);
     }
     const failedRequest = begin();
     const failedResult = await fonts.run_font_load_task_$x_(spec, "reject", failedRequest.task);
     const failedCompletion = fonts.complete_font_load(failedRequest.state, failedRequest.queue, failedResult);
-    assert.equal(js(failedCompletion.get(tags.transition).get(tags.state)).phase[0], "error");
-    assert.equal(js(failedCompletion.get(tags.loaded))[0], "none");
+    assert.equal(js(failedCompletion.transition.state).phase[0], "error");
+    assert.equal(failedCompletion.loaded.tag, "none");
     for (let cycle = 0; cycle < 100; cycle++) {
       const { state, queue, task } = begin();
       const result = await fonts.run_font_load_task_$x_(spec, "ok", task);
-      const forged = result.assoc(tags.task, task.assoc(tags["resource-generation"], 99));
+      const forged = withField(result, "task", withField(task, "resource-generation", 99));
       if (cycle === 0)
         assert.throws(() => fonts.complete_font_load(state, queue, forged), /font-completion-task-mismatch/);
       const completed = fonts.complete_font_load(state, queue, result);
-      assert.equal(js(completed.get(tags.transition).get(tags.state)).phase[0], "ready");
+      assert.equal(js(completed.transition.state).phase[0], "ready");
       assert.deepEqual(
-        js(completed.get(tags.transition).get(tags.actions)).map((action) => action[0]),
+        js(completed.transition.actions).map((action) => action[0]),
         ["install", "wake-frame"],
       );
-      const owned = unwrapOption(completed.get(tags.loaded));
+      const owned = unwrapOption(completed.loaded);
       assert.equal(fonts.install_font_$x_(owned, spec), true);
       assert.equal(installed.size, 1);
       assert.equal(fonts.release_font_$x_(owned), true);
       assert.equal(installed.size, 0);
-      const repeated = fonts.complete_font_load(state, completed.get(tags.queue), result);
-      assert.equal(js(repeated.get(tags.loaded))[0], "none", "重复完成不能再次交付句柄");
+      const repeated = fonts.complete_font_load(state, completed.queue, result);
+      assert.equal(repeated.loaded.tag, "none", "重复完成不能再次交付句柄");
     }
-    const reg = (transition) => transition.get(tags.registry);
-    const hostActions = (host, transition) => fonts.apply_font_registry_actions_$x_(host, transition.get(tags.actions));
+    const reg = (transition) => transition.registry;
+    const hostActions = (host, transition) => fonts.apply_font_registry_actions_$x_(host, transition.actions);
     const taskFor = (registry, id, queue = queueApi.initial_load_queue(1, 4)) => {
-      const state = lifecycle.find_entry(registry.get(tags.entries), id).get(tags.state);
+      const state = lifecycle.find_entry(registry.entries, id).state;
       const queued = queueApi.enqueue_load(
         queue,
         1,
         id,
-        state.get(tags.generation),
+        state.generation,
         enumNew(queueApi.ResourceLoadPriority, tags.interactive),
       );
-      const taken = queueApi.take_load(queued.get(tags.queue));
-      return { queue: taken.get(tags.queue), task: unwrapOption(taken.get(tags.task)) };
+      const taken = queueApi.take_load(queued.queue);
+      return { queue: taken.queue, task: unwrapOption(taken.task) };
     };
     const settle = async (host, registry, id, fontSpec, source = "ok") => {
       const { queue, task } = taskFor(registry, id);
@@ -607,13 +609,13 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
     registry = reg(lifecycle.acquire_registry(registry, identity, 1));
     const beforeCreates = creates;
     const shared = await settle(host, registry, identity, spec);
-    host = shared.get(tags.host);
-    registry = reg(shared.get(tags.transition));
+    host = shared.host;
+    registry = reg(shared.transition);
     assert.equal(creates - beforeCreates, 1, "两个lease共享一次实际FontFace加载");
-    assert.equal(lifecycle.find_entry(registry.get(tags.entries), identity).get(tags.references), 2);
+    assert.equal(lifecycle.find_entry(registry.entries, identity).references, 2);
     assert.equal(js(lifecycle.registry_metrics(registry)).loads, 1);
     assert.equal(installed.size, 1);
-    const sharedFace = unwrapOption(fonts.installed_font(host, identity, 1)).getRequired(tags.face);
+    const sharedFace = unwrapOption(fonts.installed_font(host, identity, 1)).face;
     for (let i = 0; i < 2; i++) {
       const release = lifecycle.release_registry(registry, identity);
       registry = reg(release);
@@ -625,10 +627,10 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
     assert.equal(js(lifecycle.registry_metrics(registry)).loads, 1, "idle重入不重复加载");
     const companion = lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.font), "companion", 2);
     registry = reg(lifecycle.acquire_registry(registry, companion, 1));
-    const second = await settle(host, registry, companion, spec.assoc(tags.version, 2));
-    host = second.get(tags.host);
-    registry = reg(second.get(tags.transition));
-    const companionFace = unwrapOption(fonts.installed_font(host, companion, 1)).getRequired(tags.face);
+    const second = await settle(host, registry, companion, withField(spec, "version", 2));
+    host = second.host;
+    registry = reg(second.transition);
+    const companionFace = unwrapOption(fonts.installed_font(host, companion, 1)).face;
     assert.equal(installed.size, 2, "两个不同完整身份的generation都是1，允许共存");
     registry = reg(lifecycle.release_registry(registry, identity));
     const third = lifecycle.resource(enumNew(lifecycle.ResourceKind, tags.font), "third", 3);
@@ -639,9 +641,9 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
     assert.equal(installed.has(companionFace), true, "驱逐旧身份不能按generation误删其他字体");
     const closed = lifecycle.close_registry(registry);
     host = hostActions(host, closed);
-    assert.equal(count(host.get(tags.handles)), 0);
-    assert.equal(host.get(tags.accepted), 2);
-    assert.equal(host.get(tags.released), 2);
+    assert.equal(count(host.handles), 0);
+    assert.equal(host.accepted, 2);
+    assert.equal(host.released, 2);
     assert.equal(installed.size, 0);
     assert.equal(hostActions(host, closed), host, "重复release动作不再持有句柄");
 
@@ -652,22 +654,26 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
     registry = reg(lifecycle.close_registry(registry));
     let queue = queueApi.cancel_resource_loads(old.queue, identity);
     registry = reg(lifecycle.acquire_registry(registry, identity, 1));
-    queue = queueApi
-      .enqueue_load(queue, 1, identity, 1, enumNew(queueApi.ResourceLoadPriority, tags.interactive))
-      .get(tags.queue);
+    queue = queueApi.enqueue_load(
+      queue,
+      1,
+      identity,
+      1,
+      enumNew(queueApi.ResourceLoadPriority, tags.interactive),
+    ).queue;
     const late = fonts.complete_font_registry_load_$x_(host, registry, queue, await pending);
-    assert.equal(late.get(tags.transition).get(tags.registry), registry);
-    assert.deepEqual(js(late.get(tags.transition).get(tags.actions)), []);
-    assert.equal(late.get(tags.host), host);
+    assert.equal(late.transition.registry, registry);
+    assert.deepEqual(js(late.transition.actions), []);
+    assert.equal(late.host, host);
     assert.equal(installed.size, 0);
-    const fresh = queueApi.take_load(late.get(tags.queue));
-    const freshResult = await fonts.run_font_load_task_$x_(spec, "ok", unwrapOption(fresh.get(tags.task)));
-    const accepted = fonts.complete_font_registry_load_$x_(host, registry, fresh.get(tags.queue), freshResult);
-    host = accepted.get(tags.host);
-    registry = reg(accepted.get(tags.transition));
+    const fresh = queueApi.take_load(late.queue);
+    const freshResult = await fonts.run_font_load_task_$x_(spec, "ok", unwrapOption(fresh.task));
+    const accepted = fonts.complete_font_registry_load_$x_(host, registry, fresh.queue, freshResult);
+    host = accepted.host;
+    registry = reg(accepted.transition);
     assert.equal(installed.size, 1);
-    const repeated = fonts.complete_font_registry_load_$x_(host, registry, accepted.get(tags.queue), freshResult);
-    assert.equal(repeated.get(tags.host), host, "重放已接纳结果不能删除当前字体或重复计数");
+    const repeated = fonts.complete_font_registry_load_$x_(host, registry, accepted.queue, freshResult);
+    assert.equal(repeated.host, host, "重放已接纳结果不能删除当前字体或重复计数");
     assert.equal(installed.size, 1);
     const closeReentry = lifecycle.close_registry(registry);
     host = hostActions(host, closeReentry);
@@ -675,8 +681,8 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
 
     registry = reg(lifecycle.acquire_registry(lifecycle.initial_registry(1), identity, 1));
     const failure = await settle(fonts.initial_font_resource_host(), registry, identity, spec, "reject");
-    assert.equal(js(failure.get(tags.transition).get(tags.registry)).entries[0].state.phase[0], "error");
-    assert.equal(count(failure.get(tags.host).get(tags.handles)), 0);
+    assert.equal(js(failure.transition.registry).entries[0].state.phase[0], "error");
+    assert.equal(count(failure.host.handles), 0);
     assert.equal(installed.size, 0);
 
     host = fonts.initial_font_resource_host();
@@ -687,16 +693,16 @@ test("字体加载/队列/registry：失败、迟到隔离、共享与精确释�
       registry = reg(acquired);
       host = hostActions(host, acquired);
       const completion = await settle(host, registry, id, spec);
-      host = completion.get(tags.host);
-      registry = reg(completion.get(tags.transition));
+      host = completion.host;
+      registry = reg(completion.transition);
       registry = reg(lifecycle.release_registry(registry, id));
       assert.equal(installed.size, 1);
-      assert.equal(count(host.get(tags.handles)), 1, "容量1保留一个idle字体，不能逐轮膨胀");
+      assert.equal(count(host.handles), 1, "容量1保留一个idle字体，不能逐轮膨胀");
     }
     host = hostActions(host, lifecycle.close_registry(registry));
-    assert.equal(host.get(tags.accepted), 100);
-    assert.equal(host.get(tags.released), 100);
-    assert.equal(count(host.get(tags.handles)), 0);
+    assert.equal(host.accepted, 100);
+    assert.equal(host.released, 100);
+    assert.equal(count(host.handles), 0);
     assert.equal(installed.size, 0);
   } finally {
     if (previousFace === undefined) delete globalThis.FontFace;

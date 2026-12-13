@@ -66,7 +66,9 @@ function verifyNamedEntries(configuration, commands) {
     defaultEntry,
   );
   const compilations = Object.entries(commands).filter(
-    ([name, command]) => name.startsWith("compile:") && /\bcalcit\b/.test(command),
+    ([name, command]) =>
+      name.startsWith("compile:") &&
+      (/\bcalcit\b/.test(command) || command.startsWith("node scripts/emit-js-bundle.mjs ")),
   );
   assert.deepEqual(compilations.map(([name]) => name.slice("compile:".length)).sort(), names.sort());
   for (const [name, namespace] of Object.entries(entryNamespaces)) {
@@ -82,12 +84,21 @@ function verifyNamedEntries(configuration, commands) {
     assert.ok(entry.description, `${name}: description`);
     const destination = { bootstrap: "app", "cpu-motion": "cpu", "replay-archive": "replay" }[name] ?? name;
     const command = commands[`compile:${name}`];
-    assert.match(
-      command,
-      /^(?:mkdir -p target\/js\/[\w/-]+ && )?calcit --entry [\w-]+ --emit-path target\/js\/[\w-]+\/ calcit\.cirru js(?: && calcit --entry [\w-]+ --init-fn [\w./!-]+ --reload-fn [\w./!-]+ --emit-path target\/js\/[\w-]+\/ calcit\.cirru js)*$/,
-    );
-    const [primary] = command.split(" && ").filter((part) => !part.startsWith("mkdir -p "));
-    assert.equal(primary, `calcit --entry ${name} --emit-path target/js/${destination}/ calcit.cirru js`);
+    if (command.startsWith("node scripts/emit-js-bundle.mjs ")) {
+      assert.match(
+        command,
+        new RegExp(
+          `^node scripts/emit-js-bundle\\.mjs --entry ${name} --emit-path target/js/${destination}/(?: [\\w./!-]+::[\\w./!-]+)+$`,
+        ),
+      );
+    } else {
+      assert.match(
+        command,
+        /^(?:mkdir -p target\/js\/[\w/-]+ && )?calcit --entry [\w-]+ --emit-path target\/js\/[\w-]+\/ calcit\.cirru js(?: && calcit --entry [\w-]+ --init-fn [\w./!-]+ --reload-fn [\w./!-]+ --emit-path target\/js\/[\w-]+\/ calcit\.cirru js)*$/,
+      );
+      const [primary] = command.split(" && ").filter((part) => !part.startsWith("mkdir -p "));
+      assert.equal(primary, `calcit --entry ${name} --emit-path target/js/${destination}/ calcit.cirru js`);
+    }
   }
 }
 test("27 个命名 entry 对应原编译上下文，default 与独立消费者边界不变", () => {

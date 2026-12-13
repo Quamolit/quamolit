@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { init_tags as initTags, to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
+import { to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
 import {
   close,
   create_resolved as createResolved,
@@ -20,11 +20,9 @@ import { instance_resource_identity as instanceResourceIdentity } from "../targe
 import { start_presence as start } from "../target/js/motion/quamolit.presence.mjs";
 import { instance_presence_document as instanceDocument } from "../target/js/motion/quamolit.test.motion-fixture.mjs";
 
-const tags = initTags(["actions", "plan", "recovery", "references", "resources", "source", "state"]);
-const values = (list) => list.value.slice(list.start, list.end);
-const stateOf = (transition) => transition.get(tags.state);
-const actionsOf = (transition) => values(transition.get(tags.actions)).map((action) => toJsData(action));
-const sourceOf = (state) => values(state.get(tags.resources).get(tags.plan).get(tags.references))[0].get(tags.source);
+const stateOf = (transition) => transition.state;
+const actionsOf = (transition) => transition.actions.map((action) => toJsData(action));
+const sourceOf = (state) => state.resources.plan.references[0].source;
 
 function reachFirstReady(model) {
   let state = initialState(80000, 1);

@@ -17,13 +17,11 @@ test("非软件GPU线性RGB：同一声明的数值读回、sRGB像素与热帧�
     const scalar = await import(root + "quamolit.gpu-scalar-program.mjs"),
       gpu = await import(root + "quamolit.gpu-component.mjs");
     const { readScalarSample } = await import("/test/host/gpu-scalar-readback.mjs");
-    const tag = (key) => core.init_tags([key])[key];
-    // 声明、颜色拆分及计划构建均由 Calcit 完成，JS 仅驱动 GPU 和独立断言。
     const plan = fixture.start_colored(0);
-    const rect = core._$n_enum_$o_nth(plan.get(tag("scene")).get(tag("nodes")).get(0).get(tag("content")), 1);
+    const rect = core._$n_enum_$o_nth(plan.scene.nodes[0].content, 1);
     const prepared = scalar.prepare_program(plan);
-    if (prepared.tag.value !== "ready") throw Error(JSON.stringify(core.to_js_data(prepared)));
-    const program = prepared.extra[0],
+    if (prepared.tag !== "ready") throw Error(JSON.stringify(core.to_js_data(prepared)));
+    const program = prepared.fields[0],
       device = await adapter.requestDevice(),
       errors = [];
     device.addEventListener("uncapturederror", (event) => errors.push(event.error.message));
@@ -50,7 +48,7 @@ test("非软件GPU线性RGB：同一声明的数值读回、sRGB像素与热帧�
         scalar.draw_at_$x_(host, program, time);
         context.drawImage(canvas, 0, 0);
         const color = expected(time).map((value) => Math.round(encode(value) * 255));
-        const actual = [...context.getImageData(rect.get(tag("x")) + 4, rect.get(tag("y")) + 4, 1, 1).data];
+        const actual = [...context.getImageData(rect.x + 4, rect.y + 4, 1, 1).data];
         const cpu = core.to_js_data(retained.sample_plan_at(plan, time));
         pixels.push({
           time,

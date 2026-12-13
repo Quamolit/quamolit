@@ -28,24 +28,24 @@ export function mountDemo() {
   let fontPromise = Promise.resolve();
   const mediaJobs = new Map();
   function intentModel() {
-    return dashboard.with_images(dashboard.with_font(model, fontEnabled, fonts.get(tags["font-spec"])), imagesEnabled, dashboard.media_image_source(fonts));
+    return dashboard.with_images(dashboard.with_font(model, fontEnabled, fonts["font-spec"]), imagesEnabled, dashboard.media_image_source(fonts));
   }
   function pumpMedia() {
-    let task = fonts.get(tags.task);
-    while (!disposed && to_js_data(task.get(0)) === "some") {
-      const claimed = task.get(1), token = claimed.get(tags.token);
+    let task = fonts.task;
+    while (!disposed && task.tag === "some") {
+      const claimed = task.fields[0], token = claimed.token;
       fonts = dashboard.consume_media_task(fonts);
       const job = dashboard.run_media_task_$x_(fontSource, fonts, claimed).then(result => {
-        const revision = fonts.get(tags.revision);
+        const revision = fonts.revision;
         fonts = dashboard.complete_media_$x_(fonts, result);
         if (disposed) return;
         fonts = dashboard.sync_media_$x_(fonts, intentModel());
         pumpMedia(); // 分发已领取任务后再绘制，不能让 resize 吞掉它。
-        if (fonts.get(tags.revision) !== revision) draw();
+        if (fonts.revision !== revision) draw();
       }).finally(() => { mediaJobs.delete(token); });
       mediaJobs.set(token, { promise: job, task: claimed });
       fonts = dashboard.sync_media_$x_(fonts, intentModel());
-      task = fonts.get(tags.task);
+      task = fonts.task;
     }
     return (async () => {
       while (mediaJobs.size) {
@@ -81,7 +81,7 @@ export function mountDemo() {
     }
     const intent = intentModel();
     fonts = dashboard.sync_media_$x_(fonts, intent);
-    const displayModel = dashboard.image_ready_$q_(fonts) ? intent : dashboard.with_font(model, fontEnabled, fonts.get(tags["font-spec"]));
+    const displayModel = dashboard.image_ready_$q_(fonts) ? intent : dashboard.with_font(model, fontEnabled, fonts["font-spec"]);
     scene = dashboard.frame_at(displayModel, time, width, height);
     dashboard.commit_scene_$x_(canvas, context, scene, bounds.width / width, bounds.height / height);
     fontPromise = pumpMedia();
@@ -154,7 +154,7 @@ export function mountDemo() {
     const capture = pointer.capture;
     return { time, width: canvas.width, height: canvas.height, nodeCount: data.nodes.length, playing, paints, pending: scheduler.pending,
       visible: prior?.visible ?? true, chartVisible: prior?.["chart-visible"] ?? true, lineChart: prior?.["line-chart"] ?? false, events: log, scene: data, pointer,
-      fontEnabled, fontVersion: to_js_data(fonts.get(tags["font-spec"])).version, imagesEnabled, imageVersion: to_js_data(dashboard.media_image_source(fonts)).version,
+      fontEnabled, fontVersion: to_js_data(fonts["font-spec"]).version, imagesEnabled, imageVersion: to_js_data(dashboard.media_image_source(fonts)).version,
       imageReady: dashboard.image_ready_$q_(fonts), imageError: dashboard.image_error(fonts), mediaError: dashboard.media_error(fonts), fonts: to_js_data(fonts),
       captured: capture[0] === "captured" ? capture[1] : null };
   }

@@ -301,8 +301,8 @@ export async function verifyTransformGpuConsumerBrowser(page, artifacts) {
       ]) {
         const plan = (color ? app.start_transform_color : app.start_transform_scale)(0, 40, ready, 100, scaleEnd),
           prepared = app.prepare_gpu(plan);
-        if (prepared.tag.value !== "ready") throw Error(`unexpected-trs-fallback:${prepared.extra[0]}`);
-        const program = prepared.extra[0],
+        if (prepared.tag !== "ready") throw Error(`unexpected-trs-fallback:${prepared.fields[0]}`);
+        const program = prepared.fields[0],
           envelope = core.to_js_data(app.transform_error_envelope(program, 1));
         app.install_gpu_$x_(host, program);
         const coldRecords = host.uploadedBytes,
@@ -481,8 +481,8 @@ export async function verifyIndependentGpuConsumerBrowser(page, artifacts) {
     try {
       const motions = app.independent_instance_motions(),
         prepared = app.prepare_independent_gpu(motions, 0);
-      if (prepared.tag.value !== "ready") throw Error(`unexpected fallback: ${prepared.extra[0]}`);
-      const program = prepared.extra[0];
+      if (prepared.tag !== "ready") throw Error(`unexpected fallback: ${prepared.fields[0]}`);
+      const program = prepared.fields[0];
       host = app.create_gpu_$x_(canvas, device, navigator.gpu.getPreferredCanvasFormat(), 10000);
       app.install_independent_gpu_$x_(host, program, 0);
       cpuHost = await app.create_instances_gpu_$x_(cpuCanvas, device, navigator.gpu.getPreferredCanvasFormat());
@@ -655,8 +655,8 @@ export async function verifyGpuConsumerBrowser(page, artifacts, dual = false) {
       host = app.create_gpu_$x_(canvas, device, navigator.gpu.getPreferredCanvasFormat(), 2);
       let plan = start(0, 40, false, 100);
       let prepared = app.prepare_gpu(plan);
-      if (prepared.tag.value !== "ready") throw Error(`unexpected fallback: ${prepared.extra[0]}`);
-      let program = prepared.extra[0];
+      if (prepared.tag !== "ready") throw Error(`unexpected fallback: ${prepared.fields[0]}`);
+      let program = prepared.fields[0];
       app.install_gpu_$x_(host, program);
       let model = 40,
         ready = false,
@@ -685,8 +685,8 @@ export async function verifyGpuConsumerBrowser(page, artifacts, dual = false) {
           parametersBefore = host.parameterBytes;
         if (!reused) {
           prepared = app.prepare_gpu(plan);
-          if (prepared.tag.value !== "ready") throw Error(`unexpected fallback: ${prepared.extra[0]}`);
-          program = prepared.extra[0];
+          if (prepared.tag !== "ready") throw Error(`unexpected fallback: ${prepared.fields[0]}`);
+          program = prepared.fields[0];
           app.install_gpu_$x_(host, program);
         } else app.draw_gpu_$x_(host, program, request.time);
         // 立即捕获本次提交的画布，避免呈现后 texture 自动轮换。

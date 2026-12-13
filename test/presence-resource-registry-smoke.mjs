@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { init_tags as initTags, to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
+import { to_js_data as toJsData } from "../target/js/motion/calcit.core.mjs";
 import {
   instance_presence_document as instanceDocument,
   instance_presence_reconcile as reconcile,
@@ -15,20 +15,19 @@ import {
 import { registry_metrics as registryMetrics } from "../target/js/motion/quamolit.resource-lifecycle.mjs";
 import { settle_presence as settle, start_presence as start } from "../target/js/motion/quamolit.presence.mjs";
 
-const tags = initTags(["actions", "model", "registry", "state"]);
-const nextModel = (update) => update.nthAt(0, tags.model);
+const nextModel = (update) => update.model;
 const unpack = (transition) => ({
-  state: transition.get(tags.state),
-  actions: toJsData(transition.get(tags.actions)),
+  state: transition.state,
+  actions: toJsData(transition.actions),
 });
-const metrics = (state) => toJsData(registryMetrics(state.get(tags.registry)));
+const metrics = (state) => toJsData(registryMetrics(state.registry));
 
 test("Presence 退出转为空闲资源，完成前重入与缓存重入都不重复加载", () => {
   let resources = initialResources(80000);
   let model = start(instanceDocument(1, true));
   const mounted = syncResources(resources, model);
-  const rawActions = mounted.get(tags.actions);
-  const descriptor = rawActions.value[rawActions.start].extra[0];
+  const rawActions = mounted.actions;
+  const descriptor = rawActions[0].fields[0];
   let result = unpack(mounted);
   resources = result.state;
   const identity = result.actions[0][1];
@@ -109,8 +108,8 @@ test("device loss 后相同 Presence Model 用新 generation 重建同一 buffer
   resources = result.state;
   const identity = result.actions[0][1];
 
-  const rawActions = syncResources(initialResources(80000), model).get(tags.actions);
-  const descriptor = rawActions.value[rawActions.start].extra[0];
+  const rawActions = syncResources(initialResources(80000), model).actions;
+  const descriptor = rawActions[0].fields[0];
   resources = unpack(readyResource(resources, descriptor, 1)).state;
   result = unpack(rebuildResources(resources));
   resources = result.state;
