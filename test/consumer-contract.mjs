@@ -64,7 +64,7 @@ export async function verifyFontConsumerBrowser(page, artifacts) {
     const fallbackHit = app.font_hit_plan_$x_(a, sameTime, "WWWWiiii");
     installed = app.install_font_$x_(loaded, spec);
     const loadedHit = app.font_hit_plan_$x_(a, sameTime, "WWWWiiii");
-    const boundsOf = (hitPlan) => core.to_js_data(hitPlan).candidates[0]["text-bounds"][1];
+    const boundsOf = (hitPlan) => core.to_js_data(hitPlan).candidates[0]["text-bounds"];
     const beforeReady = boundsOf(fallbackHit),
       afterReady = boundsOf(loadedHit);
     if (JSON.stringify(beforeReady) === JSON.stringify(afterReady))

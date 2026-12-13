@@ -129,6 +129,7 @@ try {
     await assert.rejects(() => collect(name), /消费产物不可包含测试\/演示命名空间/);
   assert.equal(modules.size, 0);
   await collect("app.main.mjs");
+  await collect("calcit.core.mjs");
   const asset = join(source, ".calcit/modules/js-ffi/js-ffi-assets/document-available.js");
   assert.match(await readFile(asset, "utf8"), /typeof document/);
   assert.match(await readFile(join(runtime, "target/js/app/js-ffi.browser.mjs"), "utf8"), /typeof document/);

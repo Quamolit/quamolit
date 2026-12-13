@@ -93,7 +93,7 @@
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> batch/RectRendererHost) (:features :js-ffi)
         'create-instances-gpu! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-instances-gpu! (canvas device format)
-            js-await $ webgpu/create! canvas device format 10000
+            calcit.js/js-await $ webgpu/create! canvas device format 10000
           :examples $ []
           :schema $ quote $ Fn browser/DomElementHost js-ffi.webgpu/DeviceHost String (-> webgpu/RectBatchHost) (:features :js-ffi) (:async)
         'create-instances-table! $ %{} 'CodeEntry (:doc |)
@@ -659,7 +659,7 @@
                 enqueued $ load-queue/enqueue-load (load-queue/initial-load-queue 1 4) 1 resource-id (:generation state) (load-queue/ResourceLoadPriority :interactive)
                 taken $ load-queue/take-load $ :queue enqueued
                 task $ -> (:task taken) .unwrap
-                result $ js-await $ font/run-font-load-task! spec source task
+                result $ calcit.js/js-await $ font/run-font-load-task! spec source task
                 completed $ font/complete-font-load state (:queue taken) result
               match (:loaded completed)
                 (:some loaded) (font/FontLoadOutcome :ready loaded)
@@ -899,7 +899,7 @@
                 state $ :state $ lifecycle/find-entry (:entries registry) resource-id
                 enqueued $ load-queue/enqueue-load (load-queue/initial-load-queue 1 4) 1 resource-id (:generation state) (load-queue/ResourceLoadPriority :interactive)
                 taken $ load-queue/take-load $ :queue enqueued
-                result $ js-await $ font/run-font-load-task! spec source
+                result $ calcit.js/js-await $ font/run-font-load-task! spec source
                   -> (:task taken) .unwrap
                 completed $ font/complete-font-registry-load! (font/initial-font-resource-host) registry (:queue taken) result
                 owned $ ->

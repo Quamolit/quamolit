@@ -38,12 +38,8 @@ export function verifyInstancesConsumer(app, core) {
   let version = 1;
   assert.equal(app.instances_live_count(table), 1);
   const hitPlan = app.instances_hit_plan(table, 1);
-  assert.deepEqual(
-    core.to_js_data(app.instances_hit_index(hitPlan, 1, 1)),
-    ["some", 9999],
-    "重叠实例选择最后绘制的源索引",
-  );
-  assert.deepEqual(core.to_js_data(app.instances_hit_index(hitPlan, 109, 91)), ["none"]);
+  assert.deepEqual(core.to_js_data(app.instances_hit_index(hitPlan, 1, 1)), 9999, "重叠实例选择最后绘制的源索引");
+  assert.deepEqual(core.to_js_data(app.instances_hit_index(hitPlan, 109, 91)), null);
   let hitBuilds = 1;
   let captureProof;
   for (let step = 0; step < 100; step++) {
@@ -58,13 +54,10 @@ export function verifyInstancesConsumer(app, core) {
     if (step < 2) {
       const nextHitPlan = app.instances_hit_plan(table, next);
       hitBuilds++;
-      assert.deepEqual(
-        core.to_js_data(app.instances_hit_index(nextHitPlan, 109, 91)),
-        step === 0 ? ["some", 5050] : ["none"],
-      );
+      assert.deepEqual(core.to_js_data(app.instances_hit_index(nextHitPlan, 109, 91)), step === 0 ? 5050 : null);
       assert.deepEqual(
         core.to_js_data(app.instances_hit_index(hitPlan, 109, 91)),
-        ["none"],
+        null,
         "新版本位置不得改写旧命中计划",
       );
     }
@@ -117,7 +110,7 @@ export function verifyInstancesConsumer(app, core) {
   assert.equal(app.instances_live_count(table), 0, "卸载后公开版本计数回到基线");
   assert.deepEqual(
     core.to_js_data(app.instances_hit_index(hitPlan, 1, 1)),
-    ["some", 9999],
+    9999,
     "源释放后旧计划仍持有不可变位置，不再次解析宿主表",
   );
   assert.throws(() => app.instances_hit_plan(table, version), "新计划不能解析已释放的源版本");

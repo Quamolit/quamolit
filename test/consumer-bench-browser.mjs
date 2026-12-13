@@ -311,9 +311,7 @@ export async function measureConsumerFrames(options) {
       errors,
       planCounts: independent
         ? null
-        : Object.fromEntries(
-            ["declarations", "plan-builds", "binding-samples"].map((key) => [key, plan.get(tags[key])]),
-          ),
+        : Object.fromEntries(["declarations", "plan-builds", "binding-samples"].map((key) => [key, plan[key]])),
       beforeDispose: { ...counters },
       afterDispose: counters,
     };
