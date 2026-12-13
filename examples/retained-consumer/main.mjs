@@ -207,12 +207,12 @@ function snapshot() {
     viewport,
     mode,
     browser: browser_available_$q_(),
-    declarations: plan.get(tags.declarations),
-    builds: plan.get(tags["plan-builds"]),
-    samples: plan.get(tags["binding-samples"]),
-    transformSamples: plan.get(tags["transform-samples"]),
-    transforms: to_js_data(plan.get(tags.transforms)),
-    scene: to_js_data(plan.get(tags.scene)),
+    declarations: plan.declarations,
+    builds: plan["plan-builds"],
+    samples: plan["binding-samples"],
+    transformSamples: plan["transform-samples"],
+    transforms: to_js_data(plan.transforms),
+    scene: to_js_data(plan.scene),
     ...(mode === "transform-gpu"
       ? {
           backend: canvasKind,
@@ -270,10 +270,10 @@ function show() {
       beforeRecords = host.uploadedBytes,
       beforeParameters = host.parameterBytes,
       updated = update_gpu_$x_(host, gpuState.program, plan);
-    if (updated.tag.value !== "ready") {
-      return fallbackToCanvas(updated.extra[0]);
+    if (updated.tag !== "ready") {
+      return fallbackToCanvas(updated.fields[0]);
     }
-    gpuState.program = updated.extra[0];
+    gpuState.program = updated.fields[0];
     gpuState.metrics = {
       "record-bytes": host.uploadedBytes - beforeRecords,
       "parameter-bytes": host.parameterBytes - beforeParameters,
@@ -335,8 +335,7 @@ function set(next = {}) {
   const updated = componentModes[mode][1](plan, request.time, request.model, request.ready, request.viewport);
   ({ time, model, ready, viewport } = request);
   plan = updated;
-  if (mode === "transform-gpu")
-    gpuRecoveryState = gpu_recovery_update_version(gpuRecoveryState, plan.get(tags["plan-builds"]));
+  if (mode === "transform-gpu") gpuRecoveryState = gpu_recovery_update_version(gpuRecoveryState, plan["plan-builds"]);
   return show();
 }
 function replaceCanvas(kind) {
@@ -414,8 +413,8 @@ async function executeGpuRecoveryActions(actions) {
           if (mode !== "transform-gpu") independentMotions ??= independent_instance_motions();
           const prepared =
             mode === "transform-gpu" ? prepare_gpu(plan) : prepare_independent_gpu(independentMotions, time);
-          if (prepared.tag.value !== "ready") throw Error(`GPU 动画整层回退：${prepared.extra[0]}`);
-          resource.program = prepared.extra[0];
+          if (prepared.tag !== "ready") throw Error(`GPU 动画整层回退：${prepared.fields[0]}`);
+          resource.program = prepared.fields[0];
           resource.batch = create_gpu_$x_(
             canvas,
             resource.device,
@@ -464,8 +463,8 @@ async function executeGpuRecoveryActions(actions) {
   }
 }
 async function commitGpuRecovery(transition) {
-  gpuRecoveryState = transition.get(tags.state);
-  return executeGpuRecoveryActions(to_js_data(transition.get(tags.actions)));
+  gpuRecoveryState = transition.state;
+  return executeGpuRecoveryActions(to_js_data(transition.actions));
 }
 function disposeGpu() {
   void commitGpuRecovery(gpu_recovery_close(gpuRecoveryState));
@@ -487,7 +486,7 @@ async function setMode(next) {
   } else if (mode.startsWith("instances")) updateInstanceTime(time);
   if (usesGpu(next)) {
     await commitGpuRecovery(
-      gpu_recovery_open(gpuRecoveryState, next === "transform-gpu" ? plan.get(tags["plan-builds"]) : instanceVersion),
+      gpu_recovery_open(gpuRecoveryState, next === "transform-gpu" ? plan["plan-builds"] : instanceVersion),
     );
     // install / fallback 动作已绘制这一帧；不能再 show() 覆盖首次上传计数。
     return snapshot();
@@ -498,8 +497,8 @@ function setPresence(nextPhase) {
   if (mode !== "presence") throw Error("presence-mode-required");
   const update =
     nextPhase === "settle" ? presence_settle(presenceModel, time) : presence_reconcile(presenceModel, nextPhase, time);
-  presenceModel = update.get(tags.model);
-  presenceReleased = to_js_data(update.get(tags.released));
+  presenceModel = update.model;
+  presenceReleased = to_js_data(update.released);
   if (nextPhase !== "settle") presencePhase = nextPhase;
   presenceVersion += 1;
   plan = presence_plan(presenceModel, time, presenceVersion);

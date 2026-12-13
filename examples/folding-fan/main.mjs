@@ -458,14 +458,13 @@ export function mountDemo() {
     if (shouldPump) await pumpImageQueue();
   }
   async function commitResource(transition) {
-    resourceRegistry = transition.get(resourceTags.registry);
-    if (!disposed)
-      resourceState = find_entry(resourceRegistry.get(resourceTags.entries), resourceIdentity).get(resourceTags.state);
-    const actions = transition.get(resourceTags.actions);
+    resourceRegistry = transition.registry;
+    if (!disposed) resourceState = find_entry(resourceRegistry.entries, resourceIdentity).state;
+    const actions = transition.actions;
     const queued = enqueue_image_registry_actions(loadQueue, runtimeGeneration, actions);
-    loadQueue = queued.get(resourceTags.queue);
+    loadQueue = queued.queue;
     imageHost = apply_image_registry_actions(imageHost, actions);
-    if (queued.get(resourceTags.backpressured) > 0) resourceError = "图片加载队列已满，请稍后重试";
+    if (queued.backpressured > 0) resourceError = "图片加载队列已满，请稍后重试";
     return executeResourceActions(to_js_data(actions).map((wrapped) => wrapped[2]));
   }
   function pumpImageQueue() {
@@ -473,9 +472,9 @@ export function mountDemo() {
     pumpPromise = (async () => {
       while (true) {
         const taken = take_load(loadQueue);
-        loadQueue = taken.get(resourceTags.queue);
-        const taskOption = taken.get(resourceTags.task);
-        if (to_js_data(taskOption)[0] === "none") return;
+        loadQueue = taken.queue;
+        const taskOption = taken.task;
+        if (taskOption.tag === "none") return;
         const task = option_$o_unwrap(taskOption);
         const identity = to_js_data(task).identity;
         const source =
@@ -485,9 +484,9 @@ export function mountDemo() {
         const descriptor = image_descriptor(identity.id, identity.version, source.href, 650, 432);
         const result = await run_image_load_task_$x_(descriptor, task);
         const completion = complete_image_registry_load(imageHost, resourceRegistry, loadQueue, result);
-        loadQueue = completion.get(resourceTags.queue);
-        imageHost = completion.get(resourceTags.host);
-        await commitResource(completion.get(resourceTags.transition));
+        loadQueue = completion.queue;
+        imageHost = completion.host;
+        await commitResource(completion.transition);
       }
     })().finally(() => {
       pumpPromise = null;
@@ -496,7 +495,7 @@ export function mountDemo() {
   }
   function loadResource(version = 1) {
     if (disposed) return Promise.resolve(snapshot());
-    if (leased) resourceRegistry = release_registry(resourceRegistry, resourceIdentity).get(resourceTags.registry);
+    if (leased) resourceRegistry = release_registry(resourceRegistry, resourceIdentity).registry;
     resourceIdentity = image_resource("lotus", version);
     leased = true;
     return commitResource(acquire_registry(resourceRegistry, resourceIdentity, 650 * 432 * 4));
@@ -518,7 +517,7 @@ export function mountDemo() {
     void closeGpu(previous);
     runtimeGeneration += 1;
     loadQueue = cancel_stale_device_loads(loadQueue, runtimeGeneration);
-    resourceState = close_resource(resourceState).get(resourceTags.state);
+    resourceState = close_resource(resourceState).state;
     leased = false;
     void commitResource(close_registry(resourceRegistry));
     stop();

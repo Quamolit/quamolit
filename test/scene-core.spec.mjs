@@ -107,7 +107,7 @@ for (const dpr of [1, 2])
             ),
           });
           const scaledDocument = record(ir.SceneDocument, {
-            nodes: core.arrayToList([root, node.assoc(tags.parent, "root")]),
+            nodes: [root, Object.freeze({ ...node, parent: "root" })],
           });
           const actual = makeCanvas(),
             flat = makeCanvas(),
@@ -217,7 +217,7 @@ test("正式 Scene 矩形和圆角折线保持半透明层序", async ({ page })
     ]);
     const record = (type, fields) =>
       core._$n__PCT__$M_(type, ...Object.entries(fields).flatMap(([k, v]) => [tags[k], v]));
-    const list = (xs) => new core.CalcitSliceList(xs);
+    const list = (xs) => xs;
     const variant = (type, tag, ...xs) => core._PCT__$o__$o_(type, tags[tag], ...xs);
     const color = (r, g, b) => record(motion.ColorRgba, { r, g, b, a: 0.5 });
     const rect = record(ir.RectNode, { x: 8, y: 8, width: 40, height: 40, fill: color(1, 0, 0) });

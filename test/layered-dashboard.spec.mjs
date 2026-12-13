@@ -1005,19 +1005,19 @@ test("不透明无裁剪组零离屏分配，透明或裁剪组仍隔离", async
     const core = await import(`${base}calcit.core.mjs`);
     const tags = core.init_tags(["nodes", "content", "group", "clip", "none", "opacity"]);
     const source = app.scene_at(1, 1000, 700);
-    const originalNodes = source.get(tags.nodes).toArray();
-    const groupValue = (node) => core._$n_enum_$o_nth(node.get(tags.content), 1);
-    const isGroup = (node) => core.to_js_data(node.get(tags.content))[0] === "group";
+    const originalNodes = source.nodes;
+    const groupValue = (node) => core._$n_enum_$o_nth(node.content, 1);
+    const isGroup = (node) => core.to_js_data(node.content)[0] === "group";
     const groupNodes = originalNodes.filter(isGroup);
     const clipped = groupNodes.find((node) => core.to_js_data(groupValue(node)).clip[0] === "rect");
     if (!clipped) throw new Error("missing clipped reference");
     const withGroup = (node, group) =>
-      node.assoc(tags.content, core._PCT__$o__$o_(scene.SceneContent, tags.group, group));
+      Object.freeze({ ...node, content: core._PCT__$o__$o_(scene.SceneContent, tags.group, group) });
     const opaqueNodes = originalNodes.map((node) =>
       isGroup(node)
         ? withGroup(
             node,
-            groupValue(node).assoc(tags.opacity, 1).assoc(tags.clip, core._PCT__$o__$o_(scene.ClipSpec, tags.none)),
+            Object.freeze({ ...groupValue(node), opacity: 1, clip: core._PCT__$o__$o_(scene.ClipSpec, tags.none) }),
           )
         : node,
     );
@@ -1038,19 +1038,22 @@ test("不透明无裁剪组零离屏分配，透明或裁剪组仍隔离", async
       const draw = (nodes) => {
         count = 0;
         context.clearRect(0, 0, 1000, 700);
-        renderer.draw_document_$x_(context, source.assoc(tags.nodes, core.arrayToList(nodes)), 1000, 700, () => {
+        renderer.draw_document_$x_(context, Object.freeze({ ...source, nodes }), 1000, 700, () => {
           throw new Error("unexpected image");
         });
         return count;
       };
       const opaque = draw(opaqueNodes);
       const transparent = [...opaqueNodes];
-      transparent[index] = withGroup(opaqueNodes[index], groupValue(opaqueNodes[index]).assoc(tags.opacity, 0.5));
+      transparent[index] = withGroup(
+        opaqueNodes[index],
+        Object.freeze({ ...groupValue(opaqueNodes[index]), opacity: 0.5 }),
+      );
       const alpha = draw(transparent);
       const clipping = [...opaqueNodes];
       clipping[index] = withGroup(
         opaqueNodes[index],
-        groupValue(opaqueNodes[index]).assoc(tags.clip, groupValue(clipped).get(tags.clip)),
+        Object.freeze({ ...groupValue(opaqueNodes[index]), clip: groupValue(clipped).clip }),
       );
       return { opaque, alpha, clipped: draw(clipping) };
     } finally {
@@ -1223,12 +1226,12 @@ test("嵌套淡化显式合并同一意图，独立子动画与原declare-tree�
         binding.empty_descriptors(),
         owners,
       );
-      const data = core.to_js_data(binding.resolve_scene(declared.get(tags.scene), declared.get(tags.motions), time));
+      const data = core.to_js_data(binding.resolve_scene(declared.scene, declared.motions, time));
       return {
         opacities: ["dashboard", "chart", "overlap"].map(
           (id) => data.nodes.find((node) => node.id.endsWith(`/${id.length}:${id}`))?.content[1].opacity,
         ),
-        motions: core.to_js_data(declared.get(tags.motions)).length,
+        motions: core.to_js_data(declared.motions).length,
       };
     };
     const parent = app.set_layout(app.initial(), false, true, 1);
@@ -1266,9 +1269,11 @@ test("嵌套淡化显式合并同一意图，独立子动画与原declare-tree�
       child: sample(child, 1.3, true),
       independent: sample(independent, 1.6, true),
       siblingMotions: core.to_js_data(
-        component
-          .declare_tree_coalesced(parent, binding.empty_descriptors(), core.arrayToList(["metric-a", "metric-b"]))
-          .get(tags.motions),
+        component.declare_tree_coalesced(
+          parent,
+          binding.empty_descriptors(),
+          core.arrayToList(["metric-a", "metric-b"]),
+        ).motions,
       ).length,
       immutable: JSON.stringify(core.to_js_data(parent)) === parentBefore,
       equivalent,
@@ -1401,47 +1406,32 @@ test("嵌套换父保留新旧逻辑身份，退出叶不能借活跃祖先命�
     const binding = await import(`${base}quamolit.scene-binding.mjs`);
     const hit = await import(`${base}quamolit.scene-hit.mjs`);
     const core = await import(`${base}calcit.core.mjs`);
-    const tags = core.init_tags(["nodes", "items", "alpha", "easing", "model", "id", "parent", "released"]);
-    const get = (value, key) => value.get(tags[key]);
+    const get = (value, key) => value[key.replaceAll("-", "_")];
     const source = app.interactive_scene_at(1, 1000, 700);
     const nodes = get(source, "nodes");
     const changed = [];
-    const card = nodes.get(6);
+    const card = nodes[6];
     for (let index = 0; index < 28; index++) {
       if (index === 6) continue;
-      const node = nodes.get(index);
+      const node = nodes[index];
       changed.push(node);
-      if (index === 15) changed.push(card.assoc(tags.parent, "chart"));
+      if (index === 15) changed.push(Object.freeze({ ...card, parent: "chart" }));
     }
-    const desired = source.assoc(tags.nodes, new core.CalcitSliceList(changed));
+    const desired = Object.freeze({ ...source, nodes: changed });
     const initial = presence.start_presence(source);
-    const easing = get(get(get(initial, "items").get(0), "alpha"), "easing");
+    const easing = get(get(get(initial, "items")[0], "alpha"), "easing");
     const model = get(presence.reconcile_presence(initial, desired, 0, 1, easing), "model");
-    const declaration = component.declare_tree(
-      model,
-      binding.empty_descriptors(),
-      new core.CalcitSliceList(["metric-a"]),
-    );
-    const scene = binding.resolve_scene(
-      declaration.get(core.init_tags(["scene"]).scene),
-      declaration.get(core.init_tags(["motions"]).motions),
-      0.5,
-    );
+    const declaration = component.declare_tree(model, binding.empty_descriptors(), ["metric-a"]);
+    const scene = binding.resolve_scene(declaration.scene, declaration.motions, 0.5);
     const data = core.to_js_data(scene);
     const cards = data.nodes.filter((node) => node.id.endsWith("/8:metric-a"));
     const candidates = core.to_js_data(hit.compile_hit_plan(scene)).candidates;
-    const withoutBar = source.assoc(
-      tags.nodes,
-      new core.CalcitSliceList(
-        Array.from({ length: 28 }, (_, index) => nodes.get(index)).filter((node) => get(node, "id") !== "bar-1"),
-      ),
-    );
+    const withoutBar = Object.freeze({
+      ...source,
+      nodes: Array.from({ length: 28 }, (_, index) => nodes[index]).filter((node) => get(node, "id") !== "bar-1"),
+    });
     const leafExit = get(presence.reconcile_presence(initial, withoutBar, 0, 1, easing), "model");
-    const leafDeclaration = component.declare_tree(
-      leafExit,
-      binding.empty_descriptors(),
-      new core.CalcitSliceList(["bar-1"]),
-    );
+    const leafDeclaration = component.declare_tree(leafExit, binding.empty_descriptors(), ["bar-1"]);
     const leafData = core.to_js_data(leafDeclaration);
     return {
       cards,
@@ -1668,27 +1658,25 @@ test("真实嵌套看板整组退出只合成一次 alpha，乱序采样与重�
     const hit = await import(`${base}quamolit.scene-hit.mjs`);
     const core = await import(`${base}calcit.core.mjs`);
     const tags = core.init_tags(["nodes", "items", "alpha", "easing", "model", "released", "interaction", "target"]);
-    const get = (value, key) => value.get(tags[key]);
+    const get = (value, key) => value[key];
     const source = app.scene_at(1, 1000, 700);
     const sourceNodes = get(source, "nodes");
-    const document = source.assoc(
-      tags.nodes,
-      new core.CalcitSliceList(
-        Array.from({ length: 28 }, (_, index) => {
-          const node = sourceNodes.get(index);
-          // Both inherited ancestor target and a nested explicit target must disappear on exit.
-          return index === 1 || index === 23
-            ? node.assoc(
-                tags.interaction,
-                core._PCT__$o__$o_(scene.SceneInteraction, tags.target, index === 1 ? "dashboard" : "bar"),
-              )
-            : node;
-        }),
-      ),
-    );
-    const background = document.assoc(tags.nodes, new core.CalcitSliceList([get(document, "nodes").get(0)]));
+    const document = Object.freeze({
+      ...source,
+      nodes: Array.from({ length: 28 }, (_, index) => {
+        const node = sourceNodes[index];
+        // Both inherited ancestor target and a nested explicit target must disappear on exit.
+        return index === 1 || index === 23
+          ? Object.freeze({
+              ...node,
+              interaction: core._PCT__$o__$o_(scene.SceneInteraction, tags.target, index === 1 ? "dashboard" : "bar"),
+            })
+          : node;
+      }),
+    });
+    const background = Object.freeze({ ...document, nodes: [get(document, "nodes")[0]] });
     const initial = presence.start_presence(document);
-    const easing = get(get(get(initial, "items").get(0), "alpha"), "easing");
+    const easing = get(get(get(initial, "items")[0], "alpha"), "easing");
     const exiting = get(presence.reconcile_presence(initial, background, 0, 1, easing), "model");
     const before = core.to_js_data(exiting);
     const create = () => {

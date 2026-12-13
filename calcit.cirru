@@ -147,11 +147,14 @@
                   (:err _) (raise |Expected-state-map)
                 , :cursor $ append parent-cursor k
           :examples $ []
-          :schema $ quote $ Fn State Key (-> Dynamic) (:generics State Key)
+          :schema $ quote $ Fn State Key (-> Dynamic) (:generics State Key) (:open :decode)
         'arc $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn arc (props & children) (create-shape :arc props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'arrange-children $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn arrange-children (children)
             map-indexed children $ fn (idx x)
@@ -169,7 +172,10 @@
         'bezier $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn bezier (props & children) (create-shape :bezier props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'create-list-shape $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-list-shape (shape-name props children)
             if
@@ -185,23 +191,31 @@
                   , nil
                 , :children children
           :examples $ []
-          :schema $ quote $ Fn Tag P C (-> Shape) (:generics P C) (:features :js-ffi) (:open :reflect)
+          :schema $ quote $ Fn Tag P C
+            -> $ Shape Dynamic Dynamic Dynamic
+            :generics P C
+            :features :js-ffi
+            :open :reflect
         'create-shape $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-shape (shape-name props children)
             if
               not $ map? props
               raise $ calcit.js/new js/Error "|Props expeced to be a map!"
-            Shape :name shape-name :style (&map:dissoc props :event) :event
-              if (&map:contains? props :event)
-                .unwrap $ &map:get props :event
-                , nil
-              , :children $ arrange-children children
+            let
+                event $ match (&map:get props :event)
+                  (:some v) (js-value:from v)
+                  (:none) (js-value:from nil)
+              Shape :name shape-name :style (&map:dissoc props :event) :event event :children $ arrange-children children
           :examples $ []
-          :schema $ quote $ Fn Tag P (List C) (-> Shape) (:generics P C) (:features :js-ffi) (:open :reflect)
+          :schema $ quote $ Fn Tag (Map Tag V) (List C)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number C)
+            :generics V C
+            :features :js-ffi
+            :open :reflect
         'defcomp $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro defcomp (comp-name args & body)
             quasiquote $ defn ~comp-name ~args $ quamolit.alias/normalize-component
-              ~ $ turn-tag comp-name
+              ~ $ to-tag $ to-string comp-name
               do ~@body
           :examples $ []
           :schema $ quote $ Macro SyntaxSymbol SyntaxList (& Syntax)
@@ -209,55 +223,94 @@
         'group $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn group (props & children) (create-shape :group props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'image $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn image (props & children) (create-shape :image props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'line $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn line (props & children) (create-shape :line props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'list-> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn list-> (props children) (create-list-shape :group props children)
           :examples $ []
-          :schema $ quote $ Fn P C (-> Shape) (:generics P C)
+          :schema $ quote $ Fn P C
+            -> $ Shape Dynamic Dynamic Dynamic
+            :generics P C
+            :open :decode
         'native-alpha $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-alpha (props & children) (create-shape :native-alpha props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-clip $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-clip (props & children) (create-shape :native-clip props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-restore $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-restore (props & children) (create-shape :native-restore props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-rotate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-rotate (props & children) (create-shape :native-rotate props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-save $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-save (props & children) (create-shape :native-save props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-scale $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-scale (props & children) (create-shape :native-scale props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-transform $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-transform (props & children) (create-shape :native-transform props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'native-translate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn native-translate (props & children) (create-shape :native-translate props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'normalize-component $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn normalize-component (name ret)
             cond
-                and (struct? ret) (&struct:matches? ret Shape)
+                match (try-struct->map ret)
+                  (:some fields)
+                    and (&map:contains? fields :name) (&map:contains? fields :style) (&map:contains? fields :event) (&map:contains? fields :children)
+                  (:none) false
                 Component :name name :on-tick nil :tree ret
               (list? ret)
                 do
@@ -275,7 +328,10 @@
                     , nil
               true $ raise |unknown-component
           :examples $ []
-          :schema $ quote $ Fn Tag Value (-> Component) (:generics Value) (:open :reflect)
+          :schema $ quote $ Fn Tag Value
+            -> $ Component Dynamic Dynamic Dynamic
+            :generics Value
+            :open :reflect
           :tests $ [] $ %{} 'TestEntry (:name |preserves-component-inputs)
             :code $ quote $ let
                 shape $ Shape :name :rect :style ({}) :event nil :children $ []
@@ -290,15 +346,24 @@
         'path $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn path (props & children) (create-shape :path props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'rect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rect (props & children) (create-shape :rect props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
         'text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn text (props & children) (create-shape :text props children)
           :examples $ []
-          :schema $ quote $ Fn P (& Dynamic) (-> Shape) (:generics P)
+          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
+            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+            :generics V
+            :open :decode
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.alias
           :require $ quamolit.types :refer $ Component Shape
@@ -1054,7 +1119,7 @@
         '*nodes-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *nodes-cache ({})
           :examples $ []
-          :schema $ quote $ Ref (Map Dynamic Dynamic)
+          :schema $ quote $ Ref (Map Dynamic Dynamic) (:open :cache)
         'comp-fade-fn $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-fade-fn (states props f1)
             let
@@ -1142,7 +1207,10 @@
                           , p1
                       (:none) p1
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state) (:open :reflect)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :features :io :state
+            :open :reflect
         'comp-fade-in-out $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-fade-in-out (states props p1)
             let
@@ -1219,23 +1287,27 @@
                           , old-node p1
                       (:none) p1
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic (-> quamolit.types/Component) (:features :io :state) (:open :reflect)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :features :io :state
+            :open :reflect
         'delete-node-cache! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn delete-node-cache! (path)
             swap! *nodes-cache $ fn (nodes) (dissoc nodes path)
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :state)
+          :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :state) (:open :cache)
         'get-node! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn get-node! (path) (get @*nodes-cache path)
           :examples $ []
           :schema $ quote $ Fn Dynamic
             -> $ Option Dynamic
             :features :state
+            :open :cache
         'write-node-cache! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn write-node-cache! (path node)
             swap! *nodes-cache $ fn (nodes) (assoc nodes path node)
           :examples $ []
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :state)
+          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :state) (:open :cache)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.comp.fade-in-out
           :require
@@ -1356,7 +1428,10 @@
                           , 'Number
                         , 2
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi) (:open :reflect)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :features :js-ffi
+            :open :reflect
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.comp.slider
           :require
@@ -1524,7 +1599,7 @@
                     if
                       &= first-pos $ :name component
                       recur
-                        decode-map-as (:tree component) quamolit.types/LegacyNode
+                        quamolit.types/read-legacy-node $ :tree component
                         slice coord 1
                       , None
                   (quamolit.types/Shape shape)
@@ -1539,11 +1614,12 @@
                           .unwrap $ last pair
                       match picked
                         (:some value)
-                          recur (decode-map-as value quamolit.types/LegacyNode) (slice coord 1)
+                          recur (quamolit.types/read-legacy-node value) (slice coord 1)
                         (:none) None
           :examples $ []
           :schema $ quote $ Fn quamolit.types/LegacyNode (List Dynamic)
             -> $ Option quamolit.types/LegacyNode
+            :open :decode
         'resolve-target $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn resolve-target (tree event-name coord)
             match (locate-target tree coord)
@@ -1570,6 +1646,7 @@
           :examples $ []
           :schema $ quote $ Fn quamolit.types/LegacyNode Tag (List Dynamic)
             -> $ Option Dynamic
+            :open :decode
           :tests $ [] $ %{} 'TestEntry (:name |nested-target-and-parent-listener)
             :code $ quote $ let
                 handler $ fn () &unit
@@ -1598,11 +1675,9 @@
     'quamolit.core $ %{} 'FileEntry
       :defs $ {}
         '*clicked-focus $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defref *clicked-focus
-            Some $ []
+          :code $ quote $ defref *clicked-focus None
           :examples $ []
-          :schema $ quote $ Ref
-            Option $ List Dynamic
+          :schema $ quote $ Ref (Option JsValue)
         '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *drag-moving-cache
             Some $ [] 0 0
@@ -1653,7 +1728,7 @@
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
         'LegacyRoot $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defenum LegacyRoot (:empty) (:shape quamolit.types/Shape) (:component quamolit.types/Component)
+          :code $ quote $ defenum LegacyRoot (:empty) (:node quamolit.types/LegacyNode)
           :examples $ []
           :schema $ quote EnumDef
         'advance-frame-clock! $ %{} 'CodeEntry
@@ -1670,12 +1745,10 @@
             reset! *element-tree $ match (nil->option tree)
               (:none) (LegacyRoot :empty)
               (:some present)
-                match (quamolit.types/read-legacy-node present)
-                  (quamolit.types/Shape shape) (LegacyRoot :shape shape)
-                  (quamolit.types/Component component) (LegacyRoot :component component)
+                LegacyRoot :node $ quamolit.types/read-legacy-node present
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Unit) (:features :state)
+          :schema $ quote $ Fn Dynamic (-> Unit) (:features :state) (:open :cache)
         'call-paint $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?) (; js/console.log tree)
             let
@@ -1752,37 +1825,23 @@
           :code $ quote $ defn find-hit-area (point areas)
             if (empty? areas) None $ let
                 x $ .unwrap $ .first areas
-                transform $ decode-map-as
-                  .unwrap $ get x :transform
-                  List Number
-                p $ point-minus point $ point-add
-                  decode-map-as
-                    .unwrap $ get x :offset
-                    List Number
-                  point-times
-                    decode-map-as
-                      .unwrap $ get x :position
-                      List Number
-                    , transform
+                transform $ :transform x
+                p $ point-minus point $ point-add (:offset x)
+                  point-times (:position x) transform
                 delta $ point-divide p transform
               if
-                match
-                  .unwrap-or (get x :kind) :unknown
+                match (:kind x)
                   :rect $ and
                     <=
                       decode-map-as
                         js/Math.abs $ .unwrap $ nth delta 0
                         , 'Number
-                      decode-map-as
-                        .unwrap $ get x :half-w
-                        , 'Number
+                      :half-w x
                     <=
                       decode-map-as
                         js/Math.abs $ .unwrap $ nth delta 1
                         , 'Number
-                      decode-map-as
-                        .unwrap $ get x :half-h
-                        , 'Number
+                      :half-h x
                   :arc $ <=
                     +
                       decode-map-as
@@ -1796,17 +1855,14 @@
                           , 2
                         , 'Number
                     decode-map-as
-                      js/Math.pow
-                        .unwrap $ get x :r
-                        , 2
+                      js/Math.pow (:r x) 2
                       , 'Number
                   _ $ do (js/console.warn |invalid-area-data x) false
                 Some x
                 recur point $ rest areas
           :examples $ []
-          :schema $ quote $ Fn (List Number)
-            List $ Map Tag Dynamic
-            -> $ Option $ Map Tag Dynamic
+          :schema $ quote $ Fn (List Number) (List quamolit.global/TouchArea)
+            -> $ Option quamolit.global/TouchArea
             :features :js-ffi
         'handle-event $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-event (coord event-name event dispatch)
@@ -1820,12 +1876,10 @@
               if-let
                 maybe-listener $ match @*element-tree
                   (:empty) None
-                  (:shape shape) (resolve-target shape event-name path)
-                  (:component component) (resolve-target component event-name path)
+                  (:node node) (resolve-target node event-name path)
                 if (fn? maybe-listener)
                   do (.preventDefault event) (maybe-listener event dispatch)
                   raise |invalid-legacy-listener
-                ; js/console.log "|no target"
           :examples $ []
           :schema $ quote $ Fn Dynamic Tag EventHost Dynamic (-> Dynamic) (:features :js-ffi :state) (:open :reflect)
         'on-control-event $ %{} 'CodeEntry (:doc |)
@@ -1971,11 +2025,10 @@
                     , @*touch-event-areas
                   ; js/console.log |target target
                   let
-                      coord $ .unwrap $ get target :coord
+                      coord $ :coord target
                     reset! *clicked-focus $ if
                       .none? $ nil->option coord
-                      , None $ Some
-                        decode-map-as coord $ List Dynamic
+                      , None $ Some coord
                     handle-event coord :mousedown event dispatch
                 , &unit
               .addEventListener root |mousemove $ fn (event)
@@ -2009,7 +2062,7 @@
                           &* (decode-map-as js/window.innerHeight 'Number) 0.5
                       , @*touch-event-areas
                     if
-                      &= coord $ .unwrap $ get target :coord
+                      &= coord $ :coord target
                       handle-event coord :click event dispatch
                       , &unit
                 , &unit
@@ -2099,7 +2152,7 @@
                         next $ &+ prev $ * 0.01 scale-change
                       &max 0.2 $ &min next 8
           :examples $ []
-          :schema $ quote $ Fn (List Number) Number (-> Dynamic) (:features :state)
+          :schema $ quote $ Fn (List Number) Number (-> Dynamic) (:features :state) (:open :cache)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.core
           :require
@@ -8715,7 +8768,8 @@
                   (quamolit.types/Shape shape)
                     do
                       &doseq
-                        cursor $ :children shape
+                        cursor $ decode-map-as (:children shape)
+                          List $ List Dynamic
                         tick-tree
                           .unwrap $ last cursor
                           , dispatch! elapsed
@@ -8752,25 +8806,36 @@
               :move $ [] 0 0
               :scale 1
           :examples $ []
-          :schema $ quote $ Ref (Map Tag Dynamic)
+          :schema $ quote $ Ref (Map Tag Dynamic) (:open :cache)
         '*touch-event-areas $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *touch-event-areas ([])
           :examples $ []
-          :schema $ quote $ Ref
-            List $ Map Tag Dynamic
+          :schema $ quote $ Ref (List TouchArea)
         '*tracked-transform $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *tracked-transform
-            {}
-              :offset $ [] 0 0
-              :transform $ [] 1 0
-              :alpha 1
+            ->
+              assert-type ({}) (Map Tag TrackedTransformValue)
+              assoc :offset $ [] 0 0
+              assoc :transform $ [] 1 0
+              assoc :alpha 1
           :examples $ []
-          :schema $ quote $ Ref (Map Tag Dynamic)
+          :schema $ quote $ Ref (Map Tag TrackedTransformValue)
         '*transforms-memory $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *transforms-memory ([])
           :examples $ []
           :schema $ quote $ Ref
-            List $ Map Tag Dynamic
+            List $ Map Tag TrackedTransformValue
+        'TouchArea $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defstruct TouchArea (:kind Tag) (:half-w Number) (:half-h Number) (:r Number)
+            :transform $ List Number
+            :offset $ List Number
+            :coord JsValue
+            :position $ List Number
+          :examples $ []
+          :schema $ quote StructDef
+        'TrackedTransformValue $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion TrackedTransformValue Number (List Number)
+          :examples $ []
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.global
     'quamolit.gpu-component $ %{} 'FileEntry
@@ -10215,6 +10280,7 @@
           :schema $ quote $ Fn (& Dynamic)
             -> $ List String
             :features :state
+            :open :host
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.hud-logs
     'quamolit.image-resource-runner $ %{} 'FileEntry
@@ -10866,7 +10932,7 @@
         'bound-opacity $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn bound-opacity (x) (bound-01 x)
           :examples $ []
-          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input)
+          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:open :reflect)
         'bound-x $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn bound-x (left right x)
             decode-map-as
@@ -13896,7 +13962,9 @@
                   native-save $ {}
                 native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> quamolit.types/Component)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :open :decode
         'button $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp button (style) (; js/console.log |button style)
             let
@@ -13969,7 +14037,9 @@
                   :y y
               group ({}) (rect style-bg) (text style-text)
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (-> quamolit.types/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (Map Tag Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :features :js-ffi
         'input $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp input (style)
             let
@@ -14016,7 +14086,9 @@
               group ({}) (rect style-bg)
                 translate style-place-text $ text style-text
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> quamolit.types/Component)
+          :schema $ quote $ Fn Dynamic
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :open :decode
         'rotate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp rotate (props & children)
             let
@@ -14029,7 +14101,9 @@
                   native-save $ {}
                 native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> quamolit.types/Component)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :open :decode
         'scale $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp scale (props & children)
             group ({}) & $ .append
@@ -14038,7 +14112,9 @@
                 native-save $ {}
               native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> quamolit.types/Component)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :open :decode
         'textbox $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp textbox (states props)
             let
@@ -14068,7 +14144,10 @@
                       d! cursor $ assoc state :text next-text
                     raise |Expected-textbox-dispatch-function
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic) (-> quamolit.types/Component) (:features :js-ffi) (:open :reflect)
+          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :features :js-ffi
+            :open :reflect
         'translate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp translate (props & children)
             group ({}) & $ .append
@@ -14077,7 +14156,9 @@
                 native-save $ {}
               native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic) (-> quamolit.types/Component)
+          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+            -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :open :decode
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.render.element
           :require
@@ -14091,6 +14172,27 @@
           :code $ quote $ defref *image-pool ({})
           :examples $ []
           :schema $ quote $ Ref (Map String js-ffi.browser/ImageHost)
+        'PaintRectContext $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PaintRectContext
+            .beginPath $ Fn quamolit.render.paint/PaintRectContext $ -> Unit
+            .rect $ Fn quamolit.render.paint/PaintRectContext Number Number Number Number $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+          :schema $ quote Trait
+        'PaintRectFillContext $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PaintRectFillContext (:fillStyle 'JsValue)
+            .fill $ Fn quamolit.render.paint/PaintRectFillContext $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :fillStyle
+          :schema $ quote Trait
+        'PaintRectStrokeContext $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait PaintRectStrokeContext (:strokeStyle 'JsValue) (:lineWidth 'Number)
+            .stroke $ Fn quamolit.render.paint/PaintRectStrokeContext $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :lineWidth :strokeStyle
+          :schema $ quote Trait
         'get-image $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn get-image (src)
             match (get @*image-pool src)
@@ -14150,16 +14252,22 @@
               .!beginPath ctx
               .!arc ctx x y r s-angle e-angle counterclockwise
               when
-                .some? $ nil->option event
-                reset! *touch-event-areas $ prepend @*touch-event-areas $ {} (:kind :arc) (:r r)
-                  :transform $ match (&map:get @*tracked-transform :transform)
-                    (:some legacy-value) legacy-value
-                    (:none) nil
-                  :offset $ match (&map:get @*tracked-transform :offset)
-                    (:some legacy-value) legacy-value
-                    (:none) nil
-                  :coord coord
-                  :position $ [] x y
+                not $ js-value:nullish? $ js-value:from event
+                let
+                    t-val $ match (&map:get @*tracked-transform :transform)
+                      (:some value)
+                        match value
+                          (List nums) nums
+                          (Number _) ([] 1 0)
+                      (:none) ([] 1 0)
+                    o-val $ match (&map:get @*tracked-transform :offset)
+                      (:some value)
+                        match value
+                          (List nums) nums
+                          (Number _) ([] 0 0)
+                      (:none) ([] 0 0)
+                    area $ quamolit.global/TouchArea :kind :arc :half-w 0 :half-h 0 :r (decode-map-as r 'Number) :transform t-val :offset o-val :coord (js-value:from coord) :position $ [] (decode-map-as x 'Number) (decode-map-as y 'Number)
+                  reset! *touch-event-areas $ prepend @*touch-event-areas area
               when (&map:contains? style :fill-style)
                 calcit.js/set! (.-fillStyle ctx)
                   .unwrap $ &map:get style :fill-style
@@ -14171,6 +14279,7 @@
                 calcit.js/set! (.-lineCap ctx) line-cap
                 calcit.js/set! (.-miterLimit ctx) miter-limit
                 .!stroke ctx
+              , &unit
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
         'paint-image $ %{} 'CodeEntry (:doc |)
@@ -14288,7 +14397,8 @@
                   identical? op :line
                   paint-line ctx style
                 (identical? op :text) (paint-text ctx style)
-                (identical? op :rect) (paint-rect ctx style coord event)
+                (identical? op :rect)
+                  paint-rect (unsafe-coerce ctx JsObject) style coord event
                 (identical? op :native-save) (paint-save ctx style)
                 (identical? op :native-restore) (paint-restore ctx style)
                 (identical? op :native-translate) (paint-translate ctx style)
@@ -14354,6 +14464,7 @@
         'paint-rect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn paint-rect (ctx style coord event)
             let
+                host $ js-cast ctx 'quamolit.render.paint/PaintRectContext
                 w $ match (&map:get style :w)
                   (:some legacy-value) (legacy-number legacy-value 100)
                   (:none) 100
@@ -14373,34 +14484,41 @@
                 line-width $ match (&map:get style :line-width)
                   (:some legacy-value) (legacy-number legacy-value 2)
                   (:none) 2
-              .!beginPath ctx
-              .!rect ctx x y w h
+              .beginPath host
+              .rect host x y w h
               when
-                .some? $ nil->option event
-                reset! *touch-event-areas $ prepend @*touch-event-areas $ {} (:kind :rect)
-                  :half-w $ &* 0.5 w
-                  :half-h $ &* 0.5 h
-                  :transform $ match (get @*tracked-transform :transform)
-                    (:some value) value
-                    (:none) (raise |missing-legacy-transform-field)
-                  :offset $ match (get @*tracked-transform :offset)
-                    (:some value) value
-                    (:none) (raise |missing-legacy-transform-field)
-                  :coord coord
-                  :position $ []
-                    &+ x $ &* 0.5 w
-                    &+ y $ &* 0.5 h
+                not $ js-value:nullish? $ js-value:from event
+                let
+                    t-val $ match (get @*tracked-transform :transform)
+                      (:some value)
+                        match value
+                          (List nums) nums
+                          (Number _) ([] 1 0)
+                      (:none) (raise |missing-legacy-transform-field)
+                    o-val $ match (get @*tracked-transform :offset)
+                      (:some value)
+                        match value
+                          (List nums) nums
+                          (Number _) ([] 0 0)
+                      (:none) (raise |missing-legacy-transform-field)
+                    area $ quamolit.global/TouchArea :kind :rect :half-w (&* 0.5 w) :half-h (&* 0.5 h) :r 0 :transform t-val :offset o-val :coord (js-value:from coord) :position $ []
+                      &+ x $ &* 0.5 w
+                      &+ y $ &* 0.5 h
+                  reset! *touch-event-areas $ prepend @*touch-event-areas area
               when (&map:contains? style :fill-style)
-                calcit.js/set! (.-fillStyle ctx)
-                  .unwrap $ &map:get style :fill-style
-                .!fill ctx
+                let
+                    fill-host $ js-cast ctx 'quamolit.render.paint/PaintRectFillContext
+                  calcit.js/js-set fill-host |fillStyle $ js-value:from $ .unwrap (&map:get style :fill-style)
+                  .fill fill-host
               when (&map:contains? style :stroke-style)
-                calcit.js/set! (.-strokeStyle ctx)
-                  .unwrap $ &map:get style :stroke-style
-                calcit.js/set! (.-lineWidth ctx) line-width
-                .!stroke ctx
+                let
+                    stroke-host $ js-cast ctx 'quamolit.render.paint/PaintRectStrokeContext
+                  calcit.js/js-set stroke-host |strokeStyle $ js-value:from $ .unwrap (&map:get style :stroke-style)
+                  calcit.js/js-set stroke-host |lineWidth line-width
+                  .stroke stroke-host
+              , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn JsObject (Map Tag V) C E (-> Unit) (:generics V C E) (:features :js-ffi :state)
         'paint-restore $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn paint-restore (ctx style) (.!restore ctx)
             if (empty? @*transforms-memory) (js/console.warn |nothing-to-restore)
@@ -14578,7 +14696,8 @@
                   (quamolit.types/Shape shape)
                     do (paint-leaf ctx shape coord)
                       &doseq
-                        cursor $ :children shape
+                        cursor $ decode-map-as (:children shape)
+                          List $ List Dynamic
                         paint-tree-only-with ctx
                           .unwrap $ last cursor
                           append coord $ .unwrap $ first cursor
@@ -19242,11 +19361,15 @@
         '*frame $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *frame (initial-frame 0 0 scene)
           :examples $ []
-          :schema $ quote $ Ref (quamolit.frame-eval/EvaluatedFrame Number Shape)
+          :schema $ quote $ Ref
+            quamolit.frame-eval/EvaluatedFrame Number $ Shape (Map Tag FixtureStyleValue) Nil $ List Nil
         '*path-sample-calls $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *path-sample-calls 0
           :examples $ []
           :schema $ quote $ Ref Number
+        'FixtureStyleValue $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion FixtureStyleValue Number String
+          :examples $ []
         'constant-path-sample-plan $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn constant-path-sample-plan (plan transforms)
             struct-with plan $ :sample $ fn (slots time)
@@ -19278,9 +19401,12 @@
             -> $ List quamolit.scene-ir/Matrix2D
             :features :state
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (reset-fixture!) ([] step-fixture! redraw-fixture! progress)
+          :code $ quote $ defn main! () (reset-fixture!)
+            [] (js-value:from step-fixture!) (js-value:from redraw-fixture!) (js-value:from progress)
           :examples $ []
-          :schema $ quote $ Fn (-> Dynamic) (:features :state)
+          :schema $ quote $ Fn
+            -> $ List JsValue
+            :features :js-ffi :state
         'path-sample-calls $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn path-sample-calls () (deref *path-sample-calls)
           :examples $ []
@@ -19291,15 +19417,12 @@
           :schema $ quote $ Fn (-> Number) (:features :state)
         'redraw-fixture! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn redraw-fixture! (ctx)
-            paint-tree-only-with ctx (:scene @*frame) ([])
-              fn (context shape coord)
-                paint-rect context
-                  decode-map-as
-                    :style $ assert-type shape Shape
-                    Map Tag Dynamic
-                  , coord $ :event $ assert-type shape Shape
+            let
+                shape $ :scene @*frame
+                empty-coord $ assert-type ([]) (List Nil)
+              paint-rect ctx (:style shape) empty-coord $ :event shape
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! () &unit
           :examples $ []
@@ -19312,16 +19435,25 @@
           :schema $ quote $ Fn (-> Unit) (:features :state)
         'scene $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn scene (progress)
-            rect $ {} (:w 48) (:h 48) (:y 80) (:fill-style |#ec4899)
-              :x $ + 48 $ * 160 progress
+            let
+                style $ ->
+                  assert-type ({}) (Map Tag FixtureStyleValue)
+                  assoc :w 48
+                  assoc :h 48
+                  assoc :y 80
+                  assoc :fill-style |#ec4899
+                  assoc :x $ + 48 $ * 160 progress
+                empty-children $ assert-type ([]) (List Nil)
+              Shape :name :rect :style style :event nil :children empty-children
           :examples $ []
-          :schema $ quote $ Fn Number (-> Shape)
+          :schema $ quote $ Fn Number
+            -> $ Shape (Map Tag FixtureStyleValue) Nil $ List Nil
         'step-fixture! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn step-fixture! (ctx seconds)
             reset! *frame $ evaluate-at @*frame seconds update-progress scene
             redraw-fixture! ctx
           :examples $ []
-          :schema $ quote $ Fn Dynamic Number (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn JsObject Number (-> Unit) (:features :js-ffi :state)
         'update-progress $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-progress (model sample)
             + model $ :elapsed sample
@@ -21211,7 +21343,7 @@
     'quamolit.types $ %{} 'FileEntry
       :defs $ {}
         'Component $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defstruct Component (:name Dynamic) (:on-tick Dynamic) (:tree Dynamic)
+          :code $ quote $ defstruct Component (:generics N T R) (:name N) (:on-tick T) (:tree R)
           :examples $ []
           :schema $ quote StructDef
         'LegacyNode $ %{} 'CodeEntry (:doc |)
@@ -21219,19 +21351,18 @@
           :examples $ []
           :schema $ quote UnionDef
         'Shape $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defstruct Shape (:name Tag) (:style Dynamic) (:event Dynamic) (:children Dynamic)
+          :code $ quote $ defstruct Shape (:generics S E C) (:name Tag) (:style S) (:event E) (:children C)
           :examples $ []
           :schema $ quote StructDef
         'read-legacy-node $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn read-legacy-node (tree)
-            cond
-                and (struct? tree) (&struct:matches? tree quamolit.types/Shape)
-                assert-type tree Shape
-              (and (struct? tree) (&struct:matches? tree quamolit.types/Component))
-                assert-type tree Component
-              true $ raise "|Expected a Quamolit Shape or Component"
+            let
+                candidate $ unsafe-coerce tree LegacyNode
+              match candidate
+                (Shape _) candidate
+                (Component _) candidate
           :examples $ []
-          :schema $ quote $ Fn T (-> LegacyNode) (:generics T) (:open :reflect)
+          :schema $ quote $ Fn T (-> LegacyNode) (:generics T) (:features :erased-cache) (:open :reflect)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.types
     'quamolit.ui-motion $ %{} 'FileEntry
@@ -21546,7 +21677,9 @@
                       :duration $ :duration tween
                       :easing $ :easing tween
                   , js/undefined
-                draw-count $ if (.some? instance-count) (.unwrap instance-count) js/undefined
+                draw-count $ if (.some? instance-count)
+                  js-value:from $ .unwrap instance-count
+                  js-value:from js/undefined
                 options $ js-object (:width width) (:height height)
                   :fill $ js-object
                     :r $ :r fill

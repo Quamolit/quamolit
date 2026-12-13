@@ -21,8 +21,8 @@ test("泛型 CPU 回调可乱序返回 Vec2，完整版本键使同时间变化�
   }
   const initial = frameAt(0.5, 0, false, 100);
   assert.equal(resampleAt(initial, 0.5, 0, false, 100), initial);
-  assert.equal(resampleAt(initial, 0.5, 0, true, 100).get("value").get("x"), 120);
-  assert.equal(resampleAt(initial, 0.5, 0, false, 110).get("value").get("y"), 71);
-  assert.equal(resampleAt(initial, 0.5, 1, false, 100).get("value").get("x"), 101);
+  assert.equal(resampleAt(initial, 0.5, 0, true, 100).value.x, 120);
+  assert.equal(resampleAt(initial, 0.5, 0, false, 110).value.y, 71);
+  assert.equal(resampleAt(initial, 0.5, 1, false, 100).value.x, 101);
   assert.equal(unsupportedReason(), "runtime-callback-vec2");
 });

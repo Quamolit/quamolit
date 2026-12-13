@@ -3,11 +3,10 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export function verifyFontConsumer(app, core) {
-  const tags = core.init_tags(["scene", "nodes", "content", "font", "slots", "transforms", "plan-builds"]);
   const spec = app.font_spec("QuamolitChineseFixture", 0);
   let plan = app.start_font(0, spec);
-  const slots = plan.get(tags.slots);
-  const textNode = plan.get(tags.scene).get(tags.nodes).get(0);
+  const slots = plan.slots;
+  const textNode = plan.scene.nodes[0];
   for (const [time, x] of [
     [1, 60],
     [0, 20],
@@ -16,24 +15,24 @@ export function verifyFontConsumer(app, core) {
     [1, 60],
   ]) {
     plan = app.update_font(plan, time, spec);
-    const text = core.to_js_data(plan.get(tags.scene)).nodes[0].content[1];
-    assert.equal(text.x + core.to_js_data(plan.get(tags.transforms))[0].e, x);
+    const text = core.to_js_data(plan.scene).nodes[0].content[1];
+    assert.equal(text.x + core.to_js_data(plan.transforms)[0].e, x);
     assert.equal(text.text, "图表收入");
     assert.equal(text.font.version, 0);
-    assert.equal(plan.get(tags.slots), slots);
-    assert.equal(plan.get(tags.scene).get(tags.nodes).get(0), textNode, "移动复用文字声明，不重建几何");
-    assert.equal(plan.get(tags["plan-builds"]), 1);
+    assert.equal(plan.slots, slots);
+    assert.equal(plan.scene.nodes[0], textNode, "移动复用文字声明，不重建几何");
+    assert.equal(plan["plan-builds"], 1);
   }
   const before = plan;
   for (let frame = 0; frame < 1000; frame++) {
     plan = app.update_font(plan, frame / 1000, spec);
-    assert.equal(plan.get(tags.scene).get(tags.nodes).get(0), textNode);
-    assert.equal(plan.get(tags["plan-builds"]), 1);
+    assert.equal(plan.scene.nodes[0], textNode);
+    assert.equal(plan["plan-builds"], 1);
   }
   plan = app.update_font(plan, 1, app.font_spec("QuamolitChineseFixture", 1));
-  assert.equal(plan.get(tags["plan-builds"]), 2, "同时间字体来源换版不可复用旧计划");
-  assert.equal(core.to_js_data(plan.get(tags.scene)).nodes[0].content[1].font.version, 1);
-  assert.equal(core.to_js_data(before.get(tags.scene)).nodes[0].content[1].font.version, 0);
+  assert.equal(plan["plan-builds"], 2, "同时间字体来源换版不可复用旧计划");
+  assert.equal(core.to_js_data(plan.scene).nodes[0].content[1].font.version, 1);
+  assert.equal(core.to_js_data(before.scene).nodes[0].content[1].font.version, 0);
   return { times: [1, 0, 0.5, 0.25, 1], transformFrames: 1000, buildsBeforeFontChange: 1, buildsAfterFontChange: 2 };
 }
 
@@ -46,9 +45,9 @@ export async function verifyFontConsumerBrowser(page, artifacts) {
     const spec = app.font_spec("QuamolitChineseFixture", 1);
     const source = "local('PingFangSC-Regular'), local('Noto Sans CJK SC'), local('WenQuanYi Zen Hei')";
     const result = await app.load_font_$x_(spec, source);
-    if (core.to_js_data(result.get(0)) !== "ready") return { result: core.to_js_data(result) };
-    const loaded = result.get(1),
-      face = loaded.getRequired(tags.face);
+    if (result.tag !== "ready") return { result: core.to_js_data(result) };
+    const loaded = result.fields[0],
+      face = loaded.face;
     const autoInstalled = document.fonts.has(face);
     const stale = app.install_font_$x_(loaded, app.font_spec("QuamolitChineseFixture", 2));
     const afterStale = document.fonts.has(face);
@@ -289,19 +288,18 @@ export function verifyCurveConsumer(app, core) {
     if (time === 1) previousArc = scene;
   }
   for (const bad of [NaN, Infinity, -Infinity]) assert.throws(() => app.arc_hit_plan(bad), /invalid-consumer-arc-time/);
-  const tags = core.init_tags(["scene", "slots", "declarations", "plan-builds"]);
   const exiting = app.arc_presence_model("exit"),
     before = core.to_js_data(exiting);
   let presencePlan = app.arc_presence_plan(exiting, 0);
-  const presenceSlots = presencePlan.get(tags.slots);
-  const arcOf = (plan) => core.to_js_data(plan.get(tags.scene)).nodes.find((node) => node.content[0] === "arc");
+  const presenceSlots = presencePlan.slots;
+  const arcOf = (plan) => core.to_js_data(plan.scene).nodes.find((node) => node.content[0] === "arc");
   for (const time of [1, 0, 0.5, 0.25, 1]) {
     presencePlan = app.arc_presence_sample(presencePlan, time);
     assert.equal(arcOf(presencePlan).content[1].stroke.a, 0.6 * (1 - time));
     assert.deepEqual(arcOf(presencePlan).interaction, ["disabled"], "树退出在可见中间帧也停止交互");
-    assert.equal(presencePlan.get(tags.slots), presenceSlots);
-    assert.equal(presencePlan.get(tags.declarations), 1);
-    assert.equal(presencePlan.get(tags["plan-builds"]), 1);
+    assert.equal(presencePlan.slots, presenceSlots);
+    assert.equal(presencePlan.declarations, 1);
+    assert.equal(presencePlan["plan-builds"], 1);
   }
   const revived = app.arc_presence_plan(app.arc_presence_model("reenter"), 0.5);
   assert.equal(
@@ -327,20 +325,7 @@ export function verifyCurveConsumer(app, core) {
 
 // 嵌套组沿原公共保留计划采样；仅通过下游 app 的 Calcit 导出调用库。
 export function verifyLayeredConsumer(app, core) {
-  const tags = core.init_tags([
-    "scene",
-    "nodes",
-    "content",
-    "slots",
-    "declarations",
-    "plan-builds",
-    "binding-samples",
-    "id",
-    "key",
-    "parent",
-    "instances",
-  ]);
-  const get = (value, key) => value.get(tags[key]);
+  const get = (value, key) => value[key];
   let plan = app.start_layered(0, 40, false, 100);
   const original = plan;
   const nodes = (p) => get(get(p, "scene"), "nodes");
@@ -352,7 +337,7 @@ export function verifyLayeredConsumer(app, core) {
     const sampled = core.to_js_data(get(plan, "scene")).nodes;
     assert.ok(Math.abs(sampled[0].content[1].opacity - progress) < 1e-12);
     assert.ok(Math.abs(sampled[3].content[1].width - 120 * progress) < 1e-10);
-    for (const index of [1, 2, 4]) assert.equal(nodes(plan).get(index), nodes(original).get(index));
+    for (const index of [1, 2, 4]) assert.equal(nodes(plan)[index], nodes(original)[index]);
     assert.equal(get(plan, "slots"), slots);
   }
   const counts = {
@@ -381,32 +366,28 @@ export function verifyLayeredConsumer(app, core) {
     })),
     "同一 Calcit 组件向 GPU 返回全部节点诊断，不能只报首个节点或静默漏绘",
   );
-  const sampleContent = nodes(plan).get(0).get(tags.content);
-  const prototype = sampleContent.enumPrototype;
-  const kinds = Object.keys(core.to_js_data(prototype.prototype)).sort();
-  assert.deepEqual(
-    kinds,
-    ["arc", "circle", "cubic-path", "group", "image", "instances", "polygon", "polyline", "rect", "text"],
-    "新增 Scene 种类必须同步能力表和门禁",
-  );
-  // 这里只测种类分类，不以空 payload 声称图元数据合法或已经绘制。
-  // Calcit 0.34 的 `%::` 会校验 payload 类型，所以直接构造未校验的枚举值，只保留种类。
-  const EnumValue = sampleContent.constructor;
+  const sampleContent = nodes(plan)[0].content;
+  const kinds = ["arc", "circle", "cubic-path", "group", "image", "instances", "polygon", "polyline", "rect", "text"];
   for (const kind of kinds) {
-    const tag = core.init_tags([kind])[kind];
-    assert.equal(app.canvas_content_supported_$q_(new EnumValue(tag, [null], prototype)), kind !== "instances");
+    assert.equal(
+      app.canvas_content_supported_$q_(Object.freeze({ __enum: sampleContent.__enum, tag: kind, fields: [null] })),
+      kind !== "instances",
+    );
   }
-  const instance = nodes(plan)
-    .get(4)
-    .assoc(tags.id, "external-particles")
-    .assoc(tags.key, "particles-key")
-    .assoc(tags.parent, "")
-    .assoc(tags.content, core._PCT__$o__$o_(prototype, tags.instances, app.instances_declaration()));
-  const unsupported = document.assoc(tags.nodes, nodes(plan).assoc(4, instance));
+  const instance = Object.freeze({
+    ...nodes(plan)[4],
+    id: "external-particles",
+    key: "particles-key",
+    parent: "",
+    content: Object.freeze({ __enum: sampleContent.__enum, tag: "instances", fields: [app.instances_declaration()] }),
+  });
+  const nextNodes = [...nodes(plan)];
+  nextNodes[4] = instance;
+  const unsupported = Object.freeze({ ...document, nodes: nextNodes });
   assert.deepEqual(core.to_js_data(app.canvas_diagnostics(unsupported)), [
     { id: "external-particles", key: "particles-key", kind: "instances", reason: "unsupported-canvas-scene-instances" },
   ]);
-  const gpuDiagnostics = core.to_js_data(app.gpu_diagnostics(plan.assoc(tags.scene, unsupported)));
+  const gpuDiagnostics = core.to_js_data(app.gpu_diagnostics(Object.freeze({ ...plan, scene: unsupported })));
   assert.deepEqual(gpuDiagnostics.at(-1), {
     id: "external-particles",
     key: "particles-key",
@@ -428,7 +409,7 @@ export function verifyLayeredConsumer(app, core) {
     /unsupported-canvas-scene-instances.*external-particles.*particles-key/,
   );
   assert.equal(calls, 0, "完整预检必须发生在任何 Canvas 操作之前");
-  assert.equal(app.prepare_gpu(plan).tag.value, "fallback", "组语义不能静默变为矩形子集");
+  assert.equal(app.prepare_gpu(plan).tag, "fallback", "组语义不能静默变为矩形子集");
   const primitive = app.primitive_document(0.5);
   const primitiveBefore = core.to_js_data(primitive);
   assert.deepEqual(
@@ -757,12 +738,11 @@ export function formatConsumerSummary(report) {
 
 // 独立于 Calcit sampler 的手算位置/颜色期望；同时检查真实对象身份。
 export function verifyTransformConsumer(app, core) {
-  const tags = core.init_tags(["scene", "nodes", "transforms", "declarations", "plan-builds", "transform-samples"]);
   const original = app.start_transform(0, 40, false, 100),
-    originalScene = original.get(tags.scene),
+    originalScene = original.scene,
     before = core.to_js_data(original);
   const prepared = app.prepare_gpu(original);
-  assert.equal(prepared.tag.value, "ready");
+  assert.equal(prepared.tag, "ready");
   let plan = original;
   const check = (plan, time, model = 40, viewport = 100) => {
     const t = Math.max(0, Math.min(1, time)),
@@ -771,7 +751,7 @@ export function verifyTransformConsumer(app, core) {
       scale = 0.7 + 0.35 * s,
       px = 120 + viewport / 20,
       py = 44 + model;
-    const matrix = core.to_js_data(plan.get(tags.transforms))[1];
+    const matrix = core.to_js_data(plan.transforms)[1];
     for (const [x, y] of [
       [80, 22 + model],
       [px, py],
@@ -791,24 +771,24 @@ export function verifyTransformConsumer(app, core) {
   for (let frame = 1; frame <= 1000; frame++) {
     plan = app.update_transform(plan, frame / 1000, 40, false, 100);
     check(plan, frame / 1000);
-    assert.equal(plan.get(tags.scene), originalScene, "标准变换热帧不重建Scene");
-    assert.equal(app.gpu_reusable_$q_(prepared.extra[0], plan), true, "标准变换时间帧必须复用GPU program");
+    assert.equal(plan.scene, originalScene, "标准变换热帧不重建Scene");
+    assert.equal(app.gpu_reusable_$q_(prepared.fields[0], plan), true, "标准变换时间帧必须复用GPU program");
   }
-  assert.equal(plan.get(tags.declarations), 1);
-  assert.equal(plan.get(tags["plan-builds"]), 1);
-  assert.equal(plan.get(tags["transform-samples"]), 1001);
+  assert.equal(plan.declarations, 1);
+  assert.equal(plan["plan-builds"], 1);
+  assert.equal(plan["transform-samples"], 1001);
   for (const time of [1, 0, 0.5, 0.25, 1, -0.1, 1.1]) {
     plan = app.update_transform(plan, time, 40, false, 100);
     check(plan, time);
   }
   const repeated = app.update_transform(plan, 1.1, 40, false, 100);
-  assert.equal(repeated.get(tags.transforms), plan.get(tags.transforms));
+  assert.equal(repeated.transforms, plan.transforms);
   const changed = app.update_transform(plan, 1.1, 41, true, 200);
   check(changed, 1.1, 41, 200);
-  assert.equal(changed.get(tags.declarations), 2);
-  assert.equal(app.gpu_reusable_$q_(prepared.extra[0], changed), false, "同时间依赖变化不能复用旧GPU program");
-  assert.equal(core.to_js_data(changed.get(tags.scene)).nodes[1].content[1].fill.g, 0.7);
-  assert.equal(app.prepare_gpu(changed).tag.value, "ready", "标准TRS已进入参数准备，实际GPU由硬件专项验证");
+  assert.equal(changed.declarations, 2);
+  assert.equal(app.gpu_reusable_$q_(prepared.fields[0], changed), false, "同时间依赖变化不能复用旧GPU program");
+  assert.equal(core.to_js_data(changed.scene).nodes[1].content[1].fill.g, 0.7);
+  assert.equal(app.prepare_gpu(changed).tag, "ready", "标准TRS已进入参数准备，实际GPU由硬件专项验证");
   assert.deepEqual(core.to_js_data(original), before);
   return {
     frames: 1000,
@@ -820,24 +800,14 @@ export function verifyTransformConsumer(app, core) {
 }
 
 export function verifyConsumer(app, core) {
-  const tags = core.init_tags([
-    "scene",
-    "nodes",
-    "slots",
-    "declarations",
-    "plan-builds",
-    "binding-samples",
-    "transform-samples",
-    "transforms",
-  ]);
-  const field = (value, key) => value.get(tags[key]);
+  const field = (value, key) => value[key];
   const nodes = (plan) => field(field(plan, "scene"), "nodes");
   const rect = (plan) => core.to_js_data(field(plan, "scene")).nodes[1].content[1];
   let plan = app.start(0, 40, false, 100);
   const original = plan,
-    fixed = nodes(plan).get(0),
+    fixed = nodes(plan)[0],
     slots = field(plan, "slots");
-  const ribbon = nodes(plan).get(2);
+  const ribbon = nodes(plan)[2];
   const offset = (plan) => core.to_js_data(field(plan, "transforms"))[2].e;
   for (let frame = 1; frame <= 1000; frame++) {
     plan = app.update_plan(plan, frame / 1000, 40, false, 100);
@@ -845,9 +815,9 @@ export function verifyConsumer(app, core) {
     // lerp 的 (1-t)*from+t*to 与独立公式存在 IEEE754 运算顺序差异。
     // 仅给数值比较 8 ULP 预算；整数时间点与实色像素仍精确断言。
     assert.ok(Math.abs(rect(plan).x - expected) <= 8 * Number.EPSILON * Math.abs(expected));
-    assert.equal(nodes(plan).get(0), fixed);
+    assert.equal(nodes(plan)[0], fixed);
     assert.equal(field(plan, "slots"), slots);
-    assert.equal(nodes(plan).get(2), ribbon);
+    assert.equal(nodes(plan)[2], ribbon);
     const expectedOffset = 20 + (10 * frame) / 1000;
     assert.ok(Math.abs(offset(plan) - expectedOffset) <= 8 * Number.EPSILON * Math.abs(expectedOffset));
   }

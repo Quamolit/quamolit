@@ -74,27 +74,27 @@ const tags = core.init_tags([
   "frame",
 ]);
 const js = core.to_js_data,
-  get = (o, k) => o.get(tags[k]),
-  set = (o, k, v) => o.assoc(tags[k], v);
+  get = (o, k) => o[k],
+  set = (o, k, v) => Object.freeze({ ...o, [k]: v });
 const en = (type, tag, ...args) => core._PCT__$o__$o_(type, tags[tag], ...args);
 const base = () => start(0, 40, false, 100);
-const slot = () => get(base(), "slots").get(0);
-const tween = () => core._$n_enum_$o_nth(get(get(slot(), "descriptor"), "motion"), 1);
+const slot = () => get(base(), "slots")[0];
+const tween = () => get(get(slot(), "descriptor"), "motion").fields[0];
 const withMotion = (m) => set(slot(), "descriptor", set(get(slot(), "descriptor"), "motion", m));
 const prepare = (t) => program.prepare_slot(withMotion(en(motion.ScalarMotion, "tween", t)));
 
 test("sRGB通道不会被误作线性光GPU参数，明确拒绝该目标", () => {
   const targets = core.init_tags(["srgb-red", "srgb-green", "srgb-blue"]);
-  for (const target of Object.values(targets)) {
+  for (const [name, target] of Object.entries(targets)) {
     const encoded = core._PCT__$o__$o_(scene.ScalarTarget, target);
     const bound = set(withMotion(en(motion.ScalarMotion, "constant", 0.5)), "target", encoded);
     assert.equal(program.axis_of(bound), -1);
     assert.deepEqual(js(program.prepare_slot(bound)), ["fallback", "scalar-target-not-supported"]);
-    const source = set(base(), "slots", new core.CalcitSliceList([bound]));
+    const source = set(base(), "slots", [bound]);
     const before = js(source);
     assert.deepEqual(js(program.prepare_program(source)), [
       "fallback",
-      `scalar-target-not-supported;key=badge;target=:${target.value};motion=:constant`,
+      `scalar-target-not-supported;key=badge;target=:${name};motion=:constant`,
     ]);
     assert.deepEqual(js(source), before, "整层回退不修改旧计划");
   }
@@ -103,18 +103,8 @@ const keyframeTrack = (frames, loop = "clamp") =>
   core._$n__PCT__$M_(
     motion.ScalarTrack,
     tags.frames,
-    new core.CalcitSliceList(
-      frames.map(([at, value, easing = "linear"]) =>
-        core._$n__PCT__$M_(
-          motion.ScalarKeyframe,
-          tags.at,
-          at,
-          tags.value,
-          value,
-          tags.easing,
-          en(motion.Easing, easing),
-        ),
-      ),
+    frames.map(([at, value, easing = "linear"]) =>
+      core._$n__PCT__$M_(motion.ScalarKeyframe, tags.at, at, tags.value, value, tags.easing, en(motion.Easing, easing)),
     ),
     tags.loop,
     en(motion.TrackLoop, loop),
@@ -155,29 +145,37 @@ test("能力表区分候选 lowering 与真实标量执行；绑定回退定位�
   );
   for (const [name, value, lower, execute] of cases) {
     const changed = withMotion(value);
-    assert.equal(lowering.lower_scalar(get(changed, "descriptor")).tag.value, lower, name);
-    assert.equal(program.prepare_slot(changed).tag.value, execute, name);
+    assert.equal(lowering.lower_scalar(get(changed, "descriptor")).tag, lower, name);
+    assert.equal(program.prepare_slot(changed).tag, execute, name);
   }
   for (const target of ["x", "y", "alpha", "width", "height", "linear-red", "linear-green", "linear-blue", "opacity"]) {
     const changed = set(withMotion(en(motion.ScalarMotion, "constant", 0.5)), "target", en(scene.ScalarTarget, target));
-    assert.equal(program.prepare_slot(changed).tag.value, target !== "opacity" ? "ready" : "fallback", target);
+    assert.equal(program.prepare_slot(changed).tag, target !== "opacity" ? "ready" : "fallback", target);
   }
   const p = base(),
     document = get(p, "scene"),
     nodes = get(document, "nodes"),
     changed = withMotion(en(motion.ScalarMotion, "time", 1, 0));
   const contextual = set(
-    set(p, "scene", set(document, "nodes", nodes.assoc(64, set(nodes.get(64), "key", "stable-key")))),
+    set(
+      p,
+      "scene",
+      set(
+        document,
+        "nodes",
+        nodes.map((n, i) => (i === 64 ? set(n, "key", "stable-key") : n)),
+      ),
+    ),
     "slots",
-    new core.CalcitSliceList([changed]),
+    [changed],
   );
   assert.deepEqual(js(program.prepare_program(contextual)), [
     "fallback",
     "scalar-kernel-not-supported;key=stable-key;target=:x;motion=:time",
   ]);
   const sampled = sample_plan_at(contextual, 0.25);
-  assert.equal(get(core._$n_enum_$o_nth(get(get(get(sampled, "scene"), "nodes").get(64), "content"), 1), "x"), 0.25);
-  assert.equal(get(get(get(sampled, "scene"), "nodes").get(64), "key"), "stable-key");
+  assert.equal(get(get(get(get(sampled, "scene"), "nodes")[64], "content").fields[0], "x"), 0.25);
+  assert.equal(get(get(get(sampled, "scene"), "nodes")[64], "key"), "stable-key");
 });
 
 test("两点 clamp 轨道复用 tween 编码，保留首帧 easing、绝对时间与精度合同", () => {
@@ -187,11 +185,11 @@ test("两点 clamp 轨道复用 tween 编码，保留首帧 easing、绝对时�
       [3, 80, easing === "linear" ? "smoothstep" : "linear"],
     ]);
     const changed = withMotion(en(motion.ScalarMotion, "keyframes", track));
-    const source = set(base(), "slots", new core.CalcitSliceList([changed]));
+    const source = set(base(), "slots", [changed]);
     const snapshot = js(source);
     const prepared = program.prepare_program(source);
-    assert.equal(prepared.tag.value, "ready");
-    const encoded = js(get(prepared.extra[0], "parameters"))[0];
+    assert.equal(prepared.tag, "ready");
+    const encoded = js(get(prepared.fields[0], "parameters"))[0];
     assert.deepEqual(encoded, {
       index: 64,
       axis: 0,
@@ -212,7 +210,7 @@ test("两点 clamp 轨道复用 tween 编码，保留首帧 easing、绝对时�
       const ratio = easing === "linear" ? linear : linear * linear * (3 - 2 * linear);
       const expected = 120 * (1 - ratio) + 80 * ratio;
       assert.ok(Math.abs(motion.sample_track(track, time) - expected) <= 1e-12);
-      assert.ok(program.time_supported_$q_(prepared.extra[0], time));
+      assert.ok(program.time_supported_$q_(prepared.fields[0], time));
       assert.ok(Math.abs(reference(encoded, time, true) - expected) <= 1e-5 + 1e-5 * Math.abs(expected));
     }
     assert.deepEqual(js(source), snapshot, "冷归一化不能修改原轨道或 ComponentPlan");
@@ -226,8 +224,8 @@ test("重复时间保留右侧胜出与跳变回退；多段/repeat 回退且非
     [2, 20, "smoothstep"],
   ]);
   const prepared = ready(duplicate);
-  assert.equal(prepared.tag.value, "ready");
-  const encoded = js(prepared.extra[0]);
+  assert.equal(prepared.tag, "ready");
+  const encoded = js(prepared.fields[0]);
   assert.deepEqual([encoded.start, encoded.duration, encoded.from, encoded.to], [2, 0, 80, 20]);
   for (const time of [-3, 0, 2, 4, 2]) {
     const expected = time < 2 ? 80 : 20;
@@ -235,11 +233,7 @@ test("重复时间保留右侧胜出与跳变回退；多段/repeat 回退且非
     assert.equal(reference(encoded, time, true), expected);
   }
   assert.deepEqual(
-    js(
-      program.prepare_program(
-        set(base(), "slots", new core.CalcitSliceList([withMotion(en(motion.ScalarMotion, "keyframes", duplicate))])),
-      ),
-    ),
+    js(program.prepare_program(set(base(), "slots", [withMotion(en(motion.ScalarMotion, "keyframes", duplicate))]))),
     ["fallback", "scalar-precision-budget"],
     "非恒定零时长跳变仍由原 program 精度门禁拒绝",
   );
@@ -305,43 +299,40 @@ test("重复时间保留右侧胜出与跳变回退；多段/repeat 回退且非
     "target",
     en(scene.ScalarTarget, "alpha"),
   );
-  assert.equal(program.prepare_slot(alpha).tag.value, "fallback", "归一化后仍检查 alpha 端点域");
+  assert.equal(program.prepare_slot(alpha).tag, "fallback", "归一化后仍检查 alpha 端点域");
 });
 
 test("公共计划生成固定参数；乱序时间不改变描述符参数", () => {
   const p = base(),
     snapshot = js(p),
     first = program.prepare_program(p);
-  assert.equal(first.tag.value, "ready");
-  const params = js(get(first.extra[0], "parameters"));
+  assert.equal(first.tag, "ready");
+  const params = js(get(first.fields[0], "parameters"));
   assert.deepEqual(params, [{ index: 64, axis: 0, start: 0, duration: 1, from: 80, to: 120, easing: 0 }]);
   for (const t of [1, 0, 0.5, 0.25, 1, -1]) {
     const result = program.prepare_program(sample_plan_at(p, t));
-    assert.equal(result.tag.value, "ready");
-    assert.deepEqual(js(get(result.extra[0], "parameters")), params);
+    assert.equal(result.tag, "ready");
+    assert.deepEqual(js(get(result.fields[0], "parameters")), params);
   }
   assert.deepEqual(js(p), snapshot);
-  assert.deepEqual(
-    js(program.parameter_values(get(first.extra[0], "parameters").get(0))),
-    [64, 0, 0, 1, 80, 120, 0, 0],
-  );
+  assert.deepEqual(js(program.parameter_values(get(first.fields[0], "parameters")[0])), [64, 0, 0, 1, 80, 120, 0, 0]);
 });
 
 test("constant、smoothstep 和零时长保留参数，不提前按某一时刻采样", () => {
   const constant = program.prepare_slot(withMotion(en(motion.ScalarMotion, "constant", 17)));
-  assert.equal(constant.tag.value, "ready");
-  assert.equal(js(constant.extra[0]).from, 17);
-  assert.equal(js(constant.extra[0]).to, 17);
+  assert.equal(constant.tag, "ready");
+  assert.equal(js(constant.fields[0]).from, 17);
+  assert.equal(js(constant.fields[0]).to, 17);
   const smooth = prepare(set(tween(), "easing", en(motion.Easing, "smoothstep")));
-  assert.equal(js(smooth.extra[0]).easing, 1);
+  assert.equal(js(smooth.fields[0]).easing, 1);
   const instant = prepare(set(set(tween(), "duration", 0), "start", 0.5));
-  assert.equal(js(instant.extra[0]).duration, 0);
-  assert.equal(js(instant.extra[0]).start, 0.5);
+  assert.equal(js(instant.fields[0]).duration, 0);
+  assert.equal(js(instant.fields[0]).start, 0.5);
 });
 
 test("组件与实例共用参数编码：轴、索引和完整 f32 域保持同一规则", () => {
-  assert.deepEqual(js(program.make_axis_parameter(7, 1, tween()).extra[0]), {
-    ...js(prepare(tween()).extra[0]),
+  assert.deepEqual(js(program.make_axis_parameter(7, 1, tween()).fields[0]), {
+    ...js(prepare(tween()).fields[0]),
     index: 7,
     axis: 1,
   });
@@ -359,8 +350,8 @@ test("矩形 alpha 使用同一 sampler，端点限于单位区间；group opaci
   const alpha = set(set(tween(), "from", 0), "to", 1);
   const alphaSlot = set(withMotion(en(motion.ScalarMotion, "tween", alpha)), "target", en(scene.ScalarTarget, "alpha"));
   const parameter = program.prepare_slot(alphaSlot);
-  assert.equal(parameter.tag.value, "ready");
-  assert.equal(js(parameter.extra[0]).axis, 2);
+  assert.equal(parameter.tag, "ready");
+  assert.equal(js(parameter.fields[0]).axis, 2);
   assert.deepEqual(js(program.prepare_slot(set(alphaSlot, "target", en(scene.ScalarTarget, "opacity")))), [
     "fallback",
     "scalar-target-not-supported",
@@ -374,19 +365,19 @@ test("矩形 alpha 使用同一 sampler，端点限于单位区间；group opaci
       "scalar-alpha-outside-unit-interval",
     ]);
   }
-  const alphaPlan = set(base(), "slots", new core.CalcitSliceList([alphaSlot]));
+  const alphaPlan = set(base(), "slots", [alphaSlot]);
   const prepared = program.prepare_program(alphaPlan);
-  assert.equal(prepared.tag.value, "ready");
+  assert.equal(prepared.tag, "ready");
   const m = mock(),
     host = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   try {
-    program.install_program_$x_(host, prepared.extra[0]);
+    program.install_program_$x_(host, prepared.fields[0]);
     const parameterWrite = m.writes.find((w) => w.label === "Quamolit scalar parameters" && w.bytes === 32);
     assert.equal(parameterWrite.offset, 64 * 512 + 2 * 32);
     assert.deepEqual(parameterWrite.values, [0, 1, 0, 1, 1, 0, 0, 0]);
     assert.ok(m.shaders[0].includes("sampleMotion(motions[instance*16u+2u], color.a)"));
     const cold = m.writes.length;
-    for (const time of [1, 0, 0.5, 0.25, 1]) program.draw_at_$x_(host, prepared.extra[0], time);
+    for (const time of [1, 0, 0.5, 0.25, 1]) program.draw_at_$x_(host, prepared.fields[0], time);
     assert.ok(m.writes.slice(cold).every((w) => w.bytes === 16));
     assert.equal(m.buffers.length, 3);
   } finally {
@@ -402,7 +393,7 @@ test("线性RGB复用标量参数：单位域拒绝、独立槽位及同时间�
       "target",
       en(scene.ScalarTarget, target),
     );
-    assert.equal(js(program.prepare_slot(bound).extra[0]).axis, index + 5);
+    assert.equal(js(program.prepare_slot(bound).fields[0]).axis, index + 5);
     for (const value of [-0.01, 1.01, NaN, Infinity])
       for (const field of ["from", "to"])
         assert.deepEqual(js(program.make_axis_parameter(64, index + 5, set(colorTween, field, value))), [
@@ -411,13 +402,13 @@ test("线性RGB复用标量参数：单位域拒绝、独立槽位及同时间�
         ]);
     return bound;
   });
-  const p = set(base(), "slots", new core.CalcitSliceList(slots));
+  const p = set(base(), "slots", slots);
   const prepared = program.prepare_program(p);
-  assert.equal(prepared.tag.value, "ready");
+  assert.equal(prepared.tag, "ready");
   const m = mock(),
     h = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   try {
-    program.install_program_$x_(h, prepared.extra[0]);
+    program.install_program_$x_(h, prepared.fields[0]);
     assert.deepEqual(
       m.writes
         .filter((write) => write.label === "Quamolit scalar parameters" && write.bytes === 32)
@@ -426,11 +417,11 @@ test("线性RGB复用标量参数：单位域拒绝、独立槽位及同时间�
     );
     assert.equal(h.parameterBytes, 65 * 512 + 3 * 32);
     const start = m.writes.length;
-    for (const time of [1, 0, 0.5, 0.25, 1]) program.draw_at_$x_(h, prepared.extra[0], time);
+    for (const time of [1, 0, 0.5, 0.25, 1]) program.draw_at_$x_(h, prepared.fields[0], time);
     assert.ok(m.writes.slice(start).every((write) => write.bytes === 16));
     assert.ok(m.shaders[0].includes("sampleColorChannel(motions[instance*16u+5u], color.r)"));
     const beforeReset = m.writes.length;
-    program.install_program_$x_(h, program.prepare_program(base()).extra[0]);
+    program.install_program_$x_(h, program.prepare_program(base()).fields[0]);
     const reset = m.writes
       .slice(beforeReset)
       .find((write) => write.label === "Quamolit scalar parameters" && write.bytes > 32);
@@ -449,38 +440,38 @@ test("宽高共享标量编码：零尺寸合法，负端点整层回退，两�
       "target",
       en(scene.ScalarTarget, target),
     );
-    assert.equal(js(program.prepare_slot(bound).extra[0]).axis, 3 + index);
-    assert.equal(program.make_axis_parameter(0, 3 + index, set(motionValue, "to", 0)).tag.value, "ready");
+    assert.equal(js(program.prepare_slot(bound).fields[0]).axis, 3 + index);
+    assert.equal(program.make_axis_parameter(0, 3 + index, set(motionValue, "to", 0)).tag, "ready");
     for (const field of ["from", "to"]) {
       const invalid = set(
         bound,
         "descriptor",
         set(get(bound, "descriptor"), "motion", en(motion.ScalarMotion, "tween", set(motionValue, field, -1))),
       );
-      assert.deepEqual(js(program.prepare_program(set(base(), "slots", new core.CalcitSliceList([invalid])))), [
+      assert.deepEqual(js(program.prepare_program(set(base(), "slots", [invalid]))), [
         "fallback",
         `scalar-size-negative;key=badge;target=:${target};motion=:tween`,
       ]);
     }
     return bound;
   });
-  const source = set(set(base(), "slots", new core.CalcitSliceList(slots)), "time", -1);
+  const source = set(set(base(), "slots", slots), "time", -1);
   const prepared = program.prepare_program(source);
-  assert.equal(prepared.tag.value, "ready");
+  assert.equal(prepared.tag, "ready");
   const m = mock(),
     host = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   try {
-    program.install_program_$x_(host, prepared.extra[0]);
+    program.install_program_$x_(host, prepared.fields[0]);
     assert.deepEqual(
       m.writes.filter((w) => w.label === "Quamolit scalar parameters" && w.bytes === 32).map((w) => w.offset),
       [64 * 512 + 96, 64 * 512 + 128],
     );
     for (const time of [1, 0, 0.5, 0.25, 1]) {
       const sampled = sample_plan_at(source, time);
-      const rect = core._$n_enum_$o_nth(get(get(get(sampled, "scene"), "nodes").get(64), "content"), 1);
+      const rect = get(get(get(sampled, "scene"), "nodes")[64], "content").fields[0];
       assert.equal(get(rect, "width"), 20 + 20 * time);
       assert.equal(get(rect, "height"), 30 + 20 * time);
-      program.draw_at_$x_(host, prepared.extra[0], time);
+      program.draw_at_$x_(host, prepared.fields[0], time);
       assert.equal(m.writes.at(-1).bytes, 16);
     }
   } finally {
@@ -504,7 +495,7 @@ test("不支持算子/目标/CPU与混合折线明确回退；重复绑定不能
   // 实际 Calcit Binary Tree 仍使用 CPU 回调，不能把新标准数据接线误当成任意闭包 GPU 化。
   const cpu = startTreeComponent(0, 1);
   assert.deepEqual(js(program.prepare_program(cpu)), ["fallback", "cpu-transform-required"]);
-  const duplicate = set(base(), "slots", new core.CalcitSliceList([slot(), slot()]));
+  const duplicate = set(base(), "slots", [slot(), slot()]);
   assert.deepEqual(js(program.prepare_program(duplicate)), [
     "fallback",
     "duplicate-gpu-scalar-target;key=badge;target=:x;motion=:tween",
@@ -519,8 +510,8 @@ test("标准TRS冷准备保留五轴与pivot；单位冷矩阵避免重复变换
   const source = trsPlan(),
     before = js(source),
     prepared = program.prepare_program(source);
-  assert.equal(prepared.tag.value, "ready");
-  const value = prepared.extra[0],
+  assert.equal(prepared.tag, "ready");
+  const value = prepared.fields[0],
     params = js(get(value, "parameters"));
   for (const time of [1, 0, 0.5, 0.25, 1])
     assert.equal(program.reusable_$q_(value, sample_plan_at(source, time)), true);
@@ -551,19 +542,15 @@ test("标准TRS冷准备保留五轴与pivot；单位冷矩阵避免重复变换
     "fallback",
     "trs-angle-domain;key=badge;target=transform",
   ]);
-  assert.equal(
-    program.prepare_program(trsPlan({ pivot: 10000 })).tag.value,
-    "fallback",
-    "超出世界坐标预算不可静默接受",
-  );
-  assert.equal(program.prepare_program(trsPlan({ scale: -1 })).tag.value, "ready", "镜像与穿越零缩放保留");
+  assert.equal(program.prepare_program(trsPlan({ pivot: 10000 })).tag, "fallback", "超出世界坐标预算不可静默接受");
+  assert.equal(program.prepare_program(trsPlan({ scale: -1 })).tag, "ready", "镜像与穿越零缩放保留");
 });
 
 test("颜色与TRS同时降低：RGB单位域不扩张，十五个独立轴不覆盖，热帧不重装", () => {
   const source = set(trsPlan(), "slots", get(start_colored(0), "slots"));
   const result = program.prepare_program(source);
-  assert.equal(result.tag.value, "ready");
-  const value = result.extra[0],
+  assert.equal(result.tag, "ready");
+  const value = result.fields[0],
     parameters = js(get(value, "parameters"));
   for (const axis of [0, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])
     assert.ok(
@@ -585,7 +572,7 @@ test("颜色与TRS同时降低：RGB单位域不扩张，十五个独立轴不�
     assert.ok(m.shaders[0].includes("sampleColorChannel(motions[instance*16u+5u], color.r)"));
     const cold = m.writes.length;
     for (const time of [1, 0, 0.5, 0.25, 1])
-      assert.equal(program.update_program_$x_(host, value, sample_plan_at(source, time)).extra[0], value);
+      assert.equal(program.update_program_$x_(host, value, sample_plan_at(source, time)).fields[0], value);
     assert.ok(m.writes.slice(cold).every((w) => w.bytes === 16));
   } finally {
     dispose_renderer_$x_(host);
@@ -594,7 +581,7 @@ test("颜色与TRS同时降低：RGB单位域不扩张，十五个独立轴不�
 
 test("公共更新入口由Calcit复用或重装程序；不支持计划及越界时间在写入前回退", () => {
   const source = trsPlan(),
-    value = program.prepare_program(source).extra[0],
+    value = program.prepare_program(source).fields[0],
     m = mock(),
     host = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   try {
@@ -604,8 +591,8 @@ test("公共更新入口由Calcit复用或重装程序；不支持计划及越�
       parameters = host.parameterBytes;
     for (let frame = 0; frame < 1000; frame++) {
       const result = program.update_program_$x_(host, value, sample_plan_at(source, frame / 1000));
-      assert.equal(result.tag.value, "ready");
-      assert.equal(result.extra[0], value, "时间变化必须返回同一个已安装程序");
+      assert.equal(result.tag, "ready");
+      assert.equal(result.fields[0], value, "时间变化必须返回同一个已安装程序");
     }
     assert.equal(m.writes.length - cold, 1000);
     assert.ok(m.writes.slice(cold).every((w) => w.bytes === 16));
@@ -618,13 +605,13 @@ test("公共更新入口由Calcit复用或重装程序；不支持计划及越�
     ]);
     assert.equal(m.writes.length, beforeRejected);
     const changed = program.update_program_$x_(host, value, trsPlan({ scale: -1 }));
-    assert.equal(changed.tag.value, "ready");
-    assert.notEqual(changed.extra[0], value, "标准描述改变必须准备并安装新程序");
+    assert.equal(changed.tag, "ready");
+    assert.notEqual(changed.fields[0], value, "标准描述改变必须准备并安装新程序");
     assert.ok(host.parameterBytes > parameters);
     const afterInstall = m.writes.length;
-    const fallback = program.update_program_$x_(host, changed.extra[0], start_mixed(0, 40, false, 100));
-    assert.equal(fallback.tag.value, "fallback");
-    assert.match(fallback.extra[0], /unsupported-node:polyline/);
+    const fallback = program.update_program_$x_(host, changed.fields[0], start_mixed(0, 40, false, 100));
+    assert.equal(fallback.tag, "fallback");
+    assert.match(fallback.fields[0], /unsupported-node:polyline/);
     assert.equal(m.writes.length, afterInstall, "不支持节点不能半帧上传/绘制");
   } finally {
     dispose_renderer_$x_(host);
@@ -633,9 +620,9 @@ test("公共更新入口由Calcit复用或重装程序；不支持计划及越�
 
 test("TRS误差预算包含几何绑定及三角函数规范误差；独立f32模型不冒充硬件", () => {
   const source = trsPlan(),
-    value = program.prepare_program(source).extra[0],
+    value = program.prepare_program(source).fields[0],
     parameters = get(value, "parameters");
-  const cost = js(program.trs_precision(get(get(value, "frame"), "records").get(64), parameters, 64));
+  const cost = js(program.trs_precision(get(get(value, "frame"), "records")[64], parameters, 64));
   const encoded = js(parameters),
     f = Math.fround;
   const axis = (n, time, f32) =>
@@ -787,7 +774,7 @@ function mock() {
 test("原生表面尺寸与逻辑viewport分离；resize不重装参数，非法尺寸无副作用", () => {
   const m = mock(),
     host = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128),
-    value = program.prepare_program(trsPlan()).extra[0];
+    value = program.prepare_program(trsPlan()).fields[0];
   try {
     program.install_program_$x_(host, value);
     const records = host.uploadedBytes,
@@ -824,7 +811,7 @@ test("编译后 file/inline 调用：参数常驻，1000 时间帧只更新 unif
     h = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   assert.equal(h.capacity, 128);
   assert.equal(h.disposed, false);
-  const prepared = program.prepare_program(base()).extra[0];
+  const prepared = program.prepare_program(base()).fields[0];
   assert.throws(() => program.draw_at_$x_(h, prepared, 0), /not-installed/);
   program.install_program_$x_(h, prepared);
   assert.equal(h.uploadedBytes, 4160);
@@ -851,16 +838,15 @@ test("同时间版本变化不能复用；重新安装清除旧参数槽", () =>
   const m = mock(),
     h = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128),
     p = base();
-  const prepared = program.prepare_program(p).extra[0];
+  const prepared = program.prepare_program(p).fields[0];
   assert.equal(program.reusable_$q_(prepared, sample_plan_at(p, 0.5)), true);
-  const more = core.init_tags(["versions", "component", "motion", "model", "input", "resources", "viewport"]);
   for (const key of ["component", "motion", "model", "input", "resources", "viewport"]) {
-    const changed = p.assoc(more.versions, p.get(more.versions).assoc(more[key], 7));
+    const changed = set(p, "versions", set(get(p, "versions"), key, 7));
     assert.equal(program.reusable_$q_(prepared, changed), false);
   }
   program.install_program_$x_(h, prepared);
-  const emptySlots = set(p, "slots", new core.CalcitSliceList([]));
-  const reset = program.prepare_program(emptySlots).extra[0],
+  const emptySlots = set(p, "slots", []);
+  const reset = program.prepare_program(emptySlots).fields[0],
     before = m.writes.length;
   program.install_program_$x_(h, reset);
   assert.ok(m.writes[before].values.every((v) => v === 0));
@@ -887,16 +873,13 @@ test("同时间版本变化不能复用；重新安装清除旧参数槽", () =>
 });
 
 test("精度预算拒绝大时间短区间和跳变；拒绝帧没有上传副作用", () => {
-  const full = (t) =>
-    program.prepare_program(
-      set(base(), "slots", new core.CalcitSliceList([withMotion(en(motion.ScalarMotion, "tween", t))])),
-    );
+  const full = (t) => program.prepare_program(set(base(), "slots", [withMotion(en(motion.ScalarMotion, "tween", t))]));
   assert.deepEqual(js(full(set(set(tween(), "start", 1e12), "duration", 0.01))), [
     "fallback",
     "scalar-precision-budget",
   ]);
   assert.deepEqual(js(full(set(tween(), "duration", 0))), ["fallback", "scalar-precision-budget"]);
-  const p = program.prepare_program(base()).extra[0],
+  const p = program.prepare_program(base()).fields[0],
     m = mock(),
     h = program.create_renderer_$x_(m.canvas, m.device, "bgra8unorm", 128);
   assert.equal(program.time_supported_$q_(p, 0.37), true);
@@ -941,7 +924,7 @@ test("镜像轨道保留负时间、奇偶端点、首帧 easing 与零段长右
       "mirror",
     );
     const bound = withMotion(en(motion.ScalarMotion, "keyframes", track));
-    const encoded = program.prepare_slot(bound).extra[0];
+    const encoded = program.prepare_slot(bound).fields[0];
     assert.equal(js(encoded).easing, easing === "linear" ? 2 : 3);
     for (const time of [-3, -1, 0, 1, 2, 3, 4, 5, 6, 1.000001, 3.000001]) {
       const phase = time - 1 - 4 * Math.floor((time - 1) / 4);
@@ -959,9 +942,9 @@ test("镜像轨道保留负时间、奇偶端点、首帧 easing 与零段长右
     "mirror",
   );
   const bound = withMotion(en(motion.ScalarMotion, "keyframes", instant));
-  const prepared = program.prepare_program(set(base(), "slots", new core.CalcitSliceList([bound])));
-  assert.equal(prepared.tag.value, "ready");
-  const encoded = js(program.prepare_slot(bound).extra[0]);
+  const prepared = program.prepare_program(set(base(), "slots", [bound]));
+  assert.equal(prepared.tag, "ready");
+  const encoded = js(program.prepare_slot(bound).fields[0]);
   assert.equal(encoded.from, 96);
   for (const time of [-3, 2, 4]) {
     assert.equal(motion.sample_track(instant, time), 96);
@@ -996,8 +979,7 @@ test("固定 seed 的独立 f32 模型：被预算接受的非整数样本满足
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 2 ** 32;
   };
-  const precisionTags = core.init_tags(["precision-base", "precision-slope"]);
-  const original = program.prepare_program(base()).extra[0];
+  const original = program.prepare_program(base()).fields[0];
   for (let i = 0; i < 400; i++) {
     const startTime = (random() - 0.5) * 2000,
       duration = 10 ** (random() * 5 - 2);
@@ -1010,13 +992,11 @@ test("固定 seed 的独立 f32 模型：被预算接受的非整数样本满足
     }))
       t = set(t, key, value);
     t = set(t, "easing", en(motion.Easing, i % 2 ? "smoothstep" : "linear"));
-    const candidate = prepare(t).extra[0];
+    const candidate = prepare(t).fields[0];
     const parameter = i % 4 >= 2 ? set(candidate, "easing", get(candidate, "easing") + 2) : candidate,
       p = js(parameter),
       cost = js(program.parameter_precision(parameter));
-    const guarded = original
-      .assoc(precisionTags["precision-base"], cost.x)
-      .assoc(precisionTags["precision-slope"], cost.y);
+    const guarded = set(set(original, "precision-base", cost.x), "precision-slope", cost.y);
     for (let j = 0; j < 20; j++) {
       const time = startTime + duration * (p.easing >= 2 ? random() * 8 - 4 : random() * 1.4 - 0.2);
       if (!program.time_supported_$q_(guarded, time)) {

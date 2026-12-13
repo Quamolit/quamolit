@@ -91,12 +91,11 @@ function nativeDevice() {
 export function verifyIndependentGpuConsumer(app, core) {
   const motions = app.independent_instance_motions(),
     prepared = app.prepare_independent_gpu(motions, 0);
-  assert.equal(prepared.tag.value, "ready");
-  const program = prepared.extra[0],
-    tags = core.init_tags(["parameters", "motions", "id", "frame", "records", "precision-base"]),
-    parameters = core.to_js_data(program.get(tags.parameters));
+  assert.equal(prepared.tag, "ready");
+  const program = prepared.fields[0],
+    parameters = core.to_js_data(program.parameters);
   assert.equal(parameters.length, 20000);
-  assert.equal(program.get(tags.frame).get(tags.records).len(), 10000);
+  assert.equal(program.frame.records.length, 10000);
   for (let index = 0; index < 10000; index++) {
     const x = 8 + 2 * (index % 125),
       y = 10 + 2 * Math.floor(index / 125);
@@ -111,8 +110,9 @@ export function verifyIndependentGpuConsumer(app, core) {
         easing: index % 2,
       });
   }
-  assert.throws(() => app.prepare_independent_gpu(new core.CalcitSliceList([]), 0), /gpu-instance-motion-count/);
-  const duplicate = motions.assoc(1, motions.get(0));
+  assert.throws(() => app.prepare_independent_gpu([], 0), /gpu-instance-motion-count/);
+  const duplicate = [...motions];
+  duplicate[1] = motions[0];
   assert.throws(() => app.prepare_independent_gpu(duplicate, 0), /duplicate-gpu-instance-motion-id/);
   assert.deepEqual(core.to_js_data(app.prepare_independent_gpu(motions, 1e12)), [
     "fallback",
@@ -137,14 +137,14 @@ export function verifyIndependentGpuConsumer(app, core) {
     const before = m.writes.length;
     const beforeTime = host.viewScratch[2],
       beforeDraws = m.draws.length;
-    const differentProgram = app.prepare_independent_gpu(motions, 0.25).extra[0];
+    const differentProgram = app.prepare_independent_gpu(motions, 0.25).fields[0];
     assert.throws(() => app.draw_independent_gpu_$x_(host, differentProgram, 0.25), /gpu-scalar-program-not-installed/);
     assert.equal(m.writes.length, before, "另一份合法 program 未安装也不能更新时间或上传");
     assert.equal(host.viewScratch[2], beforeTime);
     assert.equal(m.draws.length, beforeDraws);
     assert.throws(() => app.draw_independent_gpu_$x_(host, program, NaN), /gpu-scalar-time-domain/);
     assert.throws(
-      () => app.install_independent_gpu_$x_(host, program.assoc(tags["precision-base"], 0), 0),
+      () => app.install_independent_gpu_$x_(host, Object.freeze({ ...program, "precision-base": 0 }), 0),
       /gpu-instance-program-mismatch/,
     );
     assert.equal(m.writes.length, before, "非法时间或伪造程序不能发生任何上传");
@@ -179,19 +179,18 @@ export function verifyGpuConsumer(app, core, mode = false) {
   const update = mirror ? app.update_mirror : alpha ? app.update_alpha : app.update_rects;
   const before = core.to_js_data(source);
   const prepared = app.prepare_gpu(source);
-  assert.equal(prepared.tag.value, "ready");
-  const program = prepared.extra[0];
-  const fields = core.init_tags(["parameters", "scene", "declarations", "plan-builds", "binding-samples", "slots"]);
-  const bound = source.get(fields.slots).get(0);
+  assert.equal(prepared.tag, "ready");
+  const program = prepared.fields[0];
+  const bound = source.slots[0];
   assert.deepEqual(
-    core.to_js_data(app.prepare_gpu(source.assoc(fields.slots, new core.CalcitSliceList([bound, bound])))),
+    core.to_js_data(app.prepare_gpu(Object.freeze({ ...source, slots: [bound, bound] }))),
     [
       "fallback",
       `duplicate-gpu-scalar-target;key=badge;target=:${alpha ? "alpha" : "x"};motion=:${alpha || mirror ? "keyframes" : "tween"}`,
     ],
     "干净安装的公共入口须返回完整绑定诊断，不能部分绘制或仅测根仓库源码",
   );
-  assert.deepEqual(core.to_js_data(program.get(fields.parameters)), [
+  assert.deepEqual(core.to_js_data(program.parameters), [
     alpha
       ? { index: 1, axis: 2, start: 0, duration: 1, from: 0, to: 1, easing: 1 }
       : { index: 1, axis: 0, start: 0, duration: 1, from: 80, to: 120, easing: mirror ? 2 : 0 },
@@ -222,7 +221,7 @@ export function verifyGpuConsumer(app, core, mode = false) {
       assert.equal(m.writes.at(-1).values[2], time);
       const reference = update(source, time, 40, false, 100);
       assert.equal(app.gpu_reusable_$q_(program, reference), true);
-      const rect = core.to_js_data(reference.get(fields.scene)).nodes[1].content[1];
+      const rect = core.to_js_data(reference.scene).nodes[1].content[1];
       if (alpha) assert.equal(rect.fill.a, time * time * (3 - 2 * time));
       else {
         const phase = time - 2 * Math.floor(time / 2);
@@ -237,11 +236,11 @@ export function verifyGpuConsumer(app, core, mode = false) {
       const changed = update(source, 0, model, ready, viewport);
       assert.equal(app.gpu_reusable_$q_(program, changed), false);
       const next = app.prepare_gpu(changed);
-      assert.equal(next.tag.value, "ready");
-      app.install_gpu_$x_(host, next.extra[0]);
+      assert.equal(next.tag, "ready");
+      app.install_gpu_$x_(host, next.fields[0]);
     }
     assert.deepEqual(core.to_js_data(source), before, "GPU 提交不得改变原 ComponentPlan");
-    for (const key of ["declarations", "plan-builds", "binding-samples"]) assert.equal(source.get(fields[key]), 1);
+    for (const key of ["declarations", "plan-builds", "binding-samples"]) assert.equal(source[key], 1);
     const count = m.writes.length;
     for (const time of [NaN, Infinity, 1e12]) {
       assert.throws(() => app.draw_gpu_$x_(host, program, time), /gpu-scalar-time-domain/);
@@ -271,10 +270,9 @@ export function verifyGpuConsumer(app, core, mode = false) {
 export function verifyDualGpuConsumer(app, core) {
   const source = app.start_dual(0, 40, false, 100);
   const prepared = app.prepare_gpu(source);
-  assert.equal(prepared.tag.value, "ready");
-  const program = prepared.extra[0],
-    fields = core.init_tags(["parameters", "scene"]);
-  assert.deepEqual(core.to_js_data(program.get(fields.parameters)), [
+  assert.equal(prepared.tag, "ready");
+  const program = prepared.fields[0];
+  assert.deepEqual(core.to_js_data(program.parameters), [
     { index: 1, axis: 0, start: 0, duration: 1, from: 80, to: 144, easing: 1 },
     { index: 1, axis: 1, start: 0, duration: 1, from: 62, to: 94, easing: 1 },
     { index: 1, axis: 3, start: 0, duration: 1, from: 40, to: 104, easing: 1 },
@@ -303,7 +301,7 @@ export function verifyDualGpuConsumer(app, core) {
     assert.equal(m.buffers.length, 3);
     for (const time of [1, 0, 0.5, 0.25, 1, 0.37, 0.81, -0.1, 1.1]) {
       const p = app.update_dual(source, time, 40, false, 100);
-      const rect = core.to_js_data(p.get(fields.scene)).nodes[1].content[1];
+      const rect = core.to_js_data(p.scene).nodes[1].content[1];
       const t = Math.max(0, Math.min(1, time)),
         eased = t * t * (3 - 2 * t);
       for (const [axis, expected] of [
@@ -316,7 +314,7 @@ export function verifyDualGpuConsumer(app, core) {
       }
     }
     const before = m.writes.length;
-    const linear = app.prepare_gpu(app.start_rects(0, 40, false, 100)).extra[0];
+    const linear = app.prepare_gpu(app.start_rects(0, 40, false, 100)).fields[0];
     app.install_gpu_$x_(host, linear);
     assert.equal(m.writes[before].bytes, 1024);
     assert.ok(
@@ -341,13 +339,12 @@ export function verifyDualGpuConsumer(app, core) {
 }
 
 function verifyColorGpuConsumer(app, core) {
-  const tags = core.init_tags(["scene", "declarations", "plan-builds", "parameters"]);
   const source = app.start_color(0, 40, false, 100),
     before = core.to_js_data(source);
   const prepared = app.prepare_gpu(source);
-  assert.equal(prepared.tag.value, "ready");
-  const program = prepared.extra[0];
-  const parameters = core.to_js_data(program.get(tags.parameters));
+  assert.equal(prepared.tag, "ready");
+  const program = prepared.fields[0];
+  const parameters = core.to_js_data(program.parameters);
   assert.deepEqual(
     parameters.map((p) => p.axis),
     [0, 5, 6, 7, 2],
@@ -365,7 +362,7 @@ function verifyColorGpuConsumer(app, core) {
     for (const ready of [false, true]) {
       for (const time of [1, 0, 0.5, 0.25, 1, 0.37, 0.81]) {
         const plan = app.update_color(source, time, 40, ready, 100);
-        const scene = core.to_js_data(plan.get(tags.scene)),
+        const scene = core.to_js_data(plan.scene),
           fill = scene.nodes[1].content[1].fill;
         const t = ready ? time * time * (3 - 2 * time) : time;
         for (const [channel, linear] of [
@@ -380,8 +377,8 @@ function verifyColorGpuConsumer(app, core) {
         assert.equal(app.gpu_reusable_$q_(program, plan), !ready);
       }
     }
-    assert.equal(source.get(tags.declarations), 1);
-    assert.equal(source.get(tags["plan-builds"]), 1);
+    assert.equal(source.declarations, 1);
+    assert.equal(source["plan-builds"], 1);
     assert.deepEqual(core.to_js_data(source), before);
   } finally {
     app.dispose_gpu_$x_(host);

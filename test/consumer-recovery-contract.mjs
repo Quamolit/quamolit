@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 
 export function verifyRecoveryConsumer(app, core) {
-  const tags = core.init_tags(["state", "actions"]);
   const unpack = (transition) => ({
-    state: transition.get(tags.state),
-    actions: core.to_js_data(transition.get(tags.actions)),
+    state: transition.state,
+    actions: core.to_js_data(transition.actions),
   });
   const snapshot = (state) => core.to_js_data(state);
 

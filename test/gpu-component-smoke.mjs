@@ -7,56 +7,10 @@ import * as scene from "../target/js/gpu-component/quamolit.scene-ir.mjs";
 import * as motion from "../target/js/gpu-component/quamolit.motion.mjs";
 import { extreme_plan as extremePlan } from "../target/js/gpu-component/quamolit.test.gpu-component-fixture.mjs";
 import { sample_plan_at as sample } from "../target/js/gpu-component/quamolit.retained-component.mjs";
-import {
-  init_tags,
-  to_js_data as js,
-  _$n_enum_$o_nth as nth,
-  CalcitSliceList,
-} from "../target/js/gpu-component/calcit.core.mjs";
-const tags = init_tags([
-  "scene",
-  "nodes",
-  "content",
-  "x",
-  "y",
-  "width",
-  "height",
-  "fill",
-  "a",
-  "b",
-  "c",
-  "d",
-  "e",
-  "f",
-  "transforms",
-  "records",
-  "id",
-  "rect",
-  "matrix",
-  "writes",
-  "instances",
-  "uploaded-bytes",
-  "source",
-  "prepared",
-  "delta",
-  "indices",
-  "full-builds",
-  "candidates",
-  "versions",
-  "component",
-  "motion",
-  "model",
-  "input",
-  "resources",
-  "viewport",
-  "time",
-  "slots",
-  "key",
-  "parent",
-]);
-const get = (o, k) => o.get(tags[k]);
-const set = (o, k, v) => o.assoc(tags[k], v);
-const list = (xs) => new CalcitSliceList(xs);
+import { to_js_data as js } from "../target/js/gpu-component/calcit.core.mjs";
+const get = (o, k) => o[k];
+const set = (o, k, v) => Object.freeze({ ...o, [k]: v });
+const list = (xs) => [...xs];
 const base = () => fixture.start(0, 40, false, 100);
 
 test("原生圆弧返回完整图层 fallback 和身份诊断，不静默丢失 (#212)", () => {
@@ -89,19 +43,19 @@ test("原生圆弧返回完整图层 fallback 和身份诊断，不静默丢失 
     stroke: color,
   });
   const p = base(),
-    original = nodes(p).toArray();
+    original = nodes(p);
   const node = set(original[0], "content", core._PCT__$o__$o_(scene.SceneContent, arcTags.arc, arc));
   const candidate = withNodes(p, [node, ...original.slice(1)]);
   assert.deepEqual(js(gpu.prepare_plan(candidate)), ["fallback", "unsupported-node:arc"]);
   assert.deepEqual(js(gpu.diagnose_plan(candidate)), [
     { id: get(node, "id"), key: get(node, "key"), kind: "arc", reason: "unsupported-node:arc" },
   ]);
-  assert.equal(js(nodes(p).get(0)).content[0], "rect");
+  assert.equal(js(nodes(p)[0]).content[0], "rect");
 });
 const frame = (p) => {
   const result = gpu.prepare_plan(p);
   assert.equal(js(result)[0], "rects");
-  return nth(result, 1);
+  return result.fields[0];
 };
 const nodes = (p) => get(get(p, "scene"), "nodes");
 const withNodes = (p, xs) => set(p, "scene", set(get(p, "scene"), "nodes", list(xs)));
@@ -116,7 +70,7 @@ test("公共 ComponentPlan 直接转换，顺序与全部字段保留", () => {
     assert.equal(r.id, source[i].id);
     assert.deepEqual(r.rect, source[i].content[1]);
     assert.deepEqual(r.matrix, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
-    const packed = js(gpu.record_values(get(f, "records").get(i)));
+    const packed = js(gpu.record_values(get(f, "records")[i]));
     const { rect, matrix: m } = r,
       c = rect.fill;
     const byte = (v) => Math.round(v * 255) / 255;
@@ -167,8 +121,8 @@ test("1000 时间帧只有一个动态记录变化，乱序与全量参考一致
 
 test("删除/重排按绘制索引更新，不按颜色排序或沿用陈旧槽位", () => {
   const p = base(),
-    a = nodes(p).get(0),
-    b = nodes(p).get(64);
+    a = nodes(p)[0],
+    b = nodes(p)[64];
   const before = frame(withNodes(p, [a, b])),
     reversed = frame(withNodes(p, [b, a]));
   assert.deepEqual(
@@ -191,10 +145,10 @@ test("CPU 变换原样保留；非矩形整层回退，不返回部分 GPU 内�
   // 保留同一已注册 CPU sampler，只取矩形及其对应采样矩阵。
   const rects = withNodes(
     mixed,
-    Array.from({ length: 65 }, (_, i) => ns.get(i)),
+    Array.from({ length: 65 }, (_, i) => ns[i]),
   );
   const transforms = get(mixed, "transforms");
-  const transformed = set(rects, "transforms", list(Array.from({ length: 65 }, (_, i) => transforms.get(i))));
+  const transformed = set(rects, "transforms", list(Array.from({ length: 65 }, (_, i) => transforms[i])));
   assert.deepEqual(
     js(get(frame(transformed), "records")).map((r) => r.matrix),
     js(get(transformed, "transforms")),
@@ -207,7 +161,7 @@ test("节点诊断按绘制顺序完整返回身份；不替换原整层 fallbac
   const p = base();
   assert.deepEqual(js(gpu.diagnose_plan(p)), []);
   const mixed = fixture.start_mixed(0.25, 40, false, 100),
-    polyline = nodes(mixed).get(65),
+    polyline = nodes(mixed)[65],
     second = set(set(polyline, "id", "second-polyline"), "key", "second-key");
   // 无 CPU transform sampler 的计划，保留合法图元但增加第二个不支持节点。
   const unsupported = withNodes(p, [polyline, second]);
@@ -224,11 +178,11 @@ test("节点诊断按绘制顺序完整返回身份；不替换原整层 fallbac
 test("数值域失败回退；非法 Scene 明确拒绝，输入不变", () => {
   const p = base(),
     before = js(p),
-    node = nodes(p).get(64),
+    node = nodes(p)[64],
     content = get(node, "content"),
-    rect = nth(content, 1);
+    rect = content.fields[0];
   // 通过同一 Enum 构造器的 assoc 不可移植，直接修改记录测试 f32 转换域。
-  const record = get(frame(p), "records").get(64);
+  const record = get(frame(p), "records")[64];
   assert.equal(gpu.valid_record_$q_(set(record, "rect", set(rect, "x", 1e39))), false);
   const huge = set(set(set(get(record, "matrix"), "a", 3e38), "c", -3e38), "e", 0);
   assert.equal(gpu.finite_corner_$q_(huge, 2, 2), false, "中间乘法溢出不能因最终相消而通过");
@@ -369,7 +323,7 @@ test("容量不足与非法记录在任何上传之前失败", () => {
   assert.throws(() => gpu.submit_frame_$x_(host, gpu.empty_frame(), frame(base())), /capacity/);
   assert.equal(calls.writes.length, 0);
   assert.equal(calls.submits, 0);
-  const record = get(frame(base()), "records").get(0);
+  const record = get(frame(base()), "records")[0];
   assert.equal(gpu.valid_record_$q_(set(record, "rect", set(get(record, "rect"), "width", -1))), false);
   gpu.dispose_renderer_$x_(host);
 });
@@ -389,7 +343,7 @@ test("缓存的 1000 标量时间帧只访问动态槽位，静态记录保持�
       js(get(get(batch, "delta"), "writes")).map((w) => w.index),
       [64],
     );
-    for (let j = 0; j < 64; j++) assert.equal(get(actual, "records").get(j), initial.get(j));
+    for (let j = 0; j < 64; j++) assert.equal(get(actual, "records")[j], initial[j]);
   }
   assert.equal(get(batch, "full-builds"), 1);
   assert.equal(get(batch, "candidates"), 1065);
@@ -409,7 +363,7 @@ test("六类版本均重建；重复绑定索引只处理一次", () => {
     assert.equal(get(changed, "candidates"), 130);
     assert.deepEqual(js(get(changed, "prepared")), js(gpu.prepare_plan(next)));
   }
-  const slot = get(p, "slots").get(0),
+  const slot = get(p, "slots")[0],
     duplicate = set(p, "slots", list([slot, slot]));
   let batch = gpu.build_batch(duplicate);
   batch = gpu.update_batch(batch, sample(duplicate, 0.5));

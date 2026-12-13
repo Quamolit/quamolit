@@ -24,7 +24,7 @@ function wake(reason) {
   scheduler.request(reason); scheduler.resume();
 }
 let view = {scale:1, x:0, y:0};
-const model = () => session.get(tags.model);
+const model = () => session.model;
 let cachedModel, cachedData;
 const data = () => { const value=model(); if(value!==cachedModel){cachedModel=value;cachedData=to_js_data(value);}return cachedData; };
 function draw() {
@@ -58,13 +58,13 @@ function draw() {
   paints++;
   slider.max = String(Math.max(5,time)); slider.value = String(time);
   const snapshot = data();
-  status.textContent = `t = ${time.toFixed(2)} s · ${playing ? "播放" : "暂停"}\n${snapshot.rows.filter(r=>r.present).length} 行 / ${snapshot.rows.length} 保留行\n计划构建 ${plan.get(tags["plan-builds"])} · 绘制 ${paints}\n逻辑释放 ${snapshot.released} · 日志 ${to_js_data(log).length} 条`;
+  status.textContent = `t = ${time.toFixed(2)} s · ${playing ? "播放" : "暂停"}\n${snapshot.rows.filter(r=>r.present).length} 行 / ${snapshot.rows.length} 保留行\n计划构建 ${plan["plan-builds"]} · 绘制 ${paints}\n逻辑释放 ${snapshot.released} · 日志 ${to_js_data(log).length} 条`;
   status.dataset.result = "pass";
   document.querySelector("#restore").disabled = !snapshot["undo-id"];
 }
 function sample(t, reset = false) {
   const next = todo.advance(reset ? todo.initial_session() : session,log,t);
-  const nextPlan = reset || !plan ? todo.start_plan(next.get(tags.model),t) : todo.update_plan(plan,next.get(tags.model),t);
+  const nextPlan = reset || !plan ? todo.start_plan(next.model,t) : todo.update_plan(plan,next.model,t);
   session = next; plan = nextPlan; time = t; draw();
 }
 function stop() {
@@ -97,13 +97,13 @@ function send(kind,id="",label="") {
   // 校验成功后才替换日志；在历史时刻编辑会明确丢弃其后的事件分支。
   const candidate = todo.append_event(todo.events_through(log,time),time,kind,id,label);
   const next = todo.advance(session,candidate,time);
-  const nextPlan = todo.update_plan(plan,next.get(tags.model),time);
+  const nextPlan = todo.update_plan(plan,next.model,time);
   log = candidate; session = next; plan = nextPlan; draw(); start();
   return snapshot();
 }
 function safely(action) { try { message.textContent = ""; return action(); } catch(error) { stop(); message.textContent = error.message; } }
 function snapshot() {
-  return {time,playing,paints,pending:scheduler.pending,waiting:scheduler.waiting,disposed,model:data(),events:to_js_data(log),scene:to_js_data(plan.get(tags.scene)),presentation:compactScene?to_js_data(compactScene):null,compact,scroll,scrollLimit,transforms:to_js_data(plan.get(tags.transforms)),hitCandidates:to_js_data(interactionPlan).candidates.length,builds:plan.get(tags["plan-builds"]),width:canvas.width,height:canvas.height,view:{...view}};
+  return {time,playing,paints,pending:scheduler.pending,waiting:scheduler.waiting,disposed,model:data(),events:to_js_data(log),scene:to_js_data(plan.scene),presentation:compactScene?to_js_data(compactScene):null,compact,scroll,scrollLimit,transforms:to_js_data(plan.transforms),hitCandidates:to_js_data(interactionPlan).candidates.length,builds:plan["plan-builds"],width:canvas.width,height:canvas.height,view:{...view}};
 }
 document.querySelector("#entry-form").onsubmit = event => { event.preventDefault(); safely(()=>{send(editId?"edit":"add",editId,draft.value);cancelEdit();draft.value="";}); };
 document.querySelector("#cancel-edit").onclick = cancelEdit;

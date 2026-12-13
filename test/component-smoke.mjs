@@ -86,8 +86,8 @@ test("标准颜色声明由 Calcit 展开为线性光 RGB 与独立 alpha，保�
         assert.equal(actual.x, 80 + 40 * Math.max(0, Math.min(1, time)));
       }
       assert.throws(() => component.with_rect_color_motion(declaration, "badge", descriptor));
-      const generated = declaration.get(tag("motions")).get(1);
-      const collision = original.assoc(tag("motions"), original.get(tag("motions")).append(generated));
+      const generated = declaration.motions[1];
+      const collision = Object.freeze({ ...original, motions: [...original.motions, generated] });
       assert.throws(() => component.with_rect_color_motion(collision, "badge", descriptor));
     }
   }
@@ -102,26 +102,25 @@ test("标准颜色声明由 Calcit 展开为线性光 RGB 与独立 alpha，保�
     for (const channel of ["r", "g", "b", "a"]) assert.ok(Math.abs(actual[channel] - toJsData(from)[channel]) < 1e-12);
   }
   assert.throws(() => component.with_rect_color_motion(original, "absent", constant), /rect-color-node-required/);
-  const node = original.get(tag("scene")).get(tag("nodes")).get(0);
-  const group = node
-    .assoc(
-      tag("content"),
-      en(
-        scene.SceneContent,
-        "group",
-        make(scene.GroupNode, {
-          transform: make(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
-          opacity: 1,
-          clip: en(scene.ClipSpec, "none"),
-        }),
-      ),
-    )
-    .assoc(tag("bindings"), new core.CalcitSliceList([]));
-  const nonRect = original.assoc(
-    tag("scene"),
-    original.get(tag("scene")).assoc(tag("nodes"), new core.CalcitSliceList([group])),
-  );
-  assert.equal(scene.validate_scene(nonRect.get(tag("scene"))), true);
+  const node = original.scene.nodes[0];
+  const group = Object.freeze({
+    ...node,
+    content: en(
+      scene.SceneContent,
+      "group",
+      make(scene.GroupNode, {
+        transform: make(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
+        opacity: 1,
+        clip: en(scene.ClipSpec, "none"),
+      }),
+    ),
+    bindings: [],
+  });
+  const nonRect = Object.freeze({
+    ...original,
+    scene: Object.freeze({ ...original.scene, nodes: [group] }),
+  });
+  assert.equal(scene.validate_scene(nonRect.scene), true);
   assert.throws(() => component.with_rect_color_motion(nonRect, "badge", constant), /rect-color-requires-rect/);
   const alphaBinding = make(scene.ScalarBinding, {
     target: en(scene.ScalarTarget, "alpha"),
@@ -133,23 +132,23 @@ test("标准颜色声明由 Calcit 展开为线性光 RGB 与独立 alpha，保�
     version: 1,
     motion: en(motion.ScalarMotion, "constant", 0.5),
   });
-  const occupied = original
-    .assoc(
-      tag("scene"),
-      original
-        .get(tag("scene"))
-        .assoc(
-          tag("nodes"),
-          new core.CalcitSliceList([node.assoc(tag("bindings"), node.get(tag("bindings")).append(alphaBinding))]),
-        ),
-    )
-    .assoc(tag("motions"), original.get(tag("motions")).append(alphaDescriptor));
+  const occupied = Object.freeze({
+    ...original,
+    scene: Object.freeze({
+      ...original.scene,
+      nodes: [Object.freeze({ ...node, bindings: [...node.bindings, alphaBinding] })],
+    }),
+    motions: [...original.motions, alphaDescriptor],
+  });
   assert.equal(toJsData(component.resolve_declaration(occupied, 0)).nodes[0].content[1].fill.a, 0.5);
   assert.throws(() => component.with_rect_color_motion(occupied, "badge", constant));
   for (const invalid of [
-    constant.assoc(tag("id"), ""),
-    constant.assoc(tag("version"), -1),
-    constant.assoc(tag("motion"), en(motion.ColorMotion, "constant", from.assoc(tag("r"), 1.1))),
+    Object.freeze({ ...constant, id: "" }),
+    Object.freeze({ ...constant, version: -1 }),
+    Object.freeze({
+      ...constant,
+      motion: en(motion.ColorMotion, "constant", Object.freeze({ ...from, r: 1.1 })),
+    }),
   ]) {
     assert.throws(() => component.with_rect_color_motion(original, "badge", invalid));
   }

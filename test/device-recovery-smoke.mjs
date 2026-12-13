@@ -13,12 +13,11 @@ import {
   probe_resolved,
   request_open,
 } from "../target/js/motion/quamolit.device-recovery.mjs";
-import { init_tags, to_js_data } from "../target/js/motion/calcit.core.mjs";
+import { to_js_data } from "../target/js/motion/calcit.core.mjs";
 
-const tags = init_tags(["state", "actions"]);
 const unpack = (transition) => ({
-  state: transition.get(tags.state),
-  actions: to_js_data(transition.get(tags.actions)),
+  state: transition.state,
+  actions: to_js_data(transition.actions),
 });
 
 test("loss 使用相同资源版本自动进入新 generation，并拒绝迟到结果", () => {

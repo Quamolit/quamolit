@@ -133,15 +133,15 @@ function replayAt(time) {
   if (time >= 0.25) {
     const positions = instanceGrid(archivedSource.count, 40);
     registry.register(archivedSource, positions);
-    model = reconcile(model, 1, 0.25, true).nthAt(0, modelTag);
+    model = reconcile(model, 1, 0.25, true).model;
     resources.sync(model);
   }
   if (time >= 0.75) {
-    model = reconcile(model, 1, 0.75, false).nthAt(0, modelTag);
+    model = reconcile(model, 1, 0.75, false).model;
     resources.sync(model);
   }
   const completed = settle(model, time);
-  model = completed.nthAt(0, modelTag);
+  model = completed.model;
   resources.sync(model);
   return {
     samples: toJsData(sample(model, time)),

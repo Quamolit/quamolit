@@ -13,9 +13,9 @@ function renderAt(time, model = 0, ready = false, viewport = 100) {
   const frame =
     previous === null ? frameAt(time, model, ready, viewport) : resampleAt(previous, time, model, ready, viewport);
   previous = frame;
-  const value = frame.get("value");
-  const x = Math.round(value.get("x"));
-  const y = Math.round(value.get("y"));
+  const value = frame.value;
+  const x = Math.round(value.x);
+  const y = Math.round(value.y);
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = "#2563eb";

@@ -2,10 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { frame_at } from "../target/js/binary-tree/quamolit.examples.binary-tree.mjs";
 import { draw_polylines_$x_ } from "../target/js/binary-tree/quamolit.canvas-strokes.mjs";
-import { to_js_data, init_tags, CalcitSliceList } from "../target/js/binary-tree/calcit.core.mjs";
+import { to_js_data } from "../target/js/binary-tree/calcit.core.mjs";
 import { originalTree } from "./binary-tree-reference.mjs";
-const tags = init_tags(["scene", "width", "points", "x"]);
-const paths = (t, depth = 5) => frame_at(t, depth).get(tags.scene);
+const paths = (t, depth = 5) => frame_at(t, depth).scene;
 const segments = (t, depth = 5) =>
   to_js_data(paths(t, depth)).flatMap((p) =>
     [0, 2].map((end, i) => ({
@@ -90,18 +89,18 @@ test("63 次连接描边，状态恢复、零宽不绘制，非法整批先拒�
     keys.map((k) => context[k]),
     ["initial", 7, "square", "bevel"],
   );
-  const good = paths(0).get(0);
-  const badPoint = good.get(tags.points).get(0).assoc(tags.x, NaN);
+  const good = paths(0)[0];
+  const badPoint = Object.freeze({ ...good.points[0], x: NaN });
   for (const invalid of [
-    good.assoc(tags.width, -1),
-    good.assoc(tags.width, Infinity),
-    good.assoc(tags.points, new CalcitSliceList([])),
-    good.assoc(tags.points, new CalcitSliceList([badPoint, badPoint])),
+    Object.freeze({ ...good, width: -1 }),
+    Object.freeze({ ...good, width: Infinity }),
+    Object.freeze({ ...good, points: [] }),
+    Object.freeze({ ...good, points: [badPoint, badPoint] }),
   ]) {
-    assert.throws(() => draw_polylines_$x_(context, new CalcitSliceList([good, invalid])));
+    assert.throws(() => draw_polylines_$x_(context, [good, invalid]));
     assert.equal(calls, 63);
     assert.equal(saved, 0);
   }
-  draw_polylines_$x_(context, new CalcitSliceList([good.assoc(tags.width, 0)]));
+  draw_polylines_$x_(context, [Object.freeze({ ...good, width: 0 })]);
   assert.equal(calls, 63);
 });

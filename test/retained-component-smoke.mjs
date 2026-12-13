@@ -1,10 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  to_js_data as toJsData,
-  init_tags as initTags,
-  CalcitSliceList,
-} from "../target/js/retained-component/calcit.core.mjs";
+import { to_js_data as toJsData } from "../target/js/retained-component/calcit.core.mjs";
 import {
   start,
   update_plan as updatePlan,
@@ -87,23 +83,23 @@ test("标准TRS按支点先缩放再旋转后平移；乱序、镜像、零缩�
       for (let i = 0; i < 2; i++) assert.ok(Math.abs(actual[i] - expected[i]) < 1e-12, `${time}/${x},${y}`);
     }
   }
-  const zero = en(retained.TransformMotion, "trs", base.assoc(tag("scale-x"), scalar("zero", 0)));
+  const zero = en(retained.TransformMotion, "trs", Object.freeze({ ...base, "scale-x": scalar("zero", 0) }));
   assert.ok(Object.values(core.to_js_data(retained.sample_transform(zero, 0.25))).every(Number.isFinite));
   const identity = make(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
   const constant = en(retained.TransformMotion, "constant", identity);
   assert.equal(retained.sample_transform(constant, 0.5), identity);
-  const sampler = en(retained.TransformSampler, "motions", new core.CalcitSliceList([description]));
+  const sampler = en(retained.TransformSampler, "motions", [description]);
   assert.equal(retained.transform_active_$q_(sampler), true);
-  assert.equal(retained.evaluate_transforms(sampler, 1, 0.5).len(), 1);
+  assert.equal(retained.evaluate_transforms(sampler, 1, 0.5).length, 1);
   assert.throws(() => retained.evaluate_transforms(sampler, 2, 0.5), /transform-count/);
   for (const time of [NaN, Infinity, -Infinity])
     assert.throws(() => retained.sample_transform(constant, time), /transform-time/);
   assert.throws(() =>
-    retained.sample_transform(en(retained.TransformMotion, "constant", identity.assoc(tag("a"), Infinity)), 0),
+    retained.sample_transform(en(retained.TransformMotion, "constant", Object.freeze({ ...identity, a: Infinity })), 0),
   );
   assert.throws(() =>
     retained.sample_transform(
-      en(retained.TransformMotion, "trs", base.assoc(tag("pivot"), make(motion.Vec2, { x: NaN, y: 0 }))),
+      en(retained.TransformMotion, "trs", Object.freeze({ ...base, pivot: make(motion.Vec2, { x: NaN, y: 0 }) })),
       0,
     ),
   );
@@ -112,42 +108,18 @@ test("标准TRS按支点先缩放再旋转后平移；乱序、镜像、零缩�
       en(
         retained.TransformMotion,
         "trs",
-        base.assoc(tag("scale-x"), scalar("huge", 1e308)).assoc(tag("pivot"), make(motion.Vec2, { x: 1e308, y: 0 })),
+        Object.freeze({ ...base, "scale-x": scalar("huge", 1e308), pivot: make(motion.Vec2, { x: 1e308, y: 0 }) }),
       ),
       0,
     ),
   );
-  const cpu = en(
-    retained.TransformSampler,
-    "cpu",
-    (time) => new core.CalcitSliceList([identity.assoc(tag("e"), time * 3)]),
-  );
+  const cpu = en(retained.TransformSampler, "cpu", (time) => [Object.freeze({ ...identity, e: time * 3 })]);
   assert.equal(core.to_js_data(retained.evaluate_transforms(cpu, 1, 0.5))[0].e, 1.5);
   assert.deepEqual(core.to_js_data(description), before);
 });
 
-const tags = initTags([
-  "scene",
-  "nodes",
-  "slots",
-  "versions",
-  "id",
-  "component",
-  "motion",
-  "model",
-  "input",
-  "resources",
-  "viewport",
-  "motions",
-  "declarations",
-  "plan-builds",
-  "binding-samples",
-  "node-writes",
-  "skipped-updates",
-  "transforms",
-  "transform-samples",
-]);
-const field = (x, key) => x.get(tags[key]);
+const withField = (x, key, value) => Object.freeze({ ...x, [key]: value });
+const field = (x, key) => x[key];
 const nodesOf = (plan) => field(field(plan, "scene"), "nodes");
 const sceneOf = (plan) => toJsData(field(plan, "scene"));
 
@@ -181,29 +153,14 @@ test("圆弧 alpha 绑定复用保留计划，乱序/重复时间与1000帧不�
   assert.equal(field(plan, "plan-builds"), 1);
   assert.deepEqual(sceneOf(initial), original);
 });
-const presenceTags = initTags([
-  "items",
-  "alpha",
-  "easing",
-  "model",
-  "released",
-  "content",
-  "points",
-  "bindings",
-  "entry",
-  "node",
-  "parent",
-  "key",
-  "target",
-]);
-const get = (x, key) => x.get(presenceTags[key]);
-const empty = new CalcitSliceList([]);
-const easing = () => get(get(get(presenceInitial(), "items").get(0), "alpha"), "easing");
+const get = (x, key) => x[key];
+const empty = [];
+const easing = () => get(get(get(presenceInitial(), "items")[0], "alpha"), "easing");
 
 test("圆弧 Presence：保留原始alpha，进入/退出/重入连续且终点只释放一次", () => {
   const document = arcPresenceDocument(),
     initial = startPresence(document);
-  const exiting = get(reconcile(initial, document.assoc(tags.nodes, empty), 0, 1, easing()), "model");
+  const exiting = get(reconcile(initial, withField(document, "nodes", empty), 0, 1, easing()), "model");
   let plan = presencePlan(exiting, 0);
   const slots = field(plan, "slots");
   const opacity = (plan) => sceneOf(plan).nodes[0].content[1].stroke.a;
@@ -233,7 +190,7 @@ test("Presence 统一执行：1000 帧共享折线几何，乱序采样不结算
   const model = presenceExit(),
     before = toJsData(model);
   let plan = presencePlan(model, 0);
-  const points = get(enumNth(get(nodesOf(plan).get(1), "content"), 1), "points");
+  const points = get(enumNth(get(nodesOf(plan)[1], "content"), 1), "points");
   for (let i = 0; i < 1000; i++) {
     const t = (i % 101) / 100;
     plan = sampleAt(plan, t);
@@ -241,7 +198,7 @@ test("Presence 统一执行：1000 帧共享折线几何，乱序采样不结算
     assert.equal(nodes[0].content[1].fill.a, 1 - t);
     assert.equal(nodes[1].content[1].stroke.a, 0.5 * (1 - t));
     assert.deepEqual(nodes[0].interaction, ["none"]);
-    assert.equal(get(enumNth(get(nodesOf(plan).get(1), "content"), 1), "points"), points);
+    assert.equal(get(enumNth(get(nodesOf(plan)[1], "content"), 1), "points"), points);
   }
   assert.deepEqual(toJsData(model), before);
   assert.equal(field(plan, "plan-builds"), 1);
@@ -277,21 +234,18 @@ test("Presence 声明拒绝 alpha 冲突、非平面子节点和 Motion ID 冲�
   const model = presenceExit();
   const declaration = declarePresence(model, empty);
   const items = get(model, "items"),
-    item = items.get(0),
+    item = items[0],
     entry = get(item, "entry");
   const node = get(entry, "node");
   const changeNode = (next) =>
-    model.assoc(
-      presenceTags.items,
-      new CalcitSliceList([item.assoc(presenceTags.entry, entry.assoc(presenceTags.node, next)), items.get(1)]),
-    );
-  const bound = field(field(declaration, "scene"), "nodes").get(0);
+    withField(model, "items", [withField(item, "entry", withField(entry, "node", next)), items[1]]);
+  const bound = field(field(declaration, "scene"), "nodes")[0];
   assert.throws(
-    () => declarePresence(changeNode(node.assoc(presenceTags.bindings, get(bound, "bindings"))), empty),
+    () => declarePresence(changeNode(withField(node, "bindings", get(bound, "bindings"))), empty),
     /presence-alpha-binding-conflict/,
   );
   assert.throws(
-    () => declarePresence(changeNode(node.assoc(presenceTags.parent, "parent")), empty),
+    () => declarePresence(changeNode(withField(node, "parent", "parent")), empty),
     /presence-requires-flat-leaf/,
   );
   assert.throws(() => declarePresence(model, field(declaration, "motions")), /duplicate-motion-descriptor/);
@@ -305,14 +259,14 @@ test("Presence 进入、重排和同 key 换类型沿用逻辑身份，不重复
   const emptyModel = get(settle(presenceExit(), 1), "model");
   const entered = get(reconcile(emptyModel, document, 2, 1, easing()), "model");
   assert.equal(sceneOf(presencePlan(entered, 2.5)).nodes[0].content[1].fill.a, 0.5);
-  const reorderedDocument = document.assoc(tags.nodes, new CalcitSliceList([nodes.get(1), nodes.get(0)]));
+  const reorderedDocument = withField(document, "nodes", [nodes[1], nodes[0]]);
   const reordered = get(reconcile(initial, reorderedDocument, 0, 1, easing()), "model");
   assert.deepEqual(
     sceneOf(presencePlan(reordered, 0)).nodes.map((n) => n.content[0]),
     ["polyline", "rect"],
   );
-  const changed = nodes.get(1).assoc(presenceTags.key, get(nodes.get(0), "key"));
-  const changedDocument = document.assoc(tags.nodes, new CalcitSliceList([changed]));
+  const changed = withField(nodes[1], "key", get(nodes[0], "key"));
+  const changedDocument = withField(document, "nodes", [changed]);
   const remounted = get(reconcile(initial, changedDocument, 0, 1, easing()), "model");
   const frame = sceneOf(presencePlan(remounted, 0.5));
   assert.equal(frame.nodes.length, 3);
@@ -325,11 +279,11 @@ test("叶节点 alpha 越界不裁剪，Scene 验证明确拒绝", () => {
   const declaration = declarePresence(presenceExit(), empty);
   const document = field(declaration, "scene"),
     nodes = field(document, "nodes");
-  for (const node of [nodes.get(0), nodes.get(1)]) {
-    const target = get(get(node, "bindings").get(0), "target");
+  for (const node of [nodes[0], nodes[1]]) {
+    const target = get(get(node, "bindings")[0], "target");
     for (const value of [-0.1, 1.1, NaN, Infinity]) {
-      const invalid = node.assoc(presenceTags.content, applyScalar(get(node, "content"), target, value));
-      assert.throws(() => validateScene(document.assoc(tags.nodes, new CalcitSliceList([invalid]))));
+      const invalid = withField(node, "content", applyScalar(get(node, "content"), target, value));
+      assert.throws(() => validateScene(withField(document, "nodes", [invalid])));
     }
   }
 });
@@ -341,12 +295,12 @@ test("统一执行计划：混合标量/折线变换共享结构，六类版本�
     return declareMixed(...args);
   };
   let plan = buildExecution(makeRequest(0, 40, false, 100), declare);
-  const path = nodesOf(plan).get(65),
+  const path = nodesOf(plan)[65],
     slots = field(plan, "slots");
   for (let i = 1; i <= 1000; i++) {
     const time = i % 2 ? i / 1000 : -i / 1000;
     plan = updateExecution(plan, makeRequest(time, 40, false, 100), declare);
-    assert.equal(nodesOf(plan).get(65), path);
+    assert.equal(nodesOf(plan)[65], path);
     assert.equal(field(plan, "slots"), slots);
     assert.deepEqual(sceneOf(plan).nodes.slice(0, 65), toJsData(referenceAt(time, 40, false, 100)).nodes);
     assert.equal(toJsData(field(plan, "transforms")).at(-1).e, 40 + 10 * time);
@@ -358,20 +312,20 @@ test("统一执行计划：混合标量/折线变换共享结构，六类版本�
   assert.equal(field(same, "transform-samples"), 1001);
   for (const version of ["component", "motion", "model", "input", "resources", "viewport"]) {
     const request = makeRequest(-1, 40, false, 100);
-    const changed = request.assoc(tags.versions, field(request, "versions").assoc(tags[version], 999));
+    const changed = withField(request, "versions", withField(field(request, "versions"), version, 999));
     const next = updateExecution(plan, changed, declare);
     assert.equal(field(next, "plan-builds"), 2);
-    assert.notEqual(nodesOf(next).get(65), path);
+    assert.notEqual(nodesOf(next)[65], path);
   }
   const changed = updateExecution(plan, makeRequest(-1, 41, false, 100), declare);
   assert.equal(toJsData(field(changed, "transforms")).at(-1).e, 31);
   assert.equal(sceneOf(changed).nodes[64].content[1].y, 63);
   const broken = (...args) => {
     const d = declareMixed(...args);
-    return d.assoc(tags.transforms, null);
+    return withField(d, "transforms", null);
   };
   assert.throws(() => buildExecution(makeRequest(0, 40, false, 100), broken));
-  assert.equal(nodesOf(plan).get(65), path);
+  assert.equal(nodesOf(plan)[65], path);
   assert.equal(sceneOf(startMixed(0, 40, false, 100)).nodes.length, 66);
 });
 
@@ -384,13 +338,13 @@ test("1000 个时间帧只声明一次，编译槽位和 64 个静态节点保�
   let plan = buildPlan(makeRequest(0, 40, false, 100), declare);
   const original = plan;
   const slots = field(plan, "slots");
-  const staticNodes = Array.from({ length: 64 }, (_, i) => nodesOf(plan).get(i));
+  const staticNodes = Array.from({ length: 64 }, (_, i) => nodesOf(plan)[i]);
   for (let i = 1; i <= 1000; i++) {
     const time = i / 1000;
     plan = updateComponentPlan(plan, makeRequest(time, 40, false, 100), declare);
     assert.deepEqual(sceneOf(plan), toJsData(referenceAt(time, 40, false, 100)));
     assert.equal(field(plan, "slots"), slots);
-    for (let j = 0; j < 64; j++) assert.equal(nodesOf(plan).get(j), staticNodes[j]);
+    for (let j = 0; j < 64; j++) assert.equal(nodesOf(plan)[j], staticNodes[j]);
   }
   assert.equal(calls, 1);
   assert.equal(field(plan, "declarations"), 1);
@@ -419,12 +373,12 @@ test("乱序、重复时间与六类版本失效使用同一组件声明合同",
   for (const key of ["component", "motion", "model", "input", "resources", "viewport"]) {
     const request = makeRequest(1, 40, false, 100);
     const versions = field(request, "versions");
-    const changed = request.assoc(tags.versions, versions.assoc(tags[key], field(versions, key) + 1));
+    const changed = withField(request, "versions", withField(versions, key, field(versions, key) + 1));
     const next = updateComponentPlan(plan, changed, declareDemo);
     assert.equal(field(next, "declarations"), 2, key);
     assert.notEqual(field(next, "slots"), field(plan, "slots"), key);
   }
-  const changedId = makeRequest(1, 40, false, 100).assoc(tags.id, "another");
+  const changedId = withField(makeRequest(1, 40, false, 100), "id", "another");
   assert.equal(field(updateComponentPlan(plan, changedId, declareDemo), "declarations"), 2);
   const updated = updatePlan(plan, 1, 41, true, 110);
   assert.deepEqual(sceneOf(updated), toJsData(referenceAt(1, 41, true, 110)));
@@ -439,7 +393,7 @@ test("非法请求或缺失描述符不污染旧计划，无绑定场景不重�
   const before = sceneOf(plan);
   for (const time of [NaN, Infinity, -Infinity]) assert.throws(() => sampleAt(plan, time), /invalid-component-time/);
   assert.throws(() => updatePlan(plan, 0.5, -1, false, 100), /invalid-component-request/);
-  const missing = (...args) => declareDemo(...args).assoc(tags.motions, new CalcitSliceList([]));
+  const missing = (...args) => withField(declareDemo(...args), "motions", []);
   assert.throws(
     () => updateComponentPlan(plan, makeRequest(0.5, 41, false, 100), missing),
     /missing-motion-descriptor/,
@@ -449,7 +403,7 @@ test("非法请求或缺失描述符不污染旧计划，无绑定场景不重�
     const declaration = declareDemo(...args);
     const scene = field(declaration, "scene");
     const nodes = field(scene, "nodes");
-    return declaration.assoc(tags.scene, scene.assoc(tags.nodes, new CalcitSliceList([nodes.get(0)])));
+    return withField(declaration, "scene", withField(scene, "nodes", [nodes[0]]));
   };
   const initial = buildPlan(makeRequest(0, 40, false, 100), staticOnly);
   const next = sampleAt(initial, -10);

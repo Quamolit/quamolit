@@ -1,6 +1,6 @@
 
-{} (:calcit-version |0.61.0)
-  :version |0.0.27
-  :dependencies $ {} (|Triadica/touch-control |0.0.52)
-    |calcit-lang/js-ffi |0.2.34
-    |mvc-works/pointed-prompt |0.0.39
+{} (:calcit-version |0.62.0-alpha.5)
+  :version |0.0.28
+  :dependencies $ {} (|Triadica/touch-control |0.0.57)
+    |calcit-lang/js-ffi |0.2.44
+    |mvc-works/pointed-prompt |0.0.44

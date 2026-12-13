@@ -81,11 +81,11 @@ test("圆弧声明的数值、几何/颜色失效与明确的绑定边界 (#212)
     ["end-angle", Infinity],
     ["cx", -Infinity],
   ])
-    assert.equal(scene.valid_arc_$q_(arc.assoc(tags[field], invalid)), false);
-  assert.equal(scene.valid_arc_$q_(arc.assoc(tags.width, 0)), true);
-  assert.equal(scene.valid_arc_$q_(arc.assoc(tags["end-angle"], 5)), true);
+    assert.equal(scene.valid_arc_$q_(Object.freeze({ ...arc, [field]: invalid })), false);
+  assert.equal(scene.valid_arc_$q_(Object.freeze({ ...arc, width: 0 })), true);
+  assert.equal(scene.valid_arc_$q_(Object.freeze({ ...arc, "end-angle": 5 })), true);
   for (const field of ["cx", "cy", "radius", "start-angle", "end-angle", "width", "counterclockwise"]) {
-    const changed = arc.assoc(tags[field], field === "counterclockwise" ? true : arc.get(tags[field]) + 0.5);
+    const changed = Object.freeze({ ...arc, [field]: field === "counterclockwise" ? true : arc[field] + 0.5 });
     assert.notDeepEqual(
       toJsData(diff.geometry_signature(content(changed))),
       toJsData(diff.geometry_signature(content(arc))),
@@ -95,7 +95,7 @@ test("圆弧声明的数值、几何/颜色失效与明确的绑定边界 (#212)
       toJsData(diff.property_signature(content(arc))),
     );
   }
-  const red = content(arc.assoc(tags.stroke, black.assoc(tags.r, 1)));
+  const red = content(Object.freeze({ ...arc, stroke: Object.freeze({ ...black, r: 1 }) }));
   assert.deepEqual(toJsData(diff.geometry_signature(red)), toJsData(diff.geometry_signature(content(arc))));
   assert.notDeepEqual(toJsData(diff.property_signature(red)), toJsData(diff.property_signature(content(arc))));
   assert.deepEqual(toJsData(diff.resource_signature(red)), ["none"]);
@@ -128,7 +128,7 @@ test("typed Scene IR is valid and JSON-serializable without host handles", () =>
       wire.nodes.map((node) => node.id),
       ["root", "badge", "particles"],
     );
-    assert.deepEqual(Object.keys(wire.nodes[1]), ["bindings", "content", "id", "interaction", "key", "parent"]);
+    assert.deepEqual(Object.keys(wire.nodes[1]).sort(), ["bindings", "content", "id", "interaction", "key", "parent"]);
     assert.equal(wire.nodes[1].content[0], "rect");
     assert.equal(wire.nodes[1].content[1].x, x);
     assert.equal(wire.nodes[1].interaction[1], "badge-click");

@@ -4,10 +4,9 @@ const near = (actual, expected, message) =>
   assert.ok(Math.abs(actual - expected) <= 1e-12, `${message}: ${actual} != ${expected}`);
 
 export function verifyPresenceConsumer(app, core) {
-  const tags = core.init_tags(["model", "released"]);
   const unpack = (update) => ({
-    model: update.get(tags.model),
-    released: core.to_js_data(update.get(tags.released)),
+    model: update.model,
+    released: core.to_js_data(update.released),
   });
   const sample = (model, time) => core.to_js_data(app.presence_sample(model, time));
 

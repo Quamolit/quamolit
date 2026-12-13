@@ -60,7 +60,7 @@ function start() {
   wake("animation");
 }
 function seek(t) { stop(); sample(t); return snapshot(); }
-function snapshot() { return { pending: scheduler.pending, time, playing, samples, paints, builds, depth, referenceMode, planSamples: plan.get(tags["transform-samples"]), scene: to_js_data(plan.get(tags.scene)), transforms: to_js_data(plan.get(tags.transforms)), width: canvas.width, height: canvas.height }; }
+function snapshot() { return { pending: scheduler.pending, time, playing, samples, paints, builds, depth, referenceMode, planSamples: plan["transform-samples"], scene: to_js_data(plan.scene), transforms: to_js_data(plan.transforms), width: canvas.width, height: canvas.height }; }
 document.querySelector("#depth").onchange = event => {
   const nextDepth = Number(event.target.value), next = update_component(plan, time, nextDepth);
   depth = nextDepth; plan = next; builds++; draw();

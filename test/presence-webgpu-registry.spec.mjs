@@ -18,12 +18,11 @@ test("Presence registry 在新 device 上重建同一实例源并保持画面", 
     const gpuResources = await import("/target/js/motion/quamolit.presence-webgpu-resources.mjs");
     const instances = await import("/target/js/motion/quamolit.instance-resource.mjs");
     const batches = await import("/target/js/motion/quamolit.webgpu-batches.mjs");
-    const tags = core.init_tags(["actions", "plan", "references", "source", "state"]);
-    const list = (value) => value.value.slice(value.start, value.end);
-    const stateOf = (transition) => transition.get(tags.state);
-    const actionsOf = (transition) => list(transition.get(tags.actions));
-    const referencesOf = (resources) => resources.get(tags.plan).get(tags.references);
-    const sourceOf = (resources) => list(referencesOf(resources))[0].get(tags.source);
+    const list = (value) => (Array.isArray(value) ? value : value.value.slice(value.start, value.end));
+    const stateOf = (transition) => transition.state;
+    const actionsOf = (transition) => list(transition.actions);
+    const referencesOf = (resources) => resources.plan.references;
+    const sourceOf = (resources) => list(referencesOf(resources))[0].source;
     const metrics = (host) => core.to_js_data(gpuResources.presence_gpu_metrics(host));
     const format = navigator.gpu.getPreferredCanvasFormat();
     const table = instances.create_table_$x_();
@@ -34,7 +33,7 @@ test("Presence registry 在新 device 上重建同一实例源并保持画面", 
     const model = presence.start_presence(fixture.instance_presence_document(12, true));
     let transition = registry.sync_presence_resources(resources, model);
     resources = stateOf(transition);
-    const descriptor = actionsOf(transition)[0].extra[0];
+    const descriptor = actionsOf(transition)[0].fields[0];
     instances.register_$x_(table, sourceOf(resources), positions);
 
     const canvas = document.createElement("canvas");
@@ -88,7 +87,7 @@ test("Presence registry 在新 device 上重建同一实例源并保持画面", 
       transition = registry.rebuild_presence_resources(resources);
       resources = stateOf(transition);
       const rebuildActions = actionsOf(transition);
-      const generation = rebuildActions.find((action) => action.extra[1].tag.value === "load").extra[1].extra[0];
+      const generation = rebuildActions.find((action) => action.fields[1].tag === "load").fields[1].fields[0];
       host = await apply(host, 2, secondDevice, rebuildActions);
       transition = registry.ready_presence_resource(resources, descriptor, generation);
       resources = stateOf(transition);

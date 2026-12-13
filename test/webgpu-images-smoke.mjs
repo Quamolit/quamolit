@@ -42,29 +42,28 @@ const clear = R(motion.ColorRgba, { r: 0, g: 0, b: 0, a: 1 });
 
 test("嵌套父组变换与裁剪求交，镜像矩阵保留正确边界；不支持的语义在 begin 前拒绝", () => {
   const original = fan.scene_at(fan.initial(), 0);
-  const leaf = original.get(tags.nodes).get(0);
+  const leaf = original.nodes[0];
   const rectangle = R(scene.ClipRect, { x: 0, y: 0, width: 20, height: 20 });
   const makeGroup = (id, parent, matrix, opacity = 1) =>
-    leaf
-      .assoc(tags.id, id)
-      .assoc(tags.parent, parent)
-      .assoc(
-        tags.content,
-        core._PCT__$o__$o_(
-          scene.SceneContent,
-          tags.group,
-          R(scene.GroupNode, {
-            transform: matrix,
-            clip: core._PCT__$o__$o_(scene.ClipSpec, tags.rect, rectangle),
-            opacity,
-          }),
-        ),
-      );
+    Object.freeze({
+      ...leaf,
+      id,
+      parent,
+      content: core._PCT__$o__$o_(
+        scene.SceneContent,
+        tags.group,
+        R(scene.GroupNode, {
+          transform: matrix,
+          clip: core._PCT__$o__$o_(scene.ClipSpec, tags.rect, rectangle),
+          opacity,
+        }),
+      ),
+    });
   const outerMatrix = R(scene.Matrix2D, { a: 2, b: 0, c: 0, d: 2, e: 10, f: 20 });
   const innerMatrix = R(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 5, f: 5 });
   const outer = makeGroup("outer", "", outerMatrix);
   const inner = makeGroup("inner", "outer", innerMatrix);
-  const doc = original.assoc(tags.nodes, new core.CalcitSliceList([outer, inner, leaf.assoc(tags.parent, "inner")]));
+  const doc = Object.freeze({ ...original, nodes: [outer, inner, Object.freeze({ ...leaf, parent: "inner" })] });
   const identity = R(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
   assert.equal(images.supported_document_$q_(doc), true);
   assert.deepEqual(core.to_js_data(images.render_decision(doc, identity, true)), ["webgpu"]);
@@ -95,10 +94,10 @@ test("嵌套父组变换与裁剪求交，镜像矩阵保留正确边界；不�
     () => images.draw_document_$x_(host, doc, () => ({ width: 650, height: 432 }), rotation, 100, 100, clear),
     /unsupported-rotated-image-clip/,
   );
-  const translucent = doc.assoc(
-    tags.nodes,
-    new core.CalcitSliceList([makeGroup("outer", "", outerMatrix, 0.5), inner, leaf.assoc(tags.parent, "inner")]),
-  );
+  const translucent = Object.freeze({
+    ...doc,
+    nodes: [makeGroup("outer", "", outerMatrix, 0.5), inner, Object.freeze({ ...leaf, parent: "inner" })],
+  });
   assert.equal(images.supported_document_$q_(translucent), false);
   assert.deepEqual(core.to_js_data(images.render_decision(translucent, identity, true)), [
     "canvas",
@@ -119,12 +118,13 @@ test("嵌套父组变换与裁剪求交，镜像矩阵保留正确边界；不�
 
 test("裁剪以累计物理像素边界判定：DPR、镜像和祖先平移不隐式取整，拒绝发生在资源查询前", () => {
   const original = fan.scene_at(fan.initial(), 0.18);
-  const leaf = original.get(tags.nodes).get(0);
+  const leaf = original.nodes[0];
   const identity = R(scene.Matrix2D, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
   const rectangle = R(scene.ClipRect, { x: 0.5, y: 0.5, width: 20, height: 20 });
-  const group = leaf.assoc(tags.id, "window").assoc(
-    tags.content,
-    core._PCT__$o__$o_(
+  const group = Object.freeze({
+    ...leaf,
+    id: "window",
+    content: core._PCT__$o__$o_(
       scene.SceneContent,
       tags.group,
       R(scene.GroupNode, {
@@ -133,17 +133,11 @@ test("裁剪以累计物理像素边界判定：DPR、镜像和祖先平移不�
         opacity: 1,
       }),
     ),
-  );
-  const document = original.assoc(
-    tags.nodes,
-    new core.CalcitSliceList([
-      group,
-      ...original
-        .get(tags.nodes)
-        .toArray()
-        .map((node) => node.assoc(tags.parent, "window")),
-    ]),
-  );
+  });
+  const document = Object.freeze({
+    ...original,
+    nodes: [group, ...original.nodes.map((node) => Object.freeze({ ...node, parent: "window" }))],
+  });
   assert.equal(core.to_js_data(document).nodes.length, 25);
   for (const [matrix, expected] of [
     [identity, ["canvas", "fractional-image-clip"]],
@@ -178,10 +172,11 @@ test("裁剪以累计物理像素边界判定：DPR、镜像和祖先平移不�
   assert.equal(lookups, 0);
   assert.equal(begins, 0);
   // An integer child cannot erase an unverified fractional ancestor clip.
-  const outer = group.assoc(tags.id, "outer");
-  const inner = group.assoc(tags.parent, "outer").assoc(
-    tags.content,
-    core._PCT__$o__$o_(
+  const outer = Object.freeze({ ...group, id: "outer" });
+  const inner = Object.freeze({
+    ...group,
+    parent: "outer",
+    content: core._PCT__$o__$o_(
       scene.SceneContent,
       tags.group,
       R(scene.GroupNode, {
@@ -190,11 +185,11 @@ test("裁剪以累计物理像素边界判定：DPR、镜像和祖先平移不�
         opacity: 1,
       }),
     ),
-  );
-  const nested = document.assoc(
-    tags.nodes,
-    new core.CalcitSliceList([outer, inner, leaf.assoc(tags.parent, "window")]),
-  );
+  });
+  const nested = Object.freeze({
+    ...document,
+    nodes: [outer, inner, Object.freeze({ ...leaf, parent: "window" })],
+  });
   assert.deepEqual(core.to_js_data(images.render_decision(nested, identity, true)), [
     "canvas",
     "fractional-image-clip",
@@ -234,7 +229,7 @@ test("混合文字/折线 Scene 保留全部 24 图片和层序，Calcit 判定�
     /unsupported-webgpu-image-scene/,
   );
   assert.equal(begins, 0);
-  const invalid = document.assoc(tags.nodes, new core.CalcitSliceList([document.get(tags.nodes).get(1)]));
+  const invalid = Object.freeze({ ...document, nodes: [document.nodes[1]] });
   assert.throws(() => images.render_decision(invalid, view, false), /missing-or-non-group-parent/);
 });
 
@@ -374,10 +369,10 @@ test("晚到的资源缺失、尺寸不符与容量不足在 begin 前拒绝，�
     /image-layer-capacity-exceeded/,
   );
   assert.equal(begins, 0);
-  const first = doc.get(tags.nodes).get(0);
+  const first = doc.nodes[0];
   const rect = R(scene.RectNode, { x: 0, y: 0, width: 10, height: 10, fill: clear });
-  const changed = first.assoc(tags.content, core._PCT__$o__$o_(scene.SceneContent, tags.rect, rect));
-  const mixed = doc.assoc(tags.nodes, new core.CalcitSliceList([changed]));
+  const changed = Object.freeze({ ...first, content: core._PCT__$o__$o_(scene.SceneContent, tags.rect, rect) });
+  const mixed = Object.freeze({ ...doc, nodes: [changed] });
   assert.equal(scene.validate_scene(mixed), true);
   assert.equal(images.supported_document_$q_(mixed), false);
   assert.throws(
