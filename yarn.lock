@@ -12,7 +12,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#0.2.47":
+"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#tag=0.2.47":
   version: 0.2.47
   resolution: "@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#commit=0ce760927100ab4e5b4abf0904ca435b3cafd0cf"
   dependencies:
@@ -686,7 +686,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#0.2.47"
+    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.47"
     "@calcit/procs": "npm:0.63.0"
     "@playwright/test": "npm:1.63.0"
     "@quamolit/touch-control": "npm:^0.0.13"
