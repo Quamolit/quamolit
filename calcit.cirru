@@ -1119,41 +1119,37 @@
         '*nodes-cache $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *nodes-cache ({})
           :examples $ []
-          :schema $ quote $ Ref (Map Dynamic Dynamic) (:open :cache)
+          :schema $ quote $ Ref (Map String Any)
         'comp-fade-fn $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-fade-fn (states props f1)
             let
                 cursor $ .unwrap-or (get states :cursor) ([])
                 v 4
                 state $ decode-map-as
-                    get states :data
-                    , .unwrap-or $ {} (:stage :hidden) (:opacity 0)
+                  .unwrap-or (get states :data)
+                    {} (:stage :hidden) (:opacity 0)
                   Map Dynamic Dynamic
-                p1 $ if (fn? f1)
-                  f1 (>> states :renderer)
-                    .unwrap-or (get state :opacity) 0
-                    .unwrap-or (get state :stage) :hidden
-                  raise |Expected-fade-callback-function
+                renderer-states $ decode-map-as (>> states :renderer) EdnValue
+                opacity $ decode-map-as
+                  .unwrap-or (get state :opacity) 0
+                  quote Number
+                stage $ decode-map-as
+                  .unwrap-or (get state :stage) :hidden
+                  quote Tag
+                p1 $ f1 renderer-states opacity stage
               []
                 fn (elapsed d!)
                   let
-                      elapsed $ decode-map-as elapsed 'Number
-                    match
-                      .unwrap-or (get state :stage) :hidden
-                      :hidden $ when
-                        .some? $ nil->option p1
+                      elapsed $ decode-map-as elapsed $ quote Number
+                    match stage
+                      :hidden $ when (.some? p1)
                         if (fn? d!)
                           d! cursor $ merge state $ {} (:stage :showing)
                             :opacity $ + (* elapsed v) 0
                           raise |Expected-fade-callback-function
-                        write-node-cache! cursor f1
+                        write-node-cache! (str cursor) (any:box f1)
                       :showing $ do
-                        if
-                          >=
-                            decode-map-as
-                              .unwrap-or (get state :opacity) 0
-                              , 'Number
-                            , 1
+                        if (>= opacity 1)
                           if (fn? d!)
                             d! cursor $ {} (:stage :show) (:opacity 1)
                             raise |Expected-fade-callback-function
@@ -1161,53 +1157,60 @@
                             d! cursor $ -> state $ update :opacity
                               fn (x)
                                 let
-                                    x $ decode-map-as x 'Number
+                                    x $ decode-map-as x $ quote Number
                                   + x $ * elapsed v
                             raise |Expected-fade-callback-function
-                        write-node-cache! cursor f1
-                      :show $ if
-                        .none? $ nil->option p1
+                        write-node-cache! (str cursor) (any:box f1)
+                      :show $ if (.none? p1)
                         if (fn? d!)
                           d! cursor $ {} (:stage :hiding)
                             :opacity $ - 1 $ * elapsed v
                           raise |Expected-fade-callback-function
-                        write-node-cache! cursor f1
-                      :hiding $ if
-                        <=
-                          decode-map-as
-                            .unwrap-or (get state :opacity) 0
-                            , 'Number
-                          , 0
+                        write-node-cache! (str cursor) (any:box f1)
+                      :hiding $ if (<= opacity 0)
                         do
                           if (fn? d!)
                             d! cursor $ {} (:stage :hidden) (:opacity 0.01)
                             raise |Expected-fade-callback-function
-                          delete-node-cache! cursor
+                          delete-node-cache! $ str cursor
                         if (fn? d!)
                           d! cursor $ update state :opacity $ fn (x)
                             let
-                                x $ decode-map-as x 'Number
+                                x $ decode-map-as x $ quote Number
                               - x $ * elapsed v
                           raise |Expected-fade-callback-function
-                      _ $ println "|unknown stage" $ .unwrap-or (get state :stage) :hidden
-                alpha
-                  {} $ :opacity $ .unwrap-or (get state :opacity) 0
-                  match
-                    .unwrap-or (get state :stage) :hidden
-                    :hidden nil
-                    _ $ match (get-node! cursor)
-                      (:some old-f)
-                        if
-                          .none? $ nil->option p1
-                          if (fn? old-f)
-                            old-f (>> states :renderer)
-                              .unwrap-or (get state :opacity) 0
-                              .unwrap-or (get state :stage) :hidden
-                            raise |Expected-fade-callback-function
-                          , p1
-                      (:none) p1
+                      _ $ println "|unknown stage" stage
+                match stage
+                  :hidden $ alpha $ {} (:opacity 0)
+                  _ $ match
+                    get-node! $ str cursor
+                    (:some boxed-f)
+                      let
+                          rendered $ match p1
+                            (:some node) (Some node)
+                            (:none)
+                              match
+                                any:downcast boxed-f $ Fn EdnValue Number Tag $ -> (Option Any)
+                                (:some old-f) (old-f renderer-states opacity stage)
+                                (:none) None
+                        match rendered
+                          (:some node)
+                            alpha
+                              {} $ :opacity opacity
+                              , node
+                          (:none)
+                            alpha $ {} $ :opacity opacity
+                    (:none)
+                      match p1
+                        (:some node)
+                          alpha
+                            {} $ :opacity opacity
+                            , node
+                        (:none)
+                          alpha $ {} $ :opacity opacity
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic
+            Fn EdnValue Number Tag $ -> $ Option Any
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :io :state
             :open :reflect
@@ -1226,13 +1229,15 @@
                       elapsed $ decode-map-as elapsed 'Number
                     match
                       .unwrap-or (get state :stage) :hidden
-                      :hidden $ when
-                        .some? $ nil->option p1
-                        if (fn? d!)
-                          d! cursor $ merge state $ {} (:stage :showing)
-                            :opacity $ + (* elapsed v) 0
-                          raise |Expected-fade-callback-function
-                        write-node-cache! cursor p1
+                      :hidden $ match p1
+                        (:some node)
+                          do
+                            if (fn? d!)
+                              d! cursor $ merge state $ {} (:stage :showing)
+                                :opacity $ + (* elapsed v) 0
+                              raise |Expected-fade-callback-function
+                            write-node-cache! (str cursor) node
+                        (:none) &unit
                       :showing $ if
                         >=
                           decode-map-as
@@ -1243,20 +1248,24 @@
                           if (fn? d!)
                             d! cursor $ {} (:stage :show) (:opacity 1)
                             raise |Expected-fade-callback-function
-                          write-node-cache! cursor p1
+                          match p1
+                            (:some node)
+                              write-node-cache! (str cursor) node
+                            (:none) &unit
                         if (fn? d!)
                           d! cursor $ update state :opacity $ fn (x)
                             let
                                 x $ decode-map-as x 'Number
                               + x $ * elapsed v
                           raise |Expected-fade-callback-function
-                      :show $ if
-                        .none? $ nil->option p1
-                        if (fn? d!)
-                          d! cursor $ {} (:stage :hiding)
-                            :opacity $ - 1 $ * elapsed v
-                          raise |Expected-fade-callback-function
-                        write-node-cache! cursor p1
+                      :show $ match p1
+                        (:none)
+                          if (fn? d!)
+                            d! cursor $ {} (:stage :hiding)
+                              :opacity $ - 1 $ * elapsed v
+                            raise |Expected-fade-callback-function
+                        (:some node)
+                          write-node-cache! (str cursor) node
                       :hiding $ if
                         <=
                           decode-map-as
@@ -1267,7 +1276,7 @@
                           if (fn? d!)
                             d! cursor $ {} (:stage :hidden) (:opacity 0.01)
                             raise |Expected-fade-callback-function
-                          delete-node-cache! cursor
+                          delete-node-cache! $ str cursor
                         if (fn? d!)
                           d! cursor $ update state :opacity $ fn (x)
                             let
@@ -1275,19 +1284,28 @@
                               - x $ * elapsed v
                           raise |Expected-fade-callback-function
                       _ $ println "|unknown stage" $ .unwrap-or (get state :stage) :hidden
-                alpha
-                  {} $ :opacity $ .unwrap-or (get state :opacity) 0
-                  match
-                    .unwrap-or (get state :stage) :hidden
-                    :hidden nil
-                    _ $ match (get-node! cursor)
-                      (:some old-node)
-                        if
-                          .none? $ nil->option p1
-                          , old-node p1
-                      (:none) p1
+                match
+                  .unwrap-or (get state :stage) :hidden
+                  :hidden $ alpha $ {} (:opacity 0)
+                  _ $ match
+                    get-node! $ str cursor
+                    (:some old-node)
+                      alpha
+                        {} $ :opacity $ .unwrap-or (get state :opacity) 0
+                        match p1
+                          (:none) old-node
+                          (:some node) node
+                    (:none)
+                      match p1
+                        (:some node)
+                          alpha
+                            {} $ :opacity $ .unwrap-or (get state :opacity) 0
+                            , node
+                        (:none)
+                          alpha $ {} $ :opacity
+                            .unwrap-or (get state :opacity) 0
           :examples $ []
-          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic Dynamic
+          :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic (Option Any)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :io :state
             :open :reflect
@@ -1295,19 +1313,22 @@
           :code $ quote $ defn delete-node-cache! (path)
             swap! *nodes-cache $ fn (nodes) (dissoc nodes path)
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :state) (:open :cache)
+          :schema $ quote $ Fn String
+            -> $ Map String Any
+            :features :state
         'get-node! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn get-node! (path) (get @*nodes-cache path)
           :examples $ []
-          :schema $ quote $ Fn Dynamic
-            -> $ Option Dynamic
+          :schema $ quote $ Fn String
+            -> $ Option Any
             :features :state
-            :open :cache
         'write-node-cache! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn write-node-cache! (path node)
             swap! *nodes-cache $ fn (nodes) (assoc nodes path node)
           :examples $ []
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :state) (:open :cache)
+          :schema $ quote $ Fn String Any
+            -> $ Map String Any
+            :features :state
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.comp.fade-in-out
           :require
@@ -1748,7 +1769,7 @@
                 LegacyRoot :node $ quamolit.types/read-legacy-node present
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Unit) (:features :state) (:open :cache)
+          :schema $ quote $ Fn T (-> Unit) (:generics T) (:features :state)
         'call-paint $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?) (; js/console.log tree)
             let
@@ -1985,22 +2006,22 @@
                 if
                   not= ([] 0 0) move0
                   swap! *stage-config update :move $ fn (raw-prev)
-                    let
+                    any:box $ let
                         prev $ decode-map-as raw-prev $ List Number
                       &let
-                        l $ decode-map-as (vec-length prev) 'Number
+                        l $ decode-map-as (vec-length prev) (quote Number)
                         if (< l 4) ([] 0 0)
                           &let
                             move-back $ point-times prev $ [] (&/ -4 l) 0
                             point-add prev move-back
                 if (not= scale0 1)
                   swap! *stage-config update :scale $ fn (raw-prev)
-                    let
-                        prev $ decode-map-as raw-prev 'Number
+                    any:box $ let
+                        prev $ decode-map-as raw-prev $ quote Number
                       let
                           delta $ - scale0 1
                         if
-                          > 0.01 $ decode-map-as (js/Math.abs delta) 'Number
+                          > 0.01 $ decode-map-as (js/Math.abs delta) (quote Number)
                           , 1 $ + prev $ if (> delta 0) -0.01 0.01
           :examples $ []
           :schema $ quote $ Fn (-> Dynamic) (:features :js-ffi :state)
@@ -2044,7 +2065,7 @@
                       delta $ point-minus current prev
                     reset! *drag-moving-cache $ Some current
                     swap! *stage-config update :move $ fn (prev)
-                      point-add
+                      any:box $ point-add
                         decode-map-as prev $ List Number
                         , delta
                   if-let (coord @*clicked-focus) (handle-event coord :mousemove event dispatch)
@@ -2111,14 +2132,14 @@
                             decode-map-as (.-deltaY event) 'Number
                             , 0
                       swap! *stage-config update :move $ fn (raw-pos)
-                        let
+                        any:box $ let
                             pos $ decode-map-as raw-pos $ List Number
                           let
                               shift $ point-minus pointer pos
                             point-minus pos $ point-times shift $ [] (/ dy scale) 0
                       swap! *stage-config update :scale $ fn (raw-scale)
-                        let
-                            x $ decode-map-as raw-scale 'Number
+                        any:box $ let
+                            x $ decode-map-as raw-scale $ quote Number
                           + x dy
                 , &unit
           :examples $ []
@@ -2136,7 +2157,7 @@
                     not= 0 scale-change
                   not $ and (> scale-change 0) (>= scale0 8)
                 swap! *stage-config update :move $ fn (raw-prev)
-                  let
+                  any:box $ let
                       prev $ decode-map-as raw-prev $ List Number
                     point-add
                       point-minus prev $ point-scale
@@ -2146,13 +2167,14 @@
                         , 0.05
                       point-scale prev $ / (* 0.01 scale-change) scale0
                 swap! *stage-config update :scale $ fn (raw-prev)
-                  let
-                      prev $ decode-map-as raw-prev 'Number
+                  any:box $ let
+                      prev $ decode-map-as raw-prev $ quote Number
                     let
                         next $ &+ prev $ * 0.01 scale-change
                       &max 0.2 $ &min next 8
+              , &unit
           :examples $ []
-          :schema $ quote $ Fn (List Number) Number (-> Dynamic) (:features :state) (:open :cache)
+          :schema $ quote $ Fn (List Number) Number (-> Unit) (:features :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.core
           :require
@@ -8806,7 +8828,7 @@
               :move $ [] 0 0
               :scale 1
           :examples $ []
-          :schema $ quote $ Ref (Map Tag Dynamic) (:open :cache)
+          :schema $ quote $ Ref (Map Tag Any)
         '*touch-event-areas $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *touch-event-areas ([])
           :examples $ []
