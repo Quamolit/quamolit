@@ -1,12 +1,12 @@
 {
-  "version": "0.0.28",
+  "version": "0.0.29",
   "dependencies": {
     "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.44",
-    "@calcit/procs": "0.62.0-alpha.5",
+    "@calcit/procs": "0.62.0-rc.1",
     "@quamolit/touch-control": "^0.0.13"
   },
   "resolutions": {
-    "@calcit/procs": "0.62.0-alpha.5"
+    "@calcit/procs": "0.62.0-rc.1"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
