@@ -136,7 +136,7 @@
                   List Dynamic
                 branch $ match (&map:get states k)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) ({})
                   (:none) ({})
@@ -149,12 +149,15 @@
           :examples $ []
           :schema $ quote $ Fn State Key (-> Dynamic) (:generics State Key) (:open :decode)
         'arc $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn arc (props & children) (create-shape :arc props children)
+          :code $ quote $ defmacro arc (props & children)
+            quasiquote $ quamolit.alias/create-shape :arc ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'arrange-children $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn arrange-children (children)
             map-indexed children $ fn (idx x)
@@ -170,12 +173,15 @@
               arrange-children $ [] |a &unit false 42
             :tags $ #{} :unit
         'bezier $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn bezier (props & children) (create-shape :bezier props children)
+          :code $ quote $ defmacro bezier (props & children)
+            quasiquote $ quamolit.alias/create-shape :bezier ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'create-list-shape $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn create-list-shape (shape-name props children)
             if
@@ -221,26 +227,35 @@
           :schema $ quote $ Macro SyntaxSymbol SyntaxList (& Syntax)
             -> $ Definition Fn
         'group $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn group (props & children) (create-shape :group props children)
+          :code $ quote $ defmacro group (props & children)
+            quasiquote $ quamolit.alias/create-shape :group ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'image $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn image (props & children) (create-shape :image props children)
+          :code $ quote $ defmacro image (props & children)
+            quasiquote $ quamolit.alias/create-shape :image ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'line $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn line (props & children) (create-shape :line props children)
+          :code $ quote $ defmacro line (props & children)
+            quasiquote $ quamolit.alias/create-shape :line ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'list-> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn list-> (props children) (create-list-shape :group props children)
           :examples $ []
@@ -249,61 +264,85 @@
             :generics P C
             :open :decode
         'native-alpha $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-alpha (props & children) (create-shape :native-alpha props children)
+          :code $ quote $ defmacro native-alpha (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-alpha ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-clip $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-clip (props & children) (create-shape :native-clip props children)
+          :code $ quote $ defmacro native-clip (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-clip ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-restore $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-restore (props & children) (create-shape :native-restore props children)
+          :code $ quote $ defmacro native-restore (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-restore ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-rotate $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-rotate (props & children) (create-shape :native-rotate props children)
+          :code $ quote $ defmacro native-rotate (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-rotate ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-save $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-save (props & children) (create-shape :native-save props children)
+          :code $ quote $ defmacro native-save (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-save ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-scale $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-scale (props & children) (create-shape :native-scale props children)
+          :code $ quote $ defmacro native-scale (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-scale ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-transform $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-transform (props & children) (create-shape :native-transform props children)
+          :code $ quote $ defmacro native-transform (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-transform ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'native-translate $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn native-translate (props & children) (create-shape :native-translate props children)
+          :code $ quote $ defmacro native-translate (props & children)
+            quasiquote $ quamolit.alias/create-shape :native-translate ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'normalize-component $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn normalize-component (name ret)
             cond
@@ -346,26 +385,35 @@
               assert= :demo $ :name from-empty
             :tags $ #{} :unit
         'path $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn path (props & children) (create-shape :path props children)
+          :code $ quote $ defmacro path (props & children)
+            quasiquote $ quamolit.alias/create-shape :path ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'rect $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn rect (props & children) (create-shape :rect props children)
+          :code $ quote $ defmacro rect (props & children)
+            quasiquote $ quamolit.alias/create-shape :rect ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
         'text $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn text (props & children) (create-shape :text props children)
+          :code $ quote $ defmacro text (props & children)
+            quasiquote $ quamolit.alias/create-shape :text ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (& Dynamic)
-            -> $ Shape (Map Tag V) JsValue $ List (Tuple Number Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag V
+            & $ Expr Dynamic
+            -> $ Expr $ Shape (Map Tag V) JsValue
+              List $ Tuple Number Dynamic
             :generics V
-            :open :decode
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.alias
           :require $ quamolit.types :refer $ Component Shape
@@ -407,9 +455,12 @@
                 m $ :matrix image
               context .save!
               context .transform! (:a m) (:b m) (:c m) (:d m) (:e m) (:f m)
-              try
-                js-ffi.canvas-batches/draw-image-crop! context host (:sx image) (:sy image) (:sw image) (:sh image) (:dx image) (:dy image) (:dw image) (:dh image)
-                fn (error) (context .restore!) (raise error)
+              match
+                try-js $ js-ffi.canvas-batches/draw-image-crop! context host (:sx image) (:sy image) (:sw image) (:sh image) (:dx image) (:dy image) (:dw image) (:dh image)
+                (:ok __v) __v
+                (:err __err)
+                    fn (error) (context .restore!) (raise error)
+                    , __err
               context .restore!
               , &unit
           :examples $ []
@@ -657,15 +708,18 @@
           :code $ quote $ defn draw-text! (context text)
             assert |invalid-scene-text $ scene/valid-content? $ scene/SceneContent :text text
             context .save!
-            try
-              do
+            match
+              try-js $ do
                 calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
                 calcit.js/js-set context :text-align |left
                 calcit.js/js-set context :text-baseline |middle
                 calcit.js/js-set context :direction |ltr
                 calcit.js/js-set context :fill-style $ color-css $ :fill text
                 context .fill-text! (:text text) (:x text) (:y text)
-              fn (error) (context .restore!) (raise error)
+              (:ok __v) __v
+              (:err __err)
+                  fn (error) (context .restore!) (raise error)
+                  , __err
             context .restore!
             , &unit
           :examples $ []
@@ -706,8 +760,8 @@
             assert |invalid-scene-text $ scene/valid-content? $ scene/SceneContent :text text
             context .save!
             let
-                metrics $ try
-                  do
+                metrics $ match
+                  try-js $ do
                     calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
                     calcit.js/js-set context :text-align |left
                     calcit.js/js-set context :text-baseline |middle
@@ -719,7 +773,10 @@
                         measured $ hit/TextHitMetrics :font (:font text) :size (:size text) :text (:text text) :left (native :left) :right (native :right) :ascent (native :ascent) :descent $ native :descent
                       hit/text-hit-bounds text measured
                       , measured
-                  fn (error) (context .restore!) (raise error)
+                  (:ok __v) __v
+                  (:err __err)
+                      fn (error) (context .restore!) (raise error)
+                      , __err
               context .restore!
               , metrics
           :examples $ []
@@ -827,12 +884,15 @@
             :features :js-ffi
         'draw-leaf! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn draw-leaf! (context content transform lookup) (context .save!) (set-transform! context transform)
-            try
-              match content
+            match
+              try-js $ match content
                 (:image image)
                   images/draw-image! context (lookup-image! image lookup) image
                 _ $ canvas/draw-content! context content
-              fn (error) (context .restore!) (raise error)
+              (:ok __v) __v
+              (:err __err)
+                  fn (error) (context .restore!) (raise error)
+                  , __err
             context .restore!
             , &unit
           :examples $ []
@@ -867,9 +927,12 @@
                       layer-context .save!
                       set-transform! layer-context transform
                       clip-group! layer-context $ :clip group
-                      try
-                        draw-children! layer-context nodes (:id node) transform width height lookup
-                        fn (error) (layer-context .restore!) (raise error)
+                      match
+                        try-js $ draw-children! layer-context nodes (:id node) transform width height lookup
+                        (:ok __v) __v
+                        (:err __err)
+                            fn (error) (layer-context .restore!) (raise error)
+                            , __err
                       layer-context .restore!
                       composite-layer! context layer $ :opacity group
               (:instances instances) (raise |unsupported-canvas-scene-instances)
@@ -1096,15 +1159,16 @@
         'comp-debug $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-debug (data more-style)
             let
+                text-str $ if (calcit.js/instance? js/Date data) (js/JSON.stringify data) (to-lispy-string data)
                 style $ -> default-style (merge more-style)
-                  assoc :text $ if (calcit.js/instance? js/Date data) (js/JSON.stringify data) (to-lispy-string data)
+                  assoc :text $ str text-str
               text style
           :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
         'default-style $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def default-style
             {} (:x 0) (:y 0)
-              :fill-style $ hsl 0 0 0 0.5
+              :fill-style $ hsl 0 0 0 $ Some 0.5
               :font-family |Menlo
               :size 12
               :max-width 600
@@ -1346,7 +1410,7 @@
                 position $ decode-map-as
                   match (get options :position)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) ([] 0 0)
                     (:none) ([] 0 0)
@@ -1355,7 +1419,7 @@
                 v-max $ decode-map-as
                   match (get options :max)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 1000
                     (:none) 1000
@@ -1363,7 +1427,7 @@
                 v-min $ decode-map-as
                   match (get options :min)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 1000
                     (:none) 1000
@@ -1373,7 +1437,7 @@
                   if
                     match (get states :data)
                       (:some v)
-                        .none? $ nil->option v
+                        .none? $ quamolit.util.detect/legacy-option v
                       (:none) true
                     if (fn? d!)
                       d! cursor $ {} $ :local
@@ -1436,7 +1500,7 @@
                     :text $ str
                       match (get options :title)
                         (:some v)
-                          match (nil->option v)
+                          match (quamolit.util.detect/legacy-option v)
                             (:some present) present
                             (:none) |Val
                         (:none) |Val
@@ -1444,7 +1508,7 @@
                         decode-map-as
                           match (get options :value)
                             (:some v)
-                              match (nil->option v)
+                              match (quamolit.util.detect/legacy-option v)
                                 (:some present) present
                                 (:none) 0
                             (:none) 0
@@ -1651,7 +1715,7 @@
                     maybe-listener $ match target
                       (quamolit.types/Shape shape)
                         match
-                          nil->option $ :event shape
+                          quamolit.util.detect/legacy-option $ :event shape
                           (:none) None
                           (:some event-value)
                             get
@@ -1765,7 +1829,7 @@
           :schema $ quote $ Fn Number (-> Number) (:features :state)
         'cache-element-tree! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn cache-element-tree! (tree)
-            reset! *element-tree $ match (nil->option tree)
+            reset! *element-tree $ match (quamolit.util.detect/legacy-option tree)
               (:none) (LegacyRoot :empty)
               (:some present)
                 LegacyRoot :node $ quamolit.types/read-legacy-node present
@@ -1892,7 +1956,7 @@
             let
                 path $ decode-map-as
                   if
-                    .none? $ nil->option coord
+                    .none? $ quamolit.util.detect/legacy-option coord
                     []
                     , coord
                   List Dynamic
@@ -2050,7 +2114,7 @@
                   let
                       coord $ :coord target
                     reset! *clicked-focus $ if
-                      .none? $ nil->option coord
+                      .none? $ quamolit.util.detect/legacy-option coord
                       , None $ Some coord
                     handle-event coord :mousedown event dispatch
                 , &unit
@@ -2200,9 +2264,10 @@
                 fields $ decode-map-as
                   .unwrap $ &list:last op-data
                   List Dynamic
-              update-in store
+              update-in-map store
                 concat ([] :states) cursor
                 fn (maybe-dict)
+                  hint-fn $ Fn (Option Dynamic) (-> Dynamic)
                   select-keys
                     decode-map-as
                       maybe-dict.unwrap-or $ {}
@@ -2226,6 +2291,27 @@
                     {} (:data 42) (|name |selected) (:stale |remove)
                 update-states store $ [] ([] |panel 7) :ignored-middle 42
             :tags $ #{} :cursor :legacy :unit
+        'update-in-map $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn update-in-map (m path f)
+            let
+                dict $ decode-map-as m $ Map Dynamic Dynamic
+              match (first path)
+                (:none)
+                  f $ Some m
+                (:some k)
+                  let
+                      tail $ rest path
+                    if (empty? tail)
+                      assoc dict k $ f $ &map:get dict k
+                      let
+                          child $ .unwrap-or (&map:get dict k) ({})
+                        assoc dict k $ update-in-map child tail f
+          :examples $ []
+          :schema $ quote $ Fn Dynamic (List Dynamic)
+            Fn (Option Dynamic) (-> Dynamic)
+            -> Dynamic
+            :features :js-ffi
+            :open :decode
         'update-states $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn update-states (store op-data)
             let
@@ -2233,9 +2319,11 @@
                   .unwrap $ &list:first op-data
                   List Dynamic
                 data $ .unwrap $ &list:last op-data
-              assoc-in store
+              update-in-map store
                 concat ([] :states) cursor $ [] :data
-                , data
+                fn (_prev)
+                  hint-fn $ Fn (Option Dynamic) (-> Dynamic)
+                  , data
           :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
@@ -8505,8 +8593,8 @@
               and (scene/valid-font? spec)
                 not $ empty? $ :family spec
                 not $ empty? source
-              try
-                let
+              match
+                try-js $ let
                     face $ js-cast
                       contract/expect-object |FontFace.load $ calcit.js/js-await $ raw-load! (scene/font-host-family spec) source
                       , 'quamolit.font-resource/FontFaceHost
@@ -8514,8 +8602,11 @@
                     = (face :status) |loaded
                     FontLoadOutcome :ready $ LoadedFont :spec spec :face face
                     FontLoadOutcome :failed |font-not-loaded
-                fn (error)
-                  FontLoadOutcome :failed $ :message $ shared/normalize-error error
+                (:ok __v) __v
+                (:err __err)
+                    fn (error)
+                      FontLoadOutcome :failed $ :message $ shared/normalize-error error
+                    , __err
               FontLoadOutcome :failed |invalid-font-load-request
           :examples $ []
           :schema $ quote $ Fn scene/FontSpec String (-> FontLoadOutcome) (:features :js-ffi) (:async)
@@ -8780,7 +8871,7 @@
         'tick-tree $ %{} 'CodeEntry
           :doc "|Invoke component on-tick callbacks in tree order without drawing; callers rebuild the scene after updates."
           :code $ quote $ defn tick-tree (tree dispatch! elapsed)
-            match (nil->option tree)
+            match (quamolit.util.detect/legacy-option tree)
               (:none) &unit
               (:some present-tree)
                 match (quamolit.types/read-legacy-node present-tree)
@@ -10302,10 +10393,17 @@
             -> $ List String
             :features :state
         'hud-log $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn hud-log (& xs)
+          :code $ quote $ defmacro hud-log (& xs)
+            quasiquote $ quamolit.hud-logs/hud-log-list $ [] ~@xs
+          :examples $ []
+          :schema $ quote $ Macro
+            & $ Expr Dynamic
+            -> $ Expr $ List String
+        'hud-log-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn hud-log-list (xs)
             swap! *hud-logs conj $ xs .join-string "|, "
           :examples $ []
-          :schema $ quote $ Fn (& Dynamic)
+          :schema $ quote $ Fn (List Dynamic)
             -> $ List String
             :features :state
             :open :host
@@ -13838,23 +13936,29 @@
                 _ $ assert |duplicate-presence-gpu-handle $ not
                   contains-handle? (:handles host) resource-id generation
                 _ $ instances/resolve table source
-              try
-                let
+              match
+                try-js $ let
                     batch $ calcit.js/js-await $ gpu/create! canvas device format (:count source)
-                  try
-                    let
+                  match
+                    try-js $ let
                         upload $ instance-gpu/upload-source! -1 batch table source
                         handle $ PresenceGpuHandle :identity resource-id :resource-generation generation :device-generation device-generation :source source :batch batch :installed? false
                       PresenceGpuLoadOutcome :ready handle $ :bytes upload
+                    (:ok __v) __v
+                    (:err __err)
+                        fn (error)
+                          let
+                              _ $ gpu/dispose! batch
+                              normalized $ shared/normalize-error error
+                            PresenceGpuLoadOutcome :failed $ :message normalized
+                        , __err
+                (:ok __v) __v
+                (:err __err)
                     fn (error)
                       let
-                          _ $ gpu/dispose! batch
                           normalized $ shared/normalize-error error
                         PresenceGpuLoadOutcome :failed $ :message normalized
-                fn (error)
-                  let
-                      normalized $ shared/normalize-error error
-                    PresenceGpuLoadOutcome :failed $ :message normalized
+                    , __err
           :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuLoadOutcome) (:features :js-ffi) (:async)
         'presence-gpu-metrics $ %{} 'CodeEntry (:doc |)
@@ -13982,15 +14086,23 @@
     'quamolit.render.element $ %{} 'FileEntry
       :defs $ {}
         'alpha $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defcomp alpha (props & children)
-            {} $ :tree $ group ({}) &
+          :code $ quote $ defmacro alpha (props & children)
+            quasiquote $ quamolit.render.element/alpha-list ~props $ [] ~@children
+          :examples $ []
+          :schema $ quote $ Macro
+            Expr $ Map Tag Dynamic
+            & $ Expr Dynamic
+            -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
+        'alpha-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defcomp alpha-list (props children)
+            {} $ :tree $ quamolit.alias/create-shape :group ({})
               .append
                 prepend
                   prepend children $ native-alpha $ merge (&{} :opacity 0.01) props
                   native-save $ {}
                 native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+          :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
         'button $ %{} 'CodeEntry (:doc |)
@@ -13998,31 +14110,31 @@
             let
                 guide-text $ match (get style :text)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) |button
                   (:none) |button
                 x $ match (get style :x)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 y $ match (get style :y)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 w $ match (get style :w)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 100
                   (:none) 100
                 h $ match (get style :h)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 40
                   (:none) 40
@@ -14030,7 +14142,7 @@
                   {} (:x x) (:y y)
                     :fill-style $ match (get style :surface-color)
                       (:some v)
-                        match (nil->option v)
+                        match (quamolit.util.detect/legacy-option v)
                           (:some present) present
                           (:none) (hsl 0 80 80)
                       (:none) (hsl 0 80 80)
@@ -14043,20 +14155,20 @@
                 style-text $ {}
                   :fill-style $ match (get style :text-color)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) (hsl 0 0 10)
                     (:none) (hsl 0 0 10)
                   :text guide-text
                   :size $ match (get style :font-size)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 20
                     (:none) 20
                   :font-family $ match (get style :font-family)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) |Optima
                     (:none) |Optima
@@ -14081,13 +14193,13 @@
                     :line-width 2
                     :x $ match (get style :x)
                       (:some v)
-                        match (nil->option v)
+                        match (quamolit.util.detect/legacy-option v)
                           (:some present) present
                           (:none) 0
                       (:none) 0
                     :y $ match (get style :y)
                       (:some v)
-                        match (nil->option v)
+                        match (quamolit.util.detect/legacy-option v)
                           (:some present) present
                           (:none) 0
                       (:none) 0
@@ -14107,7 +14219,7 @@
                   :y 0
                   :max-width $ match (get style :w)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 400
                     (:none) 400
@@ -14118,29 +14230,47 @@
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
         'rotate $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defcomp rotate (props & children)
+          :code $ quote $ defmacro rotate (props & children)
+            quasiquote $ quamolit.render.element/rotate-list ~props $ [] ~@children
+          :examples $ []
+          :schema $ quote $ Macro
+            Expr $ Map Tag Dynamic
+            & $ Expr Dynamic
+            -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
+        'rotate-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defcomp rotate-list (props children)
             let
                 angle $ * pi-ratio $ decode-map-as
                   .unwrap-or (&map:get props :angle) 30
                   , 'Number
-              group ({}) & $ .append
-                prepend
-                  prepend children $ native-rotate $ &{} :angle angle
-                  native-save $ {}
-                native-restore $ {}
+              quamolit.alias/create-shape :group ({})
+                .append
+                  prepend
+                    prepend children $ native-rotate $ &{} :angle angle
+                    native-save $ {}
+                  native-restore $ {}
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+          :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
         'scale $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defcomp scale (props & children)
-            group ({}) & $ .append
-              prepend
-                prepend children $ native-scale $ merge (&{} :ratio 1) props
-                native-save $ {}
-              native-restore $ {}
+          :code $ quote $ defmacro scale (props & children)
+            quasiquote $ quamolit.render.element/scale-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag Dynamic
+            & $ Expr Dynamic
+            -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
+        'scale-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defcomp scale-list (props children)
+            quamolit.alias/create-shape :group ({})
+              .append
+                prepend
+                  prepend children $ native-scale $ merge (&{} :ratio 1) props
+                  native-save $ {}
+                native-restore $ {}
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
         'textbox $ %{} 'CodeEntry (:doc |)
@@ -14177,14 +14307,23 @@
             :features :js-ffi
             :open :reflect
         'translate $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defcomp translate (props & children)
-            group ({}) & $ .append
-              prepend
-                prepend children $ native-translate $ merge (&{} :x 0 :y 0) props
-                native-save $ {}
-              native-restore $ {}
+          :code $ quote $ defmacro translate (props & children)
+            quasiquote $ quamolit.render.element/translate-list ~props $ [] ~@children
           :examples $ []
-          :schema $ quote $ Fn (Map Tag Dynamic) (& Dynamic)
+          :schema $ quote $ Macro
+            Expr $ Map Tag Dynamic
+            & $ Expr Dynamic
+            -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
+        'translate-list $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defcomp translate-list (props children)
+            quamolit.alias/create-shape :group ({})
+              .append
+                prepend
+                  prepend children $ native-translate $ merge (&{} :x 0 :y 0) props
+                  native-save $ {}
+                native-restore $ {}
+          :examples $ []
+          :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
       :ns $ %{} 'NsEntry (:doc |)
@@ -14315,49 +14454,49 @@
             let
                 sx $ match (get style :sx)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 sy $ match (get style :sy)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 sw $ match (get style :sw)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 40
                   (:none) 40
                 sh $ match (get style :sh)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 40
                   (:none) 40
                 dx $ match (get style :dx)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 dy $ match (get style :dy)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 dw $ match (get style :dw)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 40
                   (:none) 40
                 dh $ match (get style :dh)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 40
                   (:none) 40
@@ -14376,31 +14515,31 @@
                 y1 $ .unwrap-or (&map:get style :y1) 40
                 line-width $ match (&map:get style :line-width)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) 4
                   (:none) 4
                 stroke-style $ match (&map:get style :stroke-style)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) (hsl 200 70 50)
                   (:none) (hsl 200 70 50)
                 line-cap $ match (&map:get style :line-cap)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) |round
                   (:none) |round
                 line-join $ match (&map:get style :line-join)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) |round
                   (:none) |round
                 miter-limit $ match (&map:get style :miter-limit)
                   (:some legacy-value)
-                    match (nil->option legacy-value)
+                    match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) 8
                   (:none) 8
@@ -14563,7 +14702,7 @@
                 angle $ decode-map-as
                   match (get style :angle)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 30
                     (:none) 30
@@ -14587,7 +14726,7 @@
                 ratio $ decode-map-as
                   match (get style :ratio)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 1.2
                     (:none) 1.2
@@ -14604,21 +14743,21 @@
             calcit.js/set! (.-fillStyle ctx)
               match (get style :fill-style)
                 (:some v)
-                  match (nil->option v)
+                  match (quamolit.util.detect/legacy-option v)
                     (:some present) present
                     (:none) (hsl 0 0 0)
                 (:none) (hsl 0 0 0)
             calcit.js/set! (.-textAlign ctx)
               match (get style :text-align)
                 (:some v)
-                  match (nil->option v)
+                  match (quamolit.util.detect/legacy-option v)
                     (:some present) present
                     (:none) |center
                 (:none) |center
             calcit.js/set! (.-textBaseline ctx)
               match (get style :base-line)
                 (:some v)
-                  match (nil->option v)
+                  match (quamolit.util.detect/legacy-option v)
                     (:some present) present
                     (:none) |middle
                 (:none) |middle
@@ -14626,13 +14765,13 @@
               str
                 match (get style :size)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 20
                   (:none) 20
                 , "|px " $ match (get style :font-family)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) |Optima
                   (:none) |Optima
@@ -14641,19 +14780,19 @@
                 .unwrap-or (get style :text) |
                 match (get style :x)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 match (get style :y)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 match (get style :max-width)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 400
                   (:none) 400
@@ -14662,19 +14801,19 @@
                 .unwrap-or (get style :text) |
                 match (get style :x)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 match (get style :y)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 0
                   (:none) 0
                 match (get style :max-width)
                   (:some v)
-                    match (nil->option v)
+                    match (quamolit.util.detect/legacy-option v)
                       (:some present) present
                       (:none) 400
                   (:none) 400
@@ -14686,7 +14825,7 @@
                 x $ decode-map-as
                   match (get style :x)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 0
                     (:none) 0
@@ -14694,7 +14833,7 @@
                 y $ decode-map-as
                   match (get style :y)
                     (:some v)
-                      match (nil->option v)
+                      match (quamolit.util.detect/legacy-option v)
                         (:some present) present
                         (:none) 0
                     (:none) 0
@@ -14713,7 +14852,7 @@
         'paint-tree-only-with $ %{} 'CodeEntry
           :doc "|Paint a scene without invoking on-tick callbacks or advancing frame time."
           :code $ quote $ defn paint-tree-only-with (ctx tree coord paint-leaf)
-            match (nil->option tree)
+            match (quamolit.util.detect/legacy-option tree)
               (:none) &unit
               (:some present-tree)
                 match (quamolit.types/read-legacy-node present-tree)
@@ -21516,6 +21655,14 @@
                 true 0
           :examples $ []
           :schema $ quote $ Fn X Y (-> Number) (:generics X Y)
+        'legacy-option $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn legacy-option (x)
+            if (nil? x) None $ Some x
+          :examples $ []
+          :schema $ quote $ Fn T
+            -> $ Option T
+            :generics T
+            :open :decode
         'type-as-int $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn type-as-int (x)
             cond
@@ -21588,21 +21735,23 @@
           :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :state)
         'hsl $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn hsl (h s l & alpha)
+          :code $ quote $ defn hsl (h s l alpha)
             let
                 hue $ channel-text h
                 saturation $ channel-text s
                 lightness $ channel-text l
-              if (empty? alpha) (str "|hsl(" hue |, saturation |%, lightness "|%)")
-                let
-                    a $ channel-text $ .unwrap (first alpha)
-                  str "|hsla(" hue |, saturation |%, lightness |%, a "|)"
+              match alpha
+                (:none) (str "|hsl(" hue |, saturation |%, lightness "|%)")
+                (:some a-val)
+                  let
+                      a $ channel-text a-val
+                    str "|hsla(" hue |, saturation |%, lightness |%, a "|)"
           :examples $ []
-          :schema $ quote $ Fn HslChannel HslChannel HslChannel (& HslChannel) (-> String)
+          :schema $ quote $ Fn HslChannel HslChannel HslChannel (Option HslChannel) (-> String)
           :tests $ [] $ %{} 'TestEntry (:name |formats-css-color)
             :code $ quote $ do
               assert= "|hsl(200,70%,80%)" $ hsl 200 70 80
-              assert= "|hsla(0,0%,0%,0.5)" $ hsl 0 0 0 0.5
+              assert= "|hsla(0,0%,0%,0.5)" $ hsl 0 0 0 $ Some 0.5
             :tags $ #{} :unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.util.string
@@ -22012,17 +22161,20 @@
                 completed $ textures/complete-texture-load! (textures/initial-texture-resource-host) (:registry acquired) (:queue taken) result
                 host $ :host completed
                 registry $ :registry $ :transition completed
-              try
-                do
+              match
+                try-js $ do
                   match (:outcome result)
                     (:failed _ message) (raise message)
                     _ &unit
                   ImageRuntime :layer (create! canvas device format capacity) :resources host :registry registry :identity resource-id
-                fn (error)
-                  let
-                      closed $ resource/close-registry registry
-                    textures/apply-texture-actions! host $ :actions closed
-                    raise error
+                (:ok __v) __v
+                (:err __err)
+                    fn (error)
+                      let
+                          closed $ resource/close-registry registry
+                        textures/apply-texture-actions! host $ :actions closed
+                        raise error
+                    , __err
           :examples $ []
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String textures/TextureResourceDescriptor Number Number (-> ImageRuntime) (:features :js-ffi) (:async)
         'parameters $ %{} 'CodeEntry (:doc |)
@@ -22511,21 +22663,27 @@
                           = width $ :width descriptor
                           = height $ :height descriptor
                         TextureLoadOutcome :failed None $ str |texture-image-size-mismatch:expected= (:width descriptor) |x (:height descriptor) |,actual= width |x height
-                        try
-                          let
+                        match
+                          try-js $ let
                               texture $ create-texture! device width height $ :format descriptor
                               bytes $ texture-resource-bytes descriptor
                               handle $ TextureResourceHandle :identity (:identity task) :resource-generation (:resource-generation task) :device-generation (:device-generation task) :texture texture :bytes bytes :installed? false
-                            try
-                              do (copy-image-to-texture! device image texture width height) (TextureLoadOutcome :ready handle bytes)
+                            match
+                              try-js $ do (copy-image-to-texture! device image texture width height) (TextureLoadOutcome :ready handle bytes)
+                              (:ok __v) __v
+                              (:err __err)
+                                  fn (error)
+                                    let
+                                        normalized $ shared/normalize-error error
+                                      TextureLoadOutcome :failed (Some handle) (:message normalized)
+                                  , __err
+                          (:ok __v) __v
+                          (:err __err)
                               fn (error)
                                 let
                                     normalized $ shared/normalize-error error
-                                  TextureLoadOutcome :failed (Some handle) (:message normalized)
-                          fn (error)
-                            let
-                                normalized $ shared/normalize-error error
-                              TextureLoadOutcome :failed None $ :message normalized
+                                  TextureLoadOutcome :failed None $ :message normalized
+                              , __err
               QueuedTextureLoadResult :token (:token task) :device-generation (:device-generation task) :identity (:identity task) :resource-generation (:resource-generation task) :outcome outcome
           :examples $ []
           :schema $ quote $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
