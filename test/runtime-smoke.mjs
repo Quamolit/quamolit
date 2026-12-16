@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { $some } from "../target/js/app/$runtime.mjs";
 import { _$n__$M_ as map, _$L_ as list, init_tags, count } from "../target/js/app/calcit.core.mjs";
 import { hsl } from "../target/js/app/quamolit.util.string.mjs";
 import { paint_rect } from "../target/js/app/quamolit.render.paint.mjs";
@@ -57,8 +58,8 @@ assert.equal(count(map("first", 1, "second", 1)), 2);
 
 // Option 原语升级不能把 None/Some 包装体传进旧 Canvas/Shape ABI。
 assert.equal(hsl(200, 70, 50), "hsl(200,70%,50%)");
-assert.equal(hsl(200, 70, 50, 0), "hsla(200,70%,50%,0)");
-assert.equal(hsl(200, 70, 50, 0.75), "hsla(200,70%,50%,0.75)");
+assert.equal(hsl(200, 70, 50, $some(0)), "hsla(200,70%,50%,0)");
+assert.equal(hsl(200, 70, 50, $some(0.75)), "hsla(200,70%,50%,0.75)");
 const tags = init_tags(["rect", "event", "w", "h", "x", "y", "line-width"]);
 const children = list();
 for (const event of [null, false, 0, () => undefined]) {

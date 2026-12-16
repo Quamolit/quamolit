@@ -21751,7 +21751,7 @@
           :tests $ [] $ %{} 'TestEntry (:name |formats-css-color)
             :code $ quote $ do
               assert= "|hsl(200,70%,80%)" $ hsl 200 70 80
-              assert= "|hsla(0,0%,0%,0.5)" $ hsl 0 0 0 0.5
+              assert= "|hsla(0,0%,0%,0.5)" $ hsl 0 0 0 $ Some 0.5
             :tags $ #{} :unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns quamolit.util.string
