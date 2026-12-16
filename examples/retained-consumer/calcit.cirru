@@ -905,8 +905,8 @@
                 owned $ ->
                   font/installed-font (:host completed) resource-id $ :generation state
                   , .unwrap
-              try
-                let
+              match
+                try-js $ let
                     ready $ :registry $ :transition completed
                     exiting $ :model $ presence/reconcile-presence model empty-document 0 1 (motion/Easing :linear)
                     middle $ :model $ presence/settle-presence exiting 0.5
@@ -945,8 +945,11 @@
                   assert |shared-font-host-released-once $ = (:released closed-host) 1
                   assert |shared-font-host-closed $ empty? $ :handles closed-host
                   font/FontRegistryCompletion :host closed-host :queue (:queue completed) :transition closed
-                fn (error) (font/release-font! owned)
-                  raise $ :message $ errors/normalize-error error
+                (:ok __v) __v
+                (:err __err)
+                    fn (error) (font/release-font! owned)
+                      raise $ :message $ errors/normalize-error error
+                    , __err
           :examples $ []
           :schema $ quote $ Fn scene/FontSpec String (-> font/FontRegistryCompletion) (:features :js-ffi) (:async)
         'start $ %{} 'CodeEntry (:doc |)
