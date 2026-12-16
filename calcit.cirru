@@ -166,8 +166,8 @@
             :generics C
           :tests $ [] $ %{} 'TestEntry (:name |retains-indexed-values)
             :code $ quote $ assert=
-              [] ([] 0 |a) ([] 1 nil) ([] 2 false) ([] 3 42)
-              arrange-children $ [] |a nil false 42
+              [] ([] 0 |a) ([] 1 &unit) ([] 2 false) ([] 3 42)
+              arrange-children $ [] |a &unit false 42
             :tags $ #{} :unit
         'bezier $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn bezier (props & children) (create-shape :bezier props children)
@@ -334,14 +334,16 @@
             :open :reflect
           :tests $ [] $ %{} 'TestEntry (:name |preserves-component-inputs)
             :code $ quote $ let
-                shape $ Shape :name :rect :style ({}) :event nil :children $ []
-              assert= (Component :name :demo :on-tick nil :tree shape) (normalize-component :demo shape)
+                shape $ Shape :name :rect :style ({}) :event &unit :children $ []
+                from-shape $ normalize-component :demo shape
+                from-empty $ normalize-component :demo $ {}
+              assert= :demo $ :name from-shape
+              assert= shape $ :tree from-shape
               assert= (Component :name :demo :on-tick |tick :tree shape)
                 normalize-component :demo $ [] |tick shape
               assert= (Component :name :demo :on-tick |tick :tree shape)
                 normalize-component :demo $ {} (:on-tick |tick) (:tree shape)
-              assert= (Component :name :demo :on-tick nil :tree nil)
-                normalize-component :demo $ {}
+              assert= :demo $ :name from-empty
             :tags $ #{} :unit
         'path $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn path (props & children) (create-shape :path props children)
@@ -1673,18 +1675,18 @@
                 handler $ fn () &unit
                 child $ %{} Shape (:name :rect)
                   :style $ {}
-                  :event nil
+                  :event $ {}
                   :children $ []
                 parent $ %{} Shape (:name :group)
                   :style $ {}
                   :event $ {} (:click handler) (|metadata |synthetic) (7 true)
                   :children $ [] $ [] :kid child
-                tree $ %{} Component (:name :root) (:tree parent) (:on-tick nil)
+                tree $ %{} Component (:name :root) (:tree parent) (:on-tick &unit)
               assert= true $ match
                 resolve-target tree :click $ [] :root :kid
                 (:some listener) (identical? handler listener)
                 (:none) false
-              assert= true $
+              assert= true $ ->
                 resolve-target tree :missing $ [] :root :kid
                 , .none?
               assert= (Some child)
@@ -1769,7 +1771,7 @@
                 LegacyRoot :node $ quamolit.types/read-legacy-node present
             , &unit
           :examples $ []
-          :schema $ quote $ Fn T (-> Unit) (:generics T) (:features :state)
+          :schema $ quote $ Fn T (-> Unit) (:generics T) (:features :state) (:open :decode)
         'call-paint $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?) (; js/console.log tree)
             let
@@ -8801,13 +8803,17 @@
           :tests $ [] $ %{} 'TestEntry (:name |parent-before-child)
             :code $ quote $ let
                 seen $ ref $ assert-type ([]) (List Tag)
-                child $ %{} Component (:name :child) (:tree nil)
+                empty-leaf $ %{} Shape (:name :group)
+                  :style $ {}
+                  :event $ {}
+                  :children $ []
+                child $ %{} Component (:name :child) (:tree empty-leaf)
                   :on-tick $ fn (elapsed dispatch!) (swap! seen conj :child)
                 parent $ %{} Component (:name :parent)
                   :on-tick $ fn (elapsed dispatch!) (swap! seen conj :parent)
                   :tree $ %{} Shape (:name :group)
                     :style $ {}
-                    :event nil
+                    :event $ {}
                     :children $ [] $ [] 0 child
               tick-tree parent
                 fn (op data) &unit
@@ -14737,14 +14743,14 @@
                 painted $ ref 0
                 shape $ %{} Shape (:name :rect)
                   :style $ {}
-                  :event nil
+                  :event &unit
                   :children $ []
                 component $ %{} Component (:name :probe) (:tree shape)
                   :on-tick $ fn (elapsed dispatch!) (swap! ticked inc)
                 leaf $ fn (ctx shape coord)
-                  hint-fn $ Fn Nil Shape (List Dynamic) (-> Number)
+                  hint-fn $ Fn Unit Shape (List Dynamic) (-> Number)
                   swap! painted inc
-              paint-tree-only-with nil component ([]) leaf
+              paint-tree-only-with &unit component ([]) leaf
               is= 0 @ticked
               is= 1 @painted
               tick-tree component
@@ -14752,7 +14758,7 @@
                 , 0.25
               is= 1 @ticked
               is= 1 @painted
-              paint-tree-only-with nil component ([]) leaf
+              paint-tree-only-with &unit component ([]) leaf
               is= 1 @ticked
               is= 2 @painted
             :tags $ #{} :frame-clock :unit
@@ -14769,14 +14775,18 @@
           :tests $ [] $ %{} 'TestEntry (:name |tick-versus-redraw)
             :code $ quote $ let
                 seen $ ref 0
-                component $ %{} Component (:name :sample) (:tree nil)
+                empty-leaf $ %{} Shape (:name :group)
+                  :style $ {}
+                  :event $ {}
+                  :children $ []
+                component $ %{} Component (:name :sample) (:tree empty-leaf)
                   :on-tick $ fn (elapsed dispatch!)
                     reset! seen $ + @seen elapsed
-              paint-tree-with nil component ([])
+              paint-tree-with &unit component ([])
                 fn (op data) &unit
                 , 0.25 true $ fn (ctx shape coord) &unit
               is= 0.25 @seen
-              paint-tree-with nil component ([])
+              paint-tree-with &unit component ([])
                 fn (op data) &unit
                 , 0 false $ fn (ctx shape coord) &unit
               is= 0.25 @seen
@@ -19384,7 +19394,7 @@
           :code $ quote $ defref *frame (initial-frame 0 0 scene)
           :examples $ []
           :schema $ quote $ Ref
-            quamolit.frame-eval/EvaluatedFrame Number $ Shape (Map Tag FixtureStyleValue) Nil $ List Nil
+            quamolit.frame-eval/EvaluatedFrame Number $ Shape (Map Tag FixtureStyleValue) Unit $ List Unit
         '*path-sample-calls $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defref *path-sample-calls 0
           :examples $ []
@@ -19441,7 +19451,7 @@
           :code $ quote $ defn redraw-fixture! (ctx)
             let
                 shape $ :scene @*frame
-                empty-coord $ assert-type ([]) (List Nil)
+                empty-coord $ assert-type ([]) (List Unit)
               paint-rect ctx (:style shape) empty-coord $ :event shape
           :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi :state)
@@ -19465,11 +19475,11 @@
                   assoc :y 80
                   assoc :fill-style |#ec4899
                   assoc :x $ + 48 $ * 160 progress
-                empty-children $ assert-type ([]) (List Nil)
-              Shape :name :rect :style style :event nil :children empty-children
+                empty-children $ assert-type ([]) (List Unit)
+              Shape :name :rect :style style :event &unit :children empty-children
           :examples $ []
           :schema $ quote $ Fn Number
-            -> $ Shape (Map Tag FixtureStyleValue) Nil $ List Nil
+            -> $ Shape (Map Tag FixtureStyleValue) Unit $ List Unit
         'step-fixture! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn step-fixture! (ctx seconds)
             reset! *frame $ evaluate-at @*frame seconds update-progress scene
@@ -21480,7 +21490,7 @@
                 , false
           :examples $ []
           :schema $ quote $ Fn C D (-> Bool) (:generics C D)
-            :where (C Sliceable Countable) (D Sliceable Countable)
+            :where (C Sliceable Countable Sequence) (D Sliceable Countable Sequence)
           :tests $ [] $ %{} 'TestEntry (:name |compares-present-element-identities)
             :code $ quote $ do
               assert= true $ =seq ([] 1 2) ([] 1 2)
@@ -21521,7 +21531,7 @@
               assert= 0 $ type-as-int 17
               assert= 1 $ type-as-int :type-tag
               assert= 2 $ type-as-int "|中文"
-              assert= 3 $ type-as-int nil
+              assert= 3 $ type-as-int &unit
               assert= 3 $ type-as-int false
               assert= 3 $ type-as-int $ [] 1
             :tags $ #{} :legacy :migration :unit

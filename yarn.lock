@@ -12,24 +12,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#tag=0.2.47":
-  version: 0.2.47
-  resolution: "@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#commit=0ce760927100ab4e5b4abf0904ca435b3cafd0cf"
+"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#tag=0.2.48":
+  version: 0.2.48
+  resolution: "@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#commit=5e92d1a1d007d7a6437cb5b1e8835cf459101c9f"
   dependencies:
-    "@calcit/procs": "npm:0.63.0"
-  checksum: 10c0/9f2a7a7df2c33f18da3a09df0061034d44d7dd97d6fec1ee24047c68acc96078bc902bfb0999e8fa92a6700c3afdc389f176e99f04108daf69a7ff6dea3988a8
+    "@calcit/procs": "npm:0.64.1"
+  checksum: 10c0/ecea04204293f8b25ca1d621ab4da7a08d7f2da06212793ca3a228dece63c29720c564fd5ab51b40ad44fbe4ecd3fcf32d665d5e8f0e0487bbe5da01d831884e
   languageName: node
   linkType: hard
 
-"@calcit/procs@npm:0.63.0":
-  version: 0.63.0
-  resolution: "@calcit/procs@npm:0.63.0"
+"@calcit/procs@npm:0.64.2":
+  version: 0.64.2
+  resolution: "@calcit/procs@npm:0.64.2"
   dependencies:
     "@calcit/finger-vec": "npm:0.1.1"
     "@calcit/ternary-tree": "npm:0.0.26"
     "@cirru/parser.ts": "npm:0.0.10"
     "@cirru/writer.ts": "npm:^0.1.9"
-  checksum: 10c0/eba5b1d99aec164ee73162f17116ef3a000707017b4896bbc8a447ac7de9f66ff6288772bde335319b494dd61b3a52469e8375b49ab7fd82f5b6abde8b3f7e11
+  checksum: 10c0/b45eb5d3e3cdf494fc77b213ad7f35802a773bdf941c20f5b40c456de0a6bb6ec41df99e6db6673d79c6db922904f0960e6bd78204b0a9564e351082572e34ba
   languageName: node
   linkType: hard
 
@@ -686,8 +686,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.47"
-    "@calcit/procs": "npm:0.63.0"
+    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.48"
+    "@calcit/procs": "npm:0.64.2"
     "@playwright/test": "npm:1.63.0"
     "@quamolit/touch-control": "npm:^0.0.13"
     bottom-tip: "npm:^0.1.5"
