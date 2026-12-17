@@ -12,24 +12,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#tag=0.2.49":
-  version: 0.2.49
-  resolution: "@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#commit=25ca9c7ec530c7c6f6fe735215edf04e61408367"
+"@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#tag=0.2.50":
+  version: 0.2.50
+  resolution: "@calcit/js-ffi@https://github.com/calcit-lang/js-ffi.git#commit=789e8d2233859909c2e2cb628a11a29ec872d7d0"
   dependencies:
-    "@calcit/procs": "npm:0.65.0-rc.1"
-  checksum: 10c0/43c9460746a8ed91728c6002edcc96708cacd07a7d1be6fab96057ebe520d0989f7b0edb829f7e20d9b5dd0a38a17c99f6b5716bc6fa4df2f870c9c47fb2703d
+    "@calcit/procs": "npm:0.66.0-rc.1"
+  checksum: 10c0/5d01a536dd95a662af4a670bd5ea6665dec06f0dd0286e3bdbabae0a9ff318255eafaffafa442057d978f3c9868c3c98e929b25eefb37fcfa2fcea59b8172bdf
   languageName: node
   linkType: hard
 
-"@calcit/procs@npm:0.65.0-rc.1":
-  version: 0.65.0-rc.1
-  resolution: "@calcit/procs@npm:0.65.0-rc.1"
+"@calcit/procs@npm:0.66.0-rc.1":
+  version: 0.66.0-rc.1
+  resolution: "@calcit/procs@npm:0.66.0-rc.1"
   dependencies:
     "@calcit/finger-vec": "npm:0.1.1"
     "@calcit/ternary-tree": "npm:0.0.26"
     "@cirru/parser.ts": "npm:0.0.10"
     "@cirru/writer.ts": "npm:^0.1.9"
-  checksum: 10c0/828e882d5cc4cea7105f857ed3933a5352c212ef58e5c9e6b19451c939704086e5f531a274c110ee563183d8b2f96b9eb3460c22615888fe7bd3c54de1497b5f
+  checksum: 10c0/359053c89a47699d2a93260e1a147ef561afdbce6baa9535b14c8fcc177977153de33305d7c4bfe2ab8636daf186b4f41ade13553863da776d8b10d8693b0c39
   languageName: node
   linkType: hard
 
@@ -686,8 +686,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.49"
-    "@calcit/procs": "npm:0.65.0-rc.1"
+    "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.50"
+    "@calcit/procs": "npm:0.66.0-rc.1"
     "@playwright/test": "npm:1.63.0"
     "@quamolit/touch-control": "npm:^0.0.13"
     bottom-tip: "npm:^0.1.5"
