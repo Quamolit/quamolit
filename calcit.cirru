@@ -607,7 +607,7 @@
           :code $ quote $ defn draw-instances! (context instances positions)
             fn-type $ Fn canvas/CanvasContextHost scene/InstanceNode js-ffi.typed-arrays/Float32ArrayHost (-> InstancesMetrics) (:features :js-ffi)
             let
-                result $ raw-draw-instances! (unsafe-coerce context JsObject) (unsafe-coerce positions JsObject) 0
+                result $ raw-draw-instances! context positions 0
                   :count $ :source instances
                   :width instances
                   :height instances
@@ -799,7 +799,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/canvas-rect-batches.mjs
-          :schema $ quote $ Fn JsObject JsObject Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
         'supported-flat-node? $ %{} 'CodeEntry (:doc "|声明基础 Canvas 参考的支持集合；不能静默丢弃不支持的 Scene 节点。")
           :code $ quote $ defn supported-flat-node? (node)
             and
@@ -841,8 +841,7 @@
           :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/ClipSpec (-> Unit) (:features :js-ffi)
         'composite-layer! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn composite-layer! (context surface opacity)
-            raw-composite-layer! (unsafe-coerce context JsObject) (unsafe-coerce surface JsObject) opacity
+          :code $ quote $ defn composite-layer! (context surface opacity) (raw-composite-layer! context surface opacity)
           :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost CanvasLayerHost Number (-> Unit) (:features :js-ffi)
         'content-supported? $ %{} 'CodeEntry (:doc |)
@@ -949,16 +948,13 @@
           :examples $ []
           :schema $ quote $ Fn (-> scene/Matrix2D)
         'layer-context! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn layer-context! (surface)
-            unsafe-coerce
-              raw-layer-context! $ unsafe-coerce surface JsObject
-              , js-ffi.canvas-batches/CanvasContextHost
+          :code $ quote $ defn layer-context! (surface) (raw-layer-context! surface)
           :examples $ []
           :schema $ quote $ Fn CanvasLayerHost (-> js-ffi.canvas-batches/CanvasContextHost) (:features :js-ffi)
         'layer-create! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn layer-create! (width height)
             assert |invalid-canvas-scene-size $ and (motion/finite-number? width) (motion/finite-number? height) (> width 0) (> height 0)
-            unsafe-coerce (raw-layer-create! width height) CanvasLayerHost
+            raw-layer-create! width height
           :examples $ []
           :schema $ quote $ Fn Number Number (-> CanvasLayerHost) (:features :js-ffi)
         'lookup-image! $ %{} 'CodeEntry (:doc |)
@@ -1029,21 +1025,21 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(context,surface,opacity)=>{context.save();try{context.setTransform(1,0,0,1,0,0);context.globalAlpha=opacity;context.drawImage(surface,0,0);}finally{context.restore();}}"
-          :schema $ quote $ Fn JsObject JsObject Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost quamolit.canvas-scene/CanvasLayerHost Number (-> Unit) (:features :js-ffi)
         'raw-layer-context! $ %{} 'CodeEntry
           :doc "|临时浏览器平台绕过：取得隔离 surface 的 2D context。js-ffi #147 提供类型化 API 后删除。"
           :code $ quote $ defn raw-layer-context! (surface) (raise |js-only-canvas-layer-context)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(surface)=>{const context=surface.getContext(\"2d\");if(context===null)throw new Error(\"canvas-2d-context-unavailable\");return context;}"
-          :schema $ quote $ Fn JsObject (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.canvas-scene/CanvasLayerHost (-> js-ffi.canvas-batches/CanvasContextHost) (:features :js-ffi)
         'raw-layer-create! $ %{} 'CodeEntry
           :doc "|临时浏览器平台绕过：创建与目标同尺寸的隔离 Canvas surface。js-ffi #147 提供类型化 API 后删除。"
           :code $ quote $ defn raw-layer-create! (width height) (raise |js-only-canvas-layer-create)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(width,height)=>{const surface=typeof OffscreenCanvas===\"function\"?new OffscreenCanvas(width,height):document.createElement(\"canvas\");surface.width=width;surface.height=height;return surface;}"
-          :schema $ quote $ Fn Number Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn Number Number (-> quamolit.canvas-scene/CanvasLayerHost) (:features :js-ffi)
         'set-transform! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn set-transform! (context matrix)
             context .set-transform! (:a matrix) (:b matrix) (:c matrix) (:d matrix) (:e matrix) (:f matrix)
@@ -2267,7 +2263,6 @@
               update-in-map store
                 concat ([] :states) cursor
                 fn (maybe-dict)
-                  fn-type $ Fn (Option Dynamic) (-> Dynamic)
                   select-keys
                     decode-map-as
                       maybe-dict.unwrap-or $ {}
@@ -2321,9 +2316,7 @@
                 data $ .unwrap $ &list:last op-data
               update-in-map store
                 concat ([] :states) cursor $ [] :data
-                fn (_prev)
-                  fn-type $ Fn (Option Dynamic) (-> Dynamic)
-                  , data
+                fn (_prev) data
           :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
@@ -2755,9 +2748,7 @@
                 slots $ :props initial
               execution/ExecutionDeclaration :component
                 component/ComponentDeclaration :scene (:scene initial) :motions $ []
-                , :transforms $ execution/TransformSampler :cpu $ fn (time)
-                  fn-type $ Fn Number $ -> (List scene/Matrix2D)
-                  sample-transforms slots time
+                , :transforms $ execution/TransformSampler :cpu $ fn (time) (sample-transforms slots time)
           :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> execution/ExecutionDeclaration)
         'draw! $ %{} 'CodeEntry (:doc |)
@@ -2819,9 +2810,6 @@
                 degree $ / &PI 180
               foldl slots (empty-poses)
                 fn (poses slot)
-                  fn-type $ {}
-                    :args $ [] (:: 'List BranchPose) BranchSlot
-                    :return $ :: 'List BranchPose
                   conj poses $ if
                     = -1 $ :parent slot
                     BranchPose :x 0 :y 240 :angle 0 :scale 1
@@ -4252,7 +4240,6 @@
         'events-through $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn events-through (log time)
             filter log $ fn (event)
-              fn-type $ Fn FinderEvent $ -> Bool
               <= (:at event) time
           :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number
@@ -4423,7 +4410,6 @@
         'max-motion-value $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn max-motion-value (motions time)
             foldl motions 0 $ fn (acc intent)
-              fn-type $ Fn Number transition/TransitionIntent $ -> Number
               &max acc $ transition/sample-transition intent time
           :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number (-> Number)
@@ -4475,9 +4461,7 @@
           :code $ quote $ defn replay (log time)
             assert |invalid-finder-time $ and (motion/finite-number? time) (>= time 0)
             foldl (events-through log time) (initial)
-              fn (model event)
-                fn-type $ Fn FinderModel FinderEvent $ -> FinderModel
-                dispatch model event
+              fn (model event) (dispatch model event)
           :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number (-> FinderModel)
         'resolve-hit-target $ %{} 'CodeEntry (:doc |)
@@ -4682,7 +4666,6 @@
           :code $ quote $ defn events-through (log time)
             assert |invalid-fan-time $ and (motion/finite-number? time) (>= time 0)
             filter log $ fn (event)
-              fn-type $ Fn FanEvent $ -> Bool
               <= (:at event) time
           :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number
@@ -4711,7 +4694,6 @@
           :code $ quote $ defn replay (log time)
             foldl (events-through log time) (initial)
               fn (model event)
-                fn-type $ Fn FanModel FanEvent $ -> FanModel
                 toggle model $ :at event
           :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number (-> FanModel)
@@ -5132,7 +5114,6 @@
         'animation-end $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn animation-end (model)
             foldl (:items model) 1 $ fn (end item)
-              fn-type $ Fn Number presence/PresenceItem $ -> Number
               let
                   finish $ +
                     :start $ :alpha item
@@ -6689,9 +6670,7 @@
                     []
                   if (>= phase 6) (breakdown-nodes 8) ([])
                 component $ foldl
-                  map nodes $ fn (node)
-                    fn-type $ Fn scene/SceneNode $ -> component/ComponentDeclaration
-                    flow-node node props
+                  map nodes $ fn (node) (flow-node node props)
                   component/ComponentDeclaration :scene
                     scene/SceneDocument :nodes $ []
                     , :motions $ []
@@ -6745,7 +6724,6 @@
         'event-prefix-size $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn event-prefix-size (events time)
             foldl events 0 $ fn (total event)
-              fn-type $ Fn Number transition/TransitionEvent $ -> Number
               if
                 <= (:at event) time
                 inc total
@@ -7551,7 +7529,6 @@
                 range $ .len nodes
                 scene/empty-scene-nodes
                 fn (out index)
-                  fn-type $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
                   if
                     ends-with?
                       :id $ &list:nth nodes index
@@ -7698,7 +7675,6 @@
                 items $ :items $ :presence model
                 rows $ :rows model
               retained/ExecutionDeclaration :component component :transforms $ retained/TransformSampler :cpu $ fn (time)
-                fn-type $ Fn Number $ -> (List scene/Matrix2D)
                 map items $ fn (item)
                   let
                       row $ row-for-node rows $ :node (:entry item)
@@ -7868,7 +7844,6 @@
             match
               find (:rows model)
                 fn (row)
-                  fn-type $ Fn Row $ -> Bool
                   and (:present row)
                     = id $ :id row
               (:some row) row
@@ -7914,7 +7889,6 @@
                 range $ .len nodes
                 scene/empty-scene-nodes
                 fn (out index)
-                  fn-type $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
                   let
                       sampled-node $ &list:nth nodes index
                       matrix $ &list:nth transforms index
@@ -7963,7 +7937,6 @@
                   match
                     find (:rows model)
                       fn (row)
-                        fn-type $ Fn Row $ -> Bool
                         = (:target result)
                           str (:id row) |/card
                     (:none) (raise |missing-todo-hit-row)
@@ -8112,7 +8085,6 @@
             match
               find (:rows model)
                 fn (row)
-                  fn-type $ Fn Row $ -> Bool
                   = (:id row) (:undo-id model)
               (:some row)
                 struct-with row $ :present true
@@ -8130,7 +8102,6 @@
               find
                 :items $ :presence model
                 fn (item)
-                  fn-type $ Fn presence/PresenceItem $ -> Bool
                   =
                     :id $ :node $ :entry item
                     str (:id row) |/card
@@ -8142,7 +8113,6 @@
           :code $ quote $ defn row-for-node (rows node)
             match
               find rows $ fn (row)
-                fn-type $ Fn Row $ -> Bool
                 starts-with? (:id node)
                   str (:id row) |/
               (:some row) row
@@ -8667,7 +8637,6 @@
             assert |invalid-font-budget $ and (motion/finite-number? budget) (> budget 0)
             .each (concat previous next)
               fn (font-ref)
-                fn-type $ Fn resource/ResourceIdentity $ -> Unit
                 assert |invalid-font-reference $ = (:kind font-ref) (resource/ResourceKind :font)
                 assert |invalid-font-reference $ = font-ref $ resource/resource (:kind font-ref) (:id font-ref) (:version font-ref)
             assert |duplicate-font-reference $ every? previous $ fn (font-ref)
@@ -9048,17 +9017,14 @@
                 projection $ scene/contain-matrix width height logical-width logical-height 0.5 0.5
                 view-width $ * logical-width $ :a projection
                 view-height $ * logical-height $ :d projection
-              raw-viewport! (unsafe-coerce host JsObject) width height logical-width logical-height
+              raw-viewport! host width height logical-width logical-height
                 - (:e projection) (/ view-width 2)
                 - (:f projection) (/ view-height 2)
                 , view-width view-height
           :examples $ []
           :schema $ quote $ Fn RectRendererHost Number Number Number Number (-> Unit) (:features :js-ffi)
         'create-renderer! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn create-renderer! (canvas device format capacity)
-            unsafe-coerce
-              raw-create! canvas (unsafe-coerce device JsObject) format capacity
-              , RectRendererHost
+          :code $ quote $ defn create-renderer! (canvas device format capacity) (raw-create! canvas device format capacity)
           :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> RectRendererHost) (:features :js-ffi)
         'diagnose-plan $ %{} 'CodeEntry (:doc |)
@@ -9080,8 +9046,7 @@
           :schema $ quote $ Fn retained/ComponentPlan
             -> $ List scene/SceneDiagnostic
         'dispose-renderer! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn dispose-renderer! (host)
-            raw-dispose! $ unsafe-coerce host JsObject
+          :code $ quote $ defn dispose-renderer! (host) (raw-dispose! host)
           :examples $ []
           :schema $ quote $ Fn RectRendererHost (-> Unit) (:features :js-ffi)
         'empty-frame $ %{} 'CodeEntry (:doc |)
@@ -9175,25 +9140,25 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count)=>{if(h.disposed)throw Error(\"gpu-component-disposed\");if(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error(\"gpu-component-capacity\");if(!Number.isSafeInteger(h.canvas.width)||h.canvas.width<=0||!Number.isSafeInteger(h.canvas.height)||h.canvas.height<=0)throw Error(\"gpu-component-viewport\");}"
-          :schema $ quote $ Fn JsObject Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number (-> Unit) (:features :js-ffi)
         'raw-create! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-create! (canvas device format capacity) (raise |js-only-gpu-component)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/gpu-component-create.mjs
-          :schema $ quote $ Fn JsObject JsObject String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> quamolit.gpu-component/RectRendererHost) (:features :js-ffi)
         'raw-dispose! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-dispose! (host) &unit
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|h=>{if(h.disposed)return;h.disposed=true;h.scalarReady=false;h.scalarProgram=null;try{h.context.unconfigure();}finally{try{h.vertices.destroy();}finally{try{h.params.destroy();}finally{h.motions?.destroy();}}}}"
-          :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost (-> Unit) (:features :js-ffi)
         'raw-draw! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-draw! (host instance-count) &unit
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error('gpu-component-capacity');\nconst {width,height}=h.canvas;\nif(!Number.isSafeInteger(width)||width<=0||!Number.isSafeInteger(height)||height<=0)throw Error('gpu-component-viewport');\nh.viewScratch[0]=h.logicalWidth??width;h.viewScratch[1]=h.logicalHeight??height;h.device.queue.writeBuffer(h.params,0,h.viewScratch);\nconst encoder=h.device.createCommandEncoder(),pass=encoder.beginRenderPass({colorAttachments:[{view:h.context.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:{r:1,g:1,b:1,a:1}}]});\nif(h.viewport)pass.setViewport(...h.viewport,0,1);\nif(count>0){pass.setPipeline(h.pipeline);pass.setBindGroup(0,h.bindGroup);pass.setVertexBuffer(0,h.vertices);pass.draw(6,count);h.draws++;}\npass.end();h.device.queue.submit([encoder.finish()]);h.submits++;\n}"
-          :schema $ quote $ Fn JsObject Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number (-> Unit) (:features :js-ffi)
         'raw-viewport! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-viewport!
             host width height logical-width logical-height x y view-width view-height
@@ -9201,7 +9166,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,width,height,lw,lh,x,y,vw,vh)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(width>h.device.limits.maxTextureDimension2D||height>h.device.limits.maxTextureDimension2D)throw Error('gpu-viewport-device-limit');\nconst w=Math.min(width,Math.fround(vw)),v=Math.min(height,Math.fround(vh));\nconst left=Math.max(0,Math.min(Math.fround(x),width-w)),top=Math.max(0,Math.min(Math.fround(y),height-v));\nif(h.canvas.width!==width)h.canvas.width=width;\nif(h.canvas.height!==height)h.canvas.height=height;\nh.logicalWidth=lw;h.logicalHeight=lh;h.viewport=[left,top,w,v];\n}"
-          :schema $ quote $ Fn JsObject Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
         'raw-write! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-write!
             host index x y width height r g b alpha a mb c md e f
@@ -9209,7 +9174,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,index,x,y,w,height,r,g,b,alpha,a,mb,c,md,e,f)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(!Number.isSafeInteger(index)||index<0||index>=h.capacity)throw Error('gpu-component-capacity');\nconst values=[x,y,w,height,r,g,b,alpha,a,mb,c,md,e,f,0,0];\nif(!values.every(v=>Number.isFinite(v)&&Number.isFinite(Math.fround(v))))throw Error('gpu-component-nonfinite');\nh.recordScratch.set(values);h.device.queue.writeBuffer(h.vertices,index*64,h.recordScratch);h.uploadedBytes+=64;\n}"
-          :schema $ quote $ Fn JsObject Number Number Number Number Number Number Number Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
         'rebuild-batch $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rebuild-batch (batch plan)
             let
@@ -9275,7 +9240,7 @@
         'submit-update! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn submit-update! (host delta)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               raw-check! raw-host $ :instances delta
               assert |invalid-gpu-delta-count $ = (:instances delta)
                 .len $ :records $ :frame delta
@@ -9478,7 +9443,6 @@
           :code $ quote $ defn axis-parameter (parameters index axis original)
             foldl parameters (constant-parameter index axis original)
               fn (acc p)
-                fn-type $ Fn ScalarParameter ScalarParameter $ -> ScalarParameter
                 if
                   and
                     = (:index p) index
@@ -9604,26 +9568,23 @@
           :examples $ []
           :schema $ quote $ Fn ScalarParameter ScalarParameter Number (-> Number)
         'create-renderer! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn create-renderer! (canvas device format capacity)
-            unsafe-coerce
-              raw-create! canvas (unsafe-coerce device JsObject) format capacity true
-              , 'quamolit.gpu-component/RectRendererHost
+          :code $ quote $ defn create-renderer! (canvas device format capacity) (raw-create! canvas device format capacity true)
           :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> gpu/RectRendererHost) (:features :js-ffi)
         'draw-at! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn draw-at! (host program time)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               assert |gpu-scalar-time-domain $ time-supported? program time
-              gpu/raw-draw! raw-host $ raw-time! raw-host time $ unsafe-coerce program JsObject
+              gpu/raw-draw! raw-host $ raw-time! raw-host time $ js-value:from program
           :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarProgram Number (-> Unit) (:features :js-ffi)
         'draw-instance-at! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn draw-instance-at! (host program time)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               assert |gpu-scalar-time-domain $ precision-time-supported? (:precision-base program) (:precision-slope program) time
-              gpu/raw-draw! raw-host $ raw-time! raw-host time $ unsafe-coerce program JsObject
+              gpu/raw-draw! raw-host $ raw-time! raw-host time $ js-value:from program
           :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost InstanceProgram Number (-> Unit) (:features :js-ffi)
         'empty-parameters $ %{} 'CodeEntry (:doc |)
@@ -9650,7 +9611,7 @@
         'install-instance-program! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn install-instance-program! (host program time)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               assert |gpu-instance-program-mismatch $ = (InstanceProgramResult :ready program)
                 prepare-instance-program (:source program) (:motions program) time
               gpu/raw-check! raw-host $ .len $ :records (:frame program)
@@ -9660,13 +9621,13 @@
               each (:parameters program)
                 fn (parameter) (write-parameter! host parameter)
               gpu/submit-frame! host (gpu/empty-frame) (:frame program)
-              raw-ready! raw-host $ unsafe-coerce program JsObject
+              raw-ready! raw-host $ js-value:from program
           :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost InstanceProgram Number (-> Unit) (:features :js-ffi)
         'install-program! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn install-program! (host program)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               assert |gpu-scalar-program-mismatch $ = (ProgramResult :ready program)
                 prepare-program $ :source program
               let
@@ -9678,7 +9639,7 @@
                 each (:parameters program)
                   fn (p) (write-parameter! host p)
                 gpu/submit-frame! host (gpu/empty-frame) (:frame program)
-                raw-ready! raw-host $ unsafe-coerce program JsObject
+                raw-ready! raw-host $ js-value:from program
           :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarProgram (-> Unit) (:features :js-ffi)
         'make-axis-parameter $ %{} 'CodeEntry
@@ -9905,7 +9866,6 @@
             assert |duplicate-gpu-instance-motion-id $ = (.len motions)
               .len $ foldl motions (#{})
                 fn (ids m)
-                  fn-type $ Fn (Set String) motion/Vec2Descriptor $ -> (Set String)
                   include ids $ :id m
             match
               collect-instance-parameters motions 0 $ empty-parameters
@@ -9961,7 +9921,6 @@
                 filter parameters $ fn (p)
                   = (:axis p) 8
                 , scalar $ fn (acc transform)
-                  fn-type $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
                   let
                       index $ :index transform
                       cost $ trs-precision
@@ -9983,31 +9942,31 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/gpu-component-create.mjs
-          :schema $ quote $ Fn JsObject JsObject String Number Bool (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number Bool (-> quamolit.gpu-component/RectRendererHost) (:features :js-ffi)
         'raw-parameter! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-parameter! (host index axis start duration from to easing) &unit
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,index,axis,start,duration,from,to,easing)=>{\n if(h.disposed||!h.motions)throw Error('gpu-scalar-host-required');\n if(!Number.isSafeInteger(index)||index<0||index>=h.scalarCount||(!Number.isSafeInteger(axis)||axis<0||axis>14))throw Error('gpu-scalar-index');\n h.scalarScratch.set([from,to,start,duration,1,easing,0,0]);\n h.device.queue.writeBuffer(h.motions,index*512+axis*32,h.scalarScratch);h.parameterBytes+=32;\n}"
-          :schema $ quote $ Fn JsObject Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
         'raw-ready! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-ready! (host program) &unit
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,program)=>{h.scalarProgram=program;h.scalarReady=true;}"
-          :schema $ quote $ Fn JsObject JsObject (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost calcit.core/JsValue (-> Unit) (:features :js-ffi)
         'raw-reset! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-reset! (host instances time) &unit
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count,time)=>{\n if(h.disposed||!h.motions)throw Error('gpu-scalar-host-required');\n if(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error('gpu-scalar-capacity');\n h.scalarReady=false;h.scalarProgram=null;h.scalarCount=count;h.viewScratch[2]=time;\n if(count>0){h.device.queue.writeBuffer(h.motions,0,new Float32Array(count*128));h.parameterBytes+=count*512;}\n}"
-          :schema $ quote $ Fn JsObject Number Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number (-> Unit) (:features :js-ffi)
         'raw-time! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-time! (host time program) (raise |js-only-gpu-scalar)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,time,program)=>{if(h.disposed||!h.motions||!h.scalarReady)throw Error('gpu-scalar-not-installed');if(h.scalarProgram!==program)throw Error('gpu-scalar-program-not-installed');h.viewScratch[2]=time;return h.scalarCount;}"
-          :schema $ quote $ Fn JsObject Number JsObject (-> Number) (:features :js-ffi)
+          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number calcit.core/JsValue (-> Number) (:features :js-ffi)
         'reusable? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reusable? (program plan)
             and
@@ -10124,7 +10083,7 @@
         'write-parameter! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn write-parameter! (host p)
             let
-                raw-host $ unsafe-coerce host JsObject
+                raw-host host
               raw-parameter! raw-host (:index p) (:axis p) (:start p) (:duration p) (:from p) (:to p) (:easing p)
           :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarParameter (-> Unit) (:features :js-ffi)
@@ -10742,7 +10701,7 @@
           :code $ quote $ defn draw-canvas! (context positions start amount width height fill-style alpha)
             fn-type $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> CanvasRectMetrics) (:features :js-ffi)
             let
-                result $ raw-draw-canvas! (unsafe-coerce context JsObject) (unsafe-coerce positions JsObject) start amount width height fill-style alpha
+                result $ raw-draw-canvas! context positions start amount width height fill-style alpha
                 boundary-calls $ contract/expect-number |CanvasRect.boundaryCalls $ contract/object-field |CanvasRect.draw result |boundaryCalls
                 canvas-calls $ contract/expect-number |CanvasRect.canvasCalls $ contract/object-field |CanvasRect.draw result |canvasCalls
                 instances $ contract/expect-number |CanvasRect.instances $ contract/object-field |CanvasRect.draw result |instances
@@ -10761,7 +10720,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/canvas-rect-batches.mjs
-          :schema $ quote $ Fn JsObject JsObject Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
         'snapshot $ %{} 'CodeEntry (:doc "|登记前一次复制并校验 Float32 交错位置；ID/version 由上层持有。")
           :code $ quote $ defn snapshot (positions)
             fn-type $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
@@ -10832,15 +10791,14 @@
           :examples $ []
           :schema $ quote StructDef
         'create-table! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn create-table! ()
-            unsafe-coerce (raw-create-table!) InstanceTableHost
+          :code $ quote $ defn create-table! () (raw-create-table!)
           :examples $ []
           :schema $ quote $ Fn (-> InstanceTableHost) (:features :js-ffi)
         'hit-source $ %{} 'CodeEntry
           :doc "|从版本化资源表构造纯 Calcit 实例命中快照；原生数组读取暂用局部 inline，js-ffi #112 评论5962743181 发布类型化内嵌接口后替换。只在命中计划构建时调用，热查询不读取宿主。"
           :code $ quote $ defn hit-source (table source)
             let
-                positions $ unsafe-coerce (resolve table source) JsObject
+                positions $ resolve table source
               hit/InstanceHitSource :source source :points $ map
                 range $ :count source
                 fn (index)
@@ -10870,13 +10828,13 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/instance-resource-table.mjs
-          :schema $ quote $ Fn (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn (-> quamolit.instance-resource/InstanceTableHost) (:features :js-ffi)
         'raw-hit-coordinate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-hit-coordinate (positions index) (raise |js-only-hit-coordinate)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(positions, index) => { if (!(positions instanceof Float32Array) || !Number.isSafeInteger(index) || index < 0 || index >= positions.length || !Number.isFinite(positions[index])) throw new TypeError('invalid-instance-hit-coordinate'); return positions[index]; }"
-          :schema $ quote $ Fn JsObject Number (-> Number) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
         'register! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn register! (table source positions)
             .register table (:id source) (:version source) (:count source) positions
@@ -12029,7 +11987,6 @@
                 assert |invalid-keyframe-time $ finite-number? $ :at initial
                 assert |invalid-keyframe-value $ finite-number? $ :value initial
                 foldl (rest frames) initial $ fn (previous frame)
-                  fn-type $ Fn ScalarKeyframe ScalarKeyframe $ -> ScalarKeyframe
                   assert |invalid-keyframe-time $ finite-number? $ :at frame
                   assert |invalid-keyframe-value $ finite-number? $ :value frame
                   assert |unordered-keyframes $ >= (:at frame) (:at previous)
@@ -13359,7 +13316,6 @@
                 = (:parent item) parent
               scene/empty-scene-nodes
               fn (out item)
-                fn-type $ Fn (List scene/SceneNode) scene/SceneNode $ -> (List scene/SceneNode)
                 concat (conj out item)
                   tree-order nodes $ :id item
           :examples $ []
@@ -13368,7 +13324,6 @@
         'tree-path-id $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn tree-path-id (path)
             foldl path |presence-tree $ fn (acc segment)
-              fn-type $ Fn String quamolit.scene-diff/IdentitySegment $ -> String
               str acc |/
                 .len $ :kind segment
                 , |: (:kind segment) |/
@@ -15833,7 +15788,6 @@
             if (empty? nodes) slots $ let
                 node $ scene/first-node nodes
                 next $ foldl (:bindings node) slots $ fn (acc item)
-                  fn-type $ Fn (List BoundScalar) scene/ScalarBinding $ -> (List BoundScalar)
                   append acc $ BoundScalar :index index :target (:target item) :descriptor $ binding/find-descriptor descriptors (:motion-id item) (:version item)
               recur (rest nodes) descriptors (inc index) next
           :examples $ []
@@ -15876,7 +15830,6 @@
         'evaluate-slots $ %{} 'CodeEntry (:doc "|只更新预编译绑定；持久列表保留其他节点。失败不会修改调用者持有的旧帧。")
           :code $ quote $ defn evaluate-slots (slots nodes time)
             foldl slots nodes $ fn (current slot)
-              fn-type $ Fn (List scene/SceneNode) BoundScalar $ -> (List scene/SceneNode)
               let
                   node $ node-at current $ :index slot
                   value $ motion/sample-scalar (:descriptor slot) time
@@ -19932,7 +19885,6 @@
           :code $ quote $ defn sample-cpu-at (time)
             let
                 sampler $ fn (at)
-                  fn-type $ Fn Number $ -> Number
                   + 10 $ * at 2
                 registry $ register-cpu-scalar
                   CpuScalarRegistry :samplers $ {}
@@ -19985,7 +19937,6 @@
           :code $ quote $ defn sample-simulation-direct (tick)
             let
                 update-state $ fn (state input dt seed)
-                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 initial $ start-simulation 0.25 7 0
@@ -20123,13 +20074,11 @@
             let
                 request $ make-playback-request ready
                 evaluate $ fn (motion model input resources viewport time)
-                  fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                   + (sample-scalar motion time) model input (if resources 20 0) (/ viewport 10)
                 mapped $ playback/request-at-host timeline host-time request
                 direct-frame $ direct-frame/sample-at mapped evaluate
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 update-state $ fn (state input dt seed)
-                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 simulation $ playback/advance-to-host timeline host-time (start-simulation 0.25 7 0) inputs 4 update-state
               PlaybackFixtureFrame :animation-time (:time direct-frame) :value (:scene direct-frame) :tick (:tick simulation) :state (:state simulation) :ready ready
@@ -20503,7 +20452,6 @@
           :code $ quote $ defn start-transform (time angle pivot scale)
             retained/build-execution-plan (make-request time 40 false 100)
               fn (props model input resources viewport)
-                fn-type $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 let
                     base $ declare-demo props model input resources viewport
                     descriptor $ fn (id from to)
@@ -21306,7 +21254,6 @@
               dom/add-event-listener! |quamolit-subtree-enter $ fn (_event) (set-disabled! false)
               dom/element-set-attribute! element |data-ready |true
               fn (next-plan)
-                fn-type $ Fn hit/HitPlan (-> Unit) (:features :js-ffi)
                 let
                     before @state*
                     reconciled $ browser/reconcile-pointer-surface! surface next-plan before
@@ -21819,8 +21766,8 @@
         'create! $ %{} 'CodeEntry (:doc "|创建保留式 GPU 实例图层，所有权留给调用者。")
           :code $ quote $ defn create! (canvas device format capacity)
             fn-type $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
-            unsafe-coerce
-              calcit.js/js-await $ raw-create! (unsafe-coerce canvas JsObject) (unsafe-coerce device JsObject) format capacity
+            js-cast
+              calcit.js/js-await $ raw-create! canvas device format capacity
               , quamolit.webgpu-batches/RectBatchHost
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
@@ -21895,7 +21842,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/webgpu-rect-batch-create.js
-          :schema $ quote $ Fn JsObject JsObject String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> JsObject) (:features :js-ffi)
         'read-pixel! $ %{} 'CodeEntry (:doc "|测试诊断读回；生产帧不得调用。")
           :code $ quote $ defn read-pixel! (batch x y)
             fn-type $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
@@ -22053,10 +22000,7 @@
           :examples $ []
           :schema $ quote $ Fn scene/Matrix2D scene/Matrix2D (-> scene/Matrix2D)
         'create! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn create! (canvas device format capacity)
-            unsafe-coerce
-              raw-create! (unsafe-coerce canvas JsObject) (unsafe-coerce device JsObject) format capacity
-              , quamolit.webgpu-images/ImageLayerHost
+          :code $ quote $ defn create! (canvas device format capacity) (raw-create! canvas device format capacity)
           :examples $ []
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> ImageLayerHost) (:features :js-ffi)
         'dispose! $ %{} 'CodeEntry (:doc |)
@@ -22069,13 +22013,14 @@
             let
                 commands $ prepare-document document lookup view width height
               assert |image-layer-capacity-exceeded $ <= (.len commands)
-                contract/expect-number |ImageLayer.capacity $ contract/object-field |ImageLayer (unsafe-coerce host JsObject) |capacity
+                contract/expect-number |ImageLayer.capacity $ host :capacity
               host .begin width height (:r clear) (:g clear) (:b clear) (:a clear)
               each commands $ fn (command)
                 host .image (:texture command)
-                  unsafe-coerce
-                    calcit.js/to-js-data $ :parameters command
-                    , JsObject
+                  match
+                    js-value:as-array $ js-value:from $ calcit.js/to-js-data (:parameters command)
+                    (:some arr) arr
+                    (:none) (raise |invalid-image-parameters)
               metrics $ host .submit
           :examples $ []
           :schema $ quote $ Fn ImageLayerHost scene/SceneDocument
@@ -22246,7 +22191,7 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/webgpu-image-layer-create.js
-          :schema $ quote $ Fn JsObject JsObject String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> quamolit.webgpu-images/ImageLayerHost) (:features :js-ffi)
         'render-decision $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-decision (document view available)
             assert |invalid-image-scene $ scene/validate-scene document
@@ -22481,15 +22426,11 @@
           :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceRegistry load-queue/ResourceLoadQueue QueuedTextureLoadResult (-> TextureLoadCompletion) (:features :js-ffi)
         'copy-image-to-texture! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn copy-image-to-texture! (device image texture width height)
-            raw-copy-image-to-texture! (unsafe-coerce device JsObject) (unsafe-coerce image JsObject) (unsafe-coerce texture JsObject) width height
+          :code $ quote $ defn copy-image-to-texture! (device image texture width height) (raw-copy-image-to-texture! device image texture width height)
           :examples $ []
           :schema $ quote $ Fn webgpu/DeviceHost browser/ImageHost WebGpuTextureHost Number Number (-> Unit) (:features :js-ffi)
         'create-texture! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn create-texture! (device width height format)
-            unsafe-coerce
-              raw-create-texture! (unsafe-coerce device JsObject) width height format
-              , WebGpuTextureHost
+          :code $ quote $ defn create-texture! (device width height format) (raw-create-texture! device width height format)
           :examples $ []
           :schema $ quote $ Fn webgpu/DeviceHost Number Number String (-> WebGpuTextureHost) (:features :js-ffi)
         'destroy-texture! $ %{} 'CodeEntry (:doc |)
@@ -22599,13 +22540,13 @@
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(device,image,texture,width,height)=>{device.queue.copyExternalImageToTexture({source:image},{texture},{width,height,depthOrArrayLayers:1});}"
-          :schema $ quote $ Fn JsObject JsObject JsObject Number Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.webgpu/DeviceHost js-ffi.browser/ImageHost quamolit.webgpu-texture-runner/WebGpuTextureHost Number Number (-> Unit) (:features :js-ffi)
         'raw-create-texture! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn raw-create-texture! (device width height format) (raise |js-only-create-texture)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(device,width,height,format)=>device.createTexture({size:{width,height,depthOrArrayLayers:1},format,usage:23})"
-          :schema $ quote $ Fn JsObject Number Number String (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.webgpu/DeviceHost Number Number String (-> quamolit.webgpu-texture-runner/WebGpuTextureHost) (:features :js-ffi)
         'rebuild-texture-device! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn rebuild-texture-device! (host registry queue device-generation)
             let
