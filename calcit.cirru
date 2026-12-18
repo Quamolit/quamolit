@@ -161,7 +161,7 @@
         'arrange-children $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn arrange-children (children)
             map-indexed children $ fn (idx x)
-              hint-fn $ Fn Number C $ -> (Tuple Number C)
+              fn-type $ Fn Number C $ -> (Tuple Number C)
               [] idx x
           :examples $ []
           :schema $ quote $ Fn (List C)
@@ -515,7 +515,7 @@
           :schema $ quote Trait
         'color-css $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn color-css (color)
-            hint-fn $ Fn quamolit.motion/ColorRgba $ -> String
+            fn-type $ Fn quamolit.motion/ColorRgba $ -> String
             str "|rgba("
               round $ * 255 $ :r color
               , |,
@@ -605,7 +605,7 @@
           :schema $ quote $ Fn canvas/CanvasContextHost scene/CubicPathNode (-> Unit) (:features :js-ffi)
         'draw-instances! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn draw-instances! (context instances positions)
-            hint-fn $ Fn canvas/CanvasContextHost scene/InstanceNode js-ffi.typed-arrays/Float32ArrayHost (-> InstancesMetrics) (:features :js-ffi)
+            fn-type $ Fn canvas/CanvasContextHost scene/InstanceNode js-ffi.typed-arrays/Float32ArrayHost (-> InstancesMetrics) (:features :js-ffi)
             let
                 result $ raw-draw-instances! (unsafe-coerce context JsObject) (unsafe-coerce positions JsObject) 0
                   :count $ :source instances
@@ -662,7 +662,7 @@
         'draw-reference-rects! $ %{} 'CodeEntry
           :doc "|仅供基础 Scene IR 的纯色矩形参考画面使用；按节点顺序绘制矩形，当前不处理 group 语义或 instances。Quamolit 负责 Scene 遍历，js-ffi 只提供通用 Canvas 方法。"
           :code $ quote $ defn draw-reference-rects! (context document)
-            hint-fn $ Fn canvas/CanvasContextHost scene/SceneDocument (-> Unit) (:features :js-ffi)
+            fn-type $ Fn canvas/CanvasContextHost scene/SceneDocument (-> Unit) (:features :js-ffi)
             each (:nodes document)
               fn (node)
                 match (:content node)
@@ -1546,7 +1546,7 @@
           :code $ quote $ defn color-channel-descriptor (descriptor node-id target)
             let
                 channel $ fn (color)
-                  hint-fn $ Fn motion/ColorRgba $ -> Number
+                  fn-type $ Fn motion/ColorRgba $ -> Number
                   match target
                     (:linear-red)
                       motion/srgb-to-linear $ :r color
@@ -2267,7 +2267,7 @@
               update-in-map store
                 concat ([] :states) cursor
                 fn (maybe-dict)
-                  hint-fn $ Fn (Option Dynamic) (-> Dynamic)
+                  fn-type $ Fn (Option Dynamic) (-> Dynamic)
                   select-keys
                     decode-map-as
                       maybe-dict.unwrap-or $ {}
@@ -2322,7 +2322,7 @@
               update-in-map store
                 concat ([] :states) cursor $ [] :data
                 fn (_prev)
-                  hint-fn $ Fn (Option Dynamic) (-> Dynamic)
+                  fn-type $ Fn (Option Dynamic) (-> Dynamic)
                   , data
           :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
@@ -2556,14 +2556,14 @@
                     ScalarTween :start 0 :duration 1 :from 20 :to 30 :easing $ Easing :linear
                   versions $ FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources 0 :viewport 0
                   make-versions $ fn (component motion model input resources viewport)
-                    hint-fn $ Fn Number Number Number Number Number Number $ -> FrameVersions
+                    fn-type $ Fn Number Number Number Number Number Number $ -> FrameVersions
                     FrameVersions :component component :motion motion :model model :input input :resources resources :viewport viewport
                   make-request $ fn (id time revisions motion model input resources viewport)
-                    hint-fn $ Fn String Number FrameVersions ScalarDescriptor Number Number Bool Number $ -> (DirectRequest ScalarDescriptor Number Number Bool Number)
+                    fn-type $ Fn String Number FrameVersions ScalarDescriptor Number Number Bool Number $ -> (DirectRequest ScalarDescriptor Number Number Bool Number)
                     DirectRequest :id id :time time :versions revisions :motion motion :model model :input input :resources resources :viewport viewport
                   request $ make-request |badge 0.5 versions descriptor 0 0 false 100
                   evaluate $ fn (motion model input resources viewport time)
-                    hint-fn $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
+                    fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                     +
                       +
                         +
@@ -2573,7 +2573,7 @@
                       / viewport 10
                   baseline $ sample-at request evaluate
                   reused $ resample-at baseline request $ fn (motion model input resources viewport time)
-                    hint-fn $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
+                    fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                     raise |unexpected-re-evaluation
                   model-request $ make-request |badge 0.5 (make-versions 0 0 1 0 0 0) descriptor 5 0 false 100
                   resource-request $ make-request |badge 0.5 (make-versions 0 0 0 0 1 0) descriptor 0 0 true 100
@@ -2606,10 +2606,10 @@
                   descriptor $ ScalarDescriptor :id |fade :version 1 :motion $ ScalarMotion :constant 10
                   versions $ FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources 0 :viewport 0
                   make-request $ fn (id time revisions)
-                    hint-fn $ Fn String Number FrameVersions $ -> (DirectRequest ScalarDescriptor Number Number Bool Number)
+                    fn-type $ Fn String Number FrameVersions $ -> (DirectRequest ScalarDescriptor Number Number Bool Number)
                     DirectRequest :id id :time time :versions revisions :motion descriptor :model 0 :input 0 :resources false :viewport 100
                   evaluate $ fn (motion model input resources viewport time)
-                    hint-fn $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
+                    fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                     sample-scalar motion time
                   baseline $ sample-at (make-request |badge 0 versions) evaluate
                 is-throws $ sample-at (make-request | 0 versions) evaluate
@@ -2756,7 +2756,7 @@
               execution/ExecutionDeclaration :component
                 component/ComponentDeclaration :scene (:scene initial) :motions $ []
                 , :transforms $ execution/TransformSampler :cpu $ fn (time)
-                  hint-fn $ Fn Number $ -> (List scene/Matrix2D)
+                  fn-type $ Fn Number $ -> (List scene/Matrix2D)
                   sample-transforms slots time
           :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> execution/ExecutionDeclaration)
@@ -2819,7 +2819,7 @@
                 degree $ / &PI 180
               foldl slots (empty-poses)
                 fn (poses slot)
-                  hint-fn $ {}
+                  fn-type $ {}
                     :args $ [] (:: 'List BranchPose) BranchSlot
                     :return $ :: 'List BranchPose
                   conj poses $ if
@@ -3659,41 +3659,41 @@
             let
                 surface $ pointer-browser/pointer-surface-host element
                 route! $ fn (phase host-event)
-                  hint-fn $ Fn pointer/PointerPhase dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn pointer/PointerPhase dom/EventHost (-> Unit) (:features :js-ffi)
                   let
                       event $ pointer-browser/pointer-event-host host-event
                     host-event .prevent-default!
                     if (handle-pointer-event! surface phase event) (render!) &unit
                     , &unit
                 on-down $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :down) event
                 on-move $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :move) event
                 on-up $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :up) event
                 on-cancel $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :cancel) event
                 on-lost $ fn (host-event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   if
                     handle-lost-capture! $ pointer-browser/pointer-event-host host-event
                     render!
                     , &unit
                 on-host-loss $ fn (_event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   if (release-drag-pointer! surface) (render!) &unit
                 on-enter $ fn (host-event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   let
                       event $ pointer-browser/pointer-event-host host-event
                     reset! *drag-client-position $ Some $ motion/Vec2 :x (.-client-x event) :y (.-client-y event)
                     render!
                 on-leave $ fn (_event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   match (:capture @*drag-pointer-state)
                     (:none)
                       do (reset! *drag-client-position None)
@@ -4252,7 +4252,7 @@
         'events-through $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn events-through (log time)
             filter log $ fn (event)
-              hint-fn $ Fn FinderEvent $ -> Bool
+              fn-type $ Fn FinderEvent $ -> Bool
               <= (:at event) time
           :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number
@@ -4423,7 +4423,7 @@
         'max-motion-value $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn max-motion-value (motions time)
             foldl motions 0 $ fn (acc intent)
-              hint-fn $ Fn Number transition/TransitionIntent $ -> Number
+              fn-type $ Fn Number transition/TransitionIntent $ -> Number
               &max acc $ transition/sample-transition intent time
           :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number (-> Number)
@@ -4476,7 +4476,7 @@
             assert |invalid-finder-time $ and (motion/finite-number? time) (>= time 0)
             foldl (events-through log time) (initial)
               fn (model event)
-                hint-fn $ Fn FinderModel FinderEvent $ -> FinderModel
+                fn-type $ Fn FinderModel FinderEvent $ -> FinderModel
                 dispatch model event
           :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number (-> FinderModel)
@@ -4682,7 +4682,7 @@
           :code $ quote $ defn events-through (log time)
             assert |invalid-fan-time $ and (motion/finite-number? time) (>= time 0)
             filter log $ fn (event)
-              hint-fn $ Fn FanEvent $ -> Bool
+              fn-type $ Fn FanEvent $ -> Bool
               <= (:at event) time
           :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number
@@ -4711,7 +4711,7 @@
           :code $ quote $ defn replay (log time)
             foldl (events-through log time) (initial)
               fn (model event)
-                hint-fn $ Fn FanModel FanEvent $ -> FanModel
+                fn-type $ Fn FanModel FanEvent $ -> FanModel
                 toggle model $ :at event
           :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number (-> FanModel)
@@ -5132,7 +5132,7 @@
         'animation-end $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn animation-end (model)
             foldl (:items model) 1 $ fn (end item)
-              hint-fn $ Fn Number presence/PresenceItem $ -> Number
+              fn-type $ Fn Number presence/PresenceItem $ -> Number
               let
                   finish $ +
                     :start $ :alpha item
@@ -5432,33 +5432,33 @@
             let
                 surface $ pointer-browser/pointer-surface-host element
                 route! $ fn (phase host-event)
-                  hint-fn $ Fn pointer/PointerPhase dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn pointer/PointerPhase dom/EventHost (-> Unit) (:features :js-ffi)
                   host-event .prevent-default!
                   when
                     handle-pointer! surface phase $ pointer-browser/pointer-event-host host-event
                     render!
                   , &unit
                 down $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :down) event
                 move $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :move) event
                 up $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :up) event
                 cancel $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   route! (pointer/PointerPhase :cancel) event
                 enter $ fn (host-event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   let
                       event $ pointer-browser/pointer-event-host host-event
                     reset! *dashboard-client-position $ Some $ motion/Vec2 :x (.-client-x event) :y (.-client-y event)
                     render!
                     , &unit
                 leave $ fn (_event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   match (:capture @*dashboard-pointer)
                     (:none)
                       do (reset! *dashboard-client-position None)
@@ -5467,14 +5467,14 @@
                         , &unit
                     _ &unit
                 lost $ fn (event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   let
                       result $ pointer/lose-pointer-capture @*dashboard-pointer $ pointer-browser/pointer-id-from-event (pointer-browser/pointer-event-host event)
                     reset! *dashboard-pointer $ :state result
                     when (:capture-released result) (render!)
                     , &unit
                 blur $ fn (_event)
-                  hint-fn $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn dom/EventHost (-> Unit) (:features :js-ffi)
                   when (release-pointer! surface) (render!)
                   , &unit
               dom/element-add-event-listener! element |pointerdown down
@@ -5675,7 +5675,7 @@
           :schema $ quote $ Fn DashboardMedia (-> DashboardMedia) (:features :js-ffi)
         'run-media-task! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-media-task! (source state task)
-            hint-fn $ Fn String DashboardMedia queue/ResourceLoadTask (-> DashboardLoadResult) (:features :js-ffi) (:async)
+            fn-type $ Fn String DashboardMedia queue/ResourceLoadTask (-> DashboardLoadResult) (:features :js-ffi) (:async)
             match
               :kind $ :identity task
               (:font)
@@ -6690,7 +6690,7 @@
                   if (>= phase 6) (breakdown-nodes 8) ([])
                 component $ foldl
                   map nodes $ fn (node)
-                    hint-fn $ Fn scene/SceneNode $ -> component/ComponentDeclaration
+                    fn-type $ Fn scene/SceneNode $ -> component/ComponentDeclaration
                     flow-node node props
                   component/ComponentDeclaration :scene
                     scene/SceneDocument :nodes $ []
@@ -6745,7 +6745,7 @@
         'event-prefix-size $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn event-prefix-size (events time)
             foldl events 0 $ fn (total event)
-              hint-fn $ Fn Number transition/TransitionEvent $ -> Number
+              fn-type $ Fn Number transition/TransitionEvent $ -> Number
               if
                 <= (:at event) time
                 inc total
@@ -7551,7 +7551,7 @@
                 range $ .len nodes
                 scene/empty-scene-nodes
                 fn (out index)
-                  hint-fn $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
+                  fn-type $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
                   if
                     ends-with?
                       :id $ &list:nth nodes index
@@ -7698,7 +7698,7 @@
                 items $ :items $ :presence model
                 rows $ :rows model
               retained/ExecutionDeclaration :component component :transforms $ retained/TransformSampler :cpu $ fn (time)
-                hint-fn $ Fn Number $ -> (List scene/Matrix2D)
+                fn-type $ Fn Number $ -> (List scene/Matrix2D)
                 map items $ fn (item)
                   let
                       row $ row-for-node rows $ :node (:entry item)
@@ -7868,7 +7868,7 @@
             match
               find (:rows model)
                 fn (row)
-                  hint-fn $ Fn Row $ -> Bool
+                  fn-type $ Fn Row $ -> Bool
                   and (:present row)
                     = id $ :id row
               (:some row) row
@@ -7914,7 +7914,7 @@
                 range $ .len nodes
                 scene/empty-scene-nodes
                 fn (out index)
-                  hint-fn $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
+                  fn-type $ Fn (List scene/SceneNode) Number $ -> (List scene/SceneNode)
                   let
                       sampled-node $ &list:nth nodes index
                       matrix $ &list:nth transforms index
@@ -7963,7 +7963,7 @@
                   match
                     find (:rows model)
                       fn (row)
-                        hint-fn $ Fn Row $ -> Bool
+                        fn-type $ Fn Row $ -> Bool
                         = (:target result)
                           str (:id row) |/card
                     (:none) (raise |missing-todo-hit-row)
@@ -8112,7 +8112,7 @@
             match
               find (:rows model)
                 fn (row)
-                  hint-fn $ Fn Row $ -> Bool
+                  fn-type $ Fn Row $ -> Bool
                   = (:id row) (:undo-id model)
               (:some row)
                 struct-with row $ :present true
@@ -8130,7 +8130,7 @@
               find
                 :items $ :presence model
                 fn (item)
-                  hint-fn $ Fn presence/PresenceItem $ -> Bool
+                  fn-type $ Fn presence/PresenceItem $ -> Bool
                   =
                     :id $ :node $ :entry item
                     str (:id row) |/card
@@ -8142,7 +8142,7 @@
           :code $ quote $ defn row-for-node (rows node)
             match
               find rows $ fn (row)
-                hint-fn $ Fn Row $ -> Bool
+                fn-type $ Fn Row $ -> Bool
                 starts-with? (:id node)
                   str (:id row) |/
               (:some row) row
@@ -8264,7 +8264,7 @@
             %{} 'TestEntry (:name |cadence-checkpoint-replay)
               :code $ quote $ let
                   update-state $ fn (state input dt seed)
-                    hint-fn $ Fn Number Number Number Number $ -> Number
+                    fn-type $ Fn Number Number Number Number $ -> Number
                     + state $ * input dt
                   inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                   initial $ start-simulation 0.25 7 0
@@ -8288,7 +8288,7 @@
             %{} 'TestEntry (:name |reject-invalid-steps)
               :code $ quote $ let
                   update-state $ fn (state input dt seed)
-                    hint-fn $ Fn Number Number Number Number $ -> Number
+                    fn-type $ Fn Number Number Number Number $ -> Number
                     + state $ * input dt
                   inputs $ {} (1 2) (2 4)
                   initial $ start-simulation 0.25 7 0
@@ -8588,7 +8588,7 @@
         'load-font! $ %{} 'CodeEntry
           :doc "|显式异步加载，不安装、不绘制、不修改Model；失败返回封闭枚举。调用方按版本处理结果并提升字体可用性修订。"
           :code $ quote $ defn load-font! (spec source)
-            hint-fn $ Fn scene/FontSpec String (-> FontLoadOutcome) (:features :js-ffi) (:async)
+            fn-type $ Fn scene/FontSpec String (-> FontLoadOutcome) (:features :js-ffi) (:async)
             if
               and (scene/valid-font? spec)
                 not $ empty? $ :family spec
@@ -8654,7 +8654,7 @@
         'run-font-load-task! $ %{} 'CodeEntry
           :doc "|复用通用加载队列的完整任务与token；平台Promise不能强制中断，完成后由当前queue/state决定是否接受。无自动安装。"
           :code $ quote $ defn run-font-load-task! (spec source task)
-            hint-fn $ Fn scene/FontSpec String load-queue/ResourceLoadTask (-> QueuedFontLoadResult) (:features :js-ffi) (:async)
+            fn-type $ Fn scene/FontSpec String load-queue/ResourceLoadTask (-> QueuedFontLoadResult) (:features :js-ffi) (:async)
             assert |non-font-resource-in-font-loader $ = (resource/ResourceKind :font)
               :kind $ :identity task
             assert |font-load-task-version-mismatch $ = (:version spec)
@@ -8667,7 +8667,7 @@
             assert |invalid-font-budget $ and (motion/finite-number? budget) (> budget 0)
             .each (concat previous next)
               fn (font-ref)
-                hint-fn $ Fn resource/ResourceIdentity $ -> Unit
+                fn-type $ Fn resource/ResourceIdentity $ -> Unit
                 assert |invalid-font-reference $ = (:kind font-ref) (resource/ResourceKind :font)
                 assert |invalid-font-reference $ = font-ref $ resource/resource (:kind font-ref) (:id font-ref) (:version font-ref)
             assert |duplicate-font-reference $ every? previous $ fn (font-ref)
@@ -8796,10 +8796,10 @@
             %{} 'TestEntry (:name |replay-and-step)
               :code $ quote $ let
                   update-model $ fn (model sample)
-                    hint-fn $ Fn Number FrameSample $ -> Number
+                    fn-type $ Fn Number FrameSample $ -> Number
                     + model $ :elapsed sample
                   view $ fn (model)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     + 48 $ * 160 model
                   start $ initial-frame 0 0 view
                   first-frame $ evaluate-at start 0.25 update-model view
@@ -8816,18 +8816,18 @@
             %{} 'TestEntry (:name |repeated-time-skips-callbacks)
               :code $ quote $ let
                   update-model $ fn (model sample)
-                    hint-fn $ Fn Number FrameSample $ -> Number
+                    fn-type $ Fn Number FrameSample $ -> Number
                     + model $ :elapsed sample
                   view $ fn (model)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     + 48 $ * 160 model
                   advanced $ evaluate-at (initial-frame 0 0 view) 0.5 update-model view
                   repeated $ evaluate-at advanced 0.5
                     fn (model sample)
-                      hint-fn $ Fn Number FrameSample $ -> Number
+                      fn-type $ Fn Number FrameSample $ -> Number
                       raise |unexpected-update
                     fn (model)
-                      hint-fn $ Fn Number $ -> Number
+                      fn-type $ Fn Number $ -> Number
                       raise |unexpected-view
                 is= 0.5 $ :model repeated
                 is= 128 $ :scene repeated
@@ -8836,10 +8836,10 @@
             %{} 'TestEntry (:name |rewind-and-explicit-reset)
               :code $ quote $ let
                   update-model $ fn (model sample)
-                    hint-fn $ Fn Number FrameSample $ -> Number
+                    fn-type $ Fn Number FrameSample $ -> Number
                     + model $ :elapsed sample
                   view $ fn (model)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     + 48 $ * 160 model
                   advanced $ evaluate-at (initial-frame 0 0 view) 1 update-model view
                   restarted $ initial-frame 0 0 view
@@ -8850,10 +8850,10 @@
             %{} 'TestEntry (:name |model-and-scene-types)
               :code $ quote $ let
                   update-model $ fn (model sample)
-                    hint-fn $ Fn Number FrameSample $ -> Number
+                    fn-type $ Fn Number FrameSample $ -> Number
                     + model $ :elapsed sample
                   view $ fn (model)
-                    hint-fn $ Fn Number $ -> String
+                    fn-type $ Fn Number $ -> String
                     str |position: model
                   frame $ evaluate-at (initial-frame 2 10 view) 2.5 update-model view
                 is= 10.5 $ :model frame
@@ -9478,7 +9478,7 @@
           :code $ quote $ defn axis-parameter (parameters index axis original)
             foldl parameters (constant-parameter index axis original)
               fn (acc p)
-                hint-fn $ Fn ScalarParameter ScalarParameter $ -> ScalarParameter
+                fn-type $ Fn ScalarParameter ScalarParameter $ -> ScalarParameter
                 if
                   and
                     = (:index p) index
@@ -9815,7 +9815,7 @@
           :code $ quote $ defn precision-envelope (parameters)
             foldl parameters (motion/Vec2 :x 0 :y 0)
               fn (acc p)
-                hint-fn $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
+                fn-type $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
                 let
                     cost $ parameter-precision p
                   motion/Vec2 :x
@@ -9905,7 +9905,7 @@
             assert |duplicate-gpu-instance-motion-id $ = (.len motions)
               .len $ foldl motions (#{})
                 fn (ids m)
-                  hint-fn $ Fn (Set String) motion/Vec2Descriptor $ -> (Set String)
+                  fn-type $ Fn (Set String) motion/Vec2Descriptor $ -> (Set String)
                   include ids $ :id m
             match
               collect-instance-parameters motions 0 $ empty-parameters
@@ -9961,7 +9961,7 @@
                 filter parameters $ fn (p)
                   = (:axis p) 8
                 , scalar $ fn (acc transform)
-                  hint-fn $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
+                  fn-type $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
                   let
                       index $ :index transform
                       cost $ trs-precision
@@ -10080,7 +10080,7 @@
                   * (+ dy 1) (+ my 1)
                 geometry $ foldl ([] x y width height px py) (motion/Vec2 :x 0 :y 0)
                   fn (acc p)
-                    hint-fn $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
+                    fn-type $ Fn motion/Vec2 ScalarParameter $ -> motion/Vec2
                     sum-error acc $ parameter-error p
                 variable $ foldl
                   [] (parameter-error tx) (parameter-error ty)
@@ -10090,7 +10090,7 @@
                     scale-error (parameter-error sy) (+ dy 1)
                   motion/Vec2 :x 0 :y 0
                   fn (acc value)
-                    hint-fn $ Fn motion/Vec2 motion/Vec2 $ -> motion/Vec2
+                    fn-type $ Fn motion/Vec2 motion/Vec2 $ -> motion/Vec2
                     sum-error acc value
                 magnitude $ + 1 radius
                   abs $ :from px
@@ -10149,14 +10149,14 @@
           :schema $ quote StructDef
         'finite-f32? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn finite-f32? (value)
-            hint-fn $ Fn Number $ -> Bool
+            fn-type $ Fn Number $ -> Bool
             and (motion/finite-number? value)
               <= (abs value) 3.4028234663852886e38
           :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
         'frame-at $ %{} 'CodeEntry (:doc "|给已准备的位移计划附加绝对时间；WebGPU 宿主仍负责 f32 和资源契约的最终校验。")
           :code $ quote $ defn frame-at (plan time)
-            hint-fn $ Fn GpuVec2TranslationPlan Number $ -> GpuVec2TranslationFrame
+            fn-type $ Fn GpuVec2TranslationPlan Number $ -> GpuVec2TranslationFrame
             assert |gpu-translation-time-must-be-finite-f32 $ finite-f32? time
             GpuVec2TranslationFrame :from (:from plan) :to (:to plan) :time time :start (:start plan) :duration (:duration plan) :easing $ :easing plan
           :examples $ []
@@ -10174,7 +10174,7 @@
         'prepare $ %{} 'CodeEntry
           :doc "|将类型化 Vec2 Motion 计划转换为 WebGPU 位移参数；只处理 tween，不解释序列化 JS 对象。"
           :code $ quote $ defn prepare (lowering)
-            hint-fn $ Fn motion-gpu/GpuVec2Lowering $ -> GpuVec2TranslationLowering
+            fn-type $ Fn motion-gpu/GpuVec2Lowering $ -> GpuVec2TranslationLowering
             match lowering
               (:unsupported reason) (GpuVec2TranslationLowering :unsupported reason)
               (:supported descriptor)
@@ -10228,7 +10228,7 @@
         'require-ready $ %{} 'CodeEntry
           :doc "|调用方要求 GPU tween 时提取已准备计划；失败保留诊断。可把计划缓存，逐帧只调用 frame-at。"
           :code $ quote $ defn require-ready (lowering)
-            hint-fn $ Fn GpuVec2TranslationLowering $ -> GpuVec2TranslationPlan
+            fn-type $ Fn GpuVec2TranslationLowering $ -> GpuVec2TranslationPlan
             match lowering
               (:ready plan) plan
               (:unsupported reason)
@@ -10676,7 +10676,7 @@
           :schema $ quote $ Fn ImageResourceHost resource/ResourceIdentity Number (-> ImageResourceHost)
         'run-image-load-task! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-image-load-task! (descriptor task)
-            hint-fn $ Fn ImageResourceDescriptor load-queue/ResourceLoadTask (-> QueuedImageLoadResult) (:features :js-ffi) (:async)
+            fn-type $ Fn ImageResourceDescriptor load-queue/ResourceLoadTask (-> QueuedImageLoadResult) (:features :js-ffi) (:async)
             assert |image-load-task-identity-mismatch $ = (:identity descriptor) (:identity task)
             let
                 image $ browser/image-create
@@ -10728,19 +10728,19 @@
           :schema $ quote StructDef
         'at $ %{} 'CodeEntry (:doc "|诊断用有界读取；热帧不得逐实例调用。")
           :code $ quote $ defn at (snapshot index)
-            hint-fn $ Fn arrays/Float32SnapshotHost Number (-> Number) (:features :js-ffi)
+            fn-type $ Fn arrays/Float32SnapshotHost Number (-> Number) (:features :js-ffi)
             arrays/float32-at snapshot index
           :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost Number (-> Number) (:features :js-ffi)
         'copy-range $ %{} 'CodeEntry (:doc "|只在源版本首次被宿主消费时复制范围，并缓存返回数组。")
           :code $ quote $ defn copy-range (snapshot start amount)
-            hint-fn $ Fn arrays/Float32SnapshotHost Number Number (-> arrays/Float32ArrayHost) (:features :js-ffi)
+            fn-type $ Fn arrays/Float32SnapshotHost Number Number (-> arrays/Float32ArrayHost) (:features :js-ffi)
             arrays/float32-copy-range snapshot start amount
           :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost Number Number (-> arrays/Float32ArrayHost) (:features :js-ffi)
         'draw-canvas! $ %{} 'CodeEntry (:doc "|Scene 矩形数据一次提交 js-ffi Canvas 批次，并返回类型化调用计数。")
           :code $ quote $ defn draw-canvas! (context positions start amount width height fill-style alpha)
-            hint-fn $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> CanvasRectMetrics) (:features :js-ffi)
+            fn-type $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> CanvasRectMetrics) (:features :js-ffi)
             let
                 result $ raw-draw-canvas! (unsafe-coerce context JsObject) (unsafe-coerce positions JsObject) start amount width height fill-style alpha
                 boundary-calls $ contract/expect-number |CanvasRect.boundaryCalls $ contract/object-field |CanvasRect.draw result |boundaryCalls
@@ -10752,7 +10752,7 @@
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> CanvasRectMetrics) (:features :js-ffi)
         'length $ %{} 'CodeEntry (:doc "|读取实例源快照元素数。")
           :code $ quote $ defn length (snapshot)
-            hint-fn $ Fn arrays/Float32SnapshotHost (-> Number) (:features :js-ffi)
+            fn-type $ Fn arrays/Float32SnapshotHost (-> Number) (:features :js-ffi)
             arrays/float32-length snapshot
           :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost (-> Number) (:features :js-ffi)
@@ -10764,7 +10764,7 @@
           :schema $ quote $ Fn JsObject JsObject Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
         'snapshot $ %{} 'CodeEntry (:doc "|登记前一次复制并校验 Float32 交错位置；ID/version 由上层持有。")
           :code $ quote $ defn snapshot (positions)
-            hint-fn $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
+            fn-type $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
             arrays/snapshot-float32 positions
           :examples $ []
           :schema $ quote $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
@@ -11523,7 +11523,7 @@
             %{} 'TestEntry (:name |arbitrary-time)
               :code $ quote $ let
                   sampler $ fn (time)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     + 10 $ * time 2
                   empty-registry $ CpuScalarRegistry :samplers $ {}
                   registry $ register-cpu-scalar empty-registry |double-offset sampler
@@ -11545,12 +11545,12 @@
             %{} 'TestEntry (:name |rejects-invalid)
               :code $ quote $ let
                   sampler $ fn (time)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     * time 2
                   empty-registry $ CpuScalarRegistry :samplers $ {}
                   registry $ register-cpu-scalar empty-registry |double sampler
                   non-finite-sampler $ fn (time)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     / 1 0
                   bad-registry $ register-cpu-scalar registry |non-finite non-finite-sampler
                   descriptor $ CpuScalarDescriptor :id |custom-example :version 1 :callback-id |double :gpu-status $ CpuGpuStatus :unsupported |runtime-callback
@@ -11574,13 +11574,13 @@
             %{} 'TestEntry (:name |reject-invalid-identity)
               :code $ quote $ let
                   sampler $ fn (time)
-                    hint-fn $ Fn Number $ -> Number
+                    fn-type $ Fn Number $ -> Number
                     + time 2
                   registry $ register-cpu-scalar
                     CpuScalarRegistry :samplers $ {}
                     , |add-two sampler
                   make $ fn (id version)
-                    hint-fn $ Fn String Number $ -> CpuScalarDescriptor
+                    fn-type $ Fn String Number $ -> CpuScalarDescriptor
                     CpuScalarDescriptor :id id :version version :callback-id |add-two :gpu-status $ CpuGpuStatus :unsupported |runtime-callback
                 is-throws $ sample-cpu-scalar (make | 1) 0 registry
                 is-throws $ sample-cpu-scalar (make |custom 1.5) 0 registry
@@ -11690,7 +11690,7 @@
                   left $ ScalarDescriptor :id |left :version 1 :motion $ ScalarMotion :constant 2
                   right $ ScalarDescriptor :id |right :version 1 :motion $ ScalarMotion :constant 3
                   make $ fn (id version)
-                    hint-fn $ Fn String Number $ -> ScalarComposition
+                    fn-type $ Fn String Number $ -> ScalarComposition
                     ScalarComposition :id id :version version :left left :right right :operation $ ScalarComposeOp :add
                 is-throws $ sample-scalar-composition (make | 1) 0
                 is-throws $ sample-scalar-composition (make |sum 1.5) 0
@@ -11976,7 +11976,7 @@
               if
                 < time $ :at initial-frame
                 , initial $ foldl (rest frames) initial $ fn (cursor frame)
-                  hint-fn $ Fn ScalarTrackCursor ScalarKeyframe $ -> ScalarTrackCursor
+                  fn-type $ Fn ScalarTrackCursor ScalarKeyframe $ -> ScalarTrackCursor
                   advance-track cursor frame time
           :examples $ []
           :schema $ quote $ Fn (List ScalarKeyframe) Number (-> ScalarTrackCursor)
@@ -12029,7 +12029,7 @@
                 assert |invalid-keyframe-time $ finite-number? $ :at initial
                 assert |invalid-keyframe-value $ finite-number? $ :value initial
                 foldl (rest frames) initial $ fn (previous frame)
-                  hint-fn $ Fn ScalarKeyframe ScalarKeyframe $ -> ScalarKeyframe
+                  fn-type $ Fn ScalarKeyframe ScalarKeyframe $ -> ScalarKeyframe
                   assert |invalid-keyframe-time $ finite-number? $ :at frame
                   assert |invalid-keyframe-value $ finite-number? $ :value frame
                   assert |unordered-keyframes $ >= (:at frame) (:at previous)
@@ -12186,7 +12186,7 @@
                   request $ quamolit.test.cpu-motion-fixture/make-request 0.5 0 false 100
                   registry $ quamolit.test.cpu-motion-fixture/make-registry
                   reject-output $ fn (value)
-                    hint-fn $ Fn motion/Vec2 $ -> Bool
+                    fn-type $ Fn motion/Vec2 $ -> Bool
                     , false
                   empty-registry $ assert-type
                     CpuFunctionRegistry :samplers $ {}
@@ -12333,7 +12333,7 @@
             %{} 'TestEntry (:name |reject-invalid-identity)
               :code $ quote $ let
                   make $ fn (id version callback-id)
-                    hint-fn $ Fn String Number String $ -> motion/CpuScalarDescriptor
+                    fn-type $ Fn String Number String $ -> motion/CpuScalarDescriptor
                     motion/CpuScalarDescriptor :id id :version version :callback-id callback-id :gpu-status $ motion/CpuGpuStatus :unsupported |runtime-callback
                 is-throws $ lower-cpu-scalar $ make | 1 |callback
                 is-throws $ lower-cpu-scalar $ make |custom 1.5 |callback
@@ -12497,7 +12497,7 @@
                 seeked $ clock/seek-clock paused 20 0.25
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 update-state $ fn (state input dt seed)
-                  hint-fn $ Fn Number Number Number Number $ -> Number
+                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 initial $ fixed/start-simulation 0.25 7 0
                 direct $ advance-to-host timeline 11 initial inputs 4 update-state
@@ -12577,11 +12577,11 @@
                   direct/FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources 1 :viewport 0
                   , :motion descriptor :model 5 :input 0 :resources true :viewport 100
                 evaluate $ fn (motion model input resources viewport time)
-                  hint-fn $ Fn motion/ScalarDescriptor Number Number Bool Number Number $ -> Number
+                  fn-type $ Fn motion/ScalarDescriptor Number Number Bool Number Number $ -> Number
                   + (motion/sample-scalar motion time) model input (if resources 20 0) (/ viewport 10)
                 baseline $ sample-at-host timeline 10.5 request evaluate
                 reused $ resample-at-host baseline paused 20 request $ fn (motion model input resources viewport time)
-                  hint-fn $ Fn motion/ScalarDescriptor Number Number Bool Number Number $ -> Number
+                  fn-type $ Fn motion/ScalarDescriptor Number Number Bool Number Number $ -> Number
                   raise |unexpected-evaluation
               is= 0.5 $ :time baseline
               is= 30 $ :scene baseline
@@ -13359,7 +13359,7 @@
                 = (:parent item) parent
               scene/empty-scene-nodes
               fn (out item)
-                hint-fn $ Fn (List scene/SceneNode) scene/SceneNode $ -> (List scene/SceneNode)
+                fn-type $ Fn (List scene/SceneNode) scene/SceneNode $ -> (List scene/SceneNode)
                 concat (conj out item)
                   tree-order nodes $ :id item
           :examples $ []
@@ -13368,7 +13368,7 @@
         'tree-path-id $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn tree-path-id (path)
             foldl path |presence-tree $ fn (acc segment)
-              hint-fn $ Fn String quamolit.scene-diff/IdentitySegment $ -> String
+              fn-type $ Fn String quamolit.scene-diff/IdentitySegment $ -> String
               str acc |/
                 .len $ :kind segment
                 , |: (:kind segment) |/
@@ -13843,7 +13843,7 @@
             -> $ Option load-queue/ResourceLoadEnqueue
         'execute-presence-device-action! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn execute-presence-device-action! (host active-device-generation canvas device format table references action)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) coordinator/PresenceDeviceAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) coordinator/PresenceDeviceAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
             match action
               (:resource device-generation registry-action)
                 if (= device-generation active-device-generation)
@@ -13858,7 +13858,7 @@
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) coordinator/PresenceDeviceAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
         'execute-presence-resource-action! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn execute-presence-resource-action! (host device-generation canvas device format table references registry-action)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) resource/RegistryAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) resource/RegistryAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
             match registry-action $
               :resource resource-id action
               match action
@@ -13920,7 +13920,7 @@
             -> $ Option gpu/RectBatchHost
         'load-presence-buffer! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-presence-buffer! (host device-generation canvas device format table source generation)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
             let
                 loaded $ calcit.js/js-await $ load-presence-buffer-safe! host device-generation canvas device format table source generation
               match loaded
@@ -13930,7 +13930,7 @@
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
         'load-presence-buffer-safe! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-presence-buffer-safe! (host device-generation canvas device format table source generation)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuLoadOutcome) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuLoadOutcome) (:features :js-ffi) (:async)
             let
                 resource-id $ presence-resource/instance-resource-identity source
                 _ $ assert |duplicate-presence-gpu-handle $ not
@@ -14015,7 +14015,7 @@
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity Number (-> PresenceGpuHost) (:features :js-ffi)
         'run-presence-load-request! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-presence-load-request! (host active-device-generation canvas device format table references request)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) PresenceLoadRequest (-> PresenceLoadTaskResult) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) PresenceLoadRequest (-> PresenceLoadTaskResult) (:features :js-ffi) (:async)
             let
                 device-generation $ :device-generation request
                 resource-id $ :identity request
@@ -14034,7 +14034,7 @@
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) PresenceLoadRequest (-> PresenceLoadTaskResult) (:features :js-ffi) (:async)
         'run-presence-load-task! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-presence-load-task! (host active-device-generation canvas device format table references task)
-            hint-fn $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
+            fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
             let
                 request $ PresenceLoadRequest :device-generation (:device-generation task) :identity (:identity task) :resource-generation $ :resource-generation task
                 result $ calcit.js/js-await $ run-presence-load-request! host active-device-generation canvas device format table references request
@@ -14887,7 +14887,7 @@
                 component $ %{} Component (:name :probe) (:tree shape)
                   :on-tick $ fn (elapsed dispatch!) (swap! ticked inc)
                 leaf $ fn (ctx shape coord)
-                  hint-fn $ Fn Unit Shape (List Dynamic) (-> Number)
+                  fn-type $ Fn Unit Shape (List Dynamic) (-> Number)
                   swap! painted inc
               paint-tree-only-with &unit component ([]) leaf
               is= 0 @ticked
@@ -15833,7 +15833,7 @@
             if (empty? nodes) slots $ let
                 node $ scene/first-node nodes
                 next $ foldl (:bindings node) slots $ fn (acc item)
-                  hint-fn $ Fn (List BoundScalar) scene/ScalarBinding $ -> (List BoundScalar)
+                  fn-type $ Fn (List BoundScalar) scene/ScalarBinding $ -> (List BoundScalar)
                   append acc $ BoundScalar :index index :target (:target item) :descriptor $ binding/find-descriptor descriptors (:motion-id item) (:version item)
               recur (rest nodes) descriptors (inc index) next
           :examples $ []
@@ -15876,7 +15876,7 @@
         'evaluate-slots $ %{} 'CodeEntry (:doc "|只更新预编译绑定；持久列表保留其他节点。失败不会修改调用者持有的旧帧。")
           :code $ quote $ defn evaluate-slots (slots nodes time)
             foldl slots nodes $ fn (current slot)
-              hint-fn $ Fn (List scene/SceneNode) BoundScalar $ -> (List scene/SceneNode)
+              fn-type $ Fn (List scene/SceneNode) BoundScalar $ -> (List scene/SceneNode)
               let
                   node $ node-at current $ :index slot
                   value $ motion/sample-scalar (:descriptor slot) time
@@ -19181,7 +19181,7 @@
                 request $ make-request 0.5 40 false 100
                 initial $ frame-at 0.5 40 false 100
                 reused $ component/resample-component-at initial request $ fn (props model input resources viewport)
-                  hint-fn $ Fn Number Number Number Bool Number $ -> component/ComponentDeclaration
+                  fn-type $ Fn Number Number Number Bool Number $ -> component/ComponentDeclaration
                   raise |unexpected-component-evaluation
                 ready $ component/resample-component-at initial (make-request 0.5 40 true 100) declare-badge
                 timeline $ clock/start-clock 10 0 1
@@ -19544,7 +19544,7 @@
         'constant-path-sample-plan $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn constant-path-sample-plan (plan transforms)
             struct-with plan $ :sample $ fn (slots time)
-              hint-fn $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
+              fn-type $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
               , transforms
           :examples $ []
           :schema $ quote $ Fn
@@ -19557,7 +19557,7 @@
                 plan $ tree/build-plan time depth
               reset! *path-sample-calls 0
               struct-with plan $ :sample $ fn (a b)
-                hint-fn $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
+                fn-type $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
                 counted-tree-transforms a b
           :examples $ []
           :schema $ quote $ Fn Number Number
@@ -19750,7 +19750,7 @@
         'draw-reference-scene-at! $ %{} 'CodeEntry
           :doc "|固定时间浏览器夹具：绑定 Scene 由 Quamolit Calcit 绘制纯色矩形；不表示完整 Scene 后端。"
           :code $ quote $ defn draw-reference-scene-at! (context time)
-            hint-fn $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit) (:features :js-ffi)
+            fn-type $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit) (:features :js-ffi)
             canvas-reference/draw-reference-rects! context $ bound-scene-document-at time
           :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit) (:features :js-ffi)
@@ -19774,7 +19774,7 @@
           :schema $ quote $ Fn (-> motion-gpu/GpuScalarLowering)
         'gpu-translation-plan $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn gpu-translation-plan ()
-            hint-fn $ Fn $ -> gpu-translation/GpuVec2TranslationLowering
+            fn-type $ Fn $ -> gpu-translation/GpuVec2TranslationLowering
             gpu-translation/prepare $ gpu-vec2-plan
           :examples $ []
           :schema $ quote $ Fn (-> gpu-translation/GpuVec2TranslationLowering)
@@ -19932,7 +19932,7 @@
           :code $ quote $ defn sample-cpu-at (time)
             let
                 sampler $ fn (at)
-                  hint-fn $ Fn Number $ -> Number
+                  fn-type $ Fn Number $ -> Number
                   + 10 $ * at 2
                 registry $ register-cpu-scalar
                   CpuScalarRegistry :samplers $ {}
@@ -19950,7 +19950,7 @@
                 versions $ direct-frame/FrameVersions :component 0 :motion 0 :model model-version :input input-version :resources resource-version :viewport viewport-version
                 request $ direct-frame/DirectRequest :id |badge :time time :versions versions :motion descriptor :model model :input input :resources ready :viewport viewport
                 evaluate $ fn (motion model input resources viewport time)
-                  hint-fn $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
+                  fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                   +
                     +
                       +
@@ -19985,7 +19985,7 @@
           :code $ quote $ defn sample-simulation-direct (tick)
             let
                 update-state $ fn (state input dt seed)
-                  hint-fn $ Fn Number Number Number Number $ -> Number
+                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 initial $ start-simulation 0.25 7 0
@@ -19996,7 +19996,7 @@
           :code $ quote $ defn sample-simulation-staged (tick)
             let
                 update-state $ fn (state input dt seed)
-                  hint-fn $ Fn Number Number Number Number $ -> Number
+                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 initial $ start-simulation 0.25 7 0
@@ -20123,13 +20123,13 @@
             let
                 request $ make-playback-request ready
                 evaluate $ fn (motion model input resources viewport time)
-                  hint-fn $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
+                  fn-type $ Fn ScalarDescriptor Number Number Bool Number Number $ -> Number
                   + (sample-scalar motion time) model input (if resources 20 0) (/ viewport 10)
                 mapped $ playback/request-at-host timeline host-time request
                 direct-frame $ direct-frame/sample-at mapped evaluate
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 update-state $ fn (state input dt seed)
-                  hint-fn $ Fn Number Number Number Number $ -> Number
+                  fn-type $ Fn Number Number Number Number $ -> Number
                   + state $ * input dt
                 simulation $ playback/advance-to-host timeline host-time (start-simulation 0.25 7 0) inputs 4 update-state
               PlaybackFixtureFrame :animation-time (:time direct-frame) :value (:scene direct-frame) :tick (:tick simulation) :state (:state simulation) :ready ready
@@ -20259,7 +20259,7 @@
                 moving $ badge/declare-badge props model input resources viewport
                 tiles $ map (range 64)
                   fn (index)
-                    hint-fn $ Fn Number $ -> scene/SceneNode
+                    fn-type $ Fn Number $ -> scene/SceneNode
                     let
                         id $ str |tile- index
                         color $ motion/ColorRgba :r 0.87 :g 0.9 :b 0.94 :a 1
@@ -20503,11 +20503,11 @@
           :code $ quote $ defn start-transform (time angle pivot scale)
             retained/build-execution-plan (make-request time 40 false 100)
               fn (props model input resources viewport)
-                hint-fn $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
+                fn-type $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 let
                     base $ declare-demo props model input resources viewport
                     descriptor $ fn (id from to)
-                      hint-fn $ Fn String Number Number $ -> motion/ScalarDescriptor
+                      fn-type $ Fn String Number Number $ -> motion/ScalarDescriptor
                       motion/ScalarDescriptor :id id :version 1 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 0 :duration 1 :from from :to to :easing (motion/Easing :smoothstep)
                     transform $ retained/TrsMotion :x (descriptor |trs-x 0 32) :y (descriptor |trs-y 0 -12) :rotation
                       descriptor |trs-angle (- 0 angle) angle
@@ -21236,7 +21236,7 @@
                 state* $ ref $ pointer/initial-pointer-state
                 count* $ ref 0
                 handle! $ fn (phase event)
-                  hint-fn $ Fn pointer/PointerPhase browser/PointerEventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn pointer/PointerPhase browser/PointerEventHost (-> Unit) (:features :js-ffi)
                   let
                       input $ browser/pointer-input-from-event surface phase event
                       routed $ browser/route-event! surface @plan* @state* phase event
@@ -21259,7 +21259,7 @@
                           (:none) |
                       _ |
                 handle-lost! $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn browser/PointerEventHost (-> Unit) (:features :js-ffi)
                   let
                       reconciled $ pointer/lose-pointer-capture @state* $ browser/pointer-id-from-event event
                     reset! state* $ :state reconciled
@@ -21276,7 +21276,7 @@
                     dom/element-set-attribute! element |data-blur-released $ str $ :capture-released reconciled
                     dom/element-set-attribute! element |data-capture-cleared $ str $ capture-cleared? (:state reconciled)
                 set-disabled! $ fn (disabled?)
-                  hint-fn $ Fn Bool (-> Unit) (:features :js-ffi)
+                  fn-type $ Fn Bool (-> Unit) (:features :js-ffi)
                   let
                       next-plan $ hit/compile-hit-plan $ fixture/routing-scene-subtree disabled?
                       reconciled $ browser/reconcile-pointer-surface! surface next-plan @state*
@@ -21306,7 +21306,7 @@
               dom/add-event-listener! |quamolit-subtree-enter $ fn (_event) (set-disabled! false)
               dom/element-set-attribute! element |data-ready |true
               fn (next-plan)
-                hint-fn $ Fn hit/HitPlan (-> Unit) (:features :js-ffi)
+                fn-type $ Fn hit/HitPlan (-> Unit) (:features :js-ffi)
                 let
                     before @state*
                     reconciled $ browser/reconcile-pointer-surface! surface next-plan before
@@ -21804,21 +21804,21 @@
           :schema $ quote StructDef
         'clear! $ %{} 'CodeEntry (:doc "|提交零实例帧，在完整图层边界清屏。")
           :code $ quote $ defn clear! (batch)
-            hint-fn $ Fn RectBatchHost (-> RectMetrics) (:features :js-ffi)
+            fn-type $ Fn RectBatchHost (-> RectMetrics) (:features :js-ffi)
             draw! batch 0 0 (color 1 1 1 1) 1 (no-translation) (Some 0)
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost (-> RectMetrics) (:features :js-ffi)
         'color $ %{} 'CodeEntry (:doc "|把 Scene 颜色数值构造成 Quamolit 的类型化 RGBA。")
           :code $ quote $ defn color (r g b a)
-            hint-fn $ Fn Number Number Number Number $ -> RectColor
+            fn-type $ Fn Number Number Number Number $ -> RectColor
             RectColor :r r :g g :b b :a a
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn Number Number Number Number (-> RectColor)
         'create! $ %{} 'CodeEntry (:doc "|创建保留式 GPU 实例图层，所有权留给调用者。")
           :code $ quote $ defn create! (canvas device format capacity)
-            hint-fn $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
+            fn-type $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
             unsafe-coerce
               calcit.js/js-await $ raw-create! (unsafe-coerce canvas JsObject) (unsafe-coerce device JsObject) format capacity
               , quamolit.webgpu-batches/RectBatchHost
@@ -21827,7 +21827,7 @@
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
         'dispose! $ %{} 'CodeEntry (:doc "|幂等释放图层宿主资源，不释放调用者持有的 device。")
           :code $ quote $ defn dispose! (batch)
-            hint-fn $ Fn RectBatchHost (-> Bool) (:features :js-ffi)
+            fn-type $ Fn RectBatchHost (-> Bool) (:features :js-ffi)
             batch .dispose
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
@@ -21898,7 +21898,7 @@
           :schema $ quote $ Fn JsObject JsObject String Number (-> JsObject) (:features :js-ffi)
         'read-pixel! $ %{} 'CodeEntry (:doc "|测试诊断读回；生产帧不得调用。")
           :code $ quote $ defn read-pixel! (batch x y)
-            hint-fn $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
+            fn-type $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
             let
                 raw $ calcit.js/js-await $ batch .read-pixel x y
                 r $ contract/expect-number |RectBatch.pixel.r $ contract/object-field |RectBatch.pixel raw |0
@@ -21911,7 +21911,7 @@
           :schema $ quote $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
         'read-translation! $ %{} 'CodeEntry (:doc "|测试诊断 GPU f32 时间位移；生产帧不得调用。")
           :code $ quote $ defn read-translation! (batch)
-            hint-fn $ Fn RectBatchHost (-> RectTranslationSample) (:features :js-ffi) (:async)
+            fn-type $ Fn RectBatchHost (-> RectTranslationSample) (:features :js-ffi) (:async)
             let
                 raw $ calcit.js/js-await $ batch .read-translation
                 x $ contract/expect-number |RectBatch.translation.x $ contract/object-field |RectBatch.translation raw |x
@@ -21922,7 +21922,7 @@
           :schema $ quote $ Fn RectBatchHost (-> RectTranslationSample) (:features :js-ffi) (:async)
         'translation $ %{} 'CodeEntry (:doc "|把已验证的 Vec2 tween 参数构造成绝对时间 GPU 位移。")
           :code $ quote $ defn translation (from-x from-y to-x to-y time start duration easing)
-            hint-fn $ Fn Number Number Number Number Number Number Number String $ -> RectTranslation
+            fn-type $ Fn Number Number Number Number Number Number Number String $ -> RectTranslation
             let
                 from $ RectVec2 :x from-x :y from-y
                 to $ RectVec2 :x to-x :y to-y
@@ -21932,7 +21932,7 @@
           :schema $ quote $ Fn Number Number Number Number Number Number Number String (-> RectTranslation)
         'upload! $ %{} 'CodeEntry (:doc "|上传当前版本实例位置，调用次数按资源版本而非帧数增长。")
           :code $ quote $ defn upload! (batch positions instance-count)
-            hint-fn $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
+            fn-type $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
             let
                 result $ batch .upload positions 0 instance-count
               contract/expect-number |RectBatch.positionBytesUploaded $ contract/object-field |RectBatch.upload result |positionBytesUploaded
@@ -21941,7 +21941,7 @@
           :schema $ quote $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
         'upload-patch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn upload-patch! (batch positions start amount)
-            hint-fn $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number Number (-> Number) (:features :js-ffi)
+            fn-type $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number Number (-> Number) (:features :js-ffi)
             let
                 result $ batch .upload-patch positions start amount
               contract/expect-number |RectBatch.positionBytesUploaded $ contract/object-field |RectBatch.uploadPatch result |positionBytesUploaded
@@ -21954,7 +21954,7 @@
       :defs $ {} $ 'probe!
         %{} 'CodeEntry (:doc "|获取上游封闭能力结果；调用方只在 ready 分支使用并最终释放设备。")
           :code $ quote $ defn probe! (navigator-host)
-            hint-fn $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
+            fn-type $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
             calcit.js/js-await $ capabilities/probe-device! navigator-host
           :examples $ []
           :schema $ quote $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
@@ -22149,7 +22149,7 @@
           :schema $ quote $ Fn Number Number (-> Number)
         'open-runtime! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn open-runtime! (canvas device format descriptor generation capacity)
-            hint-fn $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String textures/TextureResourceDescriptor Number Number (-> ImageRuntime) (:features :js-ffi) (:async)
+            fn-type $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String textures/TextureResourceDescriptor Number Number (-> ImageRuntime) (:features :js-ffi) (:async)
             let
                 resource-id $ :identity descriptor
                 bytes $ textures/texture-resource-bytes descriptor
@@ -22494,7 +22494,7 @@
           :schema $ quote $ Fn webgpu/DeviceHost Number Number String (-> WebGpuTextureHost) (:features :js-ffi)
         'destroy-texture! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn destroy-texture! (texture)
-            hint-fn $ Fn WebGpuTextureHost (-> Unit) (:features :js-ffi)
+            fn-type $ Fn WebGpuTextureHost (-> Unit) (:features :js-ffi)
             texture .destroy
           :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
@@ -22645,7 +22645,7 @@
           :schema $ quote $ Fn (List TextureResourceHandle) (List TextureResourceHandle) resource/ResourceIdentity Number (-> TextureReleaseResult) (:features :js-ffi)
         'run-texture-load-task! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-texture-load-task! (descriptor device task)
-            hint-fn $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
+            fn-type $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
             assert |texture-load-task-identity-mismatch $ = (:identity descriptor) (:identity task)
             let
                 image $ browser/image-create
