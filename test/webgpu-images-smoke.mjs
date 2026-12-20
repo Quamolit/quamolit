@@ -238,6 +238,7 @@ test("公共初始化在图层创建失败时释放已上传 texture，解码失
   let created = 0,
     released = 0;
   globalThis.Image = class {
+    src = "";
     naturalWidth = 2;
     naturalHeight = 2;
     async decode() {
