@@ -4,17 +4,14 @@
   :package |app
   :entries $ {} $ :default
     {} (:description "|独立 Calcit 消费者：显式时间与保留组件") (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |quamolit/ |js-ffi/
-      :type-slots $ {}
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
-        'InstanceFrame $ %{} 'CodeEntry (:doc |)
+        'InstanceFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct InstanceFrame (:index Number) (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
-        'arc-document $ %{} 'CodeEntry (:doc |)
+        'arc-document $ %{} 'CodeEntry
           :code $ quote $ defn arc-document (time)
             assert |invalid-consumer-arc-time $ motion/finite-number? time
             let
@@ -25,14 +22,12 @@
                   , :opacity 0.4
                 scene/SceneNode :id |consumer-arc :parent |arc-root :key |consumer-arc :bindings ([]) :interaction (scene/SceneInteraction :target |arc-action) :content $ scene/SceneContent :arc $ scene/ArcNode :cx 0 :cy 0 :radius 20 :start-angle start :end-angle (+ start 1.5707963267948966) :counterclockwise false :width 4 :stroke
                   motion/ColorRgba :r 0 :g 1 :b 1 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'arc-hit-plan $ %{} 'CodeEntry (:doc |)
+        'arc-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn arc-hit-plan (time)
             hit/compile-hit-plan $ arc-document time
-          :examples $ []
           :schema $ quote $ Fn Number (-> hit/HitPlan)
-        'arc-presence-model $ %{} 'CodeEntry (:doc |)
+        'arc-presence-model $ %{} 'CodeEntry
           :code $ quote $ defn arc-presence-model (stage)
             assert |invalid-consumer-arc-presence-stage $ or (= stage |exit) (= stage |reenter)
             let
@@ -49,58 +44,46 @@
                   scene/SceneDocument :nodes $ []
                   , 0 1 (motion/Easing :linear)
               if (= stage |exit) exiting $ :model $ presence/reconcile-presence exiting document 0.5 1 (motion/Easing :linear)
-          :examples $ []
           :schema $ quote $ Fn String (-> presence/PresenceModel)
-        'arc-presence-plan $ %{} 'CodeEntry (:doc |)
+        'arc-presence-plan $ %{} 'CodeEntry
           :code $ quote $ defn arc-presence-plan (model time)
             retained/build-component-plan (request time 40 false 320)
               fn (props ignored input resources viewport)
                 presence-component/declare-tree model (binding/empty-descriptors) ([] |consumer-arc)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number (-> retained/ComponentPlan)
-        'arc-presence-sample $ %{} 'CodeEntry (:doc |)
+        'arc-presence-sample $ %{} 'CodeEntry
           :code $ quote $ defn arc-presence-sample (plan time) (retained/sample-plan-at plan time)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> retained/ComponentPlan)
-        'browser-available? $ %{} 'CodeEntry (:doc |)
+        'browser-available? $ %{} 'CodeEntry
           :code $ quote $ defn browser-available? () (browser/document-available?)
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
-        'build-batch $ %{} 'CodeEntry (:doc |)
+        'build-batch $ %{} 'CodeEntry
           :code $ quote $ defn build-batch (plan) (batch/build-batch plan)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> batch/BatchPlan)
-        'canvas-content-supported? $ %{} 'CodeEntry (:doc |)
+        'canvas-content-supported? $ %{} 'CodeEntry
           :code $ quote $ defn canvas-content-supported? (content) (canvas-scene/content-supported? content)
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> Bool)
-        'canvas-diagnostics $ %{} 'CodeEntry (:doc |)
+        'canvas-diagnostics $ %{} 'CodeEntry
           :code $ quote $ defn canvas-diagnostics (document) (canvas-scene/unsupported-nodes document)
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument
             -> $ List scene/SceneDiagnostic
-        'configure-gpu-viewport! $ %{} 'CodeEntry (:doc |)
+        'configure-gpu-viewport! $ %{} 'CodeEntry
           :code $ quote $ defn configure-gpu-viewport! (host width height logical-width logical-height) (batch/configure-viewport! host width height logical-width logical-height)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost Number Number Number Number (-> Unit) (:features :js-ffi)
-        'create-batch-gpu! $ %{} 'CodeEntry (:doc |)
+        'create-batch-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn create-batch-gpu! (canvas device format capacity) (batch/create-renderer! canvas device format capacity)
-          :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> batch/RectRendererHost) (:features :js-ffi)
-        'create-gpu! $ %{} 'CodeEntry (:doc |)
+        'create-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn create-gpu! (canvas device format capacity) (gpu/create-renderer! canvas device format capacity)
-          :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> batch/RectRendererHost) (:features :js-ffi)
-        'create-instances-gpu! $ %{} 'CodeEntry (:doc |)
+        'create-instances-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn create-instances-gpu! (canvas device format)
             calcit.js/js-await $ webgpu/create! canvas device format 10000
-          :examples $ []
           :schema $ quote $ Fn browser/DomElementHost js-ffi.webgpu/DeviceHost String (-> webgpu/RectBatchHost) (:features :js-ffi) (:async)
-        'create-instances-table! $ %{} 'CodeEntry (:doc |)
+        'create-instances-table! $ %{} 'CodeEntry
           :code $ quote $ defn create-instances-table! () (resource/create-table!)
-          :examples $ []
           :schema $ quote $ Fn (-> resource/InstanceTableHost) (:features :js-ffi)
-        'curve-document $ %{} 'CodeEntry (:doc |)
+        'curve-document $ %{} 'CodeEntry
           :code $ quote $ defn curve-document (time)
             assert |invalid-consumer-curve-time $ motion/finite-number? time
             let
@@ -122,18 +105,15 @@
                           , :end $ motion/Vec2 :x (+ 80 offset) :y 70
                       , :width 20 :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
                   , :bindings ([]) :interaction $ scene/SceneInteraction :target |curve-action
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'curve-hit $ %{} 'CodeEntry (:doc |)
+        'curve-hit $ %{} 'CodeEntry
           :code $ quote $ defn curve-hit (plan x y) (hit/hit-test-plan plan x y)
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan Number Number (-> hit/HitOutcome)
-        'curve-hit-plan $ %{} 'CodeEntry (:doc |)
+        'curve-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn curve-hit-plan (time)
             hit/compile-hit-plan $ curve-document time
-          :examples $ []
           :schema $ quote $ Fn Number (-> hit/HitPlan)
-        'cycle-font-presence $ %{} 'CodeEntry (:doc |)
+        'cycle-font-presence $ %{} 'CodeEntry
           :code $ quote $ defn cycle-font-presence (registry document)
             let
                 empty-document $ scene/SceneDocument :nodes $ scene/empty-scene-nodes
@@ -152,9 +132,8 @@
                     final-refs $ font/presence-font-references settled
                   assert |font-presence-cycle-empty $ empty? final-refs
                   :registry $ font/sync-font-leases (:registry got) entering-refs final-refs 1
-          :examples $ []
           :schema $ quote $ Fn lifecycle/ResourceRegistry scene/SceneDocument (-> lifecycle/ResourceRegistry)
-        'declare $ %{} 'CodeEntry (:doc |)
+        'declare $ %{} 'CodeEntry
           :code $ quote $ defn declare (props model input ready viewport)
             let
                 color $ if ready
@@ -173,9 +152,8 @@
               component/ComponentDeclaration :scene
                 scene/SceneDocument :nodes $ [] fixed moving
                 , :motions $ [] descriptor
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-alpha $ %{} 'CodeEntry (:doc |)
+        'declare-alpha $ %{} 'CodeEntry
           :code $ quote $ defn declare-alpha (props model input ready viewport)
             let
                 declaration $ declare props model input ready viewport
@@ -192,9 +170,8 @@
                       motion/ScalarKeyframe :at 0 :value 0 :easing $ motion/Easing :smoothstep
                       motion/ScalarKeyframe :at 1 :value 1 :easing $ motion/Easing :linear
                     , :loop $ motion/TrackLoop :clamp
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-color $ %{} 'CodeEntry (:doc |)
+        'declare-color $ %{} 'CodeEntry
           :code $ quote $ defn declare-color (props model input ready viewport)
             component/with-rect-color-motion (declare props model input ready viewport) |badge $ motion/ColorDescriptor :id |badge-fill :version (if ready 2 1) :motion $ motion/ColorMotion :tween
               motion/ColorTween :start 0 :duration 1 :from
@@ -202,9 +179,8 @@
                 , :to
                   motion/ColorRgba :r 1 :g 0 :b (motion/linear-to-srgb 0.75) :a 1
                   , :easing $ if ready (motion/Easing :smoothstep) (motion/Easing :linear)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-dual $ %{} 'CodeEntry (:doc |)
+        'declare-dual $ %{} 'CodeEntry
           :code $ quote $ defn declare-dual (props model input ready viewport)
             let
                 color $ if ready
@@ -241,9 +217,8 @@
               component/ComponentDeclaration :scene
                 scene/SceneDocument :nodes $ [] fixed moving
                 , :motions $ [] descriptor vertical width height
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-execution $ %{} 'CodeEntry (:doc |)
+        'declare-execution $ %{} 'CodeEntry
           :code $ quote $ defn declare-execution (props model input ready viewport)
             let
                 zero $ motion/ScalarDescriptor :id |zero :version 1 :motion $ motion/ScalarMotion :constant 0
@@ -266,9 +241,8 @@
                         motion/ScalarDescriptor :id |ribbon-x :version 1 :motion $ motion/ScalarMotion :time 10 $ + 20 (- model 40)
                         , :y zero :rotation zero :scale-x one :scale-y one :pivot $ motion/Vec2 :x 0 :y 0
                       retained/TransformMotion :constant $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> retained/ExecutionDeclaration)
-        'declare-font $ %{} 'CodeEntry (:doc |)
+        'declare-font $ %{} 'CodeEntry
           :code $ quote $ defn declare-font (props model input spec viewport)
             retained/ExecutionDeclaration :component
               component/ComponentDeclaration :scene
@@ -282,9 +256,8 @@
                 [] $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e
                   * 40 $ if (<= time 0) 0 $ if (>= time 1) 1 time
                   , :f 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number scene/FontSpec Number (-> retained/ExecutionDeclaration)
-        'declare-layered $ %{} 'CodeEntry (:doc |)
+        'declare-layered $ %{} 'CodeEntry
           :code $ quote $ defn declare-layered (props model input ready viewport)
             component/ComponentDeclaration :scene
               scene/SceneDocument :nodes $ []
@@ -322,21 +295,18 @@
               , :motions $ []
                 motion/ScalarDescriptor :id |fade :version 1 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 0 :duration 1 :from 0 :to 1 :easing (motion/Easing :smoothstep)
                 motion/ScalarDescriptor :id |bar :version 1 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 0 :duration 1 :from 0 :to (+ 80 model) :easing (motion/Easing :smoothstep)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-mirror $ %{} 'CodeEntry (:doc |)
+        'declare-mirror $ %{} 'CodeEntry
           :code $ quote $ defn declare-mirror (props model input ready viewport)
             assoc (declare props model input ready viewport) :motions $ [] $ motion/ScalarDescriptor :id |x :version 1 :motion
               motion/ScalarMotion :keyframes $ motion/ScalarTrack :loop (motion/TrackLoop :mirror) :frames $ []
                 motion/ScalarKeyframe :at 0 :value 80 :easing $ motion/Easing :linear
                 motion/ScalarKeyframe :at 1 :value 120 :easing $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-transform $ %{} 'CodeEntry (:doc |)
+        'declare-transform $ %{} 'CodeEntry
           :code $ quote $ defn declare-transform (props model input ready viewport) (declare-transform-scale props model input ready viewport 1.05)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> retained/ExecutionDeclaration)
-        'declare-transform-color $ %{} 'CodeEntry (:doc |)
+        'declare-transform-color $ %{} 'CodeEntry
           :code $ quote $ defn declare-transform-color (props model input ready viewport scale-end)
             let
                 declaration $ declare-transform-scale props model input ready viewport scale-end
@@ -347,9 +317,8 @@
                     motion/ColorRgba :r 1 :g 0 :b (motion/linear-to-srgb 0.75) :a 1
                     , :easing
                       if ready (motion/Easing :smoothstep) (motion/Easing :linear)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number Number (-> retained/ExecutionDeclaration)
-        'declare-transform-scale $ %{} 'CodeEntry (:doc |)
+        'declare-transform-scale $ %{} 'CodeEntry
           :code $ quote $ defn declare-transform-scale (props model input ready viewport scale-end)
             let
                 base $ declare props model input ready viewport
@@ -382,75 +351,61 @@
                     if
                       = |badge $ :id node
                       , transform $ retained/TransformMotion :constant $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number Number (-> retained/ExecutionDeclaration)
-        'dispose-gpu! $ %{} 'CodeEntry (:doc |)
+        'dispose-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn dispose-gpu! (host) (batch/dispose-renderer! host)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost (-> Unit) (:features :js-ffi)
-        'dispose-instances-gpu! $ %{} 'CodeEntry (:doc |)
+        'dispose-instances-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn dispose-instances-gpu! (batch) (webgpu/dispose! batch)
-          :examples $ []
           :schema $ quote $ Fn webgpu/RectBatchHost (-> Bool) (:features :js-ffi)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context plan) (platform/clear-canvas! context 320 180) (retained/draw-plan! context plan)
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost retained/ComponentPlan (-> Unit) (:features :js-ffi)
-        'draw-curve! $ %{} 'CodeEntry (:doc |)
+        'draw-curve! $ %{} 'CodeEntry
           :code $ quote $ defn draw-curve! (context document) (platform/clear-canvas! context 320 180)
             canvas-scene/draw-document! context document 320 180 $ fn (id version) (raise |consumer-curve-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost scene/SceneDocument (-> Unit) (:features :js-ffi)
-        'draw-document! $ %{} 'CodeEntry (:doc |)
+        'draw-document! $ %{} 'CodeEntry
           :code $ quote $ defn draw-document! (context document width height)
             canvas-scene/draw-document! context document width height $ fn (id version) (raise |layered-consumer-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost scene/SceneDocument Number Number (-> Unit) (:features :js-ffi)
-        'draw-gpu! $ %{} 'CodeEntry (:doc |)
+        'draw-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn draw-gpu! (host program time) (gpu/draw-at! host program time)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost gpu/ScalarProgram Number (-> Unit) (:features :js-ffi)
-        'draw-independent-gpu! $ %{} 'CodeEntry (:doc |)
+        'draw-independent-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn draw-independent-gpu! (host program time) (gpu/draw-instance-at! host program time)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost gpu/InstanceProgram Number (-> Unit) (:features :js-ffi)
-        'draw-instances! $ %{} 'CodeEntry (:doc |)
+        'draw-instances! $ %{} 'CodeEntry
           :code $ quote $ defn draw-instances! (context positions)
             canvas/draw-instances! context (instances-declaration) positions
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost (-> canvas/InstancesMetrics)
-        'draw-instances-gpu! $ %{} 'CodeEntry (:doc |)
+        'draw-instances-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn draw-instances-gpu! (previous batch table version)
             instance-gpu/draw-source! previous batch table $ instances-for-version version
-          :examples $ []
           :schema $ quote $ Fn Number webgpu/RectBatchHost resource/InstanceTableHost Number (-> instance-gpu/SourceDraw)
-        'draw-layered! $ %{} 'CodeEntry (:doc |)
+        'draw-layered! $ %{} 'CodeEntry
           :code $ quote $ defn draw-layered! (context plan width height) (platform/clear-canvas! context width height)
             canvas-scene/draw-document! context
               fit-layered-document (:scene plan) width height
               , width height $ fn (id version) (raise |layered-consumer-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost retained/ComponentPlan Number Number (-> Unit) (:features :js-ffi)
-        'draw-primitives! $ %{} 'CodeEntry (:doc |)
+        'draw-primitives! $ %{} 'CodeEntry
           :code $ quote $ defn draw-primitives! (context document image width height)
             canvas-scene/draw-document! context (fit-layered-document document width height) width height $ fn (id version)
               assert |unexpected-primitive-image-id $ = id |primitive-bitmap
               assert |unexpected-primitive-image-version $ = version 1
               , image
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost scene/SceneDocument browser/ImageHost Number Number (-> Unit) (:features :js-ffi)
-        'draw-resolved-instances! $ %{} 'CodeEntry (:doc |)
+        'draw-resolved-instances! $ %{} 'CodeEntry
           :code $ quote $ defn draw-resolved-instances! (context table version)
             let
                 node $ instances-for-version version
               canvas/draw-instances! context node $ resource/resolve table $ :source node
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost resource/InstanceTableHost Number (-> canvas/InstancesMetrics) (:features :js-ffi)
-        'empty-presence-resource-plan $ %{} 'CodeEntry (:doc |)
+        'empty-presence-resource-plan $ %{} 'CodeEntry
           :code $ quote $ defn empty-presence-resource-plan () (presence/empty-instance-resource-plan)
-          :examples $ []
           :schema $ quote $ Fn (-> presence/InstanceResourcePlan)
-        'exercise-instance-capture! $ %{} 'CodeEntry (:doc |)
+        'exercise-instance-capture! $ %{} 'CodeEntry
           :code $ quote $ defn exercise-instance-capture! (table surface event)
             let
                 plan $ instances-hit-plan table 1
@@ -465,9 +420,8 @@
                 _ false
               assert |unexpected-instance-version-capture-release $ not $ :capture-released kept
               pointer-browser/reconcile-pointer-surface! surface empty-plan $ :state kept
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost pointer-browser/PointerSurfaceHost pointer-browser/PointerEventHost (-> pointer/PointerReconcile) (:features :js-ffi)
-        'fit-layered-document $ %{} 'CodeEntry (:doc |)
+        'fit-layered-document $ %{} 'CodeEntry
           :code $ quote $ defn fit-layered-document (document width height)
             let
                 fitted $ scene/contain-matrix width height 320 180 0.5 0.5
@@ -480,7 +434,6 @@
                   _ $ raise |invalid-layered-root
               struct-with document $ :nodes $ assoc nodes 0
                 struct-with root $ :content root-content
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number (-> scene/SceneDocument)
         'font-hit-plan! $ %{} 'CodeEntry
           :doc "|独立消费者将既有单文字组件的采样变换接入交互Scene，再仅通过Calcit模块测量/编译文字命中。不在JS实现字体别名或命中，ready同时间更新必须重新提交。"
@@ -501,76 +454,61 @@
                         _ $ :content node
                 document $ scene/SceneDocument :nodes $ prepend nodes root
               canvas/measure-text-hit-plan! context $ hit/compile-hit-plan document
-          :examples $ []
           :schema $ quote $ Fn platform/CanvasContextHost retained/ComponentPlan String (-> hit/HitPlan) (:features :js-ffi)
-        'font-request $ %{} 'CodeEntry (:doc |)
+        'font-request $ %{} 'CodeEntry
           :code $ quote $ defn font-request (time spec)
             component/ComponentRequest :id |consumer-font :time time :versions
               direct/FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources (:version spec) :viewport 0
               , :props 0 :model 0 :input 0 :resources spec :viewport 320
-          :examples $ []
           :schema $ quote $ Fn Number scene/FontSpec
             -> $ component/ComponentRequest Number Number Number scene/FontSpec Number
-        'font-spec $ %{} 'CodeEntry (:doc |)
+        'font-spec $ %{} 'CodeEntry
           :code $ quote $ defn font-spec (family version)
             scene/FontSpec :family family :version version :fallback $ scene/FontFallback :monospace
-          :examples $ []
           :schema $ quote $ Fn String Number (-> scene/FontSpec)
-        'gpu-diagnostics $ %{} 'CodeEntry (:doc |)
+        'gpu-diagnostics $ %{} 'CodeEntry
           :code $ quote $ defn gpu-diagnostics (plan) (batch/diagnose-plan plan)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan
             -> $ List scene/SceneDiagnostic
-        'gpu-recovery-close $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-close $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-close (state) (recovery/close-recovery state)
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState (-> recovery/RecoveryTransition)
-        'gpu-recovery-create-failed $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-create-failed $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-create-failed (state generation message)
             recovery/create-resolved state generation $ recovery/create-failed message
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number String (-> recovery/RecoveryTransition)
-        'gpu-recovery-create-ready $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-create-ready $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-create-ready (state generation)
             recovery/create-resolved state generation $ recovery/create-ready
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number (-> recovery/RecoveryTransition)
-        'gpu-recovery-initial $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-initial $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-initial (version) (recovery/initial-state version)
-          :examples $ []
           :schema $ quote $ Fn Number (-> recovery/RecoveryState)
-        'gpu-recovery-lost $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-lost $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-lost (state generation message) (recovery/device-lost state generation message)
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number String (-> recovery/RecoveryTransition)
-        'gpu-recovery-open $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-open $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-open (state version) (recovery/request-open state version)
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number (-> recovery/RecoveryTransition)
-        'gpu-recovery-probe-failed $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-probe-failed $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-probe-failed (state generation message)
             recovery/probe-resolved state generation $ recovery/probe-failed message
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number String (-> recovery/RecoveryTransition)
-        'gpu-recovery-probe-fallback $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-probe-fallback $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-probe-fallback (state generation message)
             recovery/probe-resolved state generation $ recovery/probe-fallback message
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number String (-> recovery/RecoveryTransition)
-        'gpu-recovery-probe-ready $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-probe-ready $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-probe-ready (state generation)
             recovery/probe-resolved state generation $ recovery/probe-ready
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number (-> recovery/RecoveryTransition)
-        'gpu-recovery-update-version $ %{} 'CodeEntry (:doc |)
+        'gpu-recovery-update-version $ %{} 'CodeEntry
           :code $ quote $ defn gpu-recovery-update-version (state version) (recovery/update-resource-version state version)
-          :examples $ []
           :schema $ quote $ Fn recovery/RecoveryState Number (-> recovery/RecoveryState)
-        'gpu-reusable? $ %{} 'CodeEntry (:doc |)
+        'gpu-reusable? $ %{} 'CodeEntry
           :code $ quote $ defn gpu-reusable? (program plan) (gpu/reusable? program plan)
-          :examples $ []
           :schema $ quote $ Fn gpu/ScalarProgram retained/ComponentPlan (-> Bool)
-        'independent-instance-motions $ %{} 'CodeEntry (:doc |)
+        'independent-instance-motions $ %{} 'CodeEntry
           :code $ quote $ defn independent-instance-motions ()
             map (range 10000)
               fn (index)
@@ -591,66 +529,55 @@
                             = 0 $ &number:rem index 2
                             quamolit.motion/Easing :linear
                             quamolit.motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/Vec2Descriptor
-        'independent-instance-positions $ %{} 'CodeEntry (:doc |)
+        'independent-instance-positions $ %{} 'CodeEntry
           :code $ quote $ defn independent-instance-positions (motions time)
             mapcat motions $ fn (descriptor)
               let
                   point $ quamolit.motion/sample-vec2 descriptor time
                 [] (:x point) (:y point)
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2Descriptor) Number
             -> $ List Number
-        'install-font! $ %{} 'CodeEntry (:doc |)
+        'install-font! $ %{} 'CodeEntry
           :code $ quote $ defn install-font! (loaded spec) (font/install-font! loaded spec)
-          :examples $ []
           :schema $ quote $ Fn font/LoadedFont scene/FontSpec (-> Bool) (:features :js-ffi)
-        'install-gpu! $ %{} 'CodeEntry (:doc |)
+        'install-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn install-gpu! (host program) (gpu/install-program! host program)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost gpu/ScalarProgram (-> Unit) (:features :js-ffi)
-        'install-independent-gpu! $ %{} 'CodeEntry (:doc |)
+        'install-independent-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn install-independent-gpu! (host program time) (gpu/install-instance-program! host program time)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost gpu/InstanceProgram Number (-> Unit) (:features :js-ffi)
-        'instance-frame-at $ %{} 'CodeEntry (:doc |)
+        'instance-frame-at $ %{} 'CodeEntry
           :code $ quote $ defn instance-frame-at (time)
             InstanceFrame :index 5050 :x
               * 108 $ - 1 time
               , :y $ * 90 $ - 1 time
-          :examples $ []
           :schema $ quote $ Fn Number (-> InstanceFrame)
-        'instances-declaration $ %{} 'CodeEntry (:doc |)
+        'instances-declaration $ %{} 'CodeEntry
           :code $ quote $ defn instances-declaration ()
             scene/InstanceNode :source (scene/InstanceSource :id |consumer-particles :version 1 :count 10000) :width 2 :height 2 :fill $ motion/ColorRgba :r 0.917 :g 0.345 :b 0.047 :a 1
-          :examples $ []
           :schema $ quote $ Fn (-> scene/InstanceNode)
-        'instances-for-version $ %{} 'CodeEntry (:doc |)
+        'instances-for-version $ %{} 'CodeEntry
           :code $ quote $ defn instances-for-version (version)
             scene/InstanceNode :source (scene/InstanceSource :id |consumer-particles :version version :count 10000) :width 2 :height 2 :fill $ motion/ColorRgba :r 0.917 :g 0.345 :b 0.047 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/InstanceNode)
-        'instances-hit-index $ %{} 'CodeEntry (:doc |)
+        'instances-hit-index $ %{} 'CodeEntry
           :code $ quote $ defn instances-hit-index (plan x y) (hit/instance-hit-index plan |consumer-instances x y)
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan Number Number
             -> $ Option Number
-        'instances-hit-plan $ %{} 'CodeEntry (:doc |)
+        'instances-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn instances-hit-plan (table version)
             let
                 node $ scene/SceneNode :id |consumer-instances :key |consumer-instances :parent | :bindings ([]) :interaction (scene/SceneInteraction :target |particles-action) :content $ scene/SceneContent :instances (instances-for-version version)
               hit/compile-hit-plan-with-positions
                 scene/SceneDocument :nodes $ [] node
                 fn (source) (resource/hit-source table source)
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost Number (-> hit/HitPlan) (:features :js-ffi)
-        'instances-live-count $ %{} 'CodeEntry (:doc |)
+        'instances-live-count $ %{} 'CodeEntry
           :code $ quote $ defn instances-live-count (table) (resource/live-count table)
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost (-> Number) (:features :js-ffi)
-        'load-font! $ %{} 'CodeEntry (:doc |)
+        'load-font! $ %{} 'CodeEntry
           :code $ quote $ defn load-font! (spec source)
             fn-type $ Fn scene/FontSpec String (-> font/FontLoadOutcome) (:features :js-ffi) (:async)
             let
@@ -664,13 +591,11 @@
               match (:loaded completed)
                 (:some loaded) (font/FontLoadOutcome :ready loaded)
                 (:none) (:outcome result)
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec String (-> font/FontLoadOutcome) (:features :js-ffi) (:async)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'nested-presence-at $ %{} 'CodeEntry (:doc |)
+        'nested-presence-at $ %{} 'CodeEntry
           :code $ quote $ defn nested-presence-at (time)
             let
                 sampled $ :scene $ start-layered 1 40 false 100
@@ -684,25 +609,21 @@
                   , 0 1 (motion/Easing :linear)
                 declaration $ presence-component/declare-tree-coalesced exiting (binding/empty-descriptors) ([] |panel |plot)
               binding/resolve-scene (:scene declaration) (:motions declaration) time
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'patch-instances! $ %{} 'CodeEntry (:doc |)
+        'patch-instances! $ %{} 'CodeEntry
           :code $ quote $ defn patch-instances! (table previous version frame positions)
             resource/register-patch! table
               :source $ instances-for-version version
               , previous (:index frame) positions
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost Number Number InstanceFrame js-ffi.typed-arrays/Float32ArrayHost (-> Number) (:features :js-ffi)
-        'prepare-gpu $ %{} 'CodeEntry (:doc |)
+        'prepare-gpu $ %{} 'CodeEntry
           :code $ quote $ defn prepare-gpu (plan) (gpu/prepare-program plan)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> gpu/ProgramResult)
-        'prepare-independent-gpu $ %{} 'CodeEntry (:doc |)
+        'prepare-independent-gpu $ %{} 'CodeEntry
           :code $ quote $ defn prepare-independent-gpu (motions time)
             gpu/prepare-instance-program (instances-declaration) motions time
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2Descriptor) Number (-> gpu/InstanceProgramResult)
-        'presence-document $ %{} 'CodeEntry (:doc |)
+        'presence-document $ %{} 'CodeEntry
           :code $ quote $ defn presence-document (phase)
             let
                 blue $ motion/ColorRgba :r 0.18 :g 0.5 :b 0.92 :a 1
@@ -718,54 +639,45 @@
                   if (= phase |without-a)
                     scene/SceneDocument :nodes $ [] b
                     raise |unknown-consumer-presence-phase
-          :examples $ []
           :schema $ quote $ Fn String (-> scene/SceneDocument)
-        'presence-initial $ %{} 'CodeEntry (:doc |)
+        'presence-initial $ %{} 'CodeEntry
           :code $ quote $ defn presence-initial ()
             presence/start-presence $ presence-document |full
-          :examples $ []
           :schema $ quote $ Fn (-> presence/PresenceModel)
-        'presence-needs-frame? $ %{} 'CodeEntry (:doc |)
+        'presence-needs-frame? $ %{} 'CodeEntry
           :code $ quote $ defn presence-needs-frame? (model time) (presence/presence-needs-frame? model time)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number (-> Bool)
-        'presence-plan $ %{} 'CodeEntry (:doc |)
+        'presence-plan $ %{} 'CodeEntry
           :code $ quote $ defn presence-plan (model time version)
             retained/build-execution-plan (request time version false 100)
               fn (props ignored input resources viewport)
                 retained/ExecutionDeclaration :component
                   presence-component/declare-flat model $ binding/empty-descriptors
                   , :transforms $ retained/TransformSampler :none
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number Number (-> retained/ComponentPlan)
-        'presence-reconcile $ %{} 'CodeEntry (:doc |)
+        'presence-reconcile $ %{} 'CodeEntry
           :code $ quote $ defn presence-reconcile (model phase time)
             presence/reconcile-presence model (presence-document phase) time 1 $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel String Number (-> presence/PresenceUpdate)
-        'presence-resource-plan $ %{} 'CodeEntry (:doc |)
+        'presence-resource-plan $ %{} 'CodeEntry
           :code $ quote $ defn presence-resource-plan (model previous) (presence/instance-resource-plan model previous)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel presence/InstanceResourcePlan (-> presence/InstanceResourcePlan)
-        'presence-sample $ %{} 'CodeEntry (:doc |)
+        'presence-sample $ %{} 'CodeEntry
           :code $ quote $ defn presence-sample (model time) (presence/sample-presence model time)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number
             -> $ List presence/PresenceSample
-        'presence-settle $ %{} 'CodeEntry (:doc |)
+        'presence-settle $ %{} 'CodeEntry
           :code $ quote $ defn presence-settle (model time) (presence/settle-presence model time)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number (-> presence/PresenceUpdate)
-        'presence-update-plan $ %{} 'CodeEntry (:doc |)
+        'presence-update-plan $ %{} 'CodeEntry
           :code $ quote $ defn presence-update-plan (previous model time version)
             retained/update-execution-plan previous (request time version false 100)
               fn (props ignored input resources viewport)
                 retained/ExecutionDeclaration :component
                   presence-component/declare-flat model $ binding/empty-descriptors
                   , :transforms $ retained/TransformSampler :none
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan presence/PresenceModel Number Number (-> retained/ComponentPlan)
-        'primitive-document $ %{} 'CodeEntry (:doc |)
+        'primitive-document $ %{} 'CodeEntry
           :code $ quote $ defn primitive-document (time)
             scene/SceneDocument :nodes $ []
               scene/SceneNode :id |primitives :key |primitives :parent | :content
@@ -817,44 +729,37 @@
               scene/SceneNode :id |primitive-arc :key |primitive-arc :parent |primitives :content
                 scene/SceneContent :arc $ scene/ArcNode :cx 112 :cy 112 :radius 18 :start-angle 0.2 :end-angle 2.4 :counterclockwise false :width 4 :stroke $ motion/ColorRgba :r 0 :g 0 :b 1 :a 0.5
                 , :bindings ([]) :interaction $ scene/SceneInteraction :none
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'register-instances! $ %{} 'CodeEntry (:doc |)
+        'register-instances! $ %{} 'CodeEntry
           :code $ quote $ defn register-instances! (table positions)
             resource/register! table
               :source $ instances-for-version 1
               , positions
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost js-ffi.typed-arrays/Float32ArrayHost (-> js-ffi.typed-arrays/Float32ArrayHost) (:features :js-ffi)
-        'register-instances-version! $ %{} 'CodeEntry (:doc |)
+        'register-instances-version! $ %{} 'CodeEntry
           :code $ quote $ defn register-instances-version! (table version positions)
             resource/register! table
               :source $ instances-for-version version
               , positions
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost Number js-ffi.typed-arrays/Float32ArrayHost (-> js-ffi.typed-arrays/Float32ArrayHost) (:features :js-ffi)
-        'release-font! $ %{} 'CodeEntry (:doc |)
+        'release-font! $ %{} 'CodeEntry
           :code $ quote $ defn release-font! (loaded) (font/release-font! loaded)
-          :examples $ []
           :schema $ quote $ Fn font/LoadedFont (-> Bool) (:features :js-ffi)
-        'release-instances! $ %{} 'CodeEntry (:doc |)
+        'release-instances! $ %{} 'CodeEntry
           :code $ quote $ defn release-instances! (table version)
             resource/release! table $ :source $ instances-for-version version
-          :examples $ []
           :schema $ quote $ Fn resource/InstanceTableHost Number (-> Bool) (:features :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'request $ %{} 'CodeEntry (:doc |)
+        'request $ %{} 'CodeEntry
           :code $ quote $ defn request (time model ready viewport)
             component/ComponentRequest :id |consumer :time time :versions
               direct/FrameVersions :component 0 :motion 0 :model model :input 0 :resources (if ready 1 0) :viewport viewport
               , :props 20 :model model :input 2 :resources ready :viewport viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ component/ComponentRequest Number Number Number Bool Number
-        'resource-presence-document $ %{} 'CodeEntry (:doc |)
+        'resource-presence-document $ %{} 'CodeEntry
           :code $ quote $ defn resource-presence-document (phase version)
             let
                 color $ motion/ColorRgba :r 0.18 :g 0.5 :b 0.92 :a 1
@@ -870,17 +775,14 @@
                     if (= phase |empty)
                       scene/SceneDocument :nodes $ []
                       raise |unknown-consumer-resource-phase
-          :examples $ []
           :schema $ quote $ Fn String Number (-> scene/SceneDocument)
-        'resource-presence-initial $ %{} 'CodeEntry (:doc |)
+        'resource-presence-initial $ %{} 'CodeEntry
           :code $ quote $ defn resource-presence-initial (version)
             presence/start-presence $ resource-presence-document |full version
-          :examples $ []
           :schema $ quote $ Fn Number (-> presence/PresenceModel)
-        'resource-presence-reconcile $ %{} 'CodeEntry (:doc |)
+        'resource-presence-reconcile $ %{} 'CodeEntry
           :code $ quote $ defn resource-presence-reconcile (model phase time version)
             presence/reconcile-presence model (resource-presence-document phase version) time 1 $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel String Number Number (-> presence/PresenceUpdate)
         'shared-font-cycle! $ %{} 'CodeEntry
           :doc "|消费方用Calcit获取两个lease，共享一次原生加载，idle重入不重载，显式close释放；不依赖JS registry。"
@@ -950,75 +852,62 @@
                     fn (error) (font/release-font! owned)
                       raise $ :message $ errors/normalize-error error
                     , __err
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec String (-> font/FontRegistryCompletion) (:features :js-ffi) (:async)
-        'start $ %{} 'CodeEntry (:doc |)
+        'start $ %{} 'CodeEntry
           :code $ quote $ defn start (time model ready viewport)
             retained/build-execution-plan (request time model ready viewport) declare-execution
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-alpha $ %{} 'CodeEntry (:doc |)
+        'start-alpha $ %{} 'CodeEntry
           :code $ quote $ defn start-alpha (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare-alpha
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-color $ %{} 'CodeEntry (:doc |)
+        'start-color $ %{} 'CodeEntry
           :code $ quote $ defn start-color (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare-color
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-dual $ %{} 'CodeEntry (:doc |)
+        'start-dual $ %{} 'CodeEntry
           :code $ quote $ defn start-dual (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare-dual
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-font $ %{} 'CodeEntry (:doc |)
+        'start-font $ %{} 'CodeEntry
           :code $ quote $ defn start-font (time spec)
             retained/build-execution-plan (font-request time spec) declare-font
-          :examples $ []
           :schema $ quote $ Fn Number scene/FontSpec (-> retained/ComponentPlan)
-        'start-layered $ %{} 'CodeEntry (:doc |)
+        'start-layered $ %{} 'CodeEntry
           :code $ quote $ defn start-layered (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare-layered
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-mirror $ %{} 'CodeEntry (:doc |)
+        'start-mirror $ %{} 'CodeEntry
           :code $ quote $ defn start-mirror (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare-mirror
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-rects $ %{} 'CodeEntry (:doc |)
+        'start-rects $ %{} 'CodeEntry
           :code $ quote $ defn start-rects (time model ready viewport)
             retained/build-component-plan (request time model ready viewport) declare
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-transform $ %{} 'CodeEntry (:doc |)
+        'start-transform $ %{} 'CodeEntry
           :code $ quote $ defn start-transform (time model ready viewport)
             retained/build-execution-plan (request time model ready viewport) declare-transform
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-transform-color $ %{} 'CodeEntry (:doc |)
+        'start-transform-color $ %{} 'CodeEntry
           :code $ quote $ defn start-transform-color (time model ready viewport scale-end)
             retained/build-execution-plan (request time model ready viewport)
               fn (props model input ready viewport)
                 fn-type $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 declare-transform-color props model input ready viewport scale-end
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number Number (-> retained/ComponentPlan)
-        'start-transform-scale $ %{} 'CodeEntry (:doc |)
+        'start-transform-scale $ %{} 'CodeEntry
           :code $ quote $ defn start-transform-scale (time model ready viewport scale-end)
             retained/build-execution-plan (request time model ready viewport)
               fn (props model input ready viewport)
                 fn-type $ Fn Number Number Number Bool Number $ -> retained/ExecutionDeclaration
                 declare-transform-scale props model input ready viewport scale-end
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number Number (-> retained/ComponentPlan)
-        'submit-batch! $ %{} 'CodeEntry (:doc |)
+        'submit-batch! $ %{} 'CodeEntry
           :code $ quote $ defn submit-batch! (host prepared)
             batch/submit-update! host $ :delta prepared
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost batch/BatchPlan (-> Unit) (:features :js-ffi)
-        'transform-error-envelope $ %{} 'CodeEntry (:doc |)
+        'transform-error-envelope $ %{} 'CodeEntry
           :code $ quote $ defn transform-error-envelope (program index)
             gpu/trs-precision
               &list:nth
@@ -1026,61 +915,48 @@
                 , index
               :parameters program
               , index
-          :examples $ []
           :schema $ quote $ Fn gpu/ScalarProgram Number (-> motion/Vec2)
-        'update-alpha $ %{} 'CodeEntry (:doc |)
+        'update-alpha $ %{} 'CodeEntry
           :code $ quote $ defn update-alpha (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare-alpha
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-batch $ %{} 'CodeEntry (:doc |)
+        'update-batch $ %{} 'CodeEntry
           :code $ quote $ defn update-batch (previous plan) (batch/update-batch previous plan)
-          :examples $ []
           :schema $ quote $ Fn batch/BatchPlan retained/ComponentPlan (-> batch/BatchPlan)
-        'update-color $ %{} 'CodeEntry (:doc |)
+        'update-color $ %{} 'CodeEntry
           :code $ quote $ defn update-color (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare-color
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-dual $ %{} 'CodeEntry (:doc |)
+        'update-dual $ %{} 'CodeEntry
           :code $ quote $ defn update-dual (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare-dual
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-font $ %{} 'CodeEntry (:doc |)
+        'update-font $ %{} 'CodeEntry
           :code $ quote $ defn update-font (plan time spec)
             retained/update-execution-plan plan (font-request time spec) declare-font
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number scene/FontSpec (-> retained/ComponentPlan)
-        'update-gpu! $ %{} 'CodeEntry (:doc |)
+        'update-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn update-gpu! (host program plan) (gpu/update-program! host program plan)
-          :examples $ []
           :schema $ quote $ Fn batch/RectRendererHost gpu/ScalarProgram retained/ComponentPlan (-> gpu/ProgramResult) (:features :js-ffi)
-        'update-layered $ %{} 'CodeEntry (:doc |)
+        'update-layered $ %{} 'CodeEntry
           :code $ quote $ defn update-layered (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare-layered
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-mirror $ %{} 'CodeEntry (:doc |)
+        'update-mirror $ %{} 'CodeEntry
           :code $ quote $ defn update-mirror (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare-mirror
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-plan $ %{} 'CodeEntry (:doc |)
+        'update-plan $ %{} 'CodeEntry
           :code $ quote $ defn update-plan (plan time model ready viewport)
             retained/update-execution-plan plan (request time model ready viewport) declare-execution
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-rects $ %{} 'CodeEntry (:doc |)
+        'update-rects $ %{} 'CodeEntry
           :code $ quote $ defn update-rects (plan time model ready viewport)
             retained/update-component-plan plan (request time model ready viewport) declare
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-transform $ %{} 'CodeEntry (:doc |)
+        'update-transform $ %{} 'CodeEntry
           :code $ quote $ defn update-transform (plan time model ready viewport)
             retained/update-execution-plan plan (request time model ready viewport) declare-transform
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.retained-component :as retained) (js-ffi.canvas-batches :as platform) (js-ffi.browser :as browser) (quamolit.gpu-scalar-program :as gpu) (quamolit.gpu-component :as batch) (quamolit.canvas-reference :as canvas) (quamolit.instance-resource :as resource) (quamolit.instance-gpu :as instance-gpu) (quamolit.webgpu-batches :as webgpu) (quamolit.presence :as presence) (quamolit.presence-component :as presence-component) (quamolit.scene-binding :as binding) (quamolit.device-recovery :as recovery) (quamolit.font-resource :as font) (quamolit.resource-lifecycle :as lifecycle) (quamolit.resource-load-queue :as load-queue) (quamolit.scene-hit :as hit) (quamolit.canvas-scene :as canvas-scene) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as pointer-browser) (js-ffi.shared :as errors)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.retained-component :as retained) (js-ffi.canvas-batches :as platform) (js-ffi.browser :as browser) (quamolit.gpu-scalar-program :as gpu) (quamolit.gpu-component :as batch) (quamolit.canvas-reference :as canvas) (quamolit.instance-resource :as resource) (quamolit.instance-gpu :as instance-gpu) (quamolit.webgpu-batches :as webgpu) (quamolit.presence :as presence) (quamolit.presence-component :as presence-component) (quamolit.scene-binding :as binding) (quamolit.device-recovery :as recovery) (quamolit.font-resource :as font) (quamolit.resource-lifecycle :as lifecycle) (quamolit.resource-load-queue :as load-queue) (quamolit.scene-hit :as hit) (quamolit.canvas-scene :as canvas-scene) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as pointer-browser) (js-ffi.shared :as errors)
