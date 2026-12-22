@@ -44,7 +44,7 @@ function assertTimelineReference(plan, time, expected = frame(time)) {
       assert.equal(left.length, right.length, path);
       left.forEach((value, index) => near(value, right[index], `${path}/${index}`));
     } else if (left !== null && typeof left === "object") {
-      assert.deepEqual(Object.keys(left), Object.keys(right), path);
+      assert.deepEqual(Object.keys(left).sort(), Object.keys(right).sort(), path);
       for (const key of Object.keys(left)) near(left[key], right[key], `${path}/${key}`);
     } else assert.equal(left, right, path);
   };
