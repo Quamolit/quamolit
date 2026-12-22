@@ -4,127 +4,71 @@
   :package |quamolit
   :entries $ {}
     :binary-tree $ {} (:description "|原有编译入口 compile:binary-tree") (:init-fn 'quamolit.examples.binary-tree/main!) (:mode :js) (:reload-fn 'quamolit.examples.binary-tree/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :bootstrap $ {} (:description "|runtime合同诊断入口") (:init-fn 'quamolit.bootstrap/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :clock $ {} (:description "|原有编译入口 compile:clock") (:init-fn 'quamolit.examples.clock/main!) (:mode :js) (:reload-fn 'quamolit.examples.clock/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :cohort-pulse $ {} (:description "|原有编译入口 compile:cohort-pulse") (:init-fn 'quamolit.examples.cohort-pulse/main!) (:mode :js) (:reload-fn 'quamolit.examples.cohort-pulse/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :component $ {} (:description "|原有编译入口 compile:component") (:init-fn 'quamolit.test.component-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.component-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :cpu-motion $ {} (:description "|原有编译入口 compile:cpu-motion") (:init-fn 'quamolit.test.cpu-motion-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.cpu-motion-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :curve $ {} (:description "|原有编译入口 compile:curve") (:init-fn 'quamolit.examples.curve/main!) (:mode :js) (:reload-fn 'quamolit.examples.curve/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
-    :default $ {} (:description |) (:init-fn 'quamolit.bootstrap/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :feature-policy $ {}
+    :default $ {} (:init-fn 'quamolit.bootstrap/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :drag-demo $ {} (:description "|原有编译入口 compile:drag-demo") (:init-fn 'quamolit.examples.drag-demo/main!) (:mode :js) (:reload-fn 'quamolit.examples.drag-demo/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :fade $ {} (:description "|原有编译入口 compile:fade") (:init-fn 'quamolit.test.fade-migration-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.fade-migration-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :finder $ {} (:description "|原有编译入口 compile:finder") (:init-fn 'quamolit.examples.finder/main!) (:mode :js) (:reload-fn 'quamolit.examples.finder/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :folding-fan $ {} (:description "|原有编译入口 compile:folding-fan") (:init-fn 'quamolit.examples.folding-fan/main!) (:mode :js) (:reload-fn 'quamolit.examples.folding-fan/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :gpu-component $ {} (:description "|原有编译入口 compile:gpu-component") (:init-fn 'quamolit.test.gpu-component-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.gpu-component-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :icons $ {} (:description "|原有编译入口 compile:icons") (:init-fn 'quamolit.examples.icons/main!) (:mode :js) (:reload-fn 'quamolit.examples.icons/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :layer-composition $ {} (:description "|原有编译入口 compile:layer-composition") (:init-fn 'quamolit.examples.layer-composition/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :layered-dashboard $ {} (:description "|原有编译入口 compile:layered-dashboard") (:init-fn 'quamolit.examples.layered-dashboard/main!) (:mode :js) (:reload-fn 'quamolit.examples.layered-dashboard/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :motion $ {} (:description "|原有编译入口 compile:motion") (:init-fn 'quamolit.test.motion-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.motion-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :playback $ {} (:description "|原有编译入口 compile:playback") (:init-fn 'quamolit.test.playback-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.playback-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :raining $ {} (:description "|原有编译入口 compile:raining") (:init-fn 'quamolit.examples.raining/main!) (:mode :js) (:reload-fn 'quamolit.examples.raining/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :replay-archive $ {} (:description "|原有编译入口 compile:replay-archive") (:init-fn 'quamolit.test.replay-archive-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.replay-archive-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :retained-component $ {} (:description "|原有编译入口 compile:retained-component") (:init-fn 'quamolit.test.retained-component-fixture/main!) (:mode :js)
       :reload-fn 'quamolit.test.retained-component-fixture/reload!
       :target :browser
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :scene-pointer-browser $ {} (:description "|原有编译入口 compile:scene-pointer-browser")
       :init-fn 'quamolit.test.scene-pointer-browser-fixture/main!
       :mode :js
       :reload-fn 'quamolit.bootstrap/reload!
       :target :browser
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :signal-weave $ {} (:description "|原有编译入口 compile:signal-weave") (:init-fn 'quamolit.examples.signal-weave/main!) (:mode :js) (:reload-fn 'quamolit.examples.signal-weave/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :solar $ {} (:description "|原有编译入口 compile:solar") (:init-fn 'quamolit.examples.solar/main!) (:mode :js) (:reload-fn 'quamolit.examples.solar/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :table $ {} (:description "|原有编译入口 compile:table") (:init-fn 'quamolit.examples.table/main!) (:mode :js) (:reload-fn 'quamolit.examples.table/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :tidal-bloom $ {} (:description "|原有编译入口 compile:tidal-bloom") (:init-fn 'quamolit.examples.tidal-bloom/main!) (:mode :js) (:reload-fn 'quamolit.examples.tidal-bloom/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :todolist $ {} (:description "|原有编译入口 compile:todolist") (:init-fn 'quamolit.examples.todolist/main!) (:mode :js) (:reload-fn 'quamolit.examples.todolist/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
     :visual $ {} (:description "|原有编译入口 compile:visual") (:init-fn 'quamolit.test.frame-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.frame-fixture/reload!) (:target :browser)
-      :feature-policy $ {}
       :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'quamolit.alias $ %{} 'FileEntry
       :defs $ {}
-        '>> $ %{} 'CodeEntry (:doc |)
+        '>> $ %{} 'CodeEntry
           :code $ quote $ defn >> (states k)
             let
                 states $ match
@@ -146,24 +90,21 @@
                   (:ok checked) checked
                   (:err _) (raise |Expected-state-map)
                 , :cursor $ append parent-cursor k
-          :examples $ []
           :schema $ quote $ Fn State Key (-> Dynamic) (:generics State Key) (:open :decode)
-        'arc $ %{} 'CodeEntry (:doc |)
+        'arc $ %{} 'CodeEntry
           :code $ quote $ defmacro arc (props & children)
             quasiquote $ quamolit.alias/create-shape :arc ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'arrange-children $ %{} 'CodeEntry (:doc |)
+        'arrange-children $ %{} 'CodeEntry
           :code $ quote $ defn arrange-children (children)
             map-indexed children $ fn (idx x)
               fn-type $ Fn Number C $ -> (Tuple Number C)
               [] idx x
-          :examples $ []
           :schema $ quote $ Fn (List C)
             -> $ List $ Tuple Number C
             :generics C
@@ -172,17 +113,16 @@
               [] ([] 0 |a) ([] 1 &unit) ([] 2 false) ([] 3 42)
               arrange-children $ [] |a &unit false 42
             :tags $ #{} :unit
-        'bezier $ %{} 'CodeEntry (:doc |)
+        'bezier $ %{} 'CodeEntry
           :code $ quote $ defmacro bezier (props & children)
             quasiquote $ quamolit.alias/create-shape :bezier ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'create-list-shape $ %{} 'CodeEntry (:doc |)
+        'create-list-shape $ %{} 'CodeEntry
           :code $ quote $ defn create-list-shape (shape-name props children)
             if
               not $ map? props
@@ -196,13 +136,12 @@
                   .unwrap $ &map:get props :event
                   , nil
                 , :children children
-          :examples $ []
           :schema $ quote $ Fn Tag P C
             -> $ Shape Dynamic Dynamic Dynamic
             :generics P C
             :features :js-ffi
             :open :reflect
-        'create-shape $ %{} 'CodeEntry (:doc |)
+        'create-shape $ %{} 'CodeEntry
           :code $ quote $ defn create-shape (shape-name props children)
             if
               not $ map? props
@@ -212,138 +151,124 @@
                   (:some v) (js-value:from v)
                   (:none) (js-value:from nil)
               Shape :name shape-name :style (&map:dissoc props :event) :event event :children $ arrange-children children
-          :examples $ []
           :schema $ quote $ Fn Tag (Map Tag V) (List C)
             -> $ Shape (Map Tag V) JsValue $ List (Tuple Number C)
             :generics V C
             :features :js-ffi
             :open :reflect
-        'defcomp $ %{} 'CodeEntry (:doc |)
+        'defcomp $ %{} 'CodeEntry
           :code $ quote $ defmacro defcomp (comp-name args & body)
             quasiquote $ defn ~comp-name ~args $ quamolit.alias/normalize-component
               ~ $ to-tag $ to-string comp-name
               do ~@body
-          :examples $ []
           :schema $ quote $ Macro SyntaxSymbol SyntaxList (& Syntax)
             -> $ Definition Fn
-        'group $ %{} 'CodeEntry (:doc |)
+        'group $ %{} 'CodeEntry
           :code $ quote $ defmacro group (props & children)
             quasiquote $ quamolit.alias/create-shape :group ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'image $ %{} 'CodeEntry (:doc |)
+        'image $ %{} 'CodeEntry
           :code $ quote $ defmacro image (props & children)
             quasiquote $ quamolit.alias/create-shape :image ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'line $ %{} 'CodeEntry (:doc |)
+        'line $ %{} 'CodeEntry
           :code $ quote $ defmacro line (props & children)
             quasiquote $ quamolit.alias/create-shape :line ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'list-> $ %{} 'CodeEntry (:doc |)
+        'list-> $ %{} 'CodeEntry
           :code $ quote $ defn list-> (props children) (create-list-shape :group props children)
-          :examples $ []
           :schema $ quote $ Fn P C
             -> $ Shape Dynamic Dynamic Dynamic
             :generics P C
             :open :decode
-        'native-alpha $ %{} 'CodeEntry (:doc |)
+        'native-alpha $ %{} 'CodeEntry
           :code $ quote $ defmacro native-alpha (props & children)
             quasiquote $ quamolit.alias/create-shape :native-alpha ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-clip $ %{} 'CodeEntry (:doc |)
+        'native-clip $ %{} 'CodeEntry
           :code $ quote $ defmacro native-clip (props & children)
             quasiquote $ quamolit.alias/create-shape :native-clip ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-restore $ %{} 'CodeEntry (:doc |)
+        'native-restore $ %{} 'CodeEntry
           :code $ quote $ defmacro native-restore (props & children)
             quasiquote $ quamolit.alias/create-shape :native-restore ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-rotate $ %{} 'CodeEntry (:doc |)
+        'native-rotate $ %{} 'CodeEntry
           :code $ quote $ defmacro native-rotate (props & children)
             quasiquote $ quamolit.alias/create-shape :native-rotate ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-save $ %{} 'CodeEntry (:doc |)
+        'native-save $ %{} 'CodeEntry
           :code $ quote $ defmacro native-save (props & children)
             quasiquote $ quamolit.alias/create-shape :native-save ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-scale $ %{} 'CodeEntry (:doc |)
+        'native-scale $ %{} 'CodeEntry
           :code $ quote $ defmacro native-scale (props & children)
             quasiquote $ quamolit.alias/create-shape :native-scale ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-transform $ %{} 'CodeEntry (:doc |)
+        'native-transform $ %{} 'CodeEntry
           :code $ quote $ defmacro native-transform (props & children)
             quasiquote $ quamolit.alias/create-shape :native-transform ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'native-translate $ %{} 'CodeEntry (:doc |)
+        'native-translate $ %{} 'CodeEntry
           :code $ quote $ defmacro native-translate (props & children)
             quasiquote $ quamolit.alias/create-shape :native-translate ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'normalize-component $ %{} 'CodeEntry (:doc |)
+        'normalize-component $ %{} 'CodeEntry
           :code $ quote $ defn normalize-component (name ret)
             cond
                 match (try-struct->map ret)
@@ -366,7 +291,6 @@
                     .unwrap $ &map:get ret :tree
                     , nil
               true $ raise |unknown-component
-          :examples $ []
           :schema $ quote $ Fn Tag Value
             -> $ Component Dynamic Dynamic Dynamic
             :generics Value
@@ -384,54 +308,49 @@
                 normalize-component :demo $ {} (:on-tick |tick) (:tree shape)
               assert= :demo $ :name from-empty
             :tags $ #{} :unit
-        'path $ %{} 'CodeEntry (:doc |)
+        'path $ %{} 'CodeEntry
           :code $ quote $ defmacro path (props & children)
             quasiquote $ quamolit.alias/create-shape :path ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'rect $ %{} 'CodeEntry (:doc |)
+        'rect $ %{} 'CodeEntry
           :code $ quote $ defmacro rect (props & children)
             quasiquote $ quamolit.alias/create-shape :rect ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-        'text $ %{} 'CodeEntry (:doc |)
+        'text $ %{} 'CodeEntry
           :code $ quote $ defmacro text (props & children)
             quasiquote $ quamolit.alias/create-shape :text ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag V
             & $ Expr Dynamic
             -> $ Expr $ Shape (Map Tag V) JsValue
               List $ Tuple Number Dynamic
             :generics V
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.alias
-          :require $ quamolit.types :refer $ Component Shape
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.alias $ :require
+          quamolit.types :refer $ Component Shape
     'quamolit.bootstrap $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.bootstrap
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.bootstrap
     'quamolit.canvas-images $ %{} 'FileEntry
       :defs $ {}
-        'draw-document! $ %{} 'CodeEntry (:doc |)
+        'draw-document! $ %{} 'CodeEntry
           :code $ quote $ defn draw-document! (context document lookup) (preflight! document lookup)
             each (:nodes document)
               fn (node)
@@ -444,12 +363,11 @@
                         , image
                   _ $ canvas/draw-content! context $ :content node
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument
             Fn String Number $ -> browser/ImageHost
             -> Unit
             :features :js-ffi
-        'draw-image! $ %{} 'CodeEntry (:doc |)
+        'draw-image! $ %{} 'CodeEntry
           :code $ quote $ defn draw-image! (context host image)
             let
                 m $ :matrix image
@@ -463,9 +381,8 @@
                     , __err
               context .restore!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost browser/ImageHost scene/ImageNode (-> Unit) (:features :js-ffi)
-        'preflight! $ %{} 'CodeEntry (:doc |)
+        'preflight! $ %{} 'CodeEntry
           :code $ quote $ defn preflight! (document lookup)
             assert |invalid-image-scene $ scene/validate-scene document
             assert |unsupported-image-scene $ every? (:nodes document) supported-node?
@@ -482,12 +399,11 @@
                         = (:height source) (browser/image-natural-height host)
                   _ &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument
             Fn String Number $ -> browser/ImageHost
             -> Unit
             :features :js-ffi
-        'supported-node? $ %{} 'CodeEntry (:doc |)
+        'supported-node? $ %{} 'CodeEntry
           :code $ quote $ defn supported-node? (node)
             and
               empty? $ :parent node
@@ -495,25 +411,21 @@
               match (:content node)
                 (:image image) true
                 _ $ canvas/supported-flat-node? node
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.canvas-images
-          :require (quamolit.scene-ir :as scene) (quamolit.canvas-reference :as canvas) (js-ffi.browser :as browser)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.canvas-images $ :require (quamolit.scene-ir :as scene) (quamolit.canvas-reference :as canvas) (js-ffi.browser :as browser)
     'quamolit.canvas-reference $ %{} 'FileEntry
       :defs $ {}
-        'InstancesMetrics $ %{} 'CodeEntry (:doc |)
+        'InstancesMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct InstancesMetrics (:boundary-calls Number) (:canvas-calls Number) (:instances Number) (:position-bytes-read Number)
-          :examples $ []
           :schema $ quote StructDef
         'NativeTextInkHost $ %{} 'CodeEntry
           :doc "|临时原生TextMetrics只读投影，等待js-ffi PR177合并并发布正式tag后换用上游CanvasTextInkMetricsHost。不是Quamolit渲染器或任意JS对象解码。"
           :code $ quote $ deftrait NativeTextInkHost (:left 'Number) (:right 'Number) (:ascent 'Number) (:descent 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:ascent |actualBoundingBoxAscent) (:descent |actualBoundingBoxDescent) (:left |actualBoundingBoxLeft) (:right |actualBoundingBoxRight)
           :schema $ quote Trait
-        'color-css $ %{} 'CodeEntry (:doc |)
+        'color-css $ %{} 'CodeEntry
           :code $ quote $ defn color-css (color)
             fn-type $ Fn quamolit.motion/ColorRgba $ -> String
             str "|rgba("
@@ -523,9 +435,8 @@
                 , |,
                   round $ * 255 $ :b color
                   , |, (:a color) "|)"
-          :examples $ []
           :schema $ quote $ Fn quamolit.motion/ColorRgba (-> String)
-        'draw-arc! $ %{} 'CodeEntry (:doc |)
+        'draw-arc! $ %{} 'CodeEntry
           :code $ quote $ defn draw-arc! (context arc)
             assert |invalid-scene-arc $ scene/valid-arc? arc
             when
@@ -539,9 +450,8 @@
               context .stroke!
               context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/ArcNode (-> Unit) (:features :js-ffi)
-        'draw-circle! $ %{} 'CodeEntry (:doc |)
+        'draw-circle! $ %{} 'CodeEntry
           :code $ quote $ defn draw-circle! (context circle)
             assert |invalid-scene-circle $ scene/valid-circle? circle
             context .save!
@@ -557,9 +467,8 @@
               context .stroke!
             context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/CircleNode (-> Unit) (:features :js-ffi)
-        'draw-content! $ %{} 'CodeEntry (:doc |)
+        'draw-content! $ %{} 'CodeEntry
           :code $ quote $ defn draw-content! (context content)
             match content
               (:rect rect)
@@ -575,7 +484,6 @@
               (:circle circle) (draw-circle! context circle)
               (:arc arc) (draw-arc! context arc)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/SceneContent (-> Unit) (:features :js-ffi)
         'draw-cubic-path! $ %{} 'CodeEntry
           :doc "|确定的原生路径端点/接头：butt、miter、miterLimit=10，不继承调用方端点/接头设置；调用完成后恢复这些状态。几何仍由 Canvas 原生绘制，不承诺完整宿主状态隔离。"
@@ -601,9 +509,8 @@
             context .stroke!
             context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/CubicPathNode (-> Unit) (:features :js-ffi)
-        'draw-instances! $ %{} 'CodeEntry (:doc |)
+        'draw-instances! $ %{} 'CodeEntry
           :code $ quote $ defn draw-instances! (context instances positions)
             fn-type $ Fn canvas/CanvasContextHost scene/InstanceNode js-ffi.typed-arrays/Float32ArrayHost (-> InstancesMetrics) (:features :js-ffi)
             let
@@ -618,7 +525,6 @@
                 instances-count $ contract/expect-number |InstancesMetrics.instances $ contract/object-field |InstancesMetrics.draw result |instances
                 bytes-read $ contract/expect-number |InstancesMetrics.positionBytesRead $ contract/object-field |InstancesMetrics.draw result |positionBytesRead
               InstancesMetrics :boundary-calls boundary-calls :canvas-calls canvas-calls :instances instances-count :position-bytes-read bytes-read
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/InstanceNode js-ffi.typed-arrays/Float32ArrayHost (-> InstancesMetrics) (:features :js-ffi)
         'draw-polygon! $ %{} 'CodeEntry
           :doc "|确定的原生路径端点/接头：butt、miter、miterLimit=10，不继承调用方端点/接头设置；调用完成后恢复这些状态。几何仍由 Canvas 原生绘制，不承诺完整宿主状态隔离。"
@@ -646,7 +552,6 @@
               context .stroke!
             context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/PolygonNode (-> Unit) (:features :js-ffi)
         'draw-reference! $ %{} 'CodeEntry
           :doc "|整场景预检后按声明顺序绘制顶层 rect/polyline/polygon/text；group、子节点、image 和 instances 明确拒绝。调用方负责清屏、视口与绑定求值。"
@@ -657,7 +562,6 @@
               fn (node)
                 draw-content! context $ :content node
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/SceneDocument (-> Unit) (:features :js-ffi)
         'draw-reference-rects! $ %{} 'CodeEntry
           :doc "|仅供基础 Scene IR 的纯色矩形参考画面使用；按节点顺序绘制矩形，当前不处理 group 语义或 instances。Quamolit 负责 Scene 遍历，js-ffi 只提供通用 Canvas 方法。"
@@ -679,7 +583,6 @@
                   (:circle circle) (raise |circle-requires-draw-reference)
                   (:arc arc) (raise |arc-requires-draw-reference)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/SceneDocument (-> Unit) (:features :js-ffi)
         'draw-round-path! $ %{} 'CodeEntry (:doc "|共享原生开放圆头/圆连接描边原语；零宽不绘制，保存样式但不保留当前 path。")
           :code $ quote $ defn draw-round-path! (context path)
@@ -702,9 +605,8 @@
               context .stroke!
               context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/PolylineNode (-> Unit) (:features :js-ffi)
-        'draw-text! $ %{} 'CodeEntry (:doc |)
+        'draw-text! $ %{} 'CodeEntry
           :code $ quote $ defn draw-text! (context text)
             assert |invalid-scene-text $ scene/valid-content? $ scene/SceneContent :text text
             context .save!
@@ -722,7 +624,6 @@
                   , __err
             context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/TextNode (-> Unit) (:features :js-ffi)
         'font-family-css $ %{} 'CodeEntry
           :doc "|Calcit安全引用版本化宿主别名、原生family与通用回退；默认空family只用fallback，不加载字体。"
@@ -743,7 +644,6 @@
                       , .replace |\ |\\
                     , .replace "|\"" "|\\\""
                 str "|\"" host "|\", \"" escaped "|\", " fallback
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec (-> String)
           :tests $ [] $ %{} 'TestEntry (:name |safe-font-family)
             :code $ quote $ let
@@ -779,7 +679,6 @@
                       , __err
               context .restore!
               , metrics
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost scene/TextNode (-> hit/TextHitMetrics) (:features :js-ffi)
         'measure-text-hit-plan! $ %{} 'CodeEntry
           :doc "|将既有HitPlan所有交互文字接原生测量；非文字候选保持身份，查询不测量。没有自动cache，字体ready/fallback变化后调用方须重新提交，不能仅按时间判断。"
@@ -792,14 +691,12 @@
                     struct-with candidate $ :text-bounds $ Some
                       hit/text-hit-bounds text $ measure-text-hit! context text
                   _ candidate
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost hit/HitPlan (-> hit/HitPlan) (:features :js-ffi)
-        'raw-draw-instances! $ %{} 'CodeEntry (:doc |)
+        'raw-draw-instances! $ %{} 'CodeEntry
           :code $ quote $ defn raw-draw-instances! (context positions start amount width height fill-style alpha) (raise |js-only-canvas-instances)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/canvas-rect-batches.mjs
-          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn canvas/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
         'supported-flat-node? $ %{} 'CodeEntry (:doc "|声明基础 Canvas 参考的支持集合；不能静默丢弃不支持的 Scene 节点。")
           :code $ quote $ defn supported-flat-node? (node)
             and
@@ -815,7 +712,6 @@
                 (:cubic-path path) true
                 (:circle circle) true
                 (:arc arc) true
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> Bool)
       :ns $ %{} 'NsEntry
         :doc "|Calcit 编写的基础 Canvas2D 参考绘制；Scene 解释保留在 Quamolit，不在 js-ffi 宿主层。"
@@ -826,10 +722,9 @@
         'CanvasLayerHost $ %{} 'CodeEntry
           :doc "|临时隔离 Canvas surface 类型，兼容 OffscreenCanvas 与 HTMLCanvasElement；只由 layer-create! 创建。js-ffi #147 提供平台类型后替换，不承诺任意 JS 对象有效。"
           :code $ quote $ deftrait CanvasLayerHost (:width 'Number) (:height 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'clip-group! $ %{} 'CodeEntry (:doc |)
+        'clip-group! $ %{} 'CodeEntry
           :code $ quote $ defn clip-group! (context clip)
             match clip
               (:none) &unit
@@ -838,13 +733,11 @@
                   context .rect! (:x area) (:y area) (:width area) (:height area)
                   context .clip!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/ClipSpec (-> Unit) (:features :js-ffi)
-        'composite-layer! $ %{} 'CodeEntry (:doc |)
+        'composite-layer! $ %{} 'CodeEntry
           :code $ quote $ defn composite-layer! (context surface opacity) (raw-composite-layer! context surface opacity)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost CanvasLayerHost Number (-> Unit) (:features :js-ffi)
-        'content-supported? $ %{} 'CodeEntry (:doc |)
+        'content-supported? $ %{} 'CodeEntry
           :code $ quote $ defn content-supported? (content)
             match content
               (:group value) true
@@ -857,16 +750,14 @@
               (:circle value) true
               (:arc arc) true
               (:instances value) false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> Bool)
-        'draw-children! $ %{} 'CodeEntry (:doc |)
+        'draw-children! $ %{} 'CodeEntry
           :code $ quote $ defn draw-children! (context nodes parent-id transform width height lookup)
             each nodes $ fn (node)
               when
                 = parent-id $ :parent node
                 draw-node! context nodes node transform width height lookup
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost (List scene/SceneNode) String scene/Matrix2D Number Number
             Fn String Number $ -> browser/ImageHost
             -> Unit
@@ -876,12 +767,11 @@
           :code $ quote $ defn draw-document! (context document width height lookup) (preflight! document width height lookup)
             draw-children! context (:nodes document) | (identity-matrix) width height lookup
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument Number Number
             Fn String Number $ -> browser/ImageHost
             -> Unit
             :features :js-ffi
-        'draw-leaf! $ %{} 'CodeEntry (:doc |)
+        'draw-leaf! $ %{} 'CodeEntry
           :code $ quote $ defn draw-leaf! (context content transform lookup) (context .save!) (set-transform! context transform)
             match
               try-js $ match content
@@ -894,12 +784,11 @@
                   , __err
             context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneContent scene/Matrix2D
             Fn String Number $ -> browser/ImageHost
             -> Unit
             :features :js-ffi
-        'draw-node! $ %{} 'CodeEntry (:doc |)
+        'draw-node! $ %{} 'CodeEntry
           :code $ quote $ defn draw-node! (context nodes node parent-transform width height lookup)
             match (:content node)
               (:group group)
@@ -937,27 +826,23 @@
               (:instances instances) (raise |unsupported-canvas-scene-instances)
               _ $ draw-leaf! context (:content node) parent-transform lookup
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost (List scene/SceneNode) scene/SceneNode scene/Matrix2D Number Number
             Fn String Number $ -> browser/ImageHost
             -> Unit
             :features :js-ffi
-        'identity-matrix $ %{} 'CodeEntry (:doc |)
+        'identity-matrix $ %{} 'CodeEntry
           :code $ quote $ defn identity-matrix ()
             scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn (-> scene/Matrix2D)
-        'layer-context! $ %{} 'CodeEntry (:doc |)
+        'layer-context! $ %{} 'CodeEntry
           :code $ quote $ defn layer-context! (surface) (raw-layer-context! surface)
-          :examples $ []
           :schema $ quote $ Fn CanvasLayerHost (-> js-ffi.canvas-batches/CanvasContextHost) (:features :js-ffi)
-        'layer-create! $ %{} 'CodeEntry (:doc |)
+        'layer-create! $ %{} 'CodeEntry
           :code $ quote $ defn layer-create! (width height)
             assert |invalid-canvas-scene-size $ and (motion/finite-number? width) (motion/finite-number? height) (> width 0) (> height 0)
             raw-layer-create! width height
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> CanvasLayerHost) (:features :js-ffi)
-        'lookup-image! $ %{} 'CodeEntry (:doc |)
+        'lookup-image! $ %{} 'CodeEntry
           :code $ quote $ defn lookup-image! (image lookup)
             let
                 source $ :source image
@@ -967,12 +852,11 @@
                 = (:width source) (browser/image-natural-width host)
                 = (:height source) (browser/image-natural-height host)
               , host
-          :examples $ []
           :schema $ quote $ Fn scene/ImageNode
             Fn String Number $ -> browser/ImageHost
             -> browser/ImageHost
             :features :js-ffi
-        'multiply-matrix $ %{} 'CodeEntry (:doc |)
+        'multiply-matrix $ %{} 'CodeEntry
           :code $ quote $ defn multiply-matrix (parent child-matrix)
             let
                 pa $ :a parent
@@ -994,9 +878,8 @@
                 me $ + (* pa ce) (* pc cf) pe
                 mf $ + (* pb ce) (* pd cf) pf
               scene/Matrix2D :a ma :b mb :c mc :d md :e me :f mf
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D scene/Matrix2D (-> scene/Matrix2D)
-        'preflight! $ %{} 'CodeEntry (:doc |)
+        'preflight! $ %{} 'CodeEntry
           :code $ quote $ defn preflight! (document width height lookup)
             assert |invalid-canvas-scene-size $ and (motion/finite-number? width) (motion/finite-number? height) (> width 0) (> height 0)
             assert |invalid-canvas-scene $ scene/validate-scene document
@@ -1014,7 +897,6 @@
                       do (lookup-image! image lookup) &unit
                     _ &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number
             Fn String Number $ -> browser/ImageHost
             -> Unit
@@ -1022,31 +904,27 @@
         'raw-composite-layer! $ %{} 'CodeEntry
           :doc "|临时浏览器平台绕过：在单位矩阵下以一次 globalAlpha 回贴隔离 surface。js-ffi #147 提供类型化 API 后删除。"
           :code $ quote $ defn raw-composite-layer! (context surface opacity) (raise |js-only-canvas-layer-composite)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(context,surface,opacity)=>{context.save();try{context.setTransform(1,0,0,1,0,0);context.globalAlpha=opacity;context.drawImage(surface,0,0);}finally{context.restore();}}"
-          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost quamolit.canvas-scene/CanvasLayerHost Number (-> Unit) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost CanvasLayerHost Number (-> Unit) (:features :js-ffi)
         'raw-layer-context! $ %{} 'CodeEntry
           :doc "|临时浏览器平台绕过：取得隔离 surface 的 2D context。js-ffi #147 提供类型化 API 后删除。"
           :code $ quote $ defn raw-layer-context! (surface) (raise |js-only-canvas-layer-context)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(surface)=>{const context=surface.getContext(\"2d\");if(context===null)throw new Error(\"canvas-2d-context-unavailable\");return context;}"
-          :schema $ quote $ Fn quamolit.canvas-scene/CanvasLayerHost (-> js-ffi.canvas-batches/CanvasContextHost) (:features :js-ffi)
+          :schema $ quote $ Fn CanvasLayerHost (-> js-ffi.canvas-batches/CanvasContextHost) (:features :js-ffi)
         'raw-layer-create! $ %{} 'CodeEntry
           :doc "|临时浏览器平台绕过：创建与目标同尺寸的隔离 Canvas surface。js-ffi #147 提供类型化 API 后删除。"
           :code $ quote $ defn raw-layer-create! (width height) (raise |js-only-canvas-layer-create)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(width,height)=>{const surface=typeof OffscreenCanvas===\"function\"?new OffscreenCanvas(width,height):document.createElement(\"canvas\");surface.width=width;surface.height=height;return surface;}"
-          :schema $ quote $ Fn Number Number (-> quamolit.canvas-scene/CanvasLayerHost) (:features :js-ffi)
-        'set-transform! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn Number Number (-> CanvasLayerHost) (:features :js-ffi)
+        'set-transform! $ %{} 'CodeEntry
           :code $ quote $ defn set-transform! (context matrix)
             context .set-transform! (:a matrix) (:b matrix) (:c matrix) (:d matrix) (:e matrix) (:f matrix)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/Matrix2D (-> Unit) (:features :js-ffi)
-        'unsupported-nodes $ %{} 'CodeEntry (:doc |)
+        'unsupported-nodes $ %{} 'CodeEntry
           :code $ quote $ defn unsupported-nodes (document)
             map
               filter (:nodes document)
@@ -1056,7 +934,6 @@
                 scene/SceneDiagnostic :id (:id node) :key (:key node) :kind
                   scene/content-kind $ :content node
                   , :reason |unsupported-canvas-scene-instances
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument
             -> $ List scene/SceneDiagnostic
       :ns $ %{} 'NsEntry
@@ -1065,32 +942,28 @@
           :require (quamolit.scene-ir :as scene) (quamolit.canvas-reference :as canvas) (quamolit.canvas-images :as images) (quamolit.motion :as motion) (js-ffi.browser :as browser)
     'quamolit.canvas-strokes $ %{} 'FileEntry
       :defs $ {}
-        'RoundPolyline $ %{} 'CodeEntry (:doc |)
+        'RoundPolyline $ %{} 'CodeEntry
           :code $ quote $ defstruct RoundPolyline (:id String)
             :points $ List quamolit.motion/Vec2
             :width Number
             :color quamolit.motion/ColorRgba
-          :examples $ []
           :schema $ quote StructDef
-        'StrokeSegment $ %{} 'CodeEntry (:doc |)
+        'StrokeSegment $ %{} 'CodeEntry
           :code $ quote $ defstruct StrokeSegment (:id String) (:x0 Number) (:y0 Number) (:x1 Number) (:y1 Number) (:width Number) (:color quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote StructDef
-        'draw-polyline! $ %{} 'CodeEntry (:doc |)
+        'draw-polyline! $ %{} 'CodeEntry
           :code $ quote $ defn draw-polyline! (context path)
             assert |invalid-round-polyline $ valid-polyline? path
             draw-round-path! context $ scene/PolylineNode :points (:points path) :width (:width path) :stroke $ :color path
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost RoundPolyline (-> Unit) (:features :js-ffi)
-        'draw-polylines! $ %{} 'CodeEntry (:doc |)
+        'draw-polylines! $ %{} 'CodeEntry
           :code $ quote $ defn draw-polylines! (context paths)
             assert |invalid-round-polylines $ every? paths valid-polyline?
             each paths $ fn (path) (draw-polyline! context path)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost (List RoundPolyline) (-> Unit) (:features :js-ffi)
-        'draw-segment! $ %{} 'CodeEntry (:doc |)
+        'draw-segment! $ %{} 'CodeEntry
           :code $ quote $ defn draw-segment! (context segment)
             let
                 dx $ - (:x1 segment) (:x0 segment)
@@ -1108,16 +981,14 @@
                     color-css $ :color segment
                 context .restore!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost StrokeSegment (-> Unit) (:features :js-ffi)
-        'draw-segments! $ %{} 'CodeEntry (:doc |)
+        'draw-segments! $ %{} 'CodeEntry
           :code $ quote $ defn draw-segments! (context segments)
             assert |invalid-stroke-segment $ every? segments valid-segment?
             each segments $ fn (segment) (draw-segment! context segment)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn canvas/CanvasContextHost (List StrokeSegment) (-> Unit) (:features :js-ffi)
-        'valid-polyline? $ %{} 'CodeEntry (:doc |)
+        'valid-polyline? $ %{} 'CodeEntry
           :code $ quote $ defn valid-polyline? (path)
             and
               >=
@@ -1127,9 +998,8 @@
               motion/finite-number? $ :width path
               >= (:width path) 0
               motion/valid-color? $ :color path
-          :examples $ []
           :schema $ quote $ Fn RoundPolyline (-> Bool)
-        'valid-segment? $ %{} 'CodeEntry (:doc |)
+        'valid-segment? $ %{} 'CodeEntry
           :code $ quote $ defn valid-segment? (segment)
             and
               motion/finite-number? $ :x0 segment
@@ -1139,50 +1009,44 @@
               motion/finite-number? $ :width segment
               >= (:width segment) 0
               motion/valid-color? $ :color segment
-          :examples $ []
           :schema $ quote $ Fn StrokeSegment (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.canvas-strokes
-          :require (js-ffi.canvas-batches :as canvas)
-            quamolit.canvas-reference :refer $ color-css draw-round-path!
-            quamolit.motion :as motion
-            quamolit.scene-ir :as scene
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.canvas-strokes $ :require (js-ffi.canvas-batches :as canvas)
+          quamolit.canvas-reference :refer $ color-css draw-round-path!
+          quamolit.motion :as motion
+          quamolit.scene-ir :as scene
     'quamolit.comp.debug $ %{} 'FileEntry
       :defs $ {}
-        'DebugStyleValue $ %{} 'CodeEntry (:doc |)
+        'DebugStyleValue $ %{} 'CodeEntry
           :code $ quote $ defunion DebugStyleValue Number String
-          :examples $ []
-        'comp-debug $ %{} 'CodeEntry (:doc |)
+          :schema $ quote UnionDef
+        'comp-debug $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-debug (data more-style)
             let
                 text-str $ if (calcit.js/instance? js/Date data) (js/JSON.stringify data) (to-lispy-string data)
                 style $ -> default-style (merge more-style)
                   assoc :text $ str text-str
               text style
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
-        'default-style $ %{} 'CodeEntry (:doc |)
+        'default-style $ %{} 'CodeEntry
           :code $ quote $ def default-style
             {} (:x 0) (:y 0)
               :fill-style $ hsl 0 0 0 $ Some 0.5
               :font-family |Menlo
               :size 12
               :max-width 600
-          :examples $ []
           :schema $ quote $ Map Tag DebugStyleValue
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.comp.debug
-          :require
-            quamolit.util.string :refer $ hsl
-            quamolit.alias :refer $ defcomp rect text
-            quamolit.render.element :refer $ alpha translate button
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.comp.debug $ :require
+          quamolit.util.string :refer $ hsl
+          quamolit.alias :refer $ defcomp rect text
+          quamolit.render.element :refer $ alpha translate button
     'quamolit.comp.fade-in-out $ %{} 'FileEntry
       :defs $ {}
-        '*nodes-cache $ %{} 'CodeEntry (:doc |)
+        '*nodes-cache $ %{} 'CodeEntry
           :code $ quote $ defref *nodes-cache ({})
-          :examples $ []
           :schema $ quote $ Ref (Map String Any)
-        'comp-fade-fn $ %{} 'CodeEntry (:doc |)
+        'comp-fade-fn $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-fade-fn (states props f1)
             let
                 cursor $ .unwrap-or (get states :cursor) ([])
@@ -1270,13 +1134,12 @@
                             , node
                         (:none)
                           alpha $ {} $ :opacity opacity
-          :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic
             Fn EdnValue Number Tag $ -> $ Option Any
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :io :state
             :open :reflect
-        'comp-fade-in-out $ %{} 'CodeEntry (:doc |)
+        'comp-fade-in-out $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-fade-in-out (states props p1)
             let
                 cursor $ .unwrap-or (get states :cursor) ([])
@@ -1366,39 +1229,34 @@
                         (:none)
                           alpha $ {} $ :opacity
                             .unwrap-or (get state :opacity) 0
-          :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) Dynamic (Option Any)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :io :state
             :open :reflect
-        'delete-node-cache! $ %{} 'CodeEntry (:doc |)
+        'delete-node-cache! $ %{} 'CodeEntry
           :code $ quote $ defn delete-node-cache! (path)
             swap! *nodes-cache $ fn (nodes) (dissoc nodes path)
-          :examples $ []
           :schema $ quote $ Fn String
             -> $ Map String Any
             :features :state
-        'get-node! $ %{} 'CodeEntry (:doc |)
+        'get-node! $ %{} 'CodeEntry
           :code $ quote $ defn get-node! (path) (get @*nodes-cache path)
-          :examples $ []
           :schema $ quote $ Fn String
             -> $ Option Any
             :features :state
-        'write-node-cache! $ %{} 'CodeEntry (:doc |)
+        'write-node-cache! $ %{} 'CodeEntry
           :code $ quote $ defn write-node-cache! (path node)
             swap! *nodes-cache $ fn (nodes) (assoc nodes path node)
-          :examples $ []
           :schema $ quote $ Fn String Any
             -> $ Map String Any
             :features :state
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.comp.fade-in-out
-          :require
-            quamolit.alias :refer $ defcomp >>
-            quamolit.render.element :refer $ alpha
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.comp.fade-in-out $ :require
+          quamolit.alias :refer $ defcomp >>
+          quamolit.render.element :refer $ alpha
     'quamolit.comp.slider $ %{} 'FileEntry
       :defs $ {} $ 'comp-slider
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defcomp comp-slider (states options)
             let
                 cursor $ .unwrap-or (get states :cursor) ([])
@@ -1510,32 +1368,28 @@
                             (:none) 0
                           , 'Number
                         , 2
-          :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :js-ffi
             :open :reflect
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.comp.slider
-          :require
-            quamolit.util.string :refer $ hsl
-            quamolit.alias :refer $ defcomp rect group line >> text
-            quamolit.render.element :refer $ alpha translate
-            quamolit.comp.fade-in-out :refer $ comp-fade-in-out comp-fade-fn
-            quamolit.math :refer $ bound-01 bound-x
-            |@calcit/std :refer $ rand
-            quamolit.util.ref :refer $ new-ref ref-get ref-set!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.comp.slider $ :require
+          quamolit.util.string :refer $ hsl
+          quamolit.alias :refer $ defcomp rect group line >> text
+          quamolit.render.element :refer $ alpha translate
+          quamolit.comp.fade-in-out :refer $ comp-fade-in-out comp-fade-fn
+          quamolit.math :refer $ bound-01 bound-x
+          |@calcit/std :refer $ rand
+          quamolit.util.ref :refer $ new-ref ref-get ref-set!
     'quamolit.component-sample $ %{} 'FileEntry
       :defs $ {}
         'ComponentDeclaration $ %{} 'CodeEntry
           :doc "|声明式组件返回的 Scene 与版本化 Motion 描述列表；纯逻辑数据，不含宿主句柄或闭包。"
           :code $ quote $ defstruct ComponentDeclaration (:scene quamolit.scene-ir/SceneDocument)
             :motions $ List quamolit.motion/ScalarDescriptor
-          :examples $ []
           :schema $ quote StructDef
         'ComponentRequest $ %{} 'CodeEntry (:doc "|组件一次采样的显式身份、时间、六类依赖版本以及 props/Model/输入/资源/视口快照。")
           :code $ quote $ defstruct ComponentRequest (:generics P M I R V) (:id String) (:time Number) (:versions quamolit.direct-frame/FrameVersions) (:props P) (:model M) (:input I) (:resources R) (:viewport V)
-          :examples $ []
           :schema $ quote StructDef
         'color-channel-descriptor $ %{} 'CodeEntry
           :doc "|颜色声明内部 lowering：RGB 解码为线性光，alpha 不编码；生成节点、原描述身份、通道共同决定的标量 ID。调用方使用 with-rect-color-motion。"
@@ -1570,14 +1424,12 @@
               motion/ScalarDescriptor :id
                 str |rect-color/ (.len node-id) |: node-id (:id descriptor) |/ suffix
                 , :version (:version descriptor) :motion scalar
-          :examples $ []
           :schema $ quote $ Fn motion/ColorDescriptor String scene-ir/ScalarTarget (-> motion/ScalarDescriptor)
         'resample-component-at $ %{} 'CodeEntry (:doc "|仅当组件身份、绝对时间与六类版本全相同时复用上一帧；调用方负责真实依赖版本。")
           :code $ quote $ defn resample-component-at (previous request declare)
             direct/resample-at previous (to-direct-request request)
               fn (props model input resources viewport time)
                 resolve-declaration (declare props model input resources viewport) time
-          :examples $ []
           :schema $ quote $ Fn (direct/DirectFrame scene-ir/SceneDocument) (ComponentRequest P M I R V)
             Fn P M I R V $ -> ComponentDeclaration
             -> $ direct/DirectFrame scene-ir/SceneDocument
@@ -1587,7 +1439,6 @@
             playback/resample-at-host previous timeline host-time (to-direct-request request)
               fn (props model input resources viewport time)
                 resolve-declaration (declare props model input resources viewport) time
-          :examples $ []
           :schema $ quote $ Fn (direct/DirectFrame scene-ir/SceneDocument) clock/HostClock Number (ComponentRequest P M I R V)
             Fn P M I R V $ -> ComponentDeclaration
             -> $ direct/DirectFrame scene-ir/SceneDocument
@@ -1595,14 +1446,12 @@
         'resolve-declaration $ %{} 'CodeEntry (:doc "|按绝对时间解析组件声明中的 Scene 标量绑定；CPU 全量正确性参考。")
           :code $ quote $ defn resolve-declaration (declaration time)
             binding/resolve-scene (:scene declaration) (:motions declaration) time
-          :examples $ []
           :schema $ quote $ Fn ComponentDeclaration Number (-> scene-ir/SceneDocument)
         'sample-component-at $ %{} 'CodeEntry (:doc "|从完整组件输入重新声明并直接采样任意有限时间，不读取上一帧或推进模拟。")
           :code $ quote $ defn sample-component-at (request declare)
             direct/sample-at (to-direct-request request)
               fn (props model input resources viewport time)
                 resolve-declaration (declare props model input resources viewport) time
-          :examples $ []
           :schema $ quote $ Fn (ComponentRequest P M I R V)
             Fn P M I R V $ -> ComponentDeclaration
             -> $ direct/DirectFrame scene-ir/SceneDocument
@@ -1612,7 +1461,6 @@
             playback/sample-at-host timeline host-time (to-direct-request request)
               fn (props model input resources viewport time)
                 resolve-declaration (declare props model input resources viewport) time
-          :examples $ []
           :schema $ quote $ Fn clock/HostClock Number (ComponentRequest P M I R V)
             Fn P M I R V $ -> ComponentDeclaration
             -> $ direct/DirectFrame scene-ir/SceneDocument
@@ -1620,7 +1468,6 @@
         'to-direct-request $ %{} 'CodeEntry (:doc "|把组件 props 映射到通用直接采样请求的描述输入；只做不可变数据转换。")
           :code $ quote $ defn to-direct-request (request)
             direct/DirectRequest :id (:id request) :time (:time request) :versions (:versions request) :motion (:props request) :model (:model request) :input (:input request) :resources (:resources request) :viewport $ :viewport request
-          :examples $ []
           :schema $ quote $ Fn (ComponentRequest P M I R V)
             -> $ direct/DirectRequest P M I R V
             :generics P M I R V
@@ -1655,24 +1502,21 @@
                 result $ ComponentDeclaration :scene (scene-ir/SceneDocument :nodes nodes) :motions $ concat (:motions declaration) descriptors
               resolve-declaration result 0
               , result
-          :examples $ []
           :schema $ quote $ Fn ComponentDeclaration String motion/ColorDescriptor (-> ComponentDeclaration)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.component-sample
-          :require (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene-ir) (quamolit.scene-binding :as binding) (quamolit.motion :as motion) (quamolit.host-clock :as clock) (quamolit.playback :as playback)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.component-sample $ :require (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene-ir) (quamolit.scene-binding :as binding) (quamolit.motion :as motion) (quamolit.host-clock :as clock) (quamolit.playback :as playback)
+          calcit.test :refer $ is= is-throws
     'quamolit.config $ %{} 'FileEntry
       :defs $ {} $ 'dev?
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.config
     'quamolit.controller.resolve $ %{} 'FileEntry
       :defs $ {}
-        'locate-target $ %{} 'CodeEntry (:doc |)
+        'locate-target $ %{} 'CodeEntry
           :code $ quote $ defn locate-target (tree coord)
             if (empty? coord) (Some tree)
               let
@@ -1699,11 +1543,10 @@
                         (:some value)
                           recur (quamolit.types/read-legacy-node value) (slice coord 1)
                         (:none) None
-          :examples $ []
           :schema $ quote $ Fn quamolit.types/LegacyNode (List Dynamic)
             -> $ Option quamolit.types/LegacyNode
             :open :decode
-        'resolve-target $ %{} 'CodeEntry (:doc |)
+        'resolve-target $ %{} 'CodeEntry
           :code $ quote $ defn resolve-target (tree event-name coord)
             match (locate-target tree coord)
               (:some target)
@@ -1726,7 +1569,6 @@
                         , None $ recur tree event-name $ slice coord 0
                           Some $ - (.len coord) 1
               (:none) None
-          :examples $ []
           :schema $ quote $ Fn quamolit.types/LegacyNode Tag (List Dynamic)
             -> $ Option Dynamic
             :open :decode
@@ -1752,67 +1594,57 @@
               assert= (Some child)
                 locate-target tree $ [] :root :kid
             :tags $ #{} :event :legacy :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.controller.resolve
-          :require $ quamolit.types :refer $ Component Shape
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.controller.resolve $ :require
+          quamolit.types :refer $ Component Shape
     'quamolit.core $ %{} 'FileEntry
       :defs $ {}
-        '*clicked-focus $ %{} 'CodeEntry (:doc |)
+        '*clicked-focus $ %{} 'CodeEntry
           :code $ quote $ defref *clicked-focus None
-          :examples $ []
           :schema $ quote $ Ref (Option JsValue)
-        '*drag-moving-cache $ %{} 'CodeEntry (:doc |)
+        '*drag-moving-cache $ %{} 'CodeEntry
           :code $ quote $ defref *drag-moving-cache
             Some $ [] 0 0
-          :examples $ []
           :schema $ quote $ Ref
             Option $ List Number
-        '*element-tree $ %{} 'CodeEntry (:doc |)
+        '*element-tree $ %{} 'CodeEntry
           :code $ quote $ defref *element-tree (LegacyRoot :empty)
-          :examples $ []
           :schema $ quote $ Ref LegacyRoot
-        '*last-tick $ %{} 'CodeEntry (:doc |)
+        '*last-tick $ %{} 'CodeEntry
           :code $ quote $ defref *last-tick (get-tick)
-          :examples $ []
           :schema $ quote $ Ref Number
-        'CanvasContextHost $ %{} 'CodeEntry (:doc |)
+        'CanvasContextHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasContextHost
             .scale $ Fn quamolit.core/CanvasContextHost Number Number $ -> Unit
             .translate $ Fn quamolit.core/CanvasContextHost Number Number $ -> Unit
             .clearRect $ Fn quamolit.core/CanvasContextHost Number Number Number Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'CanvasHost $ %{} 'CodeEntry (:doc |)
+        'CanvasHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasHost (:width 'Number) (:height 'Number) (:style 'quamolit.core/CanvasStyleHost)
             .get-context $ Fn quamolit.core/CanvasHost String $ -> (JsNullish quamolit.core/CanvasContextHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :height :width
           :schema $ quote Trait
-        'CanvasStyleHost $ %{} 'CodeEntry (:doc |)
+        'CanvasStyleHost $ %{} 'CodeEntry
           :code $ quote $ deftrait CanvasStyleHost (:width 'String) (:height 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :height :width
           :schema $ quote Trait
-        'EventHost $ %{} 'CodeEntry (:doc |)
+        'EventHost $ %{} 'CodeEntry
           :code $ quote $ deftrait EventHost (:clientX 'Number) (:clientY 'Number) (:offsetX 'Number) (:offsetY 'Number) (:deltaY 'Number) (:metaKey 'Bool) (:ctrlKey 'Bool) (:shiftKey 'Bool)
             .preventDefault $ Fn quamolit.core/EventHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'EventTargetHost $ %{} 'CodeEntry (:doc |)
+        'EventTargetHost $ %{} 'CodeEntry
           :code $ quote $ deftrait EventTargetHost
             .addEventListener $ Fn quamolit.core/EventTargetHost String
               Fn quamolit.core/EventHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'LegacyRoot $ %{} 'CodeEntry (:doc |)
+        'LegacyRoot $ %{} 'CodeEntry
           :code $ quote $ defenum LegacyRoot (:empty) (:node quamolit.types/LegacyNode)
-          :examples $ []
           :schema $ quote EnumDef
         'advance-frame-clock! $ %{} 'CodeEntry
           :doc "|Advance the absolute animation clock in seconds and return elapsed seconds. Reject backward time; use reset-frame-clock! to seek."
@@ -1821,18 +1653,16 @@
                 elapsed $ :elapsed $ step-frame @*last-tick seconds
               reset! *last-tick seconds
               , elapsed
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :state)
-        'cache-element-tree! $ %{} 'CodeEntry (:doc |)
+        'cache-element-tree! $ %{} 'CodeEntry
           :code $ quote $ defn cache-element-tree! (tree)
             reset! *element-tree $ match (quamolit.util.detect/legacy-option tree)
               (:none) (LegacyRoot :empty)
               (:some present)
                 LegacyRoot :node $ quamolit.types/read-legacy-node present
             , &unit
-          :examples $ []
           :schema $ quote $ Fn T (-> Unit) (:generics T) (:features :state) (:open :decode)
-        'call-paint $ %{} 'CodeEntry (:doc |)
+        'call-paint $ %{} 'CodeEntry
           :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?) (; js/console.log tree)
             let
                 ctx $ js-cast
@@ -1885,9 +1715,8 @@
                 not $ empty? @*hud-logs
                 paint-logs! ctx @*hud-logs
                 clear-hud-logs!
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Number Bool (-> Dynamic) (:features :js-ffi :state)
-        'configure-canvas $ %{} 'CodeEntry (:doc |)
+        'configure-canvas $ %{} 'CodeEntry
           :code $ quote $ defn configure-canvas (app-container)
             let
                 canvas $ js-cast app-container 'quamolit.core/CanvasHost
@@ -1902,9 +1731,8 @@
               calcit.js/js-set style :width $ str width |px
               calcit.js/js-set style :height $ str height |px
               ctx .scale dpr dpr
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi)
-        'find-hit-area $ %{} 'CodeEntry (:doc |)
+        'find-hit-area $ %{} 'CodeEntry
           :code $ quote $ defn find-hit-area (point areas)
             if (empty? areas) None $ let
                 x $ .unwrap $ .first areas
@@ -1943,11 +1771,10 @@
                   _ $ do (js/console.warn |invalid-area-data x) false
                 Some x
                 recur point $ rest areas
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List quamolit.global/TouchArea)
             -> $ Option quamolit.global/TouchArea
             :features :js-ffi
-        'handle-event $ %{} 'CodeEntry (:doc |)
+        'handle-event $ %{} 'CodeEntry
           :code $ quote $ defn handle-event (coord event-name event dispatch)
             let
                 path $ decode-map-as
@@ -1963,9 +1790,8 @@
                 if (fn? maybe-listener)
                   do (.preventDefault event) (maybe-listener event dispatch)
                   raise |invalid-legacy-listener
-          :examples $ []
           :schema $ quote $ Fn Dynamic Tag EventHost Dynamic (-> Dynamic) (:features :js-ffi :state) (:open :reflect)
-        'on-control-event $ %{} 'CodeEntry (:doc |)
+        'on-control-event $ %{} 'CodeEntry
           :code $ quote $ defn on-control-event (elapsed states delta)
             if
               decode-map-as
@@ -1993,7 +1819,6 @@
                       decode-map-as (js/Math.abs x) 'Number
                       , 0.02
                   .unwrap $ nth scales 1
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
         'paint-context-at $ %{} 'CodeEntry
           :doc "|Paint directly to a Canvas 2D context at an explicit absolute time in seconds, advancing on-tick callbacks once. Useful for visual fixtures."
@@ -2002,9 +1827,8 @@
                 elapsed $ advance-frame-clock! seconds
               cache-element-tree! tree
               paint ctx tree ([]) dispatch! elapsed true
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Number (-> Unit) (:features :js-ffi :state)
-        'paint-logs! $ %{} 'CodeEntry (:doc |)
+        'paint-logs! $ %{} 'CodeEntry
           :code $ quote $ defn paint-logs! (ctx logs)
             calcit.js/set! (.-fillStyle ctx) "|hsla(0,0%,0%,0.5)"
             calcit.js/set! (.-textAlign ctx) |left
@@ -2020,23 +1844,19 @@
                 .!fillText ctx log 10
                   + 24 $ * 10 idx
                   , 1000
-          :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
         'redraw-context $ %{} 'CodeEntry
           :doc "|Paint the current scene on a Canvas 2D context without advancing on-tick callbacks; use after a deterministic step for screenshots."
           :code $ quote $ defn redraw-context (tree ctx dispatch!) (cache-element-tree! tree)
             paint ctx tree ([]) dispatch! 0 false
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Unit) (:features :js-ffi :state)
         'redraw-page $ %{} 'CodeEntry
           :doc "|Repaint a browser canvas without advancing on-tick callbacks; pass a freshly constructed scene after a deterministic step."
           :code $ quote $ defn redraw-page (tree target dispatch!) (cache-element-tree! tree) (call-paint tree target dispatch! 0 false)
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
-        'render-page $ %{} 'CodeEntry (:doc |)
+        'render-page $ %{} 'CodeEntry
           :code $ quote $ defn render-page (tree target dispatch!)
             render-page-at tree target dispatch! $ get-tick
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
         'render-page-at $ %{} 'CodeEntry
           :doc "|Render a browser canvas at an explicit absolute time in seconds, advancing component on-tick callbacks once."
@@ -2045,14 +1865,12 @@
                 elapsed $ advance-frame-clock! seconds
               cache-element-tree! tree
               call-paint tree target dispatch! elapsed true
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Dynamic Number (-> Dynamic) (:features :js-ffi :state)
         'reset-frame-clock! $ %{} 'CodeEntry
           :doc "|Set the absolute animation clock in seconds before deterministic stepping. This does not paint or tick components."
           :code $ quote $ defn reset-frame-clock! (seconds) (reset! *last-tick seconds) &unit
-          :examples $ []
           :schema $ quote $ Fn Number (-> Unit) (:features :state)
-        'reset-stage-config! $ %{} 'CodeEntry (:doc |)
+        'reset-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn reset-stage-config! ()
             let
                 move0 $ decode-map-as
@@ -2085,9 +1903,8 @@
                         if
                           > 0.01 $ decode-map-as (js/Math.abs delta) (quote Number)
                           , 1 $ + prev $ if (> delta 0) -0.01 0.01
-          :examples $ []
           :schema $ quote $ Fn (-> Dynamic) (:features :js-ffi :state)
-        'setup-events $ %{} 'CodeEntry (:doc |)
+        'setup-events $ %{} 'CodeEntry
           :code $ quote $ defn setup-events (root-element dispatch)
             let
                 root $ js-cast root-element 'quamolit.core/EventTargetHost
@@ -2204,9 +2021,8 @@
                             x $ decode-map-as raw-scale $ quote Number
                           + x dy
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject Dynamic (-> Unit) (:features :js-ffi :state)
-        'update-stage-config! $ %{} 'CodeEntry (:doc |)
+        'update-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn update-stage-config! (move scale-change)
             let
                 scale0 $ decode-map-as
@@ -2235,23 +2051,21 @@
                         next $ &+ prev $ * 0.01 scale-change
                       &max 0.2 $ &min next 8
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number (-> Unit) (:features :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.core
-          :require
-            quamolit.types :refer $ Component
-            quamolit.util.time :refer $ get-tick
-            quamolit.render.paint :refer $ paint
-            quamolit.controller.resolve :refer $ resolve-target locate-target
-            quamolit.hud-logs :refer $ clear-hud-logs! *hud-logs
-            pointed-prompt.core :refer $ clear-prompt!
-            quamolit.global :refer $ *touch-event-areas *tracked-transform *stage-config
-            quamolit.math :refer $ point-minus point-divide point-add point-times vec-length point-scale
-            quamolit.frame-clock :refer $ step-frame
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.core $ :require
+          quamolit.types :refer $ Component
+          quamolit.util.time :refer $ get-tick
+          quamolit.render.paint :refer $ paint
+          quamolit.controller.resolve :refer $ resolve-target locate-target
+          quamolit.hud-logs :refer $ clear-hud-logs! *hud-logs
+          pointed-prompt.core :refer $ clear-prompt!
+          quamolit.global :refer $ *touch-event-areas *tracked-transform *stage-config
+          quamolit.math :refer $ point-minus point-divide point-add point-times vec-length point-scale
+          quamolit.frame-clock :refer $ step-frame
     'quamolit.cursor $ %{} 'FileEntry
       :defs $ {}
-        'gc-states $ %{} 'CodeEntry (:doc |)
+        'gc-states $ %{} 'CodeEntry
           :code $ quote $ defn gc-states (store op-data)
             let
                 cursor $ decode-map-as
@@ -2268,7 +2082,6 @@
                       maybe-dict.unwrap-or $ {}
                       Map Dynamic Dynamic
                     conj fields :data
-          :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-mixed-keys-and-first-last-payload)
             :code $ quote $ let
@@ -2286,7 +2099,7 @@
                     {} (:data 42) (|name |selected) (:stale |remove)
                 update-states store $ [] ([] |panel 7) :ignored-middle 42
             :tags $ #{} :cursor :legacy :unit
-        'update-in-map $ %{} 'CodeEntry (:doc |)
+        'update-in-map $ %{} 'CodeEntry
           :code $ quote $ defn update-in-map (m path f)
             let
                 dict $ decode-map-as m $ Map Dynamic Dynamic
@@ -2301,13 +2114,12 @@
                       let
                           child $ .unwrap-or (&map:get dict k) ({})
                         assoc dict k $ update-in-map child tail f
-          :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic)
             Fn (Option Dynamic) (-> Dynamic)
             -> Dynamic
             :features :js-ffi
             :open :decode
-        'update-states $ %{} 'CodeEntry (:doc |)
+        'update-states $ %{} 'CodeEntry
           :code $ quote $ defn update-states (store op-data)
             let
                 cursor $ decode-map-as
@@ -2317,38 +2129,31 @@
               update-in-map store
                 concat ([] :states) cursor $ [] :data
                 fn (_prev) data
-          :examples $ []
           :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.cursor
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.cursor
     'quamolit.device-recovery $ %{} 'FileEntry
       :defs $ {}
-        'CreateOutcome $ %{} 'CodeEntry (:doc |)
+        'CreateOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum CreateOutcome (:ready) (:failed String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ProbeOutcome $ %{} 'CodeEntry (:doc |)
+        'ProbeOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum ProbeOutcome (:ready) (:fallback String) (:failed String)
-          :examples $ []
           :schema $ quote EnumDef
-        'RecoveryAction $ %{} 'CodeEntry (:doc |)
+        'RecoveryAction $ %{} 'CodeEntry
           :code $ quote $ defenum RecoveryAction (:probe Number Number) (:create Number Number) (:install Number Number) (:release Number) (:show-fallback Number String) (:show-failure Number String)
-          :examples $ []
           :schema $ quote EnumDef
-        'RecoveryPhase $ %{} 'CodeEntry (:doc |)
+        'RecoveryPhase $ %{} 'CodeEntry
           :code $ quote $ defenum RecoveryPhase (:idle) (:probing) (:creating) (:ready) (:fallback String) (:failed String) (:closed)
-          :examples $ []
           :schema $ quote EnumDef
-        'RecoveryState $ %{} 'CodeEntry (:doc |)
+        'RecoveryState $ %{} 'CodeEntry
           :code $ quote $ defstruct RecoveryState (:generation Number) (:phase quamolit.device-recovery/RecoveryPhase) (:resource-version Number) (:attempts Number) (:losses Number)
-          :examples $ []
           :schema $ quote StructDef
-        'RecoveryTransition $ %{} 'CodeEntry (:doc |)
+        'RecoveryTransition $ %{} 'CodeEntry
           :code $ quote $ defstruct RecoveryTransition (:state quamolit.device-recovery/RecoveryState)
             :actions $ List quamolit.device-recovery/RecoveryAction
-          :examples $ []
           :schema $ quote StructDef
-        'close-recovery $ %{} 'CodeEntry (:doc |)
+        'close-recovery $ %{} 'CodeEntry
           :code $ quote $ defn close-recovery (state)
             let
                 next $ struct-with state
@@ -2358,17 +2163,14 @@
                 phase-holds-host? $ :phase state
                 transition next $ [] $ RecoveryAction :release (:generation state)
                 transition next $ empty-actions
-          :examples $ []
           :schema $ quote $ Fn RecoveryState (-> RecoveryTransition)
-        'create-failed $ %{} 'CodeEntry (:doc |)
+        'create-failed $ %{} 'CodeEntry
           :code $ quote $ defn create-failed (message) (CreateOutcome :failed message)
-          :examples $ []
           :schema $ quote $ Fn String (-> CreateOutcome)
-        'create-ready $ %{} 'CodeEntry (:doc |)
+        'create-ready $ %{} 'CodeEntry
           :code $ quote $ defn create-ready () (CreateOutcome :ready)
-          :examples $ []
           :schema $ quote $ Fn (-> CreateOutcome)
-        'create-resolved $ %{} 'CodeEntry (:doc |)
+        'create-resolved $ %{} 'CodeEntry
           :code $ quote $ defn create-resolved (state generation outcome)
             if
               or
@@ -2384,9 +2186,8 @@
                   transition
                     struct-with state $ :phase $ RecoveryPhase :failed message
                     [] (RecoveryAction :release generation) (RecoveryAction :show-failure generation message)
-          :examples $ []
           :schema $ quote $ Fn RecoveryState Number CreateOutcome (-> RecoveryTransition)
-        'device-lost $ %{} 'CodeEntry (:doc |)
+        'device-lost $ %{} 'CodeEntry
           :code $ quote $ defn device-lost (state generation message)
             if
               and
@@ -2400,41 +2201,34 @@
                     , :losses $ + 1 (:losses state)
                 transition next $ [] (RecoveryAction :release generation) (RecoveryAction :show-fallback generation message) (RecoveryAction :probe next-generation version)
               transition state $ empty-actions
-          :examples $ []
           :schema $ quote $ Fn RecoveryState Number String (-> RecoveryTransition)
-        'empty-actions $ %{} 'CodeEntry (:doc |)
+        'empty-actions $ %{} 'CodeEntry
           :code $ quote $ defn empty-actions () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List RecoveryAction
-        'initial-state $ %{} 'CodeEntry (:doc |)
+        'initial-state $ %{} 'CodeEntry
           :code $ quote $ defn initial-state (version)
             assert |invalid-recovery-resource-version $ valid-resource-version? version
             RecoveryState :generation 0 :phase (RecoveryPhase :idle) :resource-version version :attempts 0 :losses 0
-          :examples $ []
           :schema $ quote $ Fn Number (-> RecoveryState)
-        'phase-holds-host? $ %{} 'CodeEntry (:doc |)
+        'phase-holds-host? $ %{} 'CodeEntry
           :code $ quote $ defn phase-holds-host? (phase)
             match phase
               (:probing) true
               (:creating) true
               (:ready) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn RecoveryPhase (-> Bool)
-        'probe-failed $ %{} 'CodeEntry (:doc |)
+        'probe-failed $ %{} 'CodeEntry
           :code $ quote $ defn probe-failed (message) (ProbeOutcome :failed message)
-          :examples $ []
           :schema $ quote $ Fn String (-> ProbeOutcome)
-        'probe-fallback $ %{} 'CodeEntry (:doc |)
+        'probe-fallback $ %{} 'CodeEntry
           :code $ quote $ defn probe-fallback (message) (ProbeOutcome :fallback message)
-          :examples $ []
           :schema $ quote $ Fn String (-> ProbeOutcome)
-        'probe-ready $ %{} 'CodeEntry (:doc |)
+        'probe-ready $ %{} 'CodeEntry
           :code $ quote $ defn probe-ready () (ProbeOutcome :ready)
-          :examples $ []
           :schema $ quote $ Fn (-> ProbeOutcome)
-        'probe-resolved $ %{} 'CodeEntry (:doc |)
+        'probe-resolved $ %{} 'CodeEntry
           :code $ quote $ defn probe-resolved (state generation outcome)
             if
               or
@@ -2457,9 +2251,8 @@
                   transition
                     struct-with state $ :phase $ RecoveryPhase :failed message
                     [] $ RecoveryAction :show-failure generation message
-          :examples $ []
           :schema $ quote $ Fn RecoveryState Number ProbeOutcome (-> RecoveryTransition)
-        'request-open $ %{} 'CodeEntry (:doc |)
+        'request-open $ %{} 'CodeEntry
           :code $ quote $ defn request-open (state version)
             assert |invalid-recovery-resource-version $ valid-resource-version? version
             let
@@ -2483,19 +2276,16 @@
                       RecoveryAction :release $ :generation state
                       , probe
                     transition next $ [] probe
-          :examples $ []
           :schema $ quote $ Fn RecoveryState Number (-> RecoveryTransition)
-        'transition $ %{} 'CodeEntry (:doc |)
+        'transition $ %{} 'CodeEntry
           :code $ quote $ defn transition (state actions) (RecoveryTransition :state state :actions actions)
-          :examples $ []
           :schema $ quote $ Fn RecoveryState (List RecoveryAction) (-> RecoveryTransition)
-        'update-resource-version $ %{} 'CodeEntry (:doc |)
+        'update-resource-version $ %{} 'CodeEntry
           :code $ quote $ defn update-resource-version (state version)
             assert |invalid-recovery-resource-version $ valid-resource-version? version
             struct-with state $ :resource-version version
-          :examples $ []
           :schema $ quote $ Fn RecoveryState Number (-> RecoveryState)
-        'valid-resource-version? $ %{} 'CodeEntry (:doc |)
+        'valid-resource-version? $ %{} 'CodeEntry
           :code $ quote $ defn valid-resource-version? (version)
             match (try-decode-map-as version Number)
               (:ok n)
@@ -2504,26 +2294,22 @@
                   >= n 0
                   = n $ round n
               (:err _) false
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.device-recovery
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.device-recovery
     'quamolit.direct-frame $ %{} 'FileEntry
       :defs $ {}
         'DirectFrame $ %{} 'CodeEntry
           :doc "|A sampled value plus the exact identity, time and revisions used to produce it."
           :code $ quote $ defstruct DirectFrame (:generics S) (:id String) (:time Number) (:versions quamolit.direct-frame/FrameVersions) (:scene S)
-          :examples $ []
           :schema $ quote StructDef
         'DirectRequest $ %{} 'CodeEntry
           :doc "|Typed, complete logical input for one arbitrary-time direct sample."
           :code $ quote $ defstruct DirectRequest (:generics D M I R V) (:id String) (:time Number) (:versions quamolit.direct-frame/FrameVersions) (:motion D) (:model M) (:input I) (:resources R) (:viewport V)
-          :examples $ []
           :schema $ quote StructDef
         'FrameVersions $ %{} 'CodeEntry
           :doc "|Explicit nonnegative integer revisions for every declared direct-sampling dependency."
           :code $ quote $ defstruct FrameVersions (:component Number) (:motion Number) (:model Number) (:input Number) (:resources Number) (:viewport Number)
-          :examples $ []
           :schema $ quote StructDef
         'resample-at $ %{} 'CodeEntry
           :doc "|Reuse a previous frame only when id, time and all declared dependency revisions match."
@@ -2535,7 +2321,6 @@
                 = (:time previous) (:time request)
                 = (:versions previous) (:versions request)
               , previous $ sample-at request evaluate
-          :examples $ []
           :schema $ quote $ Fn (DirectFrame S) (DirectRequest D M I R V)
             Fn D M I R V Number $ -> S
             -> $ DirectFrame S
@@ -2627,7 +2412,6 @@
           :code $ quote $ defn sample-at (request evaluate)
             assert |invalid-direct-request $ valid-direct-request? request
             DirectFrame :id (:id request) :time (:time request) :versions (:versions request) :scene $ evaluate (:motion request) (:model request) (:input request) (:resources request) (:viewport request) (:time request)
-          :examples $ []
           :schema $ quote $ Fn (DirectRequest D M I R V)
             Fn D M I R V Number $ -> S
             -> $ DirectFrame S
@@ -2639,7 +2423,6 @@
               not $ empty? $ :id request
               finite-number? $ :time request
               valid-frame-versions? $ :versions request
-          :examples $ []
           :schema $ quote $ Fn (DirectRequest D M I R V) (-> Bool) (:generics D M I R V)
         'valid-frame-versions? $ %{} 'CodeEntry
           :doc "|Reject negative, fractional or non-finite dependency revisions."
@@ -2651,31 +2434,26 @@
               valid-version? $ :input versions
               valid-version? $ :resources versions
               valid-version? $ :viewport versions
-          :examples $ []
           :schema $ quote $ Fn FrameVersions (-> Bool)
         'valid-version? $ %{} 'CodeEntry
           :doc "|A single dependency revision must be finite, nonnegative and integral."
           :code $ quote $ defn valid-version? (value)
             and (finite-number? value) (>= value 0)
               = value $ floor value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.direct-frame
-          :require
-            quamolit.motion :refer $ finite-number? Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.direct-frame $ :require
+          quamolit.motion :refer $ finite-number? Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar
+          calcit.test :refer $ is= is-throws
     'quamolit.examples.binary-tree $ %{} 'FileEntry
       :defs $ {}
-        'BranchPose $ %{} 'CodeEntry (:doc |)
+        'BranchPose $ %{} 'CodeEntry
           :code $ quote $ defstruct BranchPose (:x Number) (:y Number) (:angle Number) (:scale Number)
-          :examples $ []
           :schema $ quote StructDef
-        'BranchSlot $ %{} 'CodeEntry (:doc |)
+        'BranchSlot $ %{} 'CodeEntry
           :code $ quote $ defstruct BranchSlot (:parent Number) (:left? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'branches $ %{} 'CodeEntry (:doc |)
+        'branches $ %{} 'CodeEntry
           :code $ quote $ defn branches (time depth id x y angle scale)
             let
                 left $ segment (str id |L) x y angle scale 80 -220
@@ -2697,7 +2475,6 @@
                   branches time (dec depth) (str id |R) (:x1 right) (:y1 right)
                     + angle $ * degree $ + 10 (* 20 shift-b)
                     * scale $ + 0.73 $ * 2 shift-b
-          :examples $ []
           :schema $ quote $ Fn Number Number String Number Number Number Number
             -> $ List strokes/RoundPolyline
         'build-plan $ %{} 'CodeEntry (:doc "|声明一次树拓扑与共享局部几何；绝对时间仅采样姿态/仿射矩阵。深度变化显式重新构建。")
@@ -2712,7 +2489,6 @@
                     struct-with node $ :content $ scene/SceneContent :polyline geometry
                 slots $ build-slots depth -1 false $ empty-branch-slots
               retained/build-plan document slots time sample-transforms
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ retained/PathPlan $ List BranchSlot
           :tests $ [] $ %{} 'TestEntry (:name |retained-path-replay)
@@ -2730,18 +2506,16 @@
                 index $ .len slots
                 next $ conj slots $ BranchSlot :parent parent :left? left?
               if (= depth 0) next $ build-slots (dec depth) index false $ build-slots (dec depth) index true next
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool (List BranchSlot)
             -> $ List BranchSlot
-        'component-request $ %{} 'CodeEntry (:doc |)
+        'component-request $ %{} 'CodeEntry
           :code $ quote $ defn component-request (time depth)
             component/ComponentRequest :id |binary-tree :time time :versions
               direct/FrameVersions :component depth :motion 0 :model 0 :input 0 :resources 0 :viewport 0
               , :props depth :model 0 :input 0 :resources 0 :viewport 0
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ component/ComponentRequest Number Number Number Number Number
-        'declare-execution $ %{} 'CodeEntry (:doc |)
+        'declare-execution $ %{} 'CodeEntry
           :code $ quote $ defn declare-execution (depth model input resources viewport)
             let
                 initial $ build-plan 0 depth
@@ -2749,29 +2523,24 @@
               execution/ExecutionDeclaration :component
                 component/ComponentDeclaration :scene (:scene initial) :motions $ []
                 , :transforms $ execution/TransformSampler :cpu $ fn (time) (sample-transforms slots time)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> execution/ExecutionDeclaration)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time depth)
             reference/draw-reference! context $ scene-at time depth
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number Number (-> Unit) (:features :js-ffi)
-        'empty-branch-slots $ %{} 'CodeEntry (:doc |)
+        'empty-branch-slots $ %{} 'CodeEntry
           :code $ quote $ defn empty-branch-slots () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List BranchSlot
-        'empty-poses $ %{} 'CodeEntry (:doc |)
+        'empty-poses $ %{} 'CodeEntry
           :code $ quote $ defn empty-poses () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List BranchPose
-        'evaluate $ %{} 'CodeEntry (:doc |)
+        'evaluate $ %{} 'CodeEntry
           :code $ quote $ defn evaluate (depth model input resources viewport time) (branches time depth |root 0 240 0 1)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number
             -> $ List strokes/RoundPolyline
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (time depth)
             assert |invalid-tree-depth $ and (motion/finite-number? depth)
               = depth $ floor depth
@@ -2782,7 +2551,6 @@
                 direct/FrameVersions :component 0 :motion depth :model 0 :input 0 :resources 0 :viewport 0
                 , :motion depth :model 0 :input 0 :resources 0 :viewport 0
               , evaluate
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ direct/DirectFrame $ List strokes/RoundPolyline
           :tests $ [] $ %{} 'TestEntry (:name |original-depth-and-replay)
@@ -2792,13 +2560,11 @@
                 :scene $ frame-at 1 5
                 :scene $ frame-at 1 5
               is= 1 $ .len $ :scene (frame-at 0 0)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
         'sample-poses $ %{} 'CodeEntry (:doc "|按保留父索引求解世界姿态；摆动频率每帧各求值一次，仍分配每分支姿态。")
           :code $ quote $ defn sample-poses (slots time)
@@ -2834,10 +2600,9 @@
                               if (:left? slot)
                                 + 0.6 $ * 1.3 sa
                                 + 0.73 $ * 2 sb
-          :examples $ []
           :schema $ quote $ Fn (List BranchSlot) Number
             -> $ List BranchPose
-        'sample-transforms $ %{} 'CodeEntry (:doc |)
+        'sample-transforms $ %{} 'CodeEntry
           :code $ quote $ defn sample-transforms (slots time)
             map (sample-poses slots time)
               fn (pose)
@@ -2847,7 +2612,6 @@
                     s $ * (:scale pose)
                       sin $ :angle pose
                   scene/Matrix2D :a c :b s :c (- 0 s) :d c :e (:x pose) :f $ :y pose
-          :examples $ []
           :schema $ quote $ Fn (List BranchSlot) Number
             -> $ List scene/Matrix2D
         'scene-at $ %{} 'CodeEntry
@@ -2857,9 +2621,8 @@
               :scene $ frame-at time depth
               fn (path)
                 scene/SceneNode :id (:id path) :key (:id path) :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polyline $ scene/PolylineNode :points (:points path) :width (:width path) :stroke (:color path)
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> scene/SceneDocument)
-        'segment $ %{} 'CodeEntry (:doc |)
+        'segment $ %{} 'CodeEntry
           :code $ quote $ defn segment (id x y angle scale dx dy)
             let
                 c $ cos angle
@@ -2869,36 +2632,31 @@
                 , :y1
                   + y $ * scale $ + (* s dx) (* c dy)
                   , :width (* 4 scale) :color $ motion/ColorRgba :r 0.1 :g (/ 19 30) :b 0.9 :a 1
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number Number (-> strokes/StrokeSegment)
-        'start-component $ %{} 'CodeEntry (:doc |)
+        'start-component $ %{} 'CodeEntry
           :code $ quote $ defn start-component (time depth)
             execution/build-execution-plan (component-request time depth) declare-execution
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> execution/ComponentPlan)
-        'update-component $ %{} 'CodeEntry (:doc |)
+        'update-component $ %{} 'CodeEntry
           :code $ quote $ defn update-component (plan time depth)
             execution/update-execution-plan plan (component-request time depth) declare-execution
-          :examples $ []
           :schema $ quote $ Fn execution/ComponentPlan Number Number (-> execution/ComponentPlan)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.binary-tree
-          :require (quamolit.canvas-strokes :as strokes) (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
-            calcit.test :refer $ is=
-            quamolit.scene-ir :as scene
-            quamolit.canvas-reference :as reference
-            quamolit.retained-path :as retained
-            quamolit.retained-component :as execution
-            quamolit.component-sample :as component
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.binary-tree $ :require (quamolit.canvas-strokes :as strokes) (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
+          calcit.test :refer $ is=
+          quamolit.scene-ir :as scene
+          quamolit.canvas-reference :as reference
+          quamolit.retained-path :as retained
+          quamolit.retained-component :as execution
+          quamolit.component-sample :as component
     'quamolit.examples.clock $ %{} 'FileEntry
       :defs $ {}
-        'build-positions $ %{} 'CodeEntry (:doc |)
+        'build-positions $ %{} 'CodeEntry
           :code $ quote $ defn build-positions (position current previous phase acc)
             if (>= position 6) acc $ recur (inc position) current previous phase $ build-segments position current previous phase 0 acc
-          :examples $ []
           :schema $ quote $ Fn Number (List Number) (List Number) Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'build-segments $ %{} 'CodeEntry (:doc |)
+        'build-segments $ %{} 'CodeEntry
           :code $ quote $ defn build-segments (position current previous phase index acc)
             if (>= index 7) acc $ let
                 opacity $ segment-opacity index (&list:nth current position) (&list:nth previous position) phase
@@ -2906,15 +2664,13 @@
                 if (> opacity 0)
                   conj acc $ segment-node position index opacity
                   , acc
-          :examples $ []
           :schema $ quote $ Fn Number (List Number) (List Number) Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'digit-masks $ %{} 'CodeEntry (:doc |)
+        'digit-masks $ %{} 'CodeEntry
           :code $ quote $ def digit-masks
             [] ([] 1 2 3 4 5 6) ([] 1 6) ([] 0 1 2 4 5) ([] 0 1 2 5 6) ([] 0 1 3 6) ([] 0 2 3 5 6) ([] 0 2 3 4 5 6) ([] 1 2 6) ([] 0 1 2 3 4 5 6) ([] 0 1 2 3 5 6)
-          :examples $ []
           :schema $ quote $ List (List Number)
-        'digits-at $ %{} 'CodeEntry (:doc |)
+        'digits-at $ %{} 'CodeEntry
           :code $ quote $ defn digits-at (time)
             let
                 safe $ &number:rem (floor time) 86400
@@ -2929,7 +2685,6 @@
                 &number:rem mins 10
                 floor $ / secs 10
                 &number:rem secs 10
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List Number
           :tests $ [] $ %{} 'TestEntry (:name |carry-and-wrap)
@@ -2942,53 +2697,46 @@
               assert= ([] 2 3 5 9 5 9) (digits-at 86399)
               assert= ([] 0 0 0 0 0 0) (digits-at 86400)
             :tags $ #{} :clock :unit
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time)
             reference/draw-reference! context $ scene-at time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit)
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'position-x $ %{} 'CodeEntry (:doc |)
+        'position-x $ %{} 'CodeEntry
           :code $ quote $ defn position-x (index)
             &list:nth ([] -280 -200 -80 0 120 200) index
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scatter-offset $ %{} 'CodeEntry (:doc |)
+        'scatter-offset $ %{} 'CodeEntry
           :code $ quote $ defn scatter-offset (position index coordinate spread)
             let
                 seed $ + 0.5 (* position 77) (* index 31) (* coordinate 13)
                 value $ * 43758.5453 $ sin seed
                 fraction $ - value $ floor value
               * spread $ - (* 2 fraction) 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> Number)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time)
             let
                 current $ digits-at time
                 previous $ digits-at $ - time 1
                 phase $ - time $ floor time
               scene/SceneDocument :nodes $ build-positions 0 current previous phase $ empty-nodes
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
           :tests $ [] $ %{} 'TestEntry (:name |settled-segments)
             :code $ quote $ do
               assert= 32 $ .len $ :nodes (scene-at 60.5)
               assert= 36 $ .len $ :nodes (scene-at 0.5)
             :tags $ #{} :clock :unit
-        'segment-node $ %{} 'CodeEntry (:doc |)
+        'segment-node $ %{} 'CodeEntry
           :code $ quote $ defn segment-node (position index opacity)
             scene/SceneNode :id (str |clock- position |- index) :key (str |clock- position |- index) :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polyline $ scene/PolylineNode :points
               segment-points index (position-x position) opacity position
@@ -2996,16 +2744,14 @@
                 if (< opacity 1)
                   motion/ColorRgba :r 0.62 :g 0.9466666667 :b 0.98 :a opacity
                   motion/ColorRgba :r 0.43 :g 0.43 :b 0.97 :a opacity
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> scene/SceneNode)
-        'segment-on? $ %{} 'CodeEntry (:doc |)
+        'segment-on? $ %{} 'CodeEntry
           :code $ quote $ defn segment-on? (mask index)
             if (empty? mask) false $ if
               = (&list:nth mask 0) index
               , true $ recur (rest mask) index
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number (-> Bool)
-        'segment-opacity $ %{} 'CodeEntry (:doc |)
+        'segment-opacity $ %{} 'CodeEntry
           :code $ quote $ defn segment-opacity (index current previous phase)
             let
                 on? $ segment-on? (&list:nth digit-masks current) index
@@ -3013,9 +2759,8 @@
                 raw $ / phase 0.25
                 ramp $ if (> raw 1) 1 raw
               if (and on? was?) 1 $ if on? ramp $ if was? (- 1 ramp) 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> Number)
-        'segment-points $ %{} 'CodeEntry (:doc |)
+        'segment-points $ %{} 'CodeEntry
           :code $ quote $ defn segment-points (index ox opacity position)
             let
                 s $ &list:nth segments index
@@ -3035,46 +2780,39 @@
                   , :y $ +
                     * 100 $ &list:nth s 3
                     * scatter $ scatter-offset position index 3 160
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number
             -> $ List motion/Vec2
-        'segments $ %{} 'CodeEntry (:doc |)
+        'segments $ %{} 'CodeEntry
           :code $ quote $ def segments
             [] ([] 0 1 1 1) ([] 1 1 1 0) ([] 1 0 0 0) ([] 0 0 0 1) ([] 0 1 0 2) ([] 0 2 1 2) ([] 1 2 1 1)
-          :examples $ []
           :schema $ quote $ List (List Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.clock
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.clock $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
     'quamolit.examples.cohort-pulse $ %{} 'FileEntry
       :defs $ {}
-        'SwitchModel $ %{} 'CodeEntry (:doc |)
+        'SwitchModel $ %{} 'CodeEntry
           :code $ quote $ defstruct SwitchModel (:id String) (:initial Number) (:intent quamolit.transition/TransitionIntent)
             :events $ List quamolit.transition/TransitionEvent
             :at Number
-          :examples $ []
           :schema $ quote StructDef
-        'active? $ %{} 'CodeEntry (:doc |)
+        'active? $ %{} 'CodeEntry
           :code $ quote $ defn active? (model time)
             transition/transition-active? (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn SwitchModel Number (-> Bool)
-        'branch-at $ %{} 'CodeEntry (:doc |)
+        'branch-at $ %{} 'CodeEntry
           :code $ quote $ defn branch-at (model time)
             assert |invalid-cohort-branch-time $ and (motion/finite-number? time) (>= time 0)
             if
               < time $ :at model
               initial-switch (:id model) (position-at model time)
               , model
-          :examples $ []
           :schema $ quote $ Fn SwitchModel Number (-> SwitchModel)
-        'build-rows $ %{} 'CodeEntry (:doc |)
+        'build-rows $ %{} 'CodeEntry
           :code $ quote $ defn build-rows (index filter-position time acc)
             if (> index 5) acc $ recur (inc index) filter-position time $ concat acc (row-nodes index filter-position time)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'cell-nodes $ %{} 'CodeEntry (:doc |)
+        'cell-nodes $ %{} 'CodeEntry
           :code $ quote $ defn cell-nodes (index day y alpha time acc)
             if (> day 6) acc $ let
                 reveal $ ui/stagger-at
@@ -3094,20 +2832,17 @@
                     + 0.25 $ * value 0.38
                     - 0.46 $ * value 0.18
                     * cell-alpha 0.92
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (r g b alpha)
             motion/ColorRgba :r r :g g :b b :a alpha
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'day-bias $ %{} 'CodeEntry (:doc |)
+        'day-bias $ %{} 'CodeEntry
           :code $ quote $ defn day-bias (day)
             &list:nth ([] 0.04 0.13 0.08 0.2 0.11 0.24 0.17) day
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'detail-nodes $ %{} 'CodeEntry (:doc |)
+        'detail-nodes $ %{} 'CodeEntry
           :code $ quote $ defn detail-nodes (alpha)
             if (<= alpha 0) ([])
               []
@@ -3121,40 +2856,34 @@
                 text-node |detail/step-b-label "|Day 4 churn accelerated" 230 117 11 $ color 0.79 0.86 0.82 alpha
                 rect-node |detail/step-c 210 150 8 8 $ color 0.33 0.8 0.7 alpha
                 text-node |detail/step-c-label "|Recovery message queued" 230 159 11 $ color 0.79 0.86 0.82 alpha
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context filter-model panel-model time)
             reference/draw-reference! context $ scene-at filter-model panel-model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost SwitchModel SwitchModel Number (-> Unit)
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'heat-value $ %{} 'CodeEntry (:doc |)
+        'heat-value $ %{} 'CodeEntry
           :code $ quote $ defn heat-value (index day)
             let
                 risk-boost $ if (risk-row? index) 0.26 0
                 value $ + 0.13 (* index 0.045) (day-bias day) risk-boost
               if (> value 1) 1 value
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'initial-switch $ %{} 'CodeEntry (:doc |)
+        'initial-switch $ %{} 'CodeEntry
           :code $ quote $ defn initial-switch (id position)
             assert |invalid-cohort-position $ and (motion/finite-number? position) (>= position 0) (<= position 1)
             SwitchModel :id id :initial position :intent
               transition/start-transition id position position 0 0 $ motion/Easing :smoothstep
               , :events ([]) :at 0
-          :examples $ []
           :schema $ quote $ Fn String Number (-> SwitchModel)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'position-at $ %{} 'CodeEntry (:doc |)
+        'position-at $ %{} 'CodeEntry
           :code $ quote $ defn position-at (model time)
             assert |invalid-cohort-time $ and (motion/finite-number? time) (>= time 0)
             if
@@ -3164,38 +2893,31 @@
                 :events model
                 , time
               transition/sample-transition (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn SwitchModel Number (-> Number)
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id x y width height fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width width :height height :fill fill
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'risk-rank $ %{} 'CodeEntry (:doc |)
+        'risk-rank $ %{} 'CodeEntry
           :code $ quote $ defn risk-rank (index)
             if (= index 1) 0 $ if (= index 3) 1 2
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'risk-row? $ %{} 'CodeEntry (:doc |)
+        'risk-row? $ %{} 'CodeEntry
           :code $ quote $ defn risk-row? (index)
             or (= index 1) (= index 3) (= index 5)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-        'row-alpha $ %{} 'CodeEntry (:doc |)
+        'row-alpha $ %{} 'CodeEntry
           :code $ quote $ defn row-alpha (index filter-position)
             if (risk-row? index) 1 $ - 1 filter-position
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'row-name $ %{} 'CodeEntry (:doc |)
+        'row-name $ %{} 'CodeEntry
           :code $ quote $ defn row-name (index)
             &list:nth ([] |ORBITAL |NORTHSTAR |CANOPY |EMBER |HARBOR |QUARTZ) index
-          :examples $ []
           :schema $ quote $ Fn Number (-> String)
-        'row-nodes $ %{} 'CodeEntry (:doc |)
+        'row-nodes $ %{} 'CodeEntry
           :code $ quote $ defn row-nodes (index filter-position time)
             let
                 y $ row-y index filter-position
@@ -3219,23 +2941,20 @@
                       + y 23
                       , 11 tint
                   cell-nodes index 0 y shown time $ empty-nodes
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ List scene/SceneNode
-        'row-score $ %{} 'CodeEntry (:doc |)
+        'row-score $ %{} 'CodeEntry
           :code $ quote $ defn row-score (index)
             &list:nth ([] 82 41 76 34 69 28) index
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'row-y $ %{} 'CodeEntry (:doc |)
+        'row-y $ %{} 'CodeEntry
           :code $ quote $ defn row-y (index filter-position)
             let
                 full-y $ + -37 $ * index 45
                 risk-y $ + -28 $ * (risk-rank index) 82
               if (risk-row? index) (ui/morph-number full-y risk-y filter-position) full-y
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (filter-model panel-model time)
             let
                 filter-position $ position-at filter-model time
@@ -3283,9 +3002,8 @@
                 build-rows 0 filter-position time $ empty-nodes
                 summary-nodes $ * reveal $ - 1 panel-position
                 detail-nodes $ * reveal panel-position
-          :examples $ []
           :schema $ quote $ Fn SwitchModel SwitchModel Number (-> scene/SceneDocument)
-        'set-switch $ %{} 'CodeEntry (:doc |)
+        'set-switch $ %{} 'CodeEntry
           :code $ quote $ defn set-switch (model target at duration)
             assert |invalid-cohort-target $ or (= target 0) (= target 1)
             assert |invalid-cohort-event-time $ and (motion/finite-number? at)
@@ -3301,9 +3019,8 @@
                 :events $ conj (:events model)
                   transition/TransitionEvent :at at :to target :duration duration :easing $ motion/Easing :smoothstep
                 :at at
-          :examples $ []
           :schema $ quote $ Fn SwitchModel Number Number Number (-> SwitchModel)
-        'summary-nodes $ %{} 'CodeEntry (:doc |)
+        'summary-nodes $ %{} 'CodeEntry
           :code $ quote $ defn summary-nodes (alpha)
             if (<= alpha 0) ([])
               []
@@ -3314,39 +3031,33 @@
                 text-node |summary/alert-label "|RISK QUEUE" 210 70 11 $ color 0.94 0.62 0.43 alpha
                 text-node |summary/alert-value |3 210 116 34 $ color 0.96 0.66 0.43 alpha
                 text-node |summary/note "|Filter to isolate decay" 210 154 11 $ color 0.58 0.73 0.72 alpha
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id label x y size fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size size :text label :fill fill :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'tween-at $ %{} 'CodeEntry (:doc |)
+        'tween-at $ %{} 'CodeEntry
           :code $ quote $ defn tween-at (start duration from to time) (ui/tween-at start duration from to time)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.cohort-pulse
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.ui-motion :as ui)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.cohort-pulse $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.ui-motion :as ui)
     'quamolit.examples.curve $ %{} 'FileEntry
       :defs $ {}
-        'build-curve $ %{} 'CodeEntry (:doc |)
+        'build-curve $ %{} 'CodeEntry
           :code $ quote $ defn build-curve (k time acc)
             if (> k 32) acc $ recur (inc k) time $ concat acc (curve-point k time)
-          :examples $ []
           :schema $ quote $ Fn Number Number (List motion/Vec2)
             -> $ List motion/Vec2
-        'build-curve-segments $ %{} 'CodeEntry (:doc |)
+        'build-curve-segments $ %{} 'CodeEntry
           :code $ quote $ defn build-curve-segments (k time acc)
             if (> k 32) acc $ let
                 controls $ curve-point k time
                 segment $ scene/CubicSegment :control-1 (&list:nth controls 0) :control-2 (&list:nth controls 1) :end $ &list:nth controls 2
               recur (inc k) time $ conj acc segment
-          :examples $ []
           :schema $ quote $ Fn Number Number (List scene/CubicSegment)
             -> $ List scene/CubicSegment
-        'cubic-point $ %{} 'CodeEntry (:doc |)
+        'cubic-point $ %{} 'CodeEntry
           :code $ quote $ defn cubic-point (p0 p1 p2 p3 u)
             let
                 v $ - 1 u
@@ -3365,13 +3076,11 @@
                   * b $ :y p1
                   * c $ :y p2
                   * d $ :y p3
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number (-> motion/Vec2)
-        'curve-degree $ %{} 'CodeEntry (:doc |)
+        'curve-degree $ %{} 'CodeEntry
           :code $ quote $ def curve-degree (/ &PI 180)
-          :examples $ []
           :schema $ quote Number
-        'curve-point $ %{} 'CodeEntry (:doc |)
+        'curve-point $ %{} 'CodeEntry
           :code $ quote $ defn curve-point (k time)
             let
                 rotation $ curve-rotation time
@@ -3391,16 +3100,14 @@
                   * 60 $ sin $ * curve-degree theta
                   , :y $ - 0 $ * 60
                     cos $ * curve-degree theta
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List motion/Vec2
-        'curve-points $ %{} 'CodeEntry (:doc |)
+        'curve-points $ %{} 'CodeEntry
           :code $ quote $ defn curve-points (time)
             let
                 start $ motion/Vec2 :x 0 :y -60
                 body $ build-curve 1 time $ empty-vec2s
               prepend (conj body start) start
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List motion/Vec2
           :tests $ [] $ %{} 'TestEntry (:name |closed-star-count)
@@ -3409,49 +3116,41 @@
               assert= 98 $ .len $ curve-points 5
               assert= (curve-points 3) (curve-points 3)
             :tags $ #{} :curve :unit
-        'curve-rotation $ %{} 'CodeEntry (:doc |)
+        'curve-rotation $ %{} 'CodeEntry
           :code $ quote $ defn curve-rotation (time)
             let
                 raw $ * 0.3 time
               - raw $ * 360 $ floor (/ raw 360)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'curve-unit $ %{} 'CodeEntry (:doc |)
+        'curve-unit $ %{} 'CodeEntry
           :code $ quote $ def curve-unit
             / (* 2 &PI) 32
-          :examples $ []
           :schema $ quote Number
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time)
             reference/draw-reference! context $ scene-at time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit)
-        'empty-cubic-segments $ %{} 'CodeEntry (:doc |)
+        'empty-cubic-segments $ %{} 'CodeEntry
           :code $ quote $ defn empty-cubic-segments () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/CubicSegment
-        'empty-vec2s $ %{} 'CodeEntry (:doc |)
+        'empty-vec2s $ %{} 'CodeEntry
           :code $ quote $ defn empty-vec2s () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/Vec2
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'sample-curve-segment $ %{} 'CodeEntry (:doc |)
+        'sample-curve-segment $ %{} 'CodeEntry
           :code $ quote $ defn sample-curve-segment (p0 p1 p2 p3 index acc)
             if (> index 16) acc $ recur p0 p1 p2 p3 (inc index)
               conj acc $ cubic-point p0 p1 p2 p3 $ / index 16
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number (List motion/Vec2)
             -> $ List motion/Vec2
-        'sampled-curve-from $ %{} 'CodeEntry (:doc |)
+        'sampled-curve-from $ %{} 'CodeEntry
           :code $ quote $ defn sampled-curve-from (k time start acc)
             if (> k 32) acc $ let
                 controls $ curve-point k time
@@ -3460,18 +3159,16 @@
                 p3 $ &list:nth controls 2
                 next $ sample-curve-segment start p1 p2 p3 1 acc
               recur (inc k) time p3 next
-          :examples $ []
           :schema $ quote $ Fn Number Number motion/Vec2 (List motion/Vec2)
             -> $ List motion/Vec2
-        'sampled-curve-points $ %{} 'CodeEntry (:doc |)
+        'sampled-curve-points $ %{} 'CodeEntry
           :code $ quote $ defn sampled-curve-points (time)
             let
                 start $ motion/Vec2 :x 0 :y -60
               sampled-curve-from 1 time start $ [] start
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List motion/Vec2
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time)
             let
                 start $ motion/Vec2 :x 0 :y -60
@@ -3479,7 +3176,6 @@
                 stroke $ motion/ColorRgba :r 0.92 :g 0.28 :b 0.92 :a 1
                 path $ scene/CubicPathNode :start start :segments segments :width 1 :stroke stroke
               scene/SceneDocument :nodes $ [] $ scene/SceneNode :id |curve :key |curve :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content (scene/SceneContent :cubic-path path)
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
           :tests $ [] $ %{} 'TestEntry (:name |native-cubic-path)
             :code $ quote $ let
@@ -3492,38 +3188,31 @@
                     scene/valid-cubic-path? path
                 _ false
             :tags $ #{} :curve
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.curve
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.curve $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
     'quamolit.examples.drag-demo $ %{} 'FileEntry
       :defs $ {}
-        '*drag-client-position $ %{} 'CodeEntry (:doc |)
+        '*drag-client-position $ %{} 'CodeEntry
           :code $ quote $ defref *drag-client-position
             assert-type None $ Option motion/Vec2
-          :examples $ []
           :schema $ quote $ Ref (Option motion/Vec2)
-        '*drag-model $ %{} 'CodeEntry (:doc |)
+        '*drag-model $ %{} 'CodeEntry
           :code $ quote $ defref *drag-model (initial)
-          :examples $ []
           :schema $ quote $ Ref DragModel
-        '*drag-pointer-state $ %{} 'CodeEntry (:doc |)
+        '*drag-pointer-state $ %{} 'CodeEntry
           :code $ quote $ defref *drag-pointer-state (pointer/initial-pointer-state)
-          :examples $ []
           :schema $ quote $ Ref pointer/PointerState
-        '*drag-view $ %{} 'CodeEntry (:doc |)
+        '*drag-view $ %{} 'CodeEntry
           :code $ quote $ defref *drag-view
             DragView :scale-x 1 :scale-y 1 :x 0 :y 0
-          :examples $ []
           :schema $ quote $ Ref DragView
-        'DragModel $ %{} 'CodeEntry (:doc |)
+        'DragModel $ %{} 'CodeEntry
           :code $ quote $ defstruct DragModel (:x Number) (:y Number) (:value Number) (:kind String) (:pointer Number) (:anchor-x Number) (:anchor-y Number) (:start-value Number) (:enabled? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'DragView $ %{} 'CodeEntry (:doc |)
+        'DragView $ %{} 'CodeEntry
           :code $ quote $ defstruct DragView (:scale-x Number) (:scale-y Number) (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
-        'begin-pointer $ %{} 'CodeEntry (:doc |)
+        'begin-pointer $ %{} 'CodeEntry
           :code $ quote $ defn begin-pointer (model pointer x y)
             assert |invalid-pointer $ and (>= pointer 0)
               = pointer $ floor pointer
@@ -3541,9 +3230,8 @@
                     - y $ :y model
                     , y
                   :start-value $ :value model
-          :examples $ []
           :schema $ quote $ Fn DragModel Number Number Number (-> DragModel)
-        'commit-drag-scene! $ %{} 'CodeEntry (:doc |)
+        'commit-drag-scene! $ %{} 'CodeEntry
           :code $ quote $ defn commit-drag-scene! (element)
             let
                 model @*drag-model
@@ -3552,36 +3240,29 @@
               when (:capture-released committed)
                 reset! *drag-model $ end-pointer model $ :pointer model
               , &unit
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost (-> Unit) (:features :js-ffi :state)
-        'current-model $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn current-model () @*drag-model
-          :examples $ []
-        'current-pointer $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn current-pointer () (:pointer @*drag-model)
-          :examples $ []
-        'current-pointer-state $ %{} 'CodeEntry (:doc |)
+        'current-model $ %{} 'CodeEntry $ :code
+          quote $ defn current-model () @*drag-model
+        'current-pointer $ %{} 'CodeEntry $ :code
+          quote $ defn current-pointer () $ :pointer @*drag-model
+        'current-pointer-state $ %{} 'CodeEntry
           :code $ quote $ defn current-pointer-state () @*drag-pointer-state
-          :examples $ []
           :schema $ quote $ Fn (-> pointer/PointerState) (:features :state)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context model)
             reference/draw-reference! context $ scene-at model
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost DragModel (-> Unit)
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'end-pointer $ %{} 'CodeEntry (:doc |)
+        'end-pointer $ %{} 'CodeEntry
           :code $ quote $ defn end-pointer (model pointer)
             if
               not= pointer $ :pointer model
               , model $ struct-with model (:kind |none) (:pointer -1)
-          :examples $ []
           :schema $ quote $ Fn DragModel Number (-> DragModel)
-        'handle-lost-capture! $ %{} 'CodeEntry (:doc |)
+        'handle-lost-capture! $ %{} 'CodeEntry
           :code $ quote $ defn handle-lost-capture! (event)
             let
                 pointer-id $ pointer-browser/pointer-id-from-event event
@@ -3591,9 +3272,8 @@
               reset! *drag-pointer-state $ :state reconciled
               reset! *drag-model next-model
               or (:capture-released reconciled) (not= model next-model)
-          :examples $ []
           :schema $ quote $ Fn pointer-browser/PointerEventHost (-> Bool) (:features :js-ffi :state)
-        'handle-pointer-event! $ %{} 'CodeEntry (:doc |)
+        'handle-pointer-event! $ %{} 'CodeEntry
           :code $ quote $ defn handle-pointer-event! (surface phase event)
             reset! *drag-client-position $ if
               = phase $ pointer/PointerPhase :cancel
@@ -3622,9 +3302,8 @@
               reset! *drag-pointer-state next-state
               reset! *drag-model next-model
               not= model next-model
-          :examples $ []
           :schema $ quote $ Fn pointer-browser/PointerSurfaceHost pointer/PointerPhase pointer-browser/PointerEventHost (-> Bool) (:features :js-ffi :state)
-        'hit-at $ %{} 'CodeEntry (:doc |)
+        'hit-at $ %{} 'CodeEntry
           :code $ quote $ defn hit-at (model x y)
             assert |invalid-drag-point $ and (motion/finite-number? x) (motion/finite-number? y)
             cond
@@ -3635,14 +3314,12 @@
               (and (<= (abs (- x 100)) 36) (<= (abs (- y 40)) 16))
                 , |slider
               true |none
-          :examples $ []
           :schema $ quote $ Fn DragModel Number Number (-> String)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             DragModel :x 0 :y 0 :value 10 :kind |none :pointer -1 :anchor-x 0 :anchor-y 0 :start-value 10 :enabled? true
-          :examples $ []
           :schema $ quote $ Fn (-> DragModel)
-        'install-drag-pointer! $ %{} 'CodeEntry (:doc |)
+        'install-drag-pointer! $ %{} 'CodeEntry
           :code $ quote $ defn install-drag-pointer! (element render!)
             let
                 surface $ pointer-browser/pointer-surface-host element
@@ -3699,12 +3376,11 @@
               dom/element-add-event-listener! element |pointerenter on-enter
               dom/element-add-event-listener! element |pointerleave on-leave
               fn () (dom/element-remove-event-listener! element |pointerdown on-down) (dom/element-remove-event-listener! element |pointermove on-move) (dom/element-remove-event-listener! element |pointerup on-up) (dom/element-remove-event-listener! element |pointercancel on-cancel) (dom/element-remove-event-listener! element |lostpointercapture on-lost) (dom/remove-event-listener! |blur on-host-loss) (dom/remove-event-listener! |pagehide on-host-loss) (release-drag-pointer! surface) &unit (dom/element-remove-event-listener! element |pointerenter on-enter) (dom/element-remove-event-listener! element |pointerleave on-leave)
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost
             Fn $ -> Unit
             -> $ Fn $ -> Unit
             :features :js-ffi :state
-        'logical-pointer-input $ %{} 'CodeEntry (:doc |)
+        'logical-pointer-input $ %{} 'CodeEntry
           :code $ quote $ defn logical-pointer-input (input view)
             let
                 pointer-id $ :pointer-id input
@@ -3718,13 +3394,11 @@
               pointer/PointerInput :pointer-id pointer-id :phase phase :x
                 / (- input-x view-x) scale-x
                 , :y $ / (- input-y view-y) scale-y
-          :examples $ []
           :schema $ quote $ Fn pointer/PointerInput DragView (-> pointer/PointerInput)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'move-pointer $ %{} 'CodeEntry (:doc |)
+        'move-pointer $ %{} 'CodeEntry
           :code $ quote $ defn move-pointer (model pointer x y)
             assert |invalid-drag-point $ and (motion/finite-number? x) (motion/finite-number? y)
             if
@@ -3744,22 +3418,19 @@
                       (> next 40) 40
                       true next
                 true model
-          :examples $ []
           :schema $ quote $ Fn DragModel Number Number Number (-> DragModel)
-        'preset-demo! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn preset-demo! ()
-            let
-                moved-rect $ move-pointer
-                  begin-pointer (initial) 1 8 -4
-                  , 1 230 115
-                moved-slider $ move-pointer
-                  begin-pointer (end-pointer moved-rect 1) 2 100 40
-                  , 2 180 40
-              reset! *drag-model $ end-pointer moved-slider 2
-              reset! *drag-pointer-state $ pointer/initial-pointer-state
-              , &unit
-          :examples $ []
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'preset-demo! $ %{} 'CodeEntry $ :code
+          quote $ defn preset-demo! () $ let
+              moved-rect $ move-pointer
+                begin-pointer (initial) 1 8 -4
+                , 1 230 115
+              moved-slider $ move-pointer
+                begin-pointer (end-pointer moved-rect 1) 2 100 40
+                , 2 180 40
+            reset! *drag-model $ end-pointer moved-slider 2
+            reset! *drag-pointer-state $ pointer/initial-pointer-state
+            , &unit
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id x y width height r g b)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :target id) :content $ scene/SceneContent :rect $ scene/RectNode :x
               - x $ / width 2
@@ -3767,9 +3438,8 @@
                 - y $ / height 2
                 , :width width :height height :fill
                   motion/ColorRgba :r r :g g :b b :a 1
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number Number Number (-> scene/SceneNode)
-        'release-drag-pointer! $ %{} 'CodeEntry (:doc |)
+        'release-drag-pointer! $ %{} 'CodeEntry
           :code $ quote $ defn release-drag-pointer! (surface)
             let
                 before @*drag-pointer-state
@@ -3782,20 +3452,17 @@
               reset! *drag-pointer-state next-state
               reset! *drag-model next-model
               or (:capture-released reconciled) (not= model next-model) (not= before next-state)
-          :examples $ []
           :schema $ quote $ Fn pointer-browser/PointerSurfaceHost (-> Bool) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reset-demo! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn reset-demo! ()
+        'reset-demo! $ %{} 'CodeEntry $ :code
+          quote $ defn reset-demo! ()
             reset! *drag-model $ initial
             reset! *drag-pointer-state $ pointer/initial-pointer-state
             reset! *drag-client-position None
             , &unit
-          :examples $ []
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (model)
             let
                 knob-x $ + 64 $ * 72
@@ -3817,29 +3484,25 @@
               scene/SceneDocument :nodes $ if (:enabled? model) nodes $ map nodes
                 fn (node)
                   struct-with node $ :interaction $ scene/SceneInteraction :disabled
-          :examples $ []
           :schema $ quote $ Fn DragModel (-> scene/SceneDocument)
-        'set-drag-interaction! $ %{} 'CodeEntry (:doc |)
+        'set-drag-interaction! $ %{} 'CodeEntry
           :code $ quote $ defn set-drag-interaction! (element enabled?)
             reset! *drag-model $ struct-with @*drag-model $ :enabled? enabled?
             commit-drag-scene! element
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost Bool (-> Unit) (:features :js-ffi :state)
-        'set-drag-view! $ %{} 'CodeEntry (:doc |)
+        'set-drag-view! $ %{} 'CodeEntry
           :code $ quote $ defn set-drag-view! (scale-x scale-y x y)
             assert |invalid-drag-view $ and (motion/finite-number? scale-x) (> scale-x 0) (motion/finite-number? scale-y) (> scale-y 0) (motion/finite-number? x) (motion/finite-number? y)
             reset! *drag-view $ DragView :scale-x scale-x :scale-y scale-y :x x :y y
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> Unit) (:features :state)
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id label x y)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size 18 :text label :fill
               motion/ColorRgba :r 0.93 :g 0.95 :b 1 :a 1
               , :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number (-> scene/SceneNode)
-        'view-hit-plan $ %{} 'CodeEntry (:doc |)
+        'view-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn view-hit-plan (model view)
             let
                 document $ scene-at model
@@ -3853,29 +3516,24 @@
                       struct-with node $ :parent |drag-css
                       , node
                 , root
-          :examples $ []
           :schema $ quote $ Fn DragModel DragView (-> hit/HitPlan)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.drag-demo
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as pointer-browser) (js-ffi.browser :as dom)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.drag-demo $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as pointer-browser) (js-ffi.browser :as dom)
     'quamolit.examples.finder $ %{} 'FileEntry
       :defs $ {}
-        'FinderEvent $ %{} 'CodeEntry (:doc |)
+        'FinderEvent $ %{} 'CodeEntry
           :code $ quote $ defstruct FinderEvent (:at Number) (:kind String) (:folder Number) (:card Number)
-          :examples $ []
           :schema $ quote StructDef
-        'FinderHit $ %{} 'CodeEntry (:doc |)
+        'FinderHit $ %{} 'CodeEntry
           :code $ quote $ defstruct FinderHit (:kind String) (:folder Number) (:card Number)
-          :examples $ []
           :schema $ quote StructDef
-        'FinderModel $ %{} 'CodeEntry (:doc |)
+        'FinderModel $ %{} 'CodeEntry
           :code $ quote $ defstruct FinderModel (:folder Number) (:card Number)
             :folder-motions $ List quamolit.transition/TransitionIntent
             :card-motions $ List quamolit.transition/TransitionIntent
             :at Number
-          :examples $ []
           :schema $ quote StructDef
-        'add-card $ %{} 'CodeEntry (:doc |)
+        'add-card $ %{} 'CodeEntry
           :code $ quote $ defn add-card (model time folder index acc)
             let
                 focus $ card-item-value model folder index time
@@ -3908,10 +3566,9 @@
                   + y $ * 6 $ / width 150
                   * 18 $ / width 150
                   , alpha
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'add-folder $ %{} 'CodeEntry (:doc |)
+        'add-folder $ %{} 'CodeEntry
           :code $ quote $ defn add-folder (model time index acc)
             let
                 focus $ folder-item-value model index time
@@ -3935,10 +3592,9 @@
                   - center-y (/ height 2) -35
                   + 21 $ * 12 focus
                   , alpha
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'append-event $ %{} 'CodeEntry (:doc |)
+        'append-event $ %{} 'CodeEntry
           :code $ quote $ defn append-event (log at kind folder card)
             assert |invalid-finder-time $ and (motion/finite-number? at) (>= at 0)
             assert |finder-log-capacity $ < (.len log) 2000
@@ -3947,10 +3603,9 @@
                 dec $ .len log
             assert |unknown-finder-event $ includes? ([] |folder |card |back) kind
             conj log $ FinderEvent :at at :kind kind :folder folder :card card
-          :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number String Number Number
             -> $ List FinderEvent
-        'back $ %{} 'CodeEntry (:doc |)
+        'back $ %{} 'CodeEntry
           :code $ quote $ defn back (model at)
             assert |retroactive-finder-event $ >= at $ :at model
             if
@@ -3961,9 +3616,8 @@
               struct-with model
                 :folder-motions $ retarget-motions (:folder-motions model) -1 at 0.42
                 :at at
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> FinderModel)
-        'background-hit $ %{} 'CodeEntry (:doc |)
+        'background-hit $ %{} 'CodeEntry
           :code $ quote $ defn background-hit (model time)
             cond
                 > (max-card-value model time) 0.001
@@ -3971,56 +3625,48 @@
               (> (max-folder-value model time) 0.001)
                 FinderHit :kind |back :folder (:folder model) :card -1
               true $ FinderHit :kind |none :folder -1 :card -1
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> FinderHit)
-        'build-card-items $ %{} 'CodeEntry (:doc |)
+        'build-card-items $ %{} 'CodeEntry
           :code $ quote $ defn build-card-items (model time folder index acc)
             if
               >= index $ .len $ cards-for folder
               , acc $ recur model time folder (inc index) (add-card model time folder index acc)
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'build-cards $ %{} 'CodeEntry (:doc |)
+        'build-cards $ %{} 'CodeEntry
           :code $ quote $ defn build-cards (model time folder acc)
             if (>= folder 5) acc $ recur model time (inc folder)
               if
                 > (folder-item-value model folder time) 0.000001
                 build-card-items model time folder 0 acc
                 , acc
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'build-folders $ %{} 'CodeEntry (:doc |)
+        'build-folders $ %{} 'CodeEntry
           :code $ quote $ defn build-folders (model time index acc)
             if (>= index 5) acc $ recur model time (inc index) (add-folder model time index acc)
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'card-global-index $ %{} 'CodeEntry (:doc |)
+        'card-global-index $ %{} 'CodeEntry
           :code $ quote $ defn card-global-index (folder card)
             assert |invalid-finder-card $ and (>= card 0)
               < card $ .len $ cards-for folder
             + (card-offset folder) card
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'card-item-target $ %{} 'CodeEntry (:doc |)
+        'card-item-target $ %{} 'CodeEntry
           :code $ quote $ defn card-item-target (model folder card)
             motion-target (:card-motions model) (card-global-index folder card)
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (-> Number)
-        'card-item-value $ %{} 'CodeEntry (:doc |)
+        'card-item-value $ %{} 'CodeEntry
           :code $ quote $ defn card-item-value (model folder card time)
             motion-value (:card-motions model) (card-global-index folder card) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number (-> Number)
-        'card-offset $ %{} 'CodeEntry (:doc |)
+        'card-offset $ %{} 'CodeEntry
           :code $ quote $ defn card-offset (folder)
             assert |invalid-finder-folder $ and (>= folder 0) (< folder 5)
             &list:nth ([] 0 4 7 11 16) folder
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'card-value $ %{} 'CodeEntry (:doc |)
+        'card-value $ %{} 'CodeEntry
           :code $ quote $ defn card-value (model time)
             if
               and
@@ -4028,25 +3674,21 @@
                 >= (:card model) 0
               card-item-value model (:folder model) (:card model) time
               , 0
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> Number)
-        'card-values $ %{} 'CodeEntry (:doc |)
+        'card-values $ %{} 'CodeEntry
           :code $ quote $ defn card-values (model time)
             sample-motion-values (:card-motions model) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number
             -> $ List Number
-        'card-x $ %{} 'CodeEntry (:doc |)
+        'card-x $ %{} 'CodeEntry
           :code $ quote $ defn card-x (index)
             + -245 $ * 165 $ &number:rem index 4
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'card-y $ %{} 'CodeEntry (:doc |)
+        'card-y $ %{} 'CodeEntry
           :code $ quote $ defn card-y (index)
             + -120 $ * 130 $ floor (/ index 4)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'cards-for $ %{} 'CodeEntry (:doc |)
+        'cards-for $ %{} 'CodeEntry
           :code $ quote $ defn cards-for (index)
             cond
                 = index 0
@@ -4056,10 +3698,9 @@
               (= index 3) ([] "|卷柏" "|稻" "|马尾松" "|五角星花" "|苔藓")
               (= index 4) ([] "|芍药" "|木棉")
               true $ []
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List String
-        'compact-document $ %{} 'CodeEntry (:doc |)
+        'compact-document $ %{} 'CodeEntry
           :code $ quote $ defn compact-document (document width height)
             assert |invalid-finder-compact-viewport $ and (motion/finite-number? width) (>= width 300) (motion/finite-number? height) (> height 0)
             assert |invalid-finder-compact-scene $ scene/validate-scene document
@@ -4079,9 +3720,8 @@
                         concat result $ compact-item document folder index width stage-height
                         , result
               struct-with document $ :nodes nodes
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number (-> scene/SceneDocument)
-        'compact-item $ %{} 'CodeEntry (:doc |)
+        'compact-item $ %{} 'CodeEntry
           :code $ quote $ defn compact-item (document folder index width height)
             let
                 id $ if (< index 0) (str |folder- folder) (str |card- folder |/ index)
@@ -4105,10 +3745,9 @@
                 struct-with source $ :content $ scene/SceneContent :rect body
                 struct-with label-source $ :content $ scene/SceneContent :text
                   struct-with label (:x text-x) (:y text-y) (:size size)
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number Number Number
             -> $ List scene/SceneNode
-        'compact-rect $ %{} 'CodeEntry (:doc |)
+        'compact-rect $ %{} 'CodeEntry
           :code $ quote $ defn compact-rect (document folder index width height)
             let
                 source $ scene/node-for-id (:nodes document) (str |folder- folder)
@@ -4177,35 +3816,30 @@
                     :y $ - y $ / body-height 2
                     :width body-width
                     :height body-height
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number Number Number (-> scene/RectNode)
-        'compact-scroll-limit $ %{} 'CodeEntry (:doc |)
+        'compact-scroll-limit $ %{} 'CodeEntry
           :code $ quote $ defn compact-scroll-limit (height)
             - (compact-stage-height height) height
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'compact-stage-height $ %{} 'CodeEntry (:doc |)
+        'compact-stage-height $ %{} 'CodeEntry
           :code $ quote $ defn compact-stage-height (height)
             assert |invalid-finder-compact-height $ and (motion/finite-number? height) (> height 0)
             if (< height 600) 600 height
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'compact-view-y $ %{} 'CodeEntry (:doc |)
+        'compact-view-y $ %{} 'CodeEntry
           :code $ quote $ defn compact-view-y (height scroll)
             assert |invalid-finder-compact-scroll $ and (motion/finite-number? scroll) (>= scroll 0)
               <= scroll $ compact-scroll-limit height
             -
               / (compact-stage-height height) 2
               , scroll
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'demo-log $ %{} 'CodeEntry (:doc |)
+        'demo-log $ %{} 'CodeEntry
           :code $ quote $ defn demo-log ()
             -> (empty-events) (append-event 0 |folder 0 -1) (append-event 0.55 |card 0 1) (append-event 1.1 |back 0 -1) (append-event 1.6 |back 0 -1) (append-event 2.15 |folder 3 -1) (append-event 2.65 |card 3 2) (append-event 3.15 |back 3 -1) (append-event 3.65 |back 3 -1)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List FinderEvent
-        'dispatch $ %{} 'CodeEntry (:doc |)
+        'dispatch $ %{} 'CodeEntry
           :code $ quote $ defn dispatch (model event)
             cond
                 = (:kind event) |folder
@@ -4215,46 +3849,38 @@
               (= (:kind event) |back)
                 back model $ :at event
               true $ raise |unknown-finder-event
-          :examples $ []
           :schema $ quote $ Fn FinderModel FinderEvent (-> FinderModel)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context model time)
             reference/draw-reference! context $ scene-at model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost FinderModel Number (-> Unit)
-        'empty-events $ %{} 'CodeEntry (:doc |)
+        'empty-events $ %{} 'CodeEntry
           :code $ quote $ defn empty-events () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List FinderEvent
-        'empty-motions $ %{} 'CodeEntry (:doc |)
+        'empty-motions $ %{} 'CodeEntry
           :code $ quote $ defn empty-motions () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List transition/TransitionIntent
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'events-through $ %{} 'CodeEntry (:doc |)
+        'events-through $ %{} 'CodeEntry
           :code $ quote $ defn events-through (log time)
             filter log $ fn (event)
               <= (:at event) time
-          :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number
             -> $ List FinderEvent
-        'folder-item-target $ %{} 'CodeEntry (:doc |)
+        'folder-item-target $ %{} 'CodeEntry
           :code $ quote $ defn folder-item-target (model index)
             motion-target (:folder-motions model) index
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> Number)
-        'folder-item-value $ %{} 'CodeEntry (:doc |)
+        'folder-item-value $ %{} 'CodeEntry
           :code $ quote $ defn folder-item-value (model index time)
             motion-value (:folder-motions model) index time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (-> Number)
-        'folder-name $ %{} 'CodeEntry (:doc |)
+        'folder-name $ %{} 'CodeEntry
           :code $ quote $ defn folder-name (index)
             cond
                 = index 0
@@ -4264,20 +3890,17 @@
               (= index 3) "|林间"
               (= index 4) "|原野"
               true "|未知"
-          :examples $ []
           :schema $ quote $ Fn Number (-> String)
-        'folder-value $ %{} 'CodeEntry (:doc |)
+        'folder-value $ %{} 'CodeEntry
           :code $ quote $ defn folder-value (model time)
             folder-item-value model (:folder model) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> Number)
-        'folder-values $ %{} 'CodeEntry (:doc |)
+        'folder-values $ %{} 'CodeEntry
           :code $ quote $ defn folder-values (model time)
             sample-motion-values (:folder-motions model) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number
             -> $ List Number
-        'hit-at $ %{} 'CodeEntry (:doc |)
+        'hit-at $ %{} 'CodeEntry
           :code $ quote $ defn hit-at (model time x y)
             assert |invalid-finder-hit $ and (motion/finite-number? time) (motion/finite-number? x) (motion/finite-number? y)
             let
@@ -4307,9 +3930,8 @@
                 (> (max-folder-value model time) 0.001)
                   FinderHit :kind |back :folder folder :card -1
                 true $ FinderHit :kind |none :folder -1 :card -1
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number (-> FinderHit)
-        'hit-card-index $ %{} 'CodeEntry (:doc |)
+        'hit-card-index $ %{} 'CodeEntry
           :code $ quote $ defn hit-card-index (model time folder index x y)
             if (< index 0) -1 $ let
                 focus $ card-item-value model folder index time
@@ -4325,9 +3947,8 @@
                 width $ * folder-focus $ + 150 (* 540 focus)
                 height $ * folder-focus $ + 96 (* 350 focus)
               if (point-in-rect? x y center-x center-y width height) index $ recur model time folder (dec index) x y
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number Number Number (-> Number)
-        'hit-folder-index $ %{} 'CodeEntry (:doc |)
+        'hit-folder-index $ %{} 'CodeEntry
           :code $ quote $ defn hit-folder-index (model time index x y)
             if (< index 0) -1 $ let
                 focus $ folder-item-value model index time
@@ -4338,9 +3959,8 @@
                 width $ + 140 $ * 560 focus
                 height $ + 100 $ * 420 focus
               if (point-in-rect? x y center-x center-y width height) index $ recur model time (dec index) x y
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number Number (-> Number)
-        'hit-plan $ %{} 'CodeEntry (:doc |)
+        'hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-plan (model time document)
             assert |invalid-finder-hit-time $ and (motion/finite-number? time) (>= time 0)
             let
@@ -4358,80 +3978,69 @@
                         , node $ struct-with node $ :interaction (scene/SceneInteraction :disabled)
                       , node
               hit/compile-hit-plan $ struct-with document $ :nodes nodes
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number scene/SceneDocument (-> hit/HitPlan)
-        'hit-with-plan $ %{} 'CodeEntry (:doc |)
+        'hit-with-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-with-plan (model time plan x y)
             assert |invalid-finder-hit $ and (motion/finite-number? time) (>= time 0) (motion/finite-number? x) (motion/finite-number? y)
             match (hit/hit-test-plan plan x y)
               (:hit result)
                 resolve-hit-target model $ :target result
               (:miss visited) (background-hit model time)
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number hit/HitPlan Number Number (-> FinderHit)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             FinderModel :folder -1 :card -1 :folder-motions
               make-motions 0 5 |folder-focus- 0.42 $ empty-motions
               , :card-motions
                 make-motions 0 18 |card-focus- 0.36 $ empty-motions
                 , :at 0
-          :examples $ []
           :schema $ quote $ Fn (-> FinderModel)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'make-motions $ %{} 'CodeEntry (:doc |)
+        'make-motions $ %{} 'CodeEntry
           :code $ quote $ defn make-motions (index total prefix duration acc)
             if (>= index total) acc $ recur (inc index) total prefix duration $ conj acc
               transition/start-transition (str prefix index) 0 0 0 duration $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn Number Number String Number (List transition/TransitionIntent)
             -> $ List transition/TransitionIntent
-        'max-card-value $ %{} 'CodeEntry (:doc |)
+        'max-card-value $ %{} 'CodeEntry
           :code $ quote $ defn max-card-value (model time)
             max-motion-value (:card-motions model) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> Number)
-        'max-card-value-for-folder $ %{} 'CodeEntry (:doc |)
+        'max-card-value-for-folder $ %{} 'CodeEntry
           :code $ quote $ defn max-card-value-for-folder (model folder time index acc)
             if
               >= index $ .len $ cards-for folder
               , acc $ recur model folder time (inc index)
                 &max acc $ card-item-value model folder index time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number Number Number (-> Number)
-        'max-folder-value $ %{} 'CodeEntry (:doc |)
+        'max-folder-value $ %{} 'CodeEntry
           :code $ quote $ defn max-folder-value (model time)
             max-motion-value (:folder-motions model) time
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> Number)
-        'max-motion-value $ %{} 'CodeEntry (:doc |)
+        'max-motion-value $ %{} 'CodeEntry
           :code $ quote $ defn max-motion-value (motions time)
             foldl motions 0 $ fn (acc intent)
               &max acc $ transition/sample-transition intent time
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number (-> Number)
-        'motion-target $ %{} 'CodeEntry (:doc |)
+        'motion-target $ %{} 'CodeEntry
           :code $ quote $ defn motion-target (motions index)
             if
               and (>= index 0)
                 < index $ .len motions
               :to $ :tween $ &list:nth motions index
               , 0
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number (-> Number)
-        'motion-value $ %{} 'CodeEntry (:doc |)
+        'motion-value $ %{} 'CodeEntry
           :code $ quote $ defn motion-value (motions index time)
             if
               and (>= index 0)
                 < index $ .len motions
               transition/sample-transition (&list:nth motions index) time
               , 0
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number Number (-> Number)
-        'point-in-rect? $ %{} 'CodeEntry (:doc |)
+        'point-in-rect? $ %{} 'CodeEntry
           :code $ quote $ defn point-in-rect? (x y center-x center-y width height)
             and
               <=
@@ -4440,9 +4049,8 @@
               <=
                 abs $ - y center-y
                 / height 2
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number (-> Bool)
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node
             id x y w h r g b alpha
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :target id) :content $ scene/SceneContent :rect $ scene/RectNode :x
@@ -4451,20 +4059,17 @@
                 - y $ / h 2
                 , :width w :height h :fill
                   motion/ColorRgba :r r :g g :b b :a alpha
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number Number Number Number (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'replay $ %{} 'CodeEntry (:doc |)
+        'replay $ %{} 'CodeEntry
           :code $ quote $ defn replay (log time)
             assert |invalid-finder-time $ and (motion/finite-number? time) (>= time 0)
             foldl (events-through log time) (initial)
               fn (model event) (dispatch model event)
-          :examples $ []
           :schema $ quote $ Fn (List FinderEvent) Number (-> FinderModel)
-        'resolve-hit-target $ %{} 'CodeEntry (:doc |)
+        'resolve-hit-target $ %{} 'CodeEntry
           :code $ quote $ defn resolve-hit-target (model target)
             match
               find (range 0 5)
@@ -4492,29 +4097,25 @@
                           , |card |back
                         , :folder folder :card index
                     (:none) (raise |unknown-finder-hit-target)
-          :examples $ []
           :schema $ quote $ Fn FinderModel String (-> FinderHit)
-        'retarget-motions $ %{} 'CodeEntry (:doc |)
+        'retarget-motions $ %{} 'CodeEntry
           :code $ quote $ defn retarget-motions (motions target-index at duration)
             map-indexed motions $ fn (index intent)
               transition/interrupt-transition intent
                 if (= index target-index) 1 0
                 , at duration $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number Number Number
             -> $ List transition/TransitionIntent
-        'sample-motion-values $ %{} 'CodeEntry (:doc |)
+        'sample-motion-values $ %{} 'CodeEntry
           :code $ quote $ defn sample-motion-values (motions time)
             map motions $ fn (intent) (transition/sample-transition intent time)
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionIntent) Number
             -> $ List Number
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (model time)
             scene/SceneDocument :nodes $ build-cards model time 0 $ build-folders model time 0 (empty-nodes)
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number (-> scene/SceneDocument)
-        'select-card $ %{} 'CodeEntry (:doc |)
+        'select-card $ %{} 'CodeEntry
           :code $ quote $ defn select-card (model index at)
             assert |retroactive-finder-event $ >= at $ :at model
             assert |folder-not-open $ and
@@ -4527,9 +4128,8 @@
                 card-global-index (:folder model) index
                 , at 0.36
               :at at
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (-> FinderModel)
-        'select-folder $ %{} 'CodeEntry (:doc |)
+        'select-folder $ %{} 'CodeEntry
           :code $ quote $ defn select-folder (model index at)
             assert |invalid-finder-folder $ and (>= index 0) (< index 5)
             assert |retroactive-finder-event $ >= at $ :at model
@@ -4537,7 +4137,6 @@
               :folder-motions $ retarget-motions (:folder-motions model) index at 0.42
               :card-motions $ retarget-motions (:card-motions model) -1 at 0.36
               :at at
-          :examples $ []
           :schema $ quote $ Fn FinderModel Number Number (-> FinderModel)
           :tests $ [] $ %{} 'TestEntry (:name |cross-switch-continuity)
             :code $ quote $ let
@@ -4558,31 +4157,26 @@
               assert |old-card-remains-visible $ > (card-item-value card-switch 0 0 1.02) 0
               assert |new-card-enters-concurrently $ > (card-item-value card-switch 0 1 1.02) 0
             :tags $ #{} :finder :unit
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id label x y size alpha)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size size :text label :fill
               motion/ColorRgba :r 0.93 :g 0.96 :b 1 :a alpha
               , :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number Number (-> scene/SceneNode)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.finder
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.finder $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit)
     'quamolit.examples.folding-fan $ %{} 'FileEntry
       :defs $ {}
-        'FanEvent $ %{} 'CodeEntry (:doc |)
+        'FanEvent $ %{} 'CodeEntry
           :code $ quote $ defstruct FanEvent (:at Number)
-          :examples $ []
           :schema $ quote StructDef
-        'FanModel $ %{} 'CodeEntry (:doc |)
+        'FanModel $ %{} 'CodeEntry
           :code $ quote $ defstruct FanModel (:folded Bool) (:motion quamolit.transition/TransitionIntent) (:at Number)
-          :examples $ []
           :schema $ quote StructDef
-        'FanSlice $ %{} 'CodeEntry (:doc |)
+        'FanSlice $ %{} 'CodeEntry
           :code $ quote $ defstruct FanSlice (:index Number) (:source-x Number) (:source-width Number) (:angle Number)
-          :examples $ []
           :schema $ quote StructDef
-        'annotation-nodes $ %{} 'CodeEntry (:doc |)
+        'annotation-nodes $ %{} 'CodeEntry
           :code $ quote $ defn annotation-nodes (view)
             let
                 color $ motion/ColorRgba :r 0.75 :g 0.9 :b 0.94 :a 1
@@ -4595,10 +4189,9 @@
                 label $ scene/SceneNode :id |fan-caption :key |fan-caption :parent |fan-notes :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text text
                 rule $ scene/SceneNode :id |fan-rule :key |fan-rule :parent |fan-notes :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polyline line
               [] root rule label
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D
             -> $ List scene/SceneNode
-        'append-event $ %{} 'CodeEntry (:doc |)
+        'append-event $ %{} 'CodeEntry
           :code $ quote $ defn append-event (log at)
             assert |invalid-fan-event-time $ and (motion/finite-number? at) (>= at 0) (<= at 120)
             assert |fan-log-capacity $ < (.len log) 100
@@ -4606,16 +4199,14 @@
               >= at $ :at $ &list:nth log
                 dec $ .len log
             conj log $ FanEvent :at at
-          :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number
             -> $ List FanEvent
-        'branch-toggle $ %{} 'CodeEntry (:doc |)
+        'branch-toggle $ %{} 'CodeEntry
           :code $ quote $ defn branch-toggle (log at)
             append-event (events-through log at) at
-          :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number
             -> $ List FanEvent
-        'display-scene $ %{} 'CodeEntry (:doc |)
+        'display-scene $ %{} 'CodeEntry
           :code $ quote $ defn display-scene (model time view clipped annotated)
             let
                 clip $ if clipped
@@ -4630,84 +4221,70 @@
               scene/SceneDocument :nodes $ if annotated
                 concat base $ annotation-nodes view
                 , base
-          :examples $ []
           :schema $ quote $ Fn FanModel Number scene/Matrix2D Bool Bool (-> scene/SceneDocument)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context image model time)
             images/draw-document! context (scene-at model time)
               fn (id version)
                 assert |unexpected-fan-image $ and (= id |lotus) (= version 1)
                 identity image
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.browser/ImageHost FanModel Number (-> Unit) (:features :js-ffi)
-        'draw-display! $ %{} 'CodeEntry (:doc |)
+        'draw-display! $ %{} 'CodeEntry
           :code $ quote $ defn draw-display!
             context image model time view width height clipped annotated
             canvas-scene/draw-document! context (display-scene model time view clipped annotated) width height $ fn (id version) image
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.browser/ImageHost FanModel Number scene/Matrix2D Number Number Bool Bool (-> Unit) (:features :js-ffi)
-        'draw-windowed! $ %{} 'CodeEntry (:doc |)
+        'draw-windowed! $ %{} 'CodeEntry
           :code $ quote $ defn draw-windowed! (context image model time view width height)
             canvas-scene/draw-document! context (windowed-scene model time view) width height $ fn (id version) image
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.browser/ImageHost FanModel Number scene/Matrix2D Number Number (-> Unit) (:features :js-ffi)
-        'empty-events $ %{} 'CodeEntry (:doc |)
+        'empty-events $ %{} 'CodeEntry
           :code $ quote $ defn empty-events () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List FanEvent
-        'empty-slices $ %{} 'CodeEntry (:doc |)
+        'empty-slices $ %{} 'CodeEntry
           :code $ quote $ defn empty-slices () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List FanSlice
-        'events-through $ %{} 'CodeEntry (:doc |)
+        'events-through $ %{} 'CodeEntry
           :code $ quote $ defn events-through (log time)
             assert |invalid-fan-time $ and (motion/finite-number? time) (>= time 0)
             filter log $ fn (event)
               <= (:at event) time
-          :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number
             -> $ List FanEvent
-        'fold-value $ %{} 'CodeEntry (:doc |)
+        'fold-value $ %{} 'CodeEntry
           :code $ quote $ defn fold-value (model time)
             transition/sample-transition (:motion model) time
-          :examples $ []
           :schema $ quote $ Fn FanModel Number (-> Number)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             FanModel :folded false :motion
               transition/start-transition |fold 0 0 0 0.36 $ motion/Easing :smoothstep
               , :at 0
-          :examples $ []
           :schema $ quote $ Fn (-> FanModel)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'replay $ %{} 'CodeEntry (:doc |)
+        'replay $ %{} 'CodeEntry
           :code $ quote $ defn replay (log time)
             foldl (events-through log time) (initial)
               fn (model event)
                 toggle model $ :at event
-          :examples $ []
           :schema $ quote $ Fn (List FanEvent) Number (-> FanModel)
-        'resource-initial $ %{} 'CodeEntry (:doc |)
+        'resource-initial $ %{} 'CodeEntry
           :code $ quote $ defn resource-initial ()
             resource/initial-state $ resource/image-resource |lotus 1
-          :examples $ []
           :schema $ quote $ Fn (-> resource/ResourceState)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (model time)
             scene/SceneDocument :nodes $ map (slices-at model time) scene-node
-          :examples $ []
           :schema $ quote $ Fn FanModel Number (-> scene/SceneDocument)
-        'scene-node $ %{} 'CodeEntry (:doc |)
+        'scene-node $ %{} 'CodeEntry
           :code $ quote $ defn scene-node (segment)
             let
                 angle $ :angle segment
@@ -4720,24 +4297,21 @@
                   - 0 $ / 650 48
                   , :dy -432 :dw (/ 650 24) :dh 432
               scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :image image
-          :examples $ []
           :schema $ quote $ Fn FanSlice (-> scene/SceneNode)
-        'slices-at $ %{} 'CodeEntry (:doc |)
+        'slices-at $ %{} 'CodeEntry
           :code $ quote $ defn slices-at (model time)
             slices-from 0 (fold-value model time) (empty-slices)
-          :examples $ []
           :schema $ quote $ Fn FanModel Number
             -> $ List FanSlice
-        'slices-from $ %{} 'CodeEntry (:doc |)
+        'slices-from $ %{} 'CodeEntry
           :code $ quote $ defn slices-from (index progress acc)
             if (>= index 24) acc $ recur (inc index) progress $ conj acc
               FanSlice :index index :source-x
                 * index $ / 650 24
                 , :source-width (/ 650 24) :angle $ * (/ &PI 180) 6 progress $ - (+ index 0.5) 12
-          :examples $ []
           :schema $ quote $ Fn Number Number (List FanSlice)
             -> $ List FanSlice
-        'toggle $ %{} 'CodeEntry (:doc |)
+        'toggle $ %{} 'CodeEntry
           :code $ quote $ defn toggle (model at)
             assert |retroactive-fan-event $ >= at $ :at model
             let
@@ -4746,9 +4320,8 @@
               struct-with model (:folded folded)
                 :motion $ transition/interrupt-transition (:motion model) target at 0.36 $ motion/Easing :smoothstep
                 :at at
-          :examples $ []
           :schema $ quote $ Fn FanModel Number (-> FanModel)
-        'windowed-scene $ %{} 'CodeEntry (:doc |)
+        'windowed-scene $ %{} 'CodeEntry
           :code $ quote $ defn windowed-scene (model time view)
             let
                 window $ scene/ClipRect :x -150 :y -400 :width 300 :height 300
@@ -4758,36 +4331,29 @@
                   :nodes $ scene-at model time
                   fn (node) (assoc node :parent |fan-window)
               scene/SceneDocument :nodes $ prepend children root
-          :examples $ []
           :schema $ quote $ Fn FanModel Number scene/Matrix2D (-> scene/SceneDocument)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.folding-fan
-          :require (quamolit.transition :as transition) (quamolit.motion :as motion) (quamolit.scene-ir :as scene) (quamolit.canvas-images :as images) (quamolit.resource-lifecycle :as resource) (quamolit.image-resource-runner :as image-runner) (quamolit.canvas-scene :as canvas-scene)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.folding-fan $ :require (quamolit.transition :as transition) (quamolit.motion :as motion) (quamolit.scene-ir :as scene) (quamolit.canvas-images :as images) (quamolit.resource-lifecycle :as resource) (quamolit.image-resource-runner :as image-runner) (quamolit.canvas-scene :as canvas-scene)
     'quamolit.examples.icons $ %{} 'FileEntry
       :defs $ {}
-        'IconModel $ %{} 'CodeEntry (:doc |)
+        'IconModel $ %{} 'CodeEntry
           :code $ quote $ defstruct IconModel (:count Number) (:increase quamolit.transition/TransitionIntent) (:playing Bool) (:play quamolit.transition/TransitionIntent) (:at Number)
-          :examples $ []
           :schema $ quote StructDef
-        'background-node $ %{} 'CodeEntry (:doc |)
+        'background-node $ %{} 'CodeEntry
           :code $ quote $ defn background-node (id x color)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y -30 :width 60 :height 60 :fill color
-          :examples $ []
           :schema $ quote $ Fn String Number motion/ColorRgba (-> scene/SceneNode)
-        'count-value $ %{} 'CodeEntry (:doc |)
+        'count-value $ %{} 'CodeEntry
           :code $ quote $ defn count-value (model time)
             transition/sample-transition (:increase model) time
-          :examples $ []
           :schema $ quote $ Fn IconModel Number (-> Number)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context model time)
             reference/draw-reference! context $ scene-at model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost IconModel Number (-> Unit)
-        'filled-node $ %{} 'CodeEntry (:doc |)
+        'filled-node $ %{} 'CodeEntry
           :code $ quote $ defn filled-node (id points color)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polygon $ scene/PolygonNode :points points :width 0 :fill color :stroke color
-          :examples $ []
           :schema $ quote $ Fn String (List motion/Vec2) motion/ColorRgba (-> scene/SceneNode)
         'hit-target $ %{} 'CodeEntry (:doc "|在逻辑画布坐标中命中两块历史图标卡片；宿主只负责像素坐标换算。")
           :code $ quote $ defn hit-target (x y)
@@ -4801,7 +4367,6 @@
                   and (>= x 170) (<= x 230)
                   , |play |none
               , |none
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> String)
           :tests $ [] $ %{} 'TestEntry (:name |card-hit-regions)
             :code $ quote $ do
@@ -4812,7 +4377,7 @@
               assert= |none $ hit-target 0 0
               assert= |none $ hit-target -200 31
             :tags $ #{} :icons :unit
-        'increase $ %{} 'CodeEntry (:doc |)
+        'increase $ %{} 'CodeEntry
           :code $ quote $ defn increase (model at)
             assert |retroactive-icon-event $ >= at $ :at model
             let
@@ -4820,7 +4385,6 @@
               struct-with model (:count next)
                 :increase $ transition/interrupt-transition (:increase model) next at 0.25 $ motion/Easing :linear
                 :at at
-          :examples $ []
           :schema $ quote $ Fn IconModel Number (-> IconModel)
           :tests $ [] $ %{} 'TestEntry (:name |interrupted-count-continuity)
             :code $ quote $ let
@@ -4829,25 +4393,22 @@
                 interrupted $ increase initial-event 0.1
               assert= before $ count-value interrupted 0.1
             :tags $ #{} :icons :unit
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             IconModel :count 0 :increase
               transition/start-transition |increase 0 0 0 0.25 $ motion/Easing :linear
               , :playing false :play
                 transition/start-transition |play 0 0 0 (/ 1 6) (motion/Easing :linear)
                 , :at 0
-          :examples $ []
           :schema $ quote $ Fn (-> IconModel)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'mix $ %{} 'CodeEntry (:doc |)
+        'mix $ %{} 'CodeEntry
           :code $ quote $ defn mix (from to progress)
             + from $ * (- to from) progress
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
-        'play-left $ %{} 'CodeEntry (:doc |)
+        'play-left $ %{} 'CodeEntry
           :code $ quote $ defn play-left (progress)
             let
                 a $ motion/Vec2 :x 180 :y -20
@@ -4860,9 +4421,8 @@
                   , :y $ mix -20 -10 progress
               filled-node |play-left ([] a b c d)
                 motion/ColorRgba :r 0.4 :g 0.8 :b 0.4 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneNode)
-        'play-right $ %{} 'CodeEntry (:doc |)
+        'play-right $ %{} 'CodeEntry
           :code $ quote $ defn play-right (progress)
             let
                 a $ motion/Vec2 :x
@@ -4875,30 +4435,25 @@
                   , :y $ mix 20 10 progress
               filled-node |play-right ([] a b c d)
                 motion/ColorRgba :r 0.4 :g 0.8 :b 0.4 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneNode)
-        'play-value $ %{} 'CodeEntry (:doc |)
+        'play-value $ %{} 'CodeEntry
           :code $ quote $ defn play-value (model time)
             transition/sample-transition (:play model) time
-          :examples $ []
           :schema $ quote $ Fn IconModel Number (-> Number)
-        'plus-line $ %{} 'CodeEntry (:doc |)
+        'plus-line $ %{} 'CodeEntry
           :code $ quote $ defn plus-line (id ax ay bx by angle)
             poly-node id
               [] (rotated-point -200 0 ax ay angle) (rotated-point -200 0 bx by angle)
               , 5 $ motion/ColorRgba :r 0.28 :g 0.83 :b 0.9 :a 1
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number (-> scene/SceneNode)
-        'poly-node $ %{} 'CodeEntry (:doc |)
+        'poly-node $ %{} 'CodeEntry
           :code $ quote $ defn poly-node (id points width color)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polyline $ scene/PolylineNode :points points :width width :stroke color
-          :examples $ []
           :schema $ quote $ Fn String (List motion/Vec2) Number motion/ColorRgba (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'rotated-point $ %{} 'CodeEntry (:doc |)
+        'rotated-point $ %{} 'CodeEntry
           :code $ quote $ defn rotated-point (cx cy x y angle)
             motion/Vec2 :x
               + cx $ -
@@ -4907,7 +4462,6 @@
               , :y $ + cy $ +
                 * x $ sin angle
                 * y $ cos angle
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> motion/Vec2)
         'scene-at $ %{} 'CodeEntry (:doc "|恢复历史数字交叉位移：当前数字向下退出、下一数字从上方进入；加号与播放路径按绝对时间采样。")
           :code $ quote $ defn scene-at (model time)
@@ -4932,20 +4486,18 @@
                   , phase
                 play-left play-now
                 play-right play-now
-          :examples $ []
           :schema $ quote $ Fn IconModel Number (-> scene/SceneDocument)
           :tests $ [] $ %{} 'TestEntry (:name |eight-icon-nodes)
             :code $ quote $ assert= 8
               .len $ :nodes $ scene-at (initial) 0
             :tags $ #{} :icons :unit
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id value y alpha)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x -138 :y y :size 42 :text value :fill
               motion/ColorRgba :r 0.9 :g 0.96 :b 1 :a alpha
               , :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number (-> scene/SceneNode)
-        'toggle-play $ %{} 'CodeEntry (:doc |)
+        'toggle-play $ %{} 'CodeEntry
           :code $ quote $ defn toggle-play (model at)
             assert |retroactive-icon-event $ >= at $ :at model
             let
@@ -4954,7 +4506,6 @@
               struct-with model (:playing next)
                 :play $ transition/interrupt-transition (:play model) target at (/ 1 6) (motion/Easing :linear)
                 :at at
-          :examples $ []
           :schema $ quote $ Fn IconModel Number (-> IconModel)
           :tests $ [] $ %{} 'TestEntry (:name |interrupted-shape-continuity)
             :code $ quote $ let
@@ -4963,18 +4514,16 @@
                 interrupted $ toggle-play initial-event 0.1
               assert= before $ play-value interrupted 0.1
             :tags $ #{} :icons :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.icons
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.icons $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference)
     'quamolit.examples.layer-composition $ %{} 'FileEntry
       :defs $ {}
-        'draw-canvas! $ %{} 'CodeEntry (:doc |)
+        'draw-canvas! $ %{} 'CodeEntry
           :code $ quote $ defn draw-canvas! (context table view version)
             canvas/draw-instances! context (instance-at view version)
               resource/resolve table $ source-at version
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost resource/InstanceTableHost layers/LayerViewport Number (-> canvas/InstancesMetrics) (:features :js-ffi)
-        'draw-gpu! $ %{} 'CodeEntry (:doc |)
+        'draw-gpu! $ %{} 'CodeEntry
           :code $ quote $ defn draw-gpu! (batch table previous view version)
             upload/upload-source! previous batch table $ source-at version
             let
@@ -4983,37 +4532,32 @@
               gpu/draw-cleared! batch (:width instance) (:height instance)
                 gpu/color (:r fill) (:g fill) (:b fill) (:a fill)
                 , 1 (gpu/no-translation) (Some 10000) (gpu/color 0 0 0 0)
-          :examples $ []
           :schema $ quote $ Fn gpu/RectBatchHost resource/InstanceTableHost Number layers/LayerViewport Number (-> gpu/RectMetrics) (:features :js-ffi)
-        'draw-ui! $ %{} 'CodeEntry (:doc |)
+        'draw-ui! $ %{} 'CodeEntry
           :code $ quote $ defn draw-ui! (context time view)
             canvas-scene/draw-document! context (ui-at time view) (:width view) (:height view)
               fn (id version) (raise |layer-ui-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number layers/LayerViewport (-> Unit) (:features :js-ffi)
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (time view version)
             let
                 instances $ scene/SceneNode :id |grid :key |grid :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :instances (instance-at view version)
               layers/LayerFrame :time time :viewport view :layers $ []
                 layers/RenderLayer :id |instances :policy (layers/LayerPolicy :gpu-instances) :scene $ scene/SceneDocument :nodes $ [] instances
                 layers/RenderLayer :id |ui :policy (layers/LayerPolicy :canvas) :scene $ ui-at time view
-          :examples $ []
           :schema $ quote $ Fn Number layers/LayerViewport Number (-> layers/LayerFrame)
-        'instance-at $ %{} 'CodeEntry (:doc |)
+        'instance-at $ %{} 'CodeEntry
           :code $ quote $ defn instance-at (view version)
             scene/InstanceNode :source (source-at version) :width
               round $ * 2 $ :dpr view
               , :height
                 round $ * 2 $ :dpr view
                 , :fill $ motion/ColorRgba :r 0.2 :g 0.7 :b 0.6 :a 0.5
-          :examples $ []
           :schema $ quote $ Fn layers/LayerViewport Number (-> scene/InstanceNode)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'positions-at $ %{} 'CodeEntry (:doc |)
+        'positions-at $ %{} 'CodeEntry
           :code $ quote $ defn positions-at (view)
             mapcat (range 10000)
               fn (index)
@@ -5027,14 +4571,12 @@
                     /
                       + 0.5 $ floor $ / index 125
                       , 80
-          :examples $ []
           :schema $ quote $ Fn layers/LayerViewport
             -> $ List Number
-        'source-at $ %{} 'CodeEntry (:doc |)
+        'source-at $ %{} 'CodeEntry
           :code $ quote $ defn source-at (version) (scene/InstanceSource :id |layer-grid :version version :count 10000)
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/InstanceSource)
-        'ui-at $ %{} 'CodeEntry (:doc |)
+        'ui-at $ %{} 'CodeEntry
           :code $ quote $ defn ui-at (time view)
             let
                 content $ dashboard/scene-at time (:css-width view) (:css-height view)
@@ -5057,33 +4599,27 @@
                         assoc nested :interaction $ scene/SceneInteraction :target |toggle-play
                         , nested
               scene/SceneDocument :nodes $ prepend children root
-          :examples $ []
           :schema $ quote $ Fn Number layers/LayerViewport (-> scene/SceneDocument)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.layer-composition
-          :require (quamolit.layers :as layers) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.examples.layered-dashboard :as dashboard) (quamolit.canvas-reference :as canvas) (quamolit.canvas-scene :as canvas-scene) (quamolit.instance-resource :as resource) (quamolit.instance-gpu :as upload) (quamolit.webgpu-batches :as gpu)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.layer-composition $ :require (quamolit.layers :as layers) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.examples.layered-dashboard :as dashboard) (quamolit.canvas-reference :as canvas) (quamolit.canvas-scene :as canvas-scene) (quamolit.instance-resource :as resource) (quamolit.instance-gpu :as upload) (quamolit.webgpu-batches :as gpu)
     'quamolit.examples.layered-dashboard $ %{} 'FileEntry
       :defs $ {}
-        '*dashboard-client-position $ %{} 'CodeEntry (:doc |)
+        '*dashboard-client-position $ %{} 'CodeEntry
           :code $ quote $ defref *dashboard-client-position
             assert-type None $ Option motion/Vec2
-          :examples $ []
           :schema $ quote $ Ref (Option motion/Vec2)
-        '*dashboard-plan $ %{} 'CodeEntry (:doc |)
+        '*dashboard-plan $ %{} 'CodeEntry
           :code $ quote $ defref *dashboard-plan
             hit/compile-hit-plan $ scene/SceneDocument :nodes $ scene/empty-scene-nodes
-          :examples $ []
           :schema $ quote $ Ref hit/HitPlan
-        '*dashboard-pointer $ %{} 'CodeEntry (:doc |)
+        '*dashboard-pointer $ %{} 'CodeEntry
           :code $ quote $ defref *dashboard-pointer (pointer/initial-pointer-state)
-          :examples $ []
           :schema $ quote $ Ref pointer/PointerState
-        'DashboardLoadResult $ %{} 'CodeEntry (:doc |)
+        'DashboardLoadResult $ %{} 'CodeEntry
           :code $ quote $ defenum DashboardLoadResult (:font quamolit.font-resource/QueuedFontLoadResult)
             :image quamolit.image-resource-runner/QueuedImageLoadResult
-          :examples $ []
           :schema $ quote EnumDef
-        'DashboardMedia $ %{} 'CodeEntry (:doc |)
+        'DashboardMedia $ %{} 'CodeEntry
           :code $ quote $ defstruct DashboardMedia (:registry quamolit.resource-lifecycle/ResourceRegistry) (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:host quamolit.font-resource/FontResourceHost) (:images quamolit.image-resource-runner/ImageResourceHost)
             :descriptor quamolit.image-resource-runner/ImageResourceDescriptor
             :references $ List quamolit.resource-lifecycle/ResourceIdentity
@@ -5091,13 +4627,11 @@
             :revision Number
             :closed? Bool
             :font-spec quamolit.scene-ir/FontSpec
-          :examples $ []
           :schema $ quote StructDef
-        'VisibilityEvent $ %{} 'CodeEntry (:doc |)
+        'VisibilityEvent $ %{} 'CodeEntry
           :code $ quote $ defstruct VisibilityEvent (:time Number) (:visible Bool) (:chart-visible Bool) (:line-chart Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'advance $ %{} 'CodeEntry (:doc |)
+        'advance $ %{} 'CodeEntry
           :code $ quote $ defn advance (model events from-time time)
             assert |invalid-dashboard-advance $ and (motion/finite-number? from-time) (motion/finite-number? time) (>= time from-time)
             :model $ presence/settle-presence
@@ -5109,9 +4643,8 @@
                 , model $ fn (current event)
                   set-layout-variant current (:visible event) (:chart-visible event) (:line-chart event) (:time event)
               , time
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (List VisibilityEvent) Number Number (-> presence/PresenceModel)
-        'animation-end $ %{} 'CodeEntry (:doc |)
+        'animation-end $ %{} 'CodeEntry
           :code $ quote $ defn animation-end (model)
             foldl (:items model) 1 $ fn (end item)
               let
@@ -5121,9 +4654,8 @@
                 if
                   and (presence-component/animated-alpha? item) (> finish end)
                   , finish end
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (-> Number)
-        'chart-variant $ %{} 'CodeEntry (:doc |)
+        'chart-variant $ %{} 'CodeEntry
           :code $ quote $ defn chart-variant (document line-chart)
             if line-chart
               struct-with document $ :nodes $ map
@@ -5137,9 +4669,8 @@
                       scene/PolylineNode :width 4 :stroke (color 0.24 0.91 0.75 1) :points $ [] (motion/Vec2 :x -208 :y 102) (motion/Vec2 :x -140 :y 58) (motion/Vec2 :x -72 :y 84) (motion/Vec2 :x -4 :y 18) (motion/Vec2 :x 64 :y 45) (motion/Vec2 :x 132 :y -2) (motion/Vec2 :x 200 :y 34)
                     , node
               , document
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Bool (-> scene/SceneDocument)
-        'close-media! $ %{} 'CodeEntry (:doc |)
+        'close-media! $ %{} 'CodeEntry
           :code $ quote $ defn close-media! (state)
             if (:closed? state) state $ let
                 closed $ resource/close-registry $ :registry state
@@ -5151,14 +4682,12 @@
                 :queue $ queue/cancel-stale-device-loads (:queue state) 2
                 :host $ font/apply-font-registry-actions! (:host state) (:actions closed)
                 :images $ image/apply-image-registry-actions (:images state) (:actions closed)
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> DashboardMedia) (:features :js-ffi)
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (r g b a)
             motion/ColorRgba :r r :g g :b b :a a
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'commit-scene! $ %{} 'CodeEntry (:doc |)
+        'commit-scene! $ %{} 'CodeEntry
           :code $ quote $ defn commit-scene! (element context document scale-x scale-y)
             let
                 next-plan $ canvas-reference/measure-text-hit-plan! context $ css-hit-plan document scale-x scale-y
@@ -5166,9 +4695,8 @@
               reset! *dashboard-pointer $ :state reconciled
               reset! *dashboard-plan next-plan
               , &unit
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument Number Number (-> Unit) (:features :js-ffi :state)
-        'complete-media! $ %{} 'CodeEntry (:doc |)
+        'complete-media! $ %{} 'CodeEntry
           :code $ quote $ defn complete-media! (state result)
             match result
               (:font loaded)
@@ -5203,14 +4731,12 @@
                         not= (:registry transition) (:registry state)
                       inc $ :revision state
                       :revision state
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia DashboardLoadResult (-> DashboardMedia) (:features :js-ffi)
-        'consume-media-task $ %{} 'CodeEntry (:doc |)
+        'consume-media-task $ %{} 'CodeEntry
           :code $ quote $ defn consume-media-task (state)
             struct-with state $ :task None
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> DashboardMedia)
-        'css-hit-plan $ %{} 'CodeEntry (:doc |)
+        'css-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn css-hit-plan (document scale-x scale-y)
             assert |invalid-dashboard-scale $ and (motion/finite-number? scale-x) (motion/finite-number? scale-y) (> scale-x 0) (> scale-y 0)
             hit/compile-hit-plan $ scene/SceneDocument :nodes $ concat
@@ -5222,18 +4748,15 @@
                     empty? $ :parent item
                     struct-with item $ :parent |dashboard-css
                     , item
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number (-> hit/HitPlan)
-        'current-pointer $ %{} 'CodeEntry (:doc |)
+        'current-pointer $ %{} 'CodeEntry
           :code $ quote $ defn current-pointer () @*dashboard-pointer
-          :examples $ []
           :schema $ quote $ Fn (-> pointer/PointerState) (:features :state)
-        'dashboard-font $ %{} 'CodeEntry (:doc |)
+        'dashboard-font $ %{} 'CodeEntry
           :code $ quote $ defn dashboard-font ()
             struct-with (scene/default-font) (:family |QuamolitDashboard) (:version 1)
-          :examples $ []
           :schema $ quote $ Fn (-> scene/FontSpec)
-        'desired-layout $ %{} 'CodeEntry (:doc |)
+        'desired-layout $ %{} 'CodeEntry
           :code $ quote $ defn desired-layout (visible chart-visible)
             let
                 document $ desired-scene visible
@@ -5243,41 +4766,35 @@
                     and
                       not= (:id node) |chart
                       not= (:parent node) |chart
-          :examples $ []
           :schema $ quote $ Fn Bool Bool (-> scene/SceneDocument)
-        'desired-scene $ %{} 'CodeEntry (:doc |)
+        'desired-scene $ %{} 'CodeEntry
           :code $ quote $ defn desired-scene (visible)
             let
                 document $ interactive-scene-at 1 1 1
               if visible document $ struct-with document $ :nodes
                 [] $ scene/first-node $ :nodes document
-          :examples $ []
           :schema $ quote $ Fn Bool (-> scene/SceneDocument)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time width height)
             canvas-scene/draw-document! context (scene-at time width height) width height $ fn (id version) (raise |layered-dashboard-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number Number Number (-> Unit) (:features :js-ffi)
-        'draw-frame! $ %{} 'CodeEntry (:doc |)
+        'draw-frame! $ %{} 'CodeEntry
           :code $ quote $ defn draw-frame! (context document width height)
             canvas-scene/draw-document! context document width height $ fn (id version) (raise |layered-dashboard-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument Number Number (-> Unit) (:features :js-ffi)
-        'draw-media-frame! $ %{} 'CodeEntry (:doc |)
+        'draw-media-frame! $ %{} 'CodeEntry
           :code $ quote $ defn draw-media-frame! (context state document width height)
             canvas-scene/draw-document! context document width height $ fn (id version)
               match
                 image/installed-image-resource (:images state) (resource/image-resource id version)
                 (:some value) value
                 (:none) (raise |dashboard-image-not-ready)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost DashboardMedia scene/SceneDocument Number Number (-> Unit) (:features :js-ffi)
-        'empty-events $ %{} 'CodeEntry (:doc |)
+        'empty-events $ %{} 'CodeEntry
           :code $ quote $ defn empty-events () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List VisibilityEvent
-        'enqueue-media-actions $ %{} 'CodeEntry (:doc |)
+        'enqueue-media-actions $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-media-actions (loads actions)
             foldl actions loads $ fn (current wrapped)
               match wrapped $
@@ -5287,9 +4804,8 @@
                     :queue $ queue/enqueue-load current 1 identity generation $ queue/ResourceLoadPriority :interactive
                   (:release _) (queue/cancel-resource-loads current identity)
                   _ current
-          :examples $ []
           :schema $ quote $ Fn queue/ResourceLoadQueue (List resource/RegistryAction) (-> queue/ResourceLoadQueue)
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (model time width height)
             let
                 current $ interactive-scene-at time width height
@@ -5327,14 +4843,12 @@
                         scene/content-kind $ :content $ :node (:entry item)
                         , |polyline
                 , time
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number Number Number (-> scene/SceneDocument)
-        'group-node $ %{} 'CodeEntry (:doc |)
+        'group-node $ %{} 'CodeEntry
           :code $ quote $ defn group-node (id parent transform clip opacity)
             scene/SceneNode :id id :key id :parent parent :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :group $ scene/GroupNode :transform transform :clip clip :opacity opacity
-          :examples $ []
           :schema $ quote $ Fn String String scene/Matrix2D scene/ClipSpec Number (-> scene/SceneNode)
-        'handle-pointer! $ %{} 'CodeEntry (:doc |)
+        'handle-pointer! $ %{} 'CodeEntry
           :code $ quote $ defn handle-pointer! (surface phase event)
             reset! *dashboard-client-position $ if
               = phase $ pointer/PointerPhase :cancel
@@ -5350,9 +4864,8 @@
                   :state routed
               reset! *dashboard-pointer next
               not= before next
-          :examples $ []
           :schema $ quote $ Fn pointer-browser/PointerSurfaceHost pointer/PointerPhase pointer-browser/PointerEventHost (-> Bool) (:features :js-ffi :state)
-        'image-error $ %{} 'CodeEntry (:doc |)
+        'image-error $ %{} 'CodeEntry
           :code $ quote $ defn image-error (state)
             let
                 resource-id $ :identity $ :descriptor state
@@ -5367,18 +4880,16 @@
                   (:error message) message
                   _ |
                 , |
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> String)
-        'image-ready? $ %{} 'CodeEntry (:doc |)
+        'image-ready? $ %{} 'CodeEntry
           :code $ quote $ defn image-ready? (state)
             match
               image/installed-image-resource (:images state)
                 :identity $ :descriptor state
               (:some _) true
               (:none) false
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> Bool)
-        'image-references $ %{} 'CodeEntry (:doc |)
+        'image-references $ %{} 'CodeEntry
           :code $ quote $ defn image-references (model)
             foldl (:items model) (font/empty-font-references)
               fn (acc item)
@@ -5392,20 +4903,17 @@
                         any? acc $ fn (other) (= other resource-id)
                         , acc $ append acc resource-id
                   _ acc
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel
             -> $ List resource/ResourceIdentity
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             presence/start-presence $ desired-scene true
-          :examples $ []
           :schema $ quote $ Fn (-> presence/PresenceModel)
-        'initial-media $ %{} 'CodeEntry (:doc |)
+        'initial-media $ %{} 'CodeEntry
           :code $ quote $ defn initial-media (url)
             DashboardMedia :registry (resource/initial-registry 1123201) :queue (queue/initial-load-queue 2 4) :host (font/initial-font-resource-host) :images (image/initial-image-resource-host) :descriptor (image/image-descriptor |dashboard-cover 1 url 650 432) :references (font/empty-font-references) :task None :revision 0 :closed? false :font-spec $ dashboard-font
-          :examples $ []
           :schema $ quote $ Fn String (-> DashboardMedia)
-        'install-pointer! $ %{} 'CodeEntry (:doc |)
+        'install-pointer! $ %{} 'CodeEntry
           :code $ quote $ defn install-pointer! (element render!)
             reset! *dashboard-pointer $ pointer/initial-pointer-state
             reset! *dashboard-client-position None
@@ -5471,12 +4979,11 @@
                 reset! *dashboard-pointer $ pointer/initial-pointer-state
                 reset! *dashboard-plan $ hit/compile-hit-plan $ scene/SceneDocument :nodes (scene/empty-scene-nodes)
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost
             Fn $ -> Unit
             -> $ Fn $ -> Unit
             :features :js-ffi :state
-        'interactive-scene-at $ %{} 'CodeEntry (:doc |)
+        'interactive-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn interactive-scene-at (time width height)
             let
                 document $ scene-at time width height
@@ -5492,9 +4999,8 @@
                         = (:id item) |title
                         struct-with item $ :interaction $ scene/SceneInteraction :target |title
                         , item
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> scene/SceneDocument)
-        'layout-at $ %{} 'CodeEntry (:doc |)
+        'layout-at $ %{} 'CodeEntry
           :code $ quote $ defn layout-at (events time)
             foldl events
               VisibilityEvent :time 0 :visible true :chart-visible true :line-chart false
@@ -5502,18 +5008,15 @@
                 if
                   <= (:time event) time
                   , event current
-          :examples $ []
           :schema $ quote $ Fn (List VisibilityEvent) Number (-> VisibilityEvent)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'matrix $ %{} 'CodeEntry (:doc |)
+        'matrix $ %{} 'CodeEntry
           :code $ quote $ defn matrix (scale x y)
             scene/Matrix2D :a scale :b 0 :c 0 :d scale :e x :f y
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> scene/Matrix2D)
-        'media-error $ %{} 'CodeEntry (:doc |)
+        'media-error $ %{} 'CodeEntry
           :code $ quote $ defn media-error (state)
             foldl
               :entries $ :registry state
@@ -5522,24 +5025,21 @@
                   :phase $ :state entry
                   (:error error) error
                   _ message
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> String)
-        'media-image-source $ %{} 'CodeEntry (:doc |)
+        'media-image-source $ %{} 'CodeEntry
           :code $ quote $ defn media-image-source (state)
             let
                 descriptor $ :descriptor state
                 resource-id $ :identity descriptor
               scene/ImageSource :id (:id resource-id) :version (:version resource-id) :width (:width descriptor) :height $ :height descriptor
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> scene/ImageSource)
-        'media-pending-current? $ %{} 'CodeEntry (:doc |)
+        'media-pending-current? $ %{} 'CodeEntry
           :code $ quote $ defn media-pending-current? (state)
             any?
               :pending $ :queue state
               fn (task) (media-task-current? state task)
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> Bool)
-        'media-task-current? $ %{} 'CodeEntry (:doc |)
+        'media-task-current? $ %{} 'CodeEntry
           :code $ quote $ defn media-task-current? (state task)
             let
                 resource-id $ :identity task
@@ -5553,52 +5053,46 @@
                   :generation $ :state $ resource/find-entry
                     :entries $ :registry state
                     , resource-id
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia queue/ResourceLoadTask (-> Bool)
-        'presence-scene-at $ %{} 'CodeEntry (:doc |)
+        'presence-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn presence-scene-at (model time)
             let
                 declaration $ presence-component/declare-tree-coalesced model (binding/empty-descriptors)
                   [] |dashboard |chart |bar-1 |bar-2 |bar-3 |bar-4 |bar-5 |bar-6 |bar-7
               binding/resolve-scene (:scene declaration) (:motions declaration) time
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number (-> scene/SceneDocument)
-        'record-chart-variant $ %{} 'CodeEntry (:doc |)
+        'record-chart-variant $ %{} 'CodeEntry
           :code $ quote $ defn record-chart-variant (events time line-chart)
             assert |invalid-dashboard-time $ motion/finite-number? time
             conj
               filter events $ fn (event)
                 <= (:time event) time
               struct-with (layout-at events time) (:time time) (:line-chart line-chart)
-          :examples $ []
           :schema $ quote $ Fn (List VisibilityEvent) Number Bool
             -> $ List VisibilityEvent
-        'record-chart-visibility $ %{} 'CodeEntry (:doc |)
+        'record-chart-visibility $ %{} 'CodeEntry
           :code $ quote $ defn record-chart-visibility (events time visible)
             assert |invalid-dashboard-time $ motion/finite-number? time
             conj
               filter events $ fn (event)
                 <= (:time event) time
               struct-with (layout-at events time) (:time time) (:chart-visible visible)
-          :examples $ []
           :schema $ quote $ Fn (List VisibilityEvent) Number Bool
             -> $ List VisibilityEvent
-        'record-visibility $ %{} 'CodeEntry (:doc |)
+        'record-visibility $ %{} 'CodeEntry
           :code $ quote $ defn record-visibility (events time visible)
             assert |invalid-dashboard-time $ motion/finite-number? time
             conj
               filter events $ fn (event)
                 <= (:time event) time
               struct-with (layout-at events time) (:time time) (:visible visible)
-          :examples $ []
           :schema $ quote $ Fn (List VisibilityEvent) Number Bool
             -> $ List VisibilityEvent
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id parent x y width height fill)
             scene/SceneNode :id id :key id :parent parent :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width width :height height :fill fill
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'release-pointer! $ %{} 'CodeEntry (:doc |)
+        'release-pointer! $ %{} 'CodeEntry
           :code $ quote $ defn release-pointer! (surface)
             let
                 before @*dashboard-pointer
@@ -5608,13 +5102,11 @@
               reset! *dashboard-client-position None
               reset! *dashboard-pointer next
               not= before next
-          :examples $ []
           :schema $ quote $ Fn pointer-browser/PointerSurfaceHost (-> Bool) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'replay-events $ %{} 'CodeEntry (:doc |)
+        'replay-events $ %{} 'CodeEntry
           :code $ quote $ defn replay-events (events time)
             assert |invalid-dashboard-time $ motion/finite-number? time
             let
@@ -5626,9 +5118,8 @@
                   , seed $ fn (current event)
                     set-layout-variant current (:visible event) (:chart-visible event) (:line-chart event) (:time event)
                 , time
-          :examples $ []
           :schema $ quote $ Fn (List VisibilityEvent) Number (-> presence/PresenceModel)
-        'retry-media-image! $ %{} 'CodeEntry (:doc |)
+        'retry-media-image! $ %{} 'CodeEntry
           :code $ quote $ defn retry-media-image! (state)
             assert |dashboard-media-closed $ not $ :closed? state
             let
@@ -5652,9 +5143,8 @@
                   :task None
                   :host $ font/apply-font-registry-actions! (:host state) actions
                   :images $ image/apply-image-registry-actions (:images state) actions
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> DashboardMedia) (:features :js-ffi)
-        'run-media-task! $ %{} 'CodeEntry (:doc |)
+        'run-media-task! $ %{} 'CodeEntry
           :code $ quote $ defn run-media-task! (source state task)
             fn-type $ Fn String DashboardMedia queue/ResourceLoadTask (-> DashboardLoadResult) (:features :js-ffi) (:async)
             match
@@ -5664,9 +5154,8 @@
               (:image)
                 DashboardLoadResult :image $ calcit.js/js-await $ image/run-image-load-task! (:descriptor state) task
               _ $ raise |unsupported-dashboard-resource
-          :examples $ []
           :schema $ quote $ Fn String DashboardMedia queue/ResourceLoadTask (-> DashboardLoadResult) (:features :js-ffi) (:async)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time width height)
             let
                 p $ if (< time 0) 0 $ if (> time 1) 1 time
@@ -5708,16 +5197,14 @@
                 rect-node |overlap-a |overlap 242 -226 84 42 $ color 0.15 0.92 0.76 1
                 rect-node |overlap-b |overlap 276 -210 84 42 $ color 0.95 0.34 0.68 1
                 text-node |footer |dashboard "|CALCIT SCENE / DETERMINISTIC TIME" -360 232 11 $ color 0.42 0.55 0.67 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> scene/SceneDocument)
-        'select-media-font $ %{} 'CodeEntry (:doc |)
+        'select-media-font $ %{} 'CodeEntry
           :code $ quote $ defn select-media-font (state)
             assert |dashboard-media-closed $ not $ :closed? state
             struct-with state $ :font-spec $ struct-with (:font-spec state)
               :version $ inc $ :version (:font-spec state)
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia (-> DashboardMedia)
-        'select-media-image $ %{} 'CodeEntry (:doc |)
+        'select-media-image $ %{} 'CodeEntry
           :code $ quote $ defn select-media-image (state url)
             assert |dashboard-media-closed $ not $ :closed? state
             let
@@ -5726,7 +5213,6 @@
               struct-with state $ :descriptor $ image/image-descriptor (:id resource-id)
                 inc $ :version resource-id
                 , url (:width prior) (:height prior)
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia String (-> DashboardMedia)
           :tests $ [] $ %{} 'TestEntry (:name |explicit-source-version)
             :code $ quote $ let
@@ -5744,24 +5230,21 @@
                 :version $ media-image-source before
                 , 1
             :tags $ #{} :layered-dashboard
-        'set-layout $ %{} 'CodeEntry (:doc |)
+        'set-layout $ %{} 'CodeEntry
           :code $ quote $ defn set-layout (model visible chart-visible time)
             :model $ presence/reconcile-presence model (desired-layout visible chart-visible) time 0.6 $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Bool Bool Number (-> presence/PresenceModel)
-        'set-layout-variant $ %{} 'CodeEntry (:doc |)
+        'set-layout-variant $ %{} 'CodeEntry
           :code $ quote $ defn set-layout-variant (model visible chart-visible line-chart time)
             :model $ presence/reconcile-presence model
               chart-variant (desired-layout visible chart-visible) line-chart
               , time 0.6 $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Bool Bool Bool Number (-> presence/PresenceModel)
-        'set-visible $ %{} 'CodeEntry (:doc |)
+        'set-visible $ %{} 'CodeEntry
           :code $ quote $ defn set-visible (model visible time)
             :model $ presence/reconcile-presence model (desired-scene visible) time 0.6 $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Bool Number (-> presence/PresenceModel)
-        'sync-media! $ %{} 'CodeEntry (:doc |)
+        'sync-media! $ %{} 'CodeEntry
           :code $ quote $ defn sync-media! (state model)
             assert |dashboard-media-closed $ not $ :closed? state
             let
@@ -5796,14 +5279,12 @@
                 :task $ :task taken
                 :host $ font/apply-font-registry-actions! (:host state) (:actions changed)
                 :images $ image/apply-image-registry-actions (:images state) (:actions changed)
-          :examples $ []
           :schema $ quote $ Fn DashboardMedia presence/PresenceModel (-> DashboardMedia) (:features :js-ffi)
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id parent label x y size fill)
             scene/SceneNode :id id :key id :parent parent :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size size :text label :fill fill :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String String Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'with-font $ %{} 'CodeEntry (:doc |)
+        'with-font $ %{} 'CodeEntry
           :code $ quote $ defn with-font (model enabled selected-font)
             let
                 spec $ if enabled selected-font $ scene/default-font
@@ -5818,9 +5299,8 @@
                           :node $ struct-with node $ :content
                             scene/SceneContent :text $ struct-with text $ :font spec
                       _ item
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Bool scene/FontSpec (-> presence/PresenceModel)
-        'with-images $ %{} 'CodeEntry (:doc |)
+        'with-images $ %{} 'CodeEntry
           :code $ quote $ defn with-images (model enabled source)
             if (not enabled) model $ struct-with model $ :items
               map (:items model)
@@ -5839,7 +5319,6 @@
                               scene/SceneContent :image $ scene/ImageNode :source source :matrix (matrix 1 0 0) :sx 0 :sy 0 :sw (:width source) :sh (:height source) :dx (:x rect) :dy (:y rect) :dw (:width rect) :dh $ :height rect
                         _ item
                       , item
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Bool scene/ImageSource (-> presence/PresenceModel)
           :tests $ [] $ %{} 'TestEntry (:name |shared-image-presence)
             :code $ quote $ let
@@ -5866,7 +5345,7 @@
           :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-scene :as canvas-scene) (quamolit.presence-component :as presence-component) (quamolit.scene-binding :as binding) (quamolit.presence :as presence) (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as pointer-browser) (js-ffi.browser :as dom) (quamolit.font-resource :as font) (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as queue) (quamolit.image-resource-runner :as image) (quamolit.canvas-reference :as canvas-reference)
     'quamolit.examples.raining $ %{} 'FileEntry
       :defs $ {}
-        'build-drops $ %{} 'CodeEntry (:doc |)
+        'build-drops $ %{} 'CodeEntry
           :code $ quote $ defn build-drops (seed tick slot acc)
             if (>= slot 384) acc $ let
                 item $ drop-node seed tick slot
@@ -5874,15 +5353,13 @@
                 match item
                   (:some node) (conj acc node)
                   (:none) acc
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context seed tick)
             reference/draw-reference! context $ scene-at seed tick
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number Number (-> Unit)
-        'drop-node $ %{} 'CodeEntry (:doc |)
+        'drop-node $ %{} 'CodeEntry
           :code $ quote $ defn drop-node (seed tick slot)
             let
                 age $ + tick $ * slot 7
@@ -5916,15 +5393,13 @@
                   if (>= y 120)
                     / (- 200 y) 80
                     , 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ Option scene/SceneNode
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'hash-at $ %{} 'CodeEntry (:doc |)
+        'hash-at $ %{} 'CodeEntry
           :code $ quote $ defn hash-at (seed slot cycle)
             &number:rem
               * 48271 $ &number:rem
@@ -5933,44 +5408,36 @@
                   * (* cycle cycle) 719
                 , 2147483647
               , 2147483647
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id x y w h alpha)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width w :height h :fill
               motion/ColorRgba :r 0.64 :g 0.8533333333 :b 0.96 :a alpha
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (seed tick)
             scene/SceneDocument :nodes $ build-drops seed tick 0 $ empty-nodes
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> scene/SceneDocument)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.raining
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.raining $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
     'quamolit.examples.signal-weave $ %{} 'FileEntry
       :defs $ {}
-        'SignalModel $ %{} 'CodeEntry (:doc |)
+        'SignalModel $ %{} 'CodeEntry
           :code $ quote $ defstruct SignalModel (:initial Number) (:intent quamolit.transition/TransitionIntent)
             :events $ List quamolit.transition/TransitionEvent
             :at Number
-          :examples $ []
           :schema $ quote StructDef
-        'active? $ %{} 'CodeEntry (:doc |)
+        'active? $ %{} 'CodeEntry
           :code $ quote $ defn active? (model time)
             transition/transition-active? (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn SignalModel Number (-> Bool)
-        'area-points $ %{} 'CodeEntry (:doc |)
+        'area-points $ %{} 'CodeEntry
           :code $ quote $ defn area-points (points)
             let
                 first-point $ &list:nth points 0
@@ -5978,66 +5445,56 @@
               concat
                 [] $ motion/Vec2 :x (:x first-point) :y 190
                 , points $ [] $ motion/Vec2 :x (:x last-point) :y 190
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2)
             -> $ List motion/Vec2
-        'base-value $ %{} 'CodeEntry (:doc |)
+        'base-value $ %{} 'CodeEntry
           :code $ quote $ defn base-value (index)
             &list:nth
               [] 62 70 66 81 75 93 89 104 96 111 106 118
               , index
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'branch-at $ %{} 'CodeEntry (:doc |)
+        'branch-at $ %{} 'CodeEntry
           :code $ quote $ defn branch-at (model time)
             assert |invalid-signal-branch-time $ and (motion/finite-number? time) (>= time 0)
             if
               < time $ :at model
               initial-model $ position-at model time
               , model
-          :examples $ []
           :schema $ quote $ Fn SignalModel Number (-> SignalModel)
-        'build-points $ %{} 'CodeEntry (:doc |)
+        'build-points $ %{} 'CodeEntry
           :code $ quote $ defn build-points (index end position acc)
             if (> index end) acc $ recur (inc index) end position $ conj acc (point-at index position)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (List motion/Vec2)
             -> $ List motion/Vec2
-        'campaign-value $ %{} 'CodeEntry (:doc |)
+        'campaign-value $ %{} 'CodeEntry
           :code $ quote $ defn campaign-value (index)
             &list:nth
               [] 59 72 85 78 99 121 108 129 126 141 132 152
               , index
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (r g b alpha)
             motion/ColorRgba :r r :g g :b b :a alpha
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context model time)
             reference/draw-reference! context $ scene-at model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost SignalModel Number (-> Unit)
-        'empty-points $ %{} 'CodeEntry (:doc |)
+        'empty-points $ %{} 'CodeEntry
           :code $ quote $ defn empty-points () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/Vec2
-        'initial-model $ %{} 'CodeEntry (:doc |)
+        'initial-model $ %{} 'CodeEntry
           :code $ quote $ defn initial-model (position)
             assert |invalid-signal-position $ and (motion/finite-number? position) (>= position 0) (<= position 1)
             SignalModel :initial position :intent
               transition/start-transition |signal-weave/mode position position 0 0 $ motion/Easing :smoothstep
               , :events ([]) :at 0
-          :examples $ []
           :schema $ quote $ Fn Number (-> SignalModel)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'point-at $ %{} 'CodeEntry (:doc |)
+        'point-at $ %{} 'CodeEntry
           :code $ quote $ defn point-at (index position)
             let
                 left $ floor index
@@ -6049,19 +5506,16 @@
               motion/Vec2 :x
                 + -400 $ * index 44
                 , :y $ - 190 value
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> motion/Vec2)
-        'polygon-node $ %{} 'CodeEntry (:doc |)
+        'polygon-node $ %{} 'CodeEntry
           :code $ quote $ defn polygon-node (id points fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polygon $ scene/PolygonNode :points points :width 0 :fill fill :stroke fill
-          :examples $ []
           :schema $ quote $ Fn String (List motion/Vec2) motion/ColorRgba (-> scene/SceneNode)
-        'polyline-node $ %{} 'CodeEntry (:doc |)
+        'polyline-node $ %{} 'CodeEntry
           :code $ quote $ defn polyline-node (id points width stroke)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :polyline $ scene/PolylineNode :points points :width width :stroke stroke
-          :examples $ []
           :schema $ quote $ Fn String (List motion/Vec2) Number motion/ColorRgba (-> scene/SceneNode)
-        'position-at $ %{} 'CodeEntry (:doc |)
+        'position-at $ %{} 'CodeEntry
           :code $ quote $ defn position-at (model time)
             assert |invalid-signal-time $ and (motion/finite-number? time) (>= time 0)
             if
@@ -6071,18 +5525,15 @@
                 :events model
                 , time
               transition/sample-transition (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn SignalModel Number (-> Number)
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id x y width height fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width width :height height :fill fill
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (model time)
             let
                 position $ position-at model time
@@ -6142,9 +5593,8 @@
                   - (:y marker) 5
                   , 10 10 signal-color
                 status-nodes position reveal
-          :examples $ []
           :schema $ quote $ Fn SignalModel Number (-> scene/SceneDocument)
-        'set-mode $ %{} 'CodeEntry (:doc |)
+        'set-mode $ %{} 'CodeEntry
           :code $ quote $ defn set-mode (model target at)
             assert |invalid-signal-target $ or (= target 0) (= target 1)
             assert |invalid-signal-event-time $ and (motion/finite-number? at)
@@ -6159,9 +5609,8 @@
                 :events $ conj (:events model)
                   transition/TransitionEvent :at at :to target :duration 1.1 :easing $ motion/Easing :smoothstep
                 :at at
-          :examples $ []
           :schema $ quote $ Fn SignalModel Number Number (-> SignalModel)
-        'status-card $ %{} 'CodeEntry (:doc |)
+        'status-card $ %{} 'CodeEntry
           :code $ quote $ defn status-card (id y title detail tint alpha)
             []
               rect-node (str id |/card) 202
@@ -6176,10 +5625,9 @@
               text-node (str id |/detail) detail 220
                 + y 53 $ * 18 $ - 1 alpha
                 , 17 $ color 0.95 0.94 0.86 alpha
-          :examples $ []
           :schema $ quote $ Fn String Number String String motion/ColorRgba Number
             -> $ List scene/SceneNode
-        'status-nodes $ %{} 'CodeEntry (:doc |)
+        'status-nodes $ %{} 'CodeEntry
           :code $ quote $ defn status-nodes (position reveal)
             concat
               if (< reveal 0.15) ([])
@@ -6197,41 +5645,35 @@
                   str $ floor $ + 118 (* position 35)
                   color 0.57 0.72 0.96 1
                   tween-at 0.57 0.23 0 1 reveal
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List scene/SceneNode
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id label x y size fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size size :text label :fill fill :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'tween-at $ %{} 'CodeEntry (:doc |)
+        'tween-at $ %{} 'CodeEntry
           :code $ quote $ defn tween-at (start duration from to time) (ui/tween-at start duration from to time)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Number)
-        'value-at $ %{} 'CodeEntry (:doc |)
+        'value-at $ %{} 'CodeEntry
           :code $ quote $ defn value-at (index position)
             +
               * (base-value index) (- 1 position)
               * (campaign-value index) position
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'visible-points $ %{} 'CodeEntry (:doc |)
+        'visible-points $ %{} 'CodeEntry
           :code $ quote $ defn visible-points (position reveal)
             let
                 end $ * 11 reveal
                 full $ floor end
                 points $ build-points 0 full position $ empty-points
               if (= full 11) points $ conj points $ point-at end position
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List motion/Vec2
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.signal-weave
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.ui-motion :as ui)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.signal-weave $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.canvas-reference :as reference) (quamolit.ui-motion :as ui)
     'quamolit.examples.solar $ %{} 'FileEntry
       :defs $ {}
-        'build-circle $ %{} 'CodeEntry (:doc |)
+        'build-circle $ %{} 'CodeEntry
           :code $ quote $ defn build-circle (index cx cy radius acc)
             if (> index 48) acc $ let
                 angle $ if (= index 48) 0 $ / (* 2 &PI index) 48
@@ -6240,10 +5682,9 @@
                   , :y $ + cy
                     * radius $ sin angle
               recur (inc index) cx cy radius $ conj acc point
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (List motion/Vec2)
             -> $ List motion/Vec2
-        'build-solar $ %{} 'CodeEntry (:doc |)
+        'build-solar $ %{} 'CodeEntry
           :code $ quote $ defn build-solar (level x y ratio angle time acc)
             if (> level 4) acc $ let
                 rotation $ + angle $ * (* 100 time) (/ &PI 180)
@@ -6266,51 +5707,42 @@
                   motion/ColorRgba :r 0.64 :g 0.8533333333 :b 0.96 :a 1
                   , 0
               recur (inc level) next-x next-y (* ratio 0.6) rotation time $ conj (conj acc large) small
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'circle-node $ %{} 'CodeEntry (:doc |)
+        'circle-node $ %{} 'CodeEntry
           :code $ quote $ defn circle-node (id cx cy radius fill stroke width)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :circle $ scene/CircleNode :cx cx :cy cy :radius radius :width width :fill fill :stroke stroke
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number motion/ColorRgba motion/ColorRgba Number (-> scene/SceneNode)
-        'circle-points $ %{} 'CodeEntry (:doc |)
+        'circle-points $ %{} 'CodeEntry
           :code $ quote $ defn circle-points (cx cy radius)
             build-circle 0 cx cy radius $ empty-points
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ List motion/Vec2
           :tests $ [] $ %{} 'TestEntry (:name |closed-ring)
             :code $ quote $ assert= 49
               .len $ circle-points 0 0 60
             :tags $ #{} :solar :unit
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time)
             reference/draw-reference! context $ scene-at time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit)
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'empty-points $ %{} 'CodeEntry (:doc |)
+        'empty-points $ %{} 'CodeEntry
           :code $ quote $ defn empty-points () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/Vec2
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time)
             scene/SceneDocument :nodes $ build-solar 0 0 0 1 0 time $ empty-nodes
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
           :tests $ [] $ %{} 'TestEntry (:name |five-native-circle-levels)
             :code $ quote $ let
@@ -6323,12 +5755,11 @@
                       (:circle circle) (scene/valid-circle? circle)
                       _ false
             :tags $ #{} :solar
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.solar
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.solar $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference)
     'quamolit.examples.table $ %{} 'FileEntry
       :defs $ {}
-        'add-cell $ %{} 'CodeEntry (:doc |)
+        'add-cell $ %{} 'CodeEntry
           :code $ quote $ defn add-cell (cells selected index acc)
             let
                 x $ cell-x index
@@ -6347,23 +5778,20 @@
                     motion/ColorRgba :r 0.91 :g 0.95 :b 1 :a 1
                     , :font $ scene/default-font
               conj (conj acc rect) text
-          :examples $ []
           :schema $ quote $ Fn (List String) Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'build-cells $ %{} 'CodeEntry (:doc |)
+        'build-cells $ %{} 'CodeEntry
           :code $ quote $ defn build-cells (cells selected index acc)
             if (>= index 9) acc $ recur cells selected (inc index) (add-cell cells selected index acc)
-          :examples $ []
           :schema $ quote $ Fn (List String) Number Number (List scene/SceneNode)
             -> $ List scene/SceneNode
-        'cell-text $ %{} 'CodeEntry (:doc |)
+        'cell-text $ %{} 'CodeEntry
           :code $ quote $ defn cell-text (cells index)
             assert |invalid-table-index $ and (>= index 0) (< index 9)
               = index $ floor index
             &list:nth cells index
-          :examples $ []
           :schema $ quote $ Fn (List String) Number (-> String)
-        'cell-x $ %{} 'CodeEntry (:doc |)
+        'cell-x $ %{} 'CodeEntry
           :code $ quote $ defn cell-x (index)
             -
               *
@@ -6372,43 +5800,36 @@
                   , 3
                 , 200
               , 200
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'cell-y $ %{} 'CodeEntry (:doc |)
+        'cell-y $ %{} 'CodeEntry
           :code $ quote $ defn cell-y (index)
             -
               *
                 floor $ / index 3
                 , 124
               , 124
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context cells selected)
             draw-scene! context $ scene-at cells selected
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost (List String) Number (-> Unit)
-        'draw-scene! $ %{} 'CodeEntry (:doc |)
+        'draw-scene! $ %{} 'CodeEntry
           :code $ quote $ defn draw-scene! (context document) (reference/draw-reference! context document)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument (-> Unit)
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'hit-at $ %{} 'CodeEntry (:doc |)
+        'hit-at $ %{} 'CodeEntry
           :code $ quote $ defn hit-at (x y)
             hit-with-plan
               hit-plan $ scene-at (initial) -1
               , x y
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'hit-plan $ %{} 'CodeEntry (:doc |)
+        'hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-plan (document) (hit/compile-hit-plan document)
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument (-> hit/HitPlan)
-        'hit-with-plan $ %{} 'CodeEntry (:doc |)
+        'hit-with-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-with-plan (plan x y)
             assert |invalid-table-point $ and (motion/finite-number? x) (motion/finite-number? y)
             match (hit/hit-test-plan plan x y)
@@ -6419,63 +5840,52 @@
                     fn (index)
                       = (:target result) (str |cell- index)
                   .unwrap-or -1
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan Number Number (-> Number)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             [] "|第一格" | | | | | | | |
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List String
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (cells selected)
             assert |invalid-table-size $ = 9 $ .len cells
             scene/SceneDocument :nodes $ build-cells cells selected 0 $ empty-nodes
-          :examples $ []
           :schema $ quote $ Fn (List String) Number (-> scene/SceneDocument)
-        'set-cell $ %{} 'CodeEntry (:doc |)
+        'set-cell $ %{} 'CodeEntry
           :code $ quote $ defn set-cell (cells index value)
             assert |invalid-table-index $ and (>= index 0) (< index 9)
               = index $ floor index
             assert |invalid-table-size $ = 9 $ .len cells
             assoc cells index value
-          :examples $ []
           :schema $ quote $ Fn (List String) Number String
             -> $ List String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.table
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.table $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.scene-hit :as hit)
     'quamolit.examples.tidal-bloom $ %{} 'FileEntry
       :defs $ {}
-        'ChartSeriesModel $ %{} 'CodeEntry (:doc |)
+        'ChartSeriesModel $ %{} 'CodeEntry
           :code $ quote $ defstruct ChartSeriesModel (:initial Number) (:intent quamolit.transition/TransitionIntent)
             :events $ List quamolit.transition/TransitionEvent
             :at Number
-          :examples $ []
           :schema $ quote StructDef
-        'FlowField $ %{} 'CodeEntry (:doc |)
+        'FlowField $ %{} 'CodeEntry
           :code $ quote $ defstruct FlowField (:target quamolit.scene-ir/ScalarTarget) (:descriptor quamolit.motion/ScalarDescriptor)
-          :examples $ []
           :schema $ quote StructDef
-        'FlowProps $ %{} 'CodeEntry (:doc |)
+        'FlowProps $ %{} 'CodeEntry
           :code $ quote $ defstruct FlowProps (:phase Number) (:interactive Bool) (:view quamolit.motion/ScalarDescriptor) (:series quamolit.motion/ScalarDescriptor)
-          :examples $ []
           :schema $ quote StructDef
-        'MetricFlowModel $ %{} 'CodeEntry (:doc |)
+        'MetricFlowModel $ %{} 'CodeEntry
           :code $ quote $ defstruct MetricFlowModel (:initial Number) (:intent quamolit.transition/TransitionIntent)
             :events $ List quamolit.transition/TransitionEvent
             :at Number
-          :examples $ []
           :schema $ quote StructDef
-        'activity-nodes $ %{} 'CodeEntry (:doc |)
+        'activity-nodes $ %{} 'CodeEntry
           :code $ quote $ defn activity-nodes (time)
             let
                 focus $ tween-at 0 18 0 1 time
@@ -6509,19 +5919,17 @@
                   , 24
                     + 56 $ * -18 done
                     color 0.91 0.47 0.35 1
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'analytics-nodes $ %{} 'CodeEntry (:doc |)
+        'analytics-nodes $ %{} 'CodeEntry
           :code $ quote $ defn analytics-nodes (time)
             concat
               if (< time 3.55) ([]) (kpi-nodes time)
               if (< time 3.95) ([]) (chart-nodes time)
               if (< time 4.65) ([]) (breakdown-nodes time)
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'breakdown-nodes $ %{} 'CodeEntry (:doc |)
+        'breakdown-nodes $ %{} 'CodeEntry
           :code $ quote $ defn breakdown-nodes (time)
             let
                 reveal $ tween-at 4.65 0.65 0 1 time
@@ -6553,10 +5961,9 @@
                     rect-node |channel-direct-track 306 185 100 7 $ color 0.22 0.46 0.46 1
                     rect-node |channel-direct-fill 306 185 (* 42 c) 7 $ color 0.55 0.73 0.91 1
                   , c $ * 16 $ - 1 c
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'chart-bar $ %{} 'CodeEntry (:doc |)
+        'chart-bar $ %{} 'CodeEntry
           :code $ quote $ defn chart-bar (index value time)
             let
                 reveal $ tween-at
@@ -6567,10 +5974,9 @@
               []
                 rect-node (str |bar-track- index) x -8 24 135 $ color 0.22 0.39 0.42 0.6
                 rect-node (str |bar-value- index) x (- 127 height) 24 height $ color 0.42 0.85 0.76 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ List scene/SceneNode
-        'chart-nodes $ %{} 'CodeEntry (:doc |)
+        'chart-nodes $ %{} 'CodeEntry
           :code $ quote $ defn chart-nodes (time)
             let
                 reveal $ tween-at 3.95 0.75 0 1 time
@@ -6586,10 +5992,9 @@
                     rect-node |chart-baseline -194 127 600 1 $ color 0.58 0.76 0.74 0.3
                   , reveal $ * 30 $ - 1 reveal
                 transition-nodes bars reveal $ * 30 $ - 1 reveal
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'chart-series-bar $ %{} 'CodeEntry (:doc |)
+        'chart-series-bar $ %{} 'CodeEntry
           :code $ quote $ defn chart-series-bar (index from to reveal series)
             let
                 value $ +
@@ -6607,10 +6012,9 @@
                   [] $ rect-node (str |bar-track- index) x -8 24 135 $ color 0.22 0.39 0.42 0.6
                   , reveal 0
                 [] $ rect-node (str |bar-value- index) x (- 127 height) 24 height fill
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number
             -> $ List scene/SceneNode
-        'chart-series-nodes $ %{} 'CodeEntry (:doc |)
+        'chart-series-nodes $ %{} 'CodeEntry
           :code $ quote $ defn chart-series-nodes (position series)
             let
                 reveal $ tween-at 0.56 0.31 0 1 position
@@ -6643,15 +6047,13 @@
                 chart-series-bar 9 134 104 reveal series
                 chart-series-bar 10 114 125 reveal series
                 chart-series-bar 11 126 93 reveal series
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List scene/SceneNode
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (r g b alpha)
             motion/ColorRgba :r r :g g :b b :a alpha
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'declare-flow $ %{} 'CodeEntry (:doc |)
+        'declare-flow $ %{} 'CodeEntry
           :code $ quote $ defn declare-flow (props model input resources viewport)
             let
                 phase $ :phase props
@@ -6676,9 +6078,8 @@
                     , :motions $ []
                   , flow-merge
               retained/ExecutionDeclaration :component component :transforms $ retained/TransformSampler :none
-          :examples $ []
           :schema $ quote $ Fn FlowProps Number Number Number Number (-> retained/ExecutionDeclaration)
-        'declare-progress $ %{} 'CodeEntry (:doc |)
+        'declare-progress $ %{} 'CodeEntry
           :code $ quote $ defn declare-progress (x model input resources viewport)
             let
                 track $ rect-node |hero-progress-track x 15 310 10 $ color 0.76 0.77 0.7 1
@@ -6697,88 +6098,74 @@
                   motion/ScalarDescriptor :id |progress/width :version 0 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 18 :duration 24 :from 68 :to 310 :easing (motion/Easing :smoothstep)
                   motion/ScalarDescriptor :id |progress/draft :version 0 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 18 :duration 24 :from 1 :to 0 :easing (motion/Easing :smoothstep)
                   motion/ScalarDescriptor :id |progress/done :version 0 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start 18 :duration 24 :from 0 :to 1 :easing (motion/Easing :smoothstep)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> component/ComponentDeclaration)
-        'declare-timeline $ %{} 'CodeEntry (:doc |)
+        'declare-timeline $ %{} 'CodeEntry
           :code $ quote $ defn declare-timeline (phase model input resources viewport)
             declare-flow
               FlowProps :phase phase :interactive false :view (flow-constant 0) :series $ flow-constant 0
               , model input resources viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> retained/ExecutionDeclaration)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context time)
             reference/draw-reference! context $ scene-at time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit)
-        'draw-interactive! $ %{} 'CodeEntry (:doc |)
+        'draw-interactive! $ %{} 'CodeEntry
           :code $ quote $ defn draw-interactive! (context model time)
             reference/draw-reference! context $ interactive-scene-at model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost MetricFlowModel Number (-> Unit)
-        'draw-interactive-with-series! $ %{} 'CodeEntry (:doc |)
+        'draw-interactive-with-series! $ %{} 'CodeEntry
           :code $ quote $ defn draw-interactive-with-series! (context model series-model time)
             reference/draw-reference! context $ interactive-scene-with-series-at model series-model time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost MetricFlowModel ChartSeriesModel Number (-> Unit)
-        'event-prefix-size $ %{} 'CodeEntry (:doc |)
+        'event-prefix-size $ %{} 'CodeEntry
           :code $ quote $ defn event-prefix-size (events time)
             foldl events 0 $ fn (total event)
               if
                 <= (:at event) time
                 inc total
                 , total
-          :examples $ []
           :schema $ quote $ Fn (List transition/TransitionEvent) Number (-> Number)
-        'flow-affine $ %{} 'CodeEntry (:doc |)
+        'flow-affine $ %{} 'CodeEntry
           :code $ quote $ defn flow-affine (value scale offset)
             flow-compose (flow-constant offset)
               flow-compose (flow-constant scale) value $ motion/ScalarComposeOp :multiply
               motion/ScalarComposeOp :add
-          :examples $ []
           :schema $ quote $ Fn motion/ScalarDescriptor Number Number (-> motion/ScalarDescriptor)
-        'flow-at $ %{} 'CodeEntry (:doc |)
+        'flow-at $ %{} 'CodeEntry
           :code $ quote $ defn flow-at (value clock)
             motion/ScalarDescriptor :id |at :version 0 :motion $ motion/ScalarMotion :at value clock
-          :examples $ []
           :schema $ quote $ Fn motion/ScalarDescriptor motion/ScalarDescriptor (-> motion/ScalarDescriptor)
-        'flow-compose $ %{} 'CodeEntry (:doc |)
+        'flow-compose $ %{} 'CodeEntry
           :code $ quote $ defn flow-compose (left right operation)
             motion/ScalarDescriptor :id |compose :version 0 :motion $ motion/ScalarMotion :compose $ motion/ScalarComposition :id |compose :version 0 :left left :right right :operation operation
-          :examples $ []
           :schema $ quote $ Fn motion/ScalarDescriptor motion/ScalarDescriptor motion/ScalarComposeOp (-> motion/ScalarDescriptor)
-        'flow-constant $ %{} 'CodeEntry (:doc |)
+        'flow-constant $ %{} 'CodeEntry
           :code $ quote $ defn flow-constant (value)
             motion/ScalarDescriptor :id |constant :version 0 :motion $ motion/ScalarMotion :constant value
-          :examples $ []
           :schema $ quote $ Fn Number (-> motion/ScalarDescriptor)
-        'flow-field $ %{} 'CodeEntry (:doc |)
+        'flow-field $ %{} 'CodeEntry
           :code $ quote $ defn flow-field (id name target descriptor)
             FlowField :target target :descriptor $ struct-with descriptor $ :id
               str (str id |/) name
-          :examples $ []
           :schema $ quote $ Fn String String scene/ScalarTarget motion/ScalarDescriptor (-> FlowField)
-        'flow-field-binding $ %{} 'CodeEntry (:doc |)
+        'flow-field-binding $ %{} 'CodeEntry
           :code $ quote $ defn flow-field-binding (field)
             scene/ScalarBinding :target (:target field) :motion-id
               :id $ :descriptor field
               , :version 0
-          :examples $ []
           :schema $ quote $ Fn FlowField (-> scene/ScalarBinding)
-        'flow-field-motion $ %{} 'CodeEntry (:doc |)
+        'flow-field-motion $ %{} 'CodeEntry
           :code $ quote $ defn flow-field-motion (field) (:descriptor field)
-          :examples $ []
           :schema $ quote $ Fn FlowField (-> motion/ScalarDescriptor)
-        'flow-merge $ %{} 'CodeEntry (:doc |)
+        'flow-merge $ %{} 'CodeEntry
           :code $ quote $ defn flow-merge (acc part)
             component/ComponentDeclaration :scene
               scene/SceneDocument :nodes $ concat
                 :nodes $ :scene acc
                 :nodes $ :scene part
               , :motions $ concat (:motions acc) (:motions part)
-          :examples $ []
           :schema $ quote $ Fn component/ComponentDeclaration component/ComponentDeclaration (-> component/ComponentDeclaration)
-        'flow-node $ %{} 'CodeEntry (:doc |)
+        'flow-node $ %{} 'CodeEntry
           :code $ quote $ defn flow-node (node props)
             let
                 fields $ if
@@ -6803,14 +6190,12 @@
                 scene/SceneDocument :nodes $ [] $ struct-with node
                   :bindings $ map fields flow-field-binding
                 , :motions $ map fields flow-field-motion
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode FlowProps (-> component/ComponentDeclaration)
-        'flow-tween $ %{} 'CodeEntry (:doc |)
+        'flow-tween $ %{} 'CodeEntry
           :code $ quote $ defn flow-tween (start duration from to)
             motion/ScalarDescriptor :id |tween :version 0 :motion $ motion/ScalarMotion :tween $ motion/ScalarTween :start start :duration duration :from from :to to :easing (motion/Easing :smoothstep)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ScalarDescriptor)
-        'hero-nodes $ %{} 'CodeEntry (:doc |)
+        'hero-nodes $ %{} 'CodeEntry
           :code $ quote $ defn hero-nodes (time)
             let
                 focus $ tween-at 0 18 0 1 time
@@ -6826,26 +6211,23 @@
                 text-node |hero-progress-heading "|SESSION PROGRESS" -190 -10 12 $ color 0.29 0.39 0.4 1
                 rect-node |hero-chip 92 -151 130 29 $ color 0.18 0.4 0.4 focus
                 text-node |hero-chip-label "|LIVE FOCUS" 109 -130 12 $ color 0.92 0.96 0.88 focus
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'initial-model $ %{} 'CodeEntry (:doc |)
+        'initial-model $ %{} 'CodeEntry
           :code $ quote $ defn initial-model (position)
             assert |invalid-view-position $ and (motion/finite-number? position) (>= position 0) (<= position 1)
             MetricFlowModel :initial position :intent
               transition/start-transition |metric-flow/view position position 0 0 $ motion/Easing :smoothstep
               , :events ([]) :at 0
-          :examples $ []
           :schema $ quote $ Fn Number (-> MetricFlowModel)
-        'initial-series-model $ %{} 'CodeEntry (:doc |)
+        'initial-series-model $ %{} 'CodeEntry
           :code $ quote $ defn initial-series-model (position)
             assert |invalid-series-position $ and (motion/finite-number? position) (>= position 0) (<= position 1)
             ChartSeriesModel :initial position :intent
               transition/start-transition |metric-flow/series position position 0 0 $ motion/Easing :smoothstep
               , :events ([]) :at 0
-          :examples $ []
           :schema $ quote $ Fn Number (-> ChartSeriesModel)
-        'intent-clock $ %{} 'CodeEntry (:doc |)
+        'intent-clock $ %{} 'CodeEntry
           :code $ quote $ defn intent-clock (initial intent events at time)
             let
                 selected $ if (< time at)
@@ -6854,9 +6236,8 @@
                     , events time
                   , intent
               motion/ScalarDescriptor :id (:key selected) :version 0 :motion $ motion/ScalarMotion :tween $ :tween selected
-          :examples $ []
           :schema $ quote $ Fn Number transition/TransitionIntent (List transition/TransitionEvent) Number Number (-> motion/ScalarDescriptor)
-        'interactive-analytics-nodes $ %{} 'CodeEntry (:doc |)
+        'interactive-analytics-nodes $ %{} 'CodeEntry
           :code $ quote $ defn interactive-analytics-nodes (position)
             concat
               if (<= position 0.38) ([])
@@ -6865,10 +6246,9 @@
                 chart-nodes $ + 3.95 $ * 5.5 (- position 0.56)
               if (<= position 0.72) ([])
                 breakdown-nodes $ + 4.65 $ * 5.5 (- position 0.72)
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'interactive-analytics-with-series-nodes $ %{} 'CodeEntry (:doc |)
+        'interactive-analytics-with-series-nodes $ %{} 'CodeEntry
           :code $ quote $ defn interactive-analytics-with-series-nodes (position series)
             concat
               if (<= position 0.38) ([])
@@ -6876,10 +6256,9 @@
               if (<= position 0.56) ([]) (chart-series-nodes position series)
               if (<= position 0.72) ([])
                 breakdown-nodes $ + 4.65 $ * 5.5 (- position 0.72)
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List scene/SceneNode
-        'interactive-distance $ %{} 'CodeEntry (:doc |)
+        'interactive-distance $ %{} 'CodeEntry
           :code $ quote $ defn interactive-distance (id)
             cond
                 .starts-with? id |hero-
@@ -6888,9 +6267,8 @@
               (or (.starts-with? id |bar-) (= id |chart-visitors-label) (= id |chart-revenue-label))
                 , 0
               true $ timeline-distance id
-          :examples $ []
           :schema $ quote $ Fn String (-> Number)
-        'interactive-fields $ %{} 'CodeEntry (:doc |)
+        'interactive-fields $ %{} 'CodeEntry
           :code $ quote $ defn interactive-fields (id y width height alpha props)
             let
                 reveal $ interactive-reveal id props
@@ -6931,10 +6309,9 @@
                   and (.starts-with? id |channel-) (.ends-with? id |-fill)
                   [] $ flow-field id |width (scene/ScalarTarget :width) (flow-affine reveal width 0)
                   []
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number FlowProps
             -> $ List FlowField
-        'interactive-overview-nodes $ %{} 'CodeEntry (:doc |)
+        'interactive-overview-nodes $ %{} 'CodeEntry
           :code $ quote $ defn interactive-overview-nodes (position)
             let
                 hero-alpha $ tween-at 0 0.42 1 0 position
@@ -6953,10 +6330,9 @@
                 if (< position 0.69)
                   transition-nodes (activity-nodes 42) activity-alpha $ * 28 $ - 1 activity-alpha
                   []
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'interactive-phase $ %{} 'CodeEntry (:doc |)
+        'interactive-phase $ %{} 'CodeEntry
           :code $ quote $ defn interactive-phase (position)
             cond
                 <= position 0.38
@@ -6967,9 +6343,8 @@
               (< position 0.69) 4
               (<= position 0.72) 5
               true 6
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'interactive-request $ %{} 'CodeEntry (:doc |)
+        'interactive-request $ %{} 'CodeEntry
           :code $ quote $ defn interactive-request (model series time model-version viewport-version)
             let
                 position $ view-position-at model time
@@ -6985,10 +6360,9 @@
                 , :props
                   FlowProps :phase phase :interactive true :view view-clock :series series-clock
                   , :model 0 :input 0 :resources 0 :viewport 0
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel ChartSeriesModel Number Number Number
             -> $ component/ComponentRequest FlowProps Number Number Number Number
-        'interactive-reveal $ %{} 'CodeEntry (:doc |)
+        'interactive-reveal $ %{} 'CodeEntry
           :code $ quote $ defn interactive-reveal (id props)
             let
                 view $ :view props
@@ -7006,24 +6380,21 @@
                   flow-at (timeline-reveal id)
                     flow-affine (flow-affine view 1 -0.72) 5.5 4.65
                 true $ flow-at (flow-tween 0.56 0.31 0 1) view
-          :examples $ []
           :schema $ quote $ Fn String FlowProps (-> motion/ScalarDescriptor)
-        'interactive-scene-at $ %{} 'CodeEntry (:doc |)
+        'interactive-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn interactive-scene-at (model time)
             let
                 position $ view-position-at model time
               scene/SceneDocument :nodes $ concat (shell-nodes) (interactive-overview-nodes position) (interactive-analytics-nodes position)
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel Number (-> scene/SceneDocument)
-        'interactive-scene-with-series-at $ %{} 'CodeEntry (:doc |)
+        'interactive-scene-with-series-at $ %{} 'CodeEntry
           :code $ quote $ defn interactive-scene-with-series-at (model series-model time)
             let
                 position $ view-position-at model time
                 series $ series-position-at series-model time
               scene/SceneDocument :nodes $ concat (shell-nodes) (interactive-overview-nodes position) (interactive-analytics-with-series-nodes position series)
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel ChartSeriesModel Number (-> scene/SceneDocument)
-        'kpi-nodes $ %{} 'CodeEntry (:doc |)
+        'kpi-nodes $ %{} 'CodeEntry
           :code $ quote $ defn kpi-nodes (time)
             let
                 first-reveal $ tween-at 3.55 0.65 0 1 time
@@ -7051,14 +6422,12 @@
                     text-node |kpi-c-value "|$ 182.4K" 222 -107 27 $ color 0.95 0.95 0.87 1
                     text-node |kpi-c-change |+12.8% 378 -111 13 $ color 0.64 0.87 0.72 1
                   , third $ * 24 $ - 1 third
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'overview-nodes $ %{} 'CodeEntry (:doc |)
+        'overview-nodes $ %{} 'CodeEntry
           :code $ quote $ defn overview-nodes (time)
             let
                 hero-visibility $ * (tween-at 0 0.65 0 1 time) (tween-at 3 0.8 1 0 time)
@@ -7085,18 +6454,16 @@
                     activity-nodes $ * time 14
                     , activity-visibility $ * 28 $ - 1 activity-visibility
                   []
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'progress-request $ %{} 'CodeEntry (:doc |)
+        'progress-request $ %{} 'CodeEntry
           :code $ quote $ defn progress-request (time)
             component/ComponentRequest :id |tidal-progress :time time :versions
               direct/FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources 0 :viewport 0
               , :props -190 :model 0 :input 0 :resources 0 :viewport 0
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ component/ComponentRequest Number Number Number Number Number
-        'queue-nodes $ %{} 'CodeEntry (:doc |)
+        'queue-nodes $ %{} 'CodeEntry
           :code $ quote $ defn queue-nodes (time)
             let
                 focus $ tween-at 0 18 0 1 time
@@ -7118,29 +6485,24 @@
                 rect-node |queue-row-3 (+ x 14) 22 (- width 28) 45 $ color 0.17 0.36 0.41 1
                 rect-node |queue-dot-3 (+ x 22) 38 9 9 $ color 0.51 0.67 0.88 1
                 text-node |queue-label-3 |Review (+ x 42) 47 13 $ color 0.91 0.94 0.89 1
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id x y width height fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width width :height height :fill fill
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time)
             scene/SceneDocument :nodes $ concat (shell-nodes) (overview-nodes time) (analytics-nodes time)
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'series-active? $ %{} 'CodeEntry (:doc |)
+        'series-active? $ %{} 'CodeEntry
           :code $ quote $ defn series-active? (model time)
             transition/transition-active? (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn ChartSeriesModel Number (-> Bool)
-        'series-end-height $ %{} 'CodeEntry (:doc |)
+        'series-end-height $ %{} 'CodeEntry
           :code $ quote $ defn series-end-height (id)
             cond
                 = id |bar-value-0
@@ -7157,9 +6519,8 @@
               (= id |bar-value-10) 125
               (= id |bar-value-11) 93
               true $ raise |unknown-metric-flow-bar
-          :examples $ []
           :schema $ quote $ Fn String (-> Number)
-        'series-position-at $ %{} 'CodeEntry (:doc |)
+        'series-position-at $ %{} 'CodeEntry
           :code $ quote $ defn series-position-at (model time)
             assert |invalid-series-time $ and (motion/finite-number? time) (>= time 0)
             if
@@ -7169,9 +6530,8 @@
                 :events model
                 , time
               transition/sample-transition (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn ChartSeriesModel Number (-> Number)
-        'set-series $ %{} 'CodeEntry (:doc |)
+        'set-series $ %{} 'CodeEntry
           :code $ quote $ defn set-series (model target at)
             assert |invalid-series-target $ or (= target 0) (= target 1)
             assert |invalid-series-event-time $ and (motion/finite-number? at)
@@ -7186,9 +6546,8 @@
                 :events $ conj (:events model)
                   transition/TransitionEvent :at at :to target :duration 0.9 :easing $ motion/Easing :smoothstep
                 :at at
-          :examples $ []
           :schema $ quote $ Fn ChartSeriesModel Number Number (-> ChartSeriesModel)
-        'set-view $ %{} 'CodeEntry (:doc |)
+        'set-view $ %{} 'CodeEntry
           :code $ quote $ defn set-view (model target at)
             assert |invalid-view-target $ or (= target 0) (= target 1)
             assert |invalid-view-event-time $ and (motion/finite-number? at)
@@ -7203,9 +6562,8 @@
                 :events $ conj (:events model)
                   transition/TransitionEvent :at at :to target :duration 1.2 :easing $ motion/Easing :smoothstep
                 :at at
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel Number Number (-> MetricFlowModel)
-        'shell-nodes $ %{} 'CodeEntry (:doc |)
+        'shell-nodes $ %{} 'CodeEntry
           :code $ quote $ defn shell-nodes ()
             []
               rect-node |board-shadow -242 -257 720 530 $ color 0 0.04 0.07 0.45
@@ -7216,30 +6574,25 @@
               rect-node |header-rule -220 -211 660 1 $ color 0.6 0.82 0.8 0.3
               text-node |footer "|DECLARATIVE UI   /   ABSOLUTE TIME" -220 251 11 $ color 0.52 0.72 0.72 1
               text-node |footer-index "|TWO VIEWS" 352 251 11 $ color 0.52 0.72 0.72 1
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/SceneNode
-        'start-interactive $ %{} 'CodeEntry (:doc |)
+        'start-interactive $ %{} 'CodeEntry
           :code $ quote $ defn start-interactive (model series time model-version viewport-version)
             retained/build-execution-plan (interactive-request model series time model-version viewport-version) declare-flow
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel ChartSeriesModel Number Number Number (-> retained/ComponentPlan)
-        'start-timeline $ %{} 'CodeEntry (:doc |)
+        'start-timeline $ %{} 'CodeEntry
           :code $ quote $ defn start-timeline (time)
             retained/build-execution-plan (timeline-request time 0 0) declare-timeline
-          :examples $ []
           :schema $ quote $ Fn Number (-> retained/ComponentPlan)
-        'text-node $ %{} 'CodeEntry (:doc |)
+        'text-node $ %{} 'CodeEntry
           :code $ quote $ defn text-node (id label x y size fill)
             scene/SceneNode :id id :key id :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :text $ scene/TextNode :x x :y y :size size :text label :fill fill :font (scene/default-font)
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'timeline-animated? $ %{} 'CodeEntry (:doc |)
+        'timeline-animated? $ %{} 'CodeEntry
           :code $ quote $ defn timeline-animated? (id)
             or (.starts-with? id |hero-) (.starts-with? id |queue-) (.starts-with? id |activity-) (.starts-with? id |kpi-) (.starts-with? id |chart-) (.starts-with? id |bar-) (.starts-with? id |breakdown-) (.starts-with? id |channel-)
-          :examples $ []
           :schema $ quote $ Fn String (-> Bool)
-        'timeline-distance $ %{} 'CodeEntry (:doc |)
+        'timeline-distance $ %{} 'CodeEntry
           :code $ quote $ defn timeline-distance (id)
             cond
                 or (.starts-with? id |hero-) (.starts-with? id |progress/)
@@ -7250,9 +6603,8 @@
               (.starts-with? id |breakdown-) 24
               (.starts-with? id |channel-) 16
               true 30
-          :examples $ []
           :schema $ quote $ Fn String (-> Number)
-        'timeline-fields $ %{} 'CodeEntry (:doc |)
+        'timeline-fields $ %{} 'CodeEntry
           :code $ quote $ defn timeline-fields (id x y width height alpha)
             let
                 clock $ motion/ScalarDescriptor :id |accelerated-clock :version 0 :motion $ motion/ScalarMotion :time 14 0
@@ -7299,10 +6651,9 @@
                   (and (.starts-with? id |channel-) (.ends-with? id |-fill))
                     [] $ flow-field id |width (scene/ScalarTarget :width) (flow-affine reveal width 0)
                   true $ []
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number Number
             -> $ List FlowField
-        'timeline-height $ %{} 'CodeEntry (:doc |)
+        'timeline-height $ %{} 'CodeEntry
           :code $ quote $ defn timeline-height (id x height focus done)
             cond
                 = id |activity-bar-1
@@ -7319,9 +6670,8 @@
                     , 0.8 0 1
                   , height 0
               true $ flow-constant height
-          :examples $ []
           :schema $ quote $ Fn String Number Number motion/ScalarDescriptor motion/ScalarDescriptor (-> motion/ScalarDescriptor)
-        'timeline-phase $ %{} 'CodeEntry (:doc |)
+        'timeline-phase $ %{} 'CodeEntry
           :code $ quote $ defn timeline-phase (time)
             assert |invalid-metric-flow-time $ motion/finite-number? time
             cond
@@ -7333,21 +6683,18 @@
               (< time 4.16) 4
               (< time 4.65) 5
               true 6
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'timeline-position-at $ %{} 'CodeEntry (:doc |)
+        'timeline-position-at $ %{} 'CodeEntry
           :code $ quote $ defn timeline-position-at (time) (tween-at 3 1.16 0 1 time)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'timeline-request $ %{} 'CodeEntry (:doc |)
+        'timeline-request $ %{} 'CodeEntry
           :code $ quote $ defn timeline-request (time model-version viewport-version)
             component/ComponentRequest :id |metric-flow/timeline :time time :versions
               direct/FrameVersions :component (timeline-phase time) :motion 0 :model model-version :input 0 :resources 0 :viewport viewport-version
               , :props (timeline-phase time) :model 0 :input 0 :resources 0 :viewport 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ component/ComponentRequest Number Number Number Number Number
-        'timeline-reveal $ %{} 'CodeEntry (:doc |)
+        'timeline-reveal $ %{} 'CodeEntry
           :code $ quote $ defn timeline-reveal (id)
             cond
                 or (.starts-with? id |hero-) (.starts-with? id |progress/)
@@ -7364,9 +6711,8 @@
               (.starts-with? id |channel-social) (flow-tween 5.05 0.7 0 1)
               (.starts-with? id |channel-direct) (flow-tween 5.25 0.7 0 1)
               true $ flow-tween 3.95 0.75 0 1
-          :examples $ []
           :schema $ quote $ Fn String (-> motion/ScalarDescriptor)
-        'transition-node $ %{} 'CodeEntry (:doc |)
+        'transition-node $ %{} 'CodeEntry
           :code $ quote $ defn transition-node (node alpha shift)
             match (:content node)
               (:rect rect)
@@ -7382,34 +6728,28 @@
                     :fill $ struct-with (:fill label)
                       :a $ * alpha $ :a (:fill label)
               _ node
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode Number Number (-> scene/SceneNode)
-        'transition-nodes $ %{} 'CodeEntry (:doc |)
+        'transition-nodes $ %{} 'CodeEntry
           :code $ quote $ defn transition-nodes (nodes alpha shift)
             map nodes $ fn (node) (transition-node node alpha shift)
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) Number Number
             -> $ List scene/SceneNode
-        'tween-at $ %{} 'CodeEntry (:doc |)
+        'tween-at $ %{} 'CodeEntry
           :code $ quote $ defn tween-at (start duration from to time) (ui/tween-at start duration from to time)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Number)
-        'update-interactive $ %{} 'CodeEntry (:doc |)
+        'update-interactive $ %{} 'CodeEntry
           :code $ quote $ defn update-interactive (previous model series time model-version viewport-version)
             retained/update-execution-plan previous (interactive-request model series time model-version viewport-version) declare-flow
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan MetricFlowModel ChartSeriesModel Number Number Number (-> retained/ComponentPlan)
-        'update-timeline $ %{} 'CodeEntry (:doc |)
+        'update-timeline $ %{} 'CodeEntry
           :code $ quote $ defn update-timeline (previous time model-version viewport-version)
             retained/update-execution-plan previous (timeline-request time model-version viewport-version) declare-timeline
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Number (-> retained/ComponentPlan)
-        'view-active? $ %{} 'CodeEntry (:doc |)
+        'view-active? $ %{} 'CodeEntry
           :code $ quote $ defn view-active? (model time)
             transition/transition-active? (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel Number (-> Bool)
-        'view-position-at $ %{} 'CodeEntry (:doc |)
+        'view-position-at $ %{} 'CodeEntry
           :code $ quote $ defn view-position-at (model time)
             assert |invalid-view-time $ and (motion/finite-number? time) (>= time 0)
             if
@@ -7419,22 +6759,18 @@
                 :events model
                 , time
               transition/sample-transition (:intent model) time
-          :examples $ []
           :schema $ quote $ Fn MetricFlowModel Number (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.tidal-bloom
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.transition :as transition) (quamolit.ui-motion :as ui) (quamolit.retained-component :as retained)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.tidal-bloom $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as reference) (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.transition :as transition) (quamolit.ui-motion :as ui) (quamolit.retained-component :as retained)
     'quamolit.examples.todolist $ %{} 'FileEntry
       :defs $ {}
-        'Event $ %{} 'CodeEntry (:doc |)
+        'Event $ %{} 'CodeEntry
           :code $ quote $ defstruct Event (:at Number) (:kind String) (:id String) (:text String)
-          :examples $ []
           :schema $ quote StructDef
-        'Hit $ %{} 'CodeEntry (:doc |)
+        'Hit $ %{} 'CodeEntry
           :code $ quote $ defstruct Hit (:id String) (:action String) (:text String)
-          :examples $ []
           :schema $ quote StructDef
-        'Model $ %{} 'CodeEntry (:doc |)
+        'Model $ %{} 'CodeEntry
           :code $ quote $ defstruct Model
             :rows $ List quamolit.examples.todolist/Row
             :presence quamolit.presence/PresenceModel
@@ -7445,17 +6781,14 @@
             :undo-id String
             :undo-text String
             :undo-done Bool
-          :examples $ []
           :schema $ quote StructDef
-        'Row $ %{} 'CodeEntry (:doc |)
+        'Row $ %{} 'CodeEntry
           :code $ quote $ defstruct Row (:id String) (:text String) (:done Bool) (:present Bool) (:y quamolit.transition/TransitionIntent) (:progress quamolit.transition/TransitionIntent)
-          :examples $ []
           :schema $ quote StructDef
-        'Session $ %{} 'CodeEntry (:doc |)
+        'Session $ %{} 'CodeEntry
           :code $ quote $ defstruct Session (:model quamolit.examples.todolist/Model) (:cursor Number) (:time Number)
-          :examples $ []
           :schema $ quote StructDef
-        'advance $ %{} 'CodeEntry (:doc |)
+        'advance $ %{} 'CodeEntry
           :code $ quote $ defn advance (session log time)
             assert |invalid-todo-advance $ and (motion/finite-number? time)
               >= time $ :time session
@@ -7479,9 +6812,8 @@
               Session :model
                 settle (:model session) time
                 , :cursor (:cursor session) :time time
-          :examples $ []
           :schema $ quote $ Fn Session (List Event) Number (-> Session)
-        'append-event $ %{} 'CodeEntry (:doc |)
+        'append-event $ %{} 'CodeEntry
           :code $ quote $ defn append-event (log at kind id label)
             assert |todo-log-capacity $ < (.len log) 2000
             assert |invalid-todo-event-time $ and (motion/finite-number? at) (>= at 0)
@@ -7495,15 +6827,13 @@
               >= at $ :at $ &list:nth log
                 dec $ .len log
             conj log $ Event :at at :kind kind :id id :text label
-          :examples $ []
           :schema $ quote $ Fn (List Event) Number String String String
             -> $ List Event
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (r g b a)
             motion/ColorRgba :r r :g g :b b :a a
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'commit-rows $ %{} 'CodeEntry (:doc |)
+        'commit-rows $ %{} 'CodeEntry
           :code $ quote $ defn commit-rows (model rows at)
             let
                 arranged $ reflow rows at
@@ -7515,9 +6845,8 @@
                   :released $ + (:released model)
                     .len $ :released presence-update
               struct-with next $ :presence $ delay-entries next at
-          :examples $ []
           :schema $ quote $ Fn Model (List Row) Number (-> Model)
-        'compact-document $ %{} 'CodeEntry (:doc |)
+        'compact-document $ %{} 'CodeEntry
           :code $ quote $ defn compact-document (plan width scroll)
             assert |invalid-todo-compact-width $ and (motion/finite-number? width) (>= width 300)
             assert |invalid-todo-compact-scroll $ and (motion/finite-number? scroll) (>= scroll 0)
@@ -7535,13 +6864,11 @@
                       , |/card
                     concat out $ compact-row plan index width scroll
                     , out
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number (-> scene/SceneDocument)
-        'compact-hit-plan $ %{} 'CodeEntry (:doc |)
+        'compact-hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn compact-hit-plan (document) (hit/compile-hit-plan document)
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument (-> hit/HitPlan)
-        'compact-row $ %{} 'CodeEntry (:doc |)
+        'compact-row $ %{} 'CodeEntry
           :code $ quote $ defn compact-row (plan index width scroll)
             let
                 nodes $ :nodes $ :scene plan
@@ -7647,10 +6974,9 @@
                       :size 18
                       :text $ slice (:text label) cut-count
                   , targets
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Number
             -> $ List scene/SceneNode
-        'compact-scroll-limit $ %{} 'CodeEntry (:doc |)
+        'compact-scroll-limit $ %{} 'CodeEntry
           :code $ quote $ defn compact-scroll-limit (plan height)
             assert |invalid-todo-compact-height $ and (motion/finite-number? height) (> height 0)
             let
@@ -7661,9 +6987,8 @@
                         / 132 64
                     if (> current previous) current previous
               if (> bottom height) (- bottom height) 0
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> Number)
-        'declare-execution $ %{} 'CodeEntry (:doc |)
+        'declare-execution $ %{} 'CodeEntry
           :code $ quote $ defn declare-execution (props model input resources viewport)
             let
                 descriptors $ map (:rows model)
@@ -7681,9 +7006,8 @@
                     scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e
                       * -40 $ - 1 $ presence/alpha-at item time
                       , :f $ transition/sample-transition (:y row) time
-          :examples $ []
           :schema $ quote $ Fn Number Model Number Number Number (-> retained/ExecutionDeclaration)
-        'delay-entries $ %{} 'CodeEntry (:doc |)
+        'delay-entries $ %{} 'CodeEntry
           :code $ quote $ defn delay-entries (model at)
             struct-with (:presence model)
               :items $ map
@@ -7717,22 +7041,19 @@
                               , delay
                             , 0
                         , item
-          :examples $ []
           :schema $ quote $ Fn Model Number (-> presence/PresenceModel)
-        'demo-log $ %{} 'CodeEntry (:doc |)
+        'demo-log $ %{} 'CodeEntry
           :code $ quote $ defn demo-log ()
             -> (empty-events) (append-event 0 |add | |Sketch) (append-event 0 |add | |Animate) (append-event 0 |add | |Explore) (append-event 1 |toggle |2 |) (append-event 1.5 |remove |3 |) (append-event 1.7 |restore | |) (append-event 2.3 |front |1 |) (append-event 2.45 |reverse | |) (append-event 3 |edit |2 |Create) (append-event 3.5 |remove |1 |)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Event
-        'desired-scene $ %{} 'CodeEntry (:doc |)
+        'desired-scene $ %{} 'CodeEntry
           :code $ quote $ defn desired-scene (rows)
             scene/SceneDocument :nodes $ mapcat
               filter rows $ fn (row) (:present row)
               , row-nodes
-          :examples $ []
           :schema $ quote $ Fn (List Row) (-> scene/SceneDocument)
-        'dispatch $ %{} 'CodeEntry (:doc |)
+        'dispatch $ %{} 'CodeEntry
           :code $ quote $ defn dispatch (model at kind id label)
             assert |invalid-todo-event-time $ and (motion/finite-number? at)
               >= at $ :at model
@@ -7797,9 +7118,8 @@
                     struct-with row $ :present false
                   , at
                 _ $ raise |unknown-todo-event
-          :examples $ []
           :schema $ quote $ Fn Model Number String String String (-> Model)
-        'draw-compact! $ %{} 'CodeEntry (:doc |)
+        'draw-compact! $ %{} 'CodeEntry
           :code $ quote $ defn draw-compact! (context document width height dpr)
             assert |invalid-todo-compact-dpr $ and (motion/finite-number? dpr) (> dpr 0)
             let
@@ -7816,30 +7136,25 @@
               canvas-scene/draw-document! context
                 scene/SceneDocument :nodes $ concat ([] root) children
                 , width height $ fn (id version) (raise |todo-compact-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument Number Number Number (-> Unit) (:features :js-ffi)
-        'empty-events $ %{} 'CodeEntry (:doc |)
+        'empty-events $ %{} 'CodeEntry
           :code $ quote $ defn empty-events () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Event
-        'empty-hit $ %{} 'CodeEntry (:doc |)
+        'empty-hit $ %{} 'CodeEntry
           :code $ quote $ defn empty-hit () (Hit :id | :action | :text |)
-          :examples $ []
           :schema $ quote $ Fn (-> Hit)
-        'empty-rows $ %{} 'CodeEntry (:doc |)
+        'empty-rows $ %{} 'CodeEntry
           :code $ quote $ defn empty-rows () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Row
-        'events-through $ %{} 'CodeEntry (:doc |)
+        'events-through $ %{} 'CodeEntry
           :code $ quote $ defn events-through (log time)
             filter log $ fn (event)
               <= (:at event) time
-          :examples $ []
           :schema $ quote $ Fn (List Event) Number
             -> $ List Event
-        'find-row $ %{} 'CodeEntry (:doc |)
+        'find-row $ %{} 'CodeEntry
           :code $ quote $ defn find-row (model id)
             match
               find (:rows model)
@@ -7848,17 +7163,15 @@
                     = id $ :id row
               (:some row) row
               (:none) (raise |missing-active-todo-row)
-          :examples $ []
           :schema $ quote $ Fn Model String (-> Row)
-        'hit-at $ %{} 'CodeEntry (:doc |)
+        'hit-at $ %{} 'CodeEntry
           :code $ quote $ defn hit-at (model time x y)
             assert |invalid-todo-hit $ and (motion/finite-number? time) (motion/finite-number? x) (motion/finite-number? y)
             hit-with-plan model
               hit-plan $ start-plan model time
               , x y
-          :examples $ []
           :schema $ quote $ Fn Model Number Number Number (-> Hit)
-        'hit-compact-with-plan $ %{} 'CodeEntry (:doc |)
+        'hit-compact-with-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-compact-with-plan (model plan x y)
             match (hit/hit-test-plan plan x y)
               (:miss visited) (empty-hit)
@@ -7877,9 +7190,8 @@
                       (:none) (raise |missing-todo-compact-row)
                       (:some row)
                         Hit :id (:id row) :text (:text row) :action action
-          :examples $ []
           :schema $ quote $ Fn Model hit/HitPlan Number Number (-> Hit)
-        'hit-plan $ %{} 'CodeEntry (:doc |)
+        'hit-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-plan (plan)
             let
                 nodes $ :nodes $ :scene plan
@@ -7910,7 +7222,6 @@
                             struct-with sampled-node $ :parent group-id
                         _ $ raise |invalid-todo-card
                       , out
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> hit/HitPlan)
           :tests $ [] $ %{} 'TestEntry (:name |sampled-scene-exit-hit)
             :code $ quote $ let
@@ -7925,7 +7236,7 @@
               is= 2 $ hit/candidate-count next
               is= | $ :id $ hit-with-plan exiting next -270 -160
             :tags $ #{} :todolist
-        'hit-with-plan $ %{} 'CodeEntry (:doc |)
+        'hit-with-plan $ %{} 'CodeEntry
           :code $ quote $ defn hit-with-plan (model plan x y)
             assert |invalid-todo-hit $ and (motion/finite-number? x) (motion/finite-number? y)
             match (hit/hit-test-plan plan x y)
@@ -7950,30 +7261,25 @@
                             (< local-x 200) |edit
                             (< local-x 250) |front
                             true |remove
-          :examples $ []
           :schema $ quote $ Fn Model hit/HitPlan Number Number (-> Hit)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial ()
             Model :rows (empty-rows) :presence
               presence/start-presence $ scene/SceneDocument :nodes $ scene/empty-scene-nodes
               , :revision 0 :next-id 1 :at 0 :released 0 :undo-id | :undo-text | :undo-done false
-          :examples $ []
           :schema $ quote $ Fn (-> Model)
-        'initial-session $ %{} 'CodeEntry (:doc |)
+        'initial-session $ %{} 'CodeEntry
           :code $ quote $ defn initial-session ()
             Session :model (initial) :cursor 0 :time 0
-          :examples $ []
           :schema $ quote $ Fn (-> Session)
-        'intent $ %{} 'CodeEntry (:doc |)
+        'intent $ %{} 'CodeEntry
           :code $ quote $ defn intent (id from to at)
             transition/start-transition id from to at 0.4 $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number (-> transition/TransitionIntent)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             = 3 $ .len $ :rows
               replay (demo-log) 0
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |todo-replay-and-release)
             :code $ quote $ let
@@ -7991,7 +7297,7 @@
               is-throws $ dispatch (initial) 0 |add | |
               is-throws $ replay log $ / 1 0
             :tags $ #{} :todolist
-        'needs-frame? $ %{} 'CodeEntry (:doc |)
+        'needs-frame? $ %{} 'CodeEntry
           :code $ quote $ defn needs-frame? (model time)
             or
               presence/presence-needs-frame? (:presence model) time
@@ -8006,34 +7312,29 @@
                   or
                     transition/transition-active? (:y row) time
                     transition/transition-active? (:progress row) time
-          :examples $ []
           :schema $ quote $ Fn Model Number (-> Bool)
-        'new-row $ %{} 'CodeEntry (:doc |)
+        'new-row $ %{} 'CodeEntry
           :code $ quote $ defn new-row (id text done at)
             Row :id id :text text :done done :present true :y (intent id -120 -160 at) :progress $ intent (str id |/done) (if done 28 0) (if done 28 0) at
-          :examples $ []
           :schema $ quote $ Fn String String Bool Number (-> Row)
-        'next-event-at $ %{} 'CodeEntry (:doc |)
+        'next-event-at $ %{} 'CodeEntry
           :code $ quote $ defn next-event-at (session log)
             if
               < (:cursor session) (.len log)
               :at $ &list:nth log $ :cursor session
               , -1
-          :examples $ []
           :schema $ quote $ Fn Session (List Event) (-> Number)
-        'node $ %{} 'CodeEntry (:doc |)
+        'node $ %{} 'CodeEntry
           :code $ quote $ defn node (row role content)
             let
                 id $ str (:id row) |/ role
               scene/SceneNode :id id :key id :parent | :content content :bindings ([]) :interaction $ scene/SceneInteraction :target id
-          :examples $ []
           :schema $ quote $ Fn Row String scene/SceneContent (-> scene/SceneNode)
-        'rect $ %{} 'CodeEntry (:doc |)
+        'rect $ %{} 'CodeEntry
           :code $ quote $ defn rect (x y w h fill)
             scene/SceneContent :rect $ scene/RectNode :x x :y y :width w :height h :fill fill
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number motion/ColorRgba (-> scene/SceneContent)
-        'reflow $ %{} 'CodeEntry (:doc |)
+        'reflow $ %{} 'CodeEntry
           :code $ quote $ defn reflow (rows at)
             concat
               map-indexed
@@ -8048,14 +7349,12 @@
                         transition/interrupt-transition old target at 0.4 $ motion/Easing :smoothstep
               filter rows $ fn (row)
                 not $ :present row
-          :examples $ []
           :schema $ quote $ Fn (List Row) Number
             -> $ List Row
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
-        'replace-row $ %{} 'CodeEntry (:doc |)
+        'replace-row $ %{} 'CodeEntry
           :code $ quote $ defn replace-row (model row at)
             commit-rows model
               map (:rows model)
@@ -8064,23 +7363,20 @@
                     = (:id old) (:id row)
                     , row old
               , at
-          :examples $ []
           :schema $ quote $ Fn Model Row Number (-> Model)
-        'replay $ %{} 'CodeEntry (:doc |)
+        'replay $ %{} 'CodeEntry
           :code $ quote $ defn replay (log time)
             assert |invalid-todo-time $ and (motion/finite-number? time) (>= time 0)
             :model $ advance (initial-session) log time
-          :examples $ []
           :schema $ quote $ Fn (List Event) Number (-> Model)
-        'request $ %{} 'CodeEntry (:doc |)
+        'request $ %{} 'CodeEntry
           :code $ quote $ defn request (model time)
             component/ComponentRequest :id |todolist :time time :versions
               direct/FrameVersions :component 0 :motion 0 :model (:revision model) :input 0 :resources 0 :viewport 0
               , :props 0 :model model :input 0 :resources 0 :viewport 0
-          :examples $ []
           :schema $ quote $ Fn Model Number
             -> $ component/ComponentRequest Number Model Number Number Number
-        'restore-row $ %{} 'CodeEntry (:doc |)
+        'restore-row $ %{} 'CodeEntry
           :code $ quote $ defn restore-row (model at)
             match
               find (:rows model)
@@ -8094,9 +7390,8 @@
                     .len $ :rows model
                     , 24
                   new-row (:undo-id model) (:undo-text model) (:undo-done model) at
-          :examples $ []
           :schema $ quote $ Fn Model Number (-> Row)
-        'row-alpha $ %{} 'CodeEntry (:doc |)
+        'row-alpha $ %{} 'CodeEntry
           :code $ quote $ defn row-alpha (model row time)
             match
               find
@@ -8107,9 +7402,8 @@
                     str (:id row) |/card
               (:some item) (presence/alpha-at item time)
               (:none) 0
-          :examples $ []
           :schema $ quote $ Fn Model Row Number (-> Number)
-        'row-for-node $ %{} 'CodeEntry (:doc |)
+        'row-for-node $ %{} 'CodeEntry
           :code $ quote $ defn row-for-node (rows node)
             match
               find rows $ fn (row)
@@ -8117,9 +7411,8 @@
                   str (:id row) |/
               (:some row) row
               (:none) (raise |missing-todo-row)
-          :examples $ []
           :schema $ quote $ Fn (List Row) scene/SceneNode (-> Row)
-        'row-nodes $ %{} 'CodeEntry (:doc |)
+        'row-nodes $ %{} 'CodeEntry
           :code $ quote $ defn row-nodes (row)
             []
               node row |card $ rect -300 -25 600 50 $ color 0.10 0.16 0.23 1
@@ -8139,10 +7432,9 @@
               node row |edit $ text -234 (:text row) 18 $ color 0.88 0.93 0.98 1
               node row |front $ text 215 "|↑" 22 $ color 0.52 0.70 0.88 1
               node row |remove $ text 260 "|×" 24 $ color 0.98 0.52 0.52 1
-          :examples $ []
           :schema $ quote $ Fn Row
             -> $ List scene/SceneNode
-        'settle $ %{} 'CodeEntry (:doc |)
+        'settle $ %{} 'CodeEntry
           :code $ quote $ defn settle (model time)
             assert |invalid-todo-time $ and (motion/finite-number? time)
               >= time $ :at model
@@ -8163,44 +7455,37 @@
                             starts-with?
                               :id $ :node $ :entry item
                               str (:id row) |/
-          :examples $ []
           :schema $ quote $ Fn Model Number (-> Model)
-        'start-plan $ %{} 'CodeEntry (:doc |)
+        'start-plan $ %{} 'CodeEntry
           :code $ quote $ defn start-plan (model time)
             retained/build-execution-plan (request model time) declare-execution
-          :examples $ []
           :schema $ quote $ Fn Model Number (-> retained/ComponentPlan)
-        'text $ %{} 'CodeEntry (:doc |)
+        'text $ %{} 'CodeEntry
           :code $ quote $ defn text (x value size fill)
             scene/SceneContent :text $ scene/TextNode :x x :y 0 :size size :text value :fill fill :font $ scene/default-font
-          :examples $ []
           :schema $ quote $ Fn Number String Number motion/ColorRgba (-> scene/SceneContent)
-        'update-plan $ %{} 'CodeEntry (:doc |)
+        'update-plan $ %{} 'CodeEntry
           :code $ quote $ defn update-plan (plan model time)
             retained/update-execution-plan plan (request model time) declare-execution
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Model Number (-> retained/ComponentPlan)
-        'valid-label? $ %{} 'CodeEntry (:doc |)
+        'valid-label? $ %{} 'CodeEntry
           :code $ quote $ defn valid-label? (label)
             and
               >
                 .len $ trim label
                 , 0
               <= (.len label) 28
-          :examples $ []
           :schema $ quote $ Fn String (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.examples.todolist
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.presence :as presence) (quamolit.presence-component :as lifecycle) (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.retained-component :as retained)
-            calcit.test :refer $ is= is-throws
-            quamolit.scene-hit :as hit
-            quamolit.canvas-scene :as canvas-scene
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.examples.todolist $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.transition :as transition) (quamolit.presence :as presence) (quamolit.presence-component :as lifecycle) (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.retained-component :as retained)
+          calcit.test :refer $ is= is-throws
+          quamolit.scene-hit :as hit
+          quamolit.canvas-scene :as canvas-scene
     'quamolit.fixed-step $ %{} 'FileEntry
       :defs $ {}
         'SimulationState $ %{} 'CodeEntry
           :doc "|Immutable simulation checkpoint; tick is an integer, dt is fixed seconds, seed and state are explicit."
           :code $ quote $ defstruct SimulationState (:generics S) (:tick Number) (:dt Number) (:seed Number) (:state S)
-          :examples $ []
           :schema $ quote StructDef
         'advance-simulation $ %{} 'CodeEntry
           :doc "|Advance through logged inputs up to target tick within an explicit catch-up budget."
@@ -8225,7 +7510,6 @@
                       get input-log next-tick
                       , .unwrap
                   recur (step-simulation previous next-tick input update-state) target-tick input-log (- max-steps 1) update-state
-          :examples $ []
           :schema $ quote $ Fn (SimulationState S) Number (Map Number I) Number
             Fn S I Number Number $ -> S
             -> $ SimulationState S
@@ -8292,7 +7576,6 @@
             assert |invalid-simulation-seed $ finite-number? seed
             assert |non-integer-simulation-seed $ = seed $ floor seed
             SimulationState :tick 0 :dt dt :seed seed :state state
-          :examples $ []
           :schema $ quote $ Fn Number Number S
             -> $ SimulationState S
             :generics S
@@ -8304,7 +7587,6 @@
             assert |non-integer-simulation-tick $ = next-tick $ floor next-tick
             assert |simulation-tick-must-advance-once $ = next-tick $ + 1 (:tick previous)
             SimulationState :tick next-tick :dt (:dt previous) :seed (:seed previous) :state $ update-state (:state previous) input (:dt previous) (:seed previous)
-          :examples $ []
           :schema $ quote $ Fn (SimulationState S) Number I
             Fn S I Number Number $ -> S
             -> $ SimulationState S
@@ -8322,19 +7604,16 @@
               finite-number? $ :seed simulation
               = (:seed simulation)
                 floor $ :seed simulation
-          :examples $ []
           :schema $ quote $ Fn (SimulationState S) (-> Bool) (:generics S)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.fixed-step
-          :require
-            quamolit.motion :refer $ finite-number?
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.fixed-step $ :require
+          quamolit.motion :refer $ finite-number?
+          calcit.test :refer $ is= is-throws
     'quamolit.font-resource $ %{} 'FileEntry
       :defs $ {}
         'FontFaceHost $ %{} 'CodeEntry
           :doc "|可信FontFace的原生只读字段；临时平台声明见js-ffi#158，不保证任意JS对象形状。"
           :code $ quote $ deftrait FontFaceHost (:family 'String) (:status 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:family |family) (:status |status)
           :schema $ quote Trait
@@ -8342,21 +7621,17 @@
           :doc "|只有当前任务与loading资源都接受结果时loaded为some；调用方消费ResourceAction后安装并提升Scene资源修订。未保存长期宿主缓存。"
           :code $ quote $ defstruct FontLoadCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:transition quamolit.resource-lifecycle/ResourceTransition)
             :loaded $ Option quamolit.font-resource/LoadedFont
-          :examples $ []
           :schema $ quote StructDef
-        'FontLoadOutcome $ %{} 'CodeEntry (:doc |)
+        'FontLoadOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum FontLoadOutcome (:ready quamolit.font-resource/LoadedFont) (:failed String)
-          :examples $ []
           :schema $ quote EnumDef
         'FontRegistryCompletion $ %{} 'CodeEntry
           :doc "|现有队列、registry和字体宿主的完成结果；宿主安装/释放已执行，wake/error动作仍由应用消费。"
           :code $ quote $ defstruct FontRegistryCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:host quamolit.font-resource/FontResourceHost) (:transition quamolit.resource-lifecycle/RegistryTransition)
-          :examples $ []
           :schema $ quote StructDef
         'FontResourceHandle $ %{} 'CodeEntry
           :doc "|宿主字体句柄以完整identity和resource generation定位，不进入Scene或逻辑registry。"
           :code $ quote $ defstruct FontResourceHandle (:identity quamolit.resource-lifecycle/ResourceIdentity) (:generation Number) (:loaded quamolit.font-resource/LoadedFont) (:installed? Bool)
-          :examples $ []
           :schema $ quote StructDef
         'FontResourceHost $ %{} 'CodeEntry
           :doc "|仅保存接纳的宿主引用；accepted/released统计所有权转移，不是FontFace构造或物理内存计数。"
@@ -8364,25 +7639,21 @@
             :handles $ List quamolit.font-resource/FontResourceHandle
             :accepted Number
             :released Number
-          :examples $ []
           :schema $ quote StructDef
         'FontSetHost $ %{} 'CodeEntry
           :doc "|document.fonts原生集合薄桥；不是Quamolit资源表或排版器，js-ffi#158交付后替换。"
           :code $ quote $ deftrait FontSetHost
             .add! $ Fn quamolit.font-resource/FontSetHost quamolit.font-resource/FontFaceHost (-> quamolit.font-resource/FontSetHost) (:features :js-ffi)
             .delete! $ Fn quamolit.font-resource/FontSetHost quamolit.font-resource/FontFaceHost (-> Bool) (:features :js-ffi)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:add! |add) (:delete! |delete)
           :schema $ quote Trait
         'LoadedFont $ %{} 'CodeEntry (:doc "|Scene之外的字体加载结果；显式携带申请时版本，安装时与当前Model描述核对。")
           :code $ quote $ defstruct LoadedFont (:spec quamolit.scene-ir/FontSpec) (:face quamolit.font-resource/FontFaceHost)
-          :examples $ []
           :schema $ quote StructDef
         'QueuedFontLoadResult $ %{} 'CodeEntry
           :doc "|带完整任务身份的字体加载结果；加载不安装，任务完成后必须先经过complete-font-load。"
           :code $ quote $ defstruct QueuedFontLoadResult (:task quamolit.resource-load-queue/ResourceLoadTask) (:outcome quamolit.font-resource/FontLoadOutcome)
-          :examples $ []
           :schema $ quote StructDef
         'apply-font-registry-actions! $ %{} 'CodeEntry
           :doc "|只执行字体install/release动作，其他种类和load/wake/error留给应用；重复应用不重复安装/释放。"
@@ -8424,7 +7695,6 @@
                       _ host
                     , host
               recur next $ rest actions
-          :examples $ []
           :schema $ quote $ Fn FontResourceHost (List resource/RegistryAction) (-> FontResourceHost) (:features :js-ffi)
         'complete-font-load $ %{} 'CodeEntry
           :doc "|纯Calcit双重接受：先结算队列token，再核对资源identity/generation/loading。取消/unknown/关闭/被替换的结果不安装、不改变当前资源，也不发wake-frame。返回none会丢弃未安装句柄引用；长期已安装字体由调用方按ResourceAction显式释放。"
@@ -8459,7 +7729,6 @@
                 _ $ FontLoadCompletion :queue (:queue finished) :transition
                   resource/transition state $ resource/empty-actions
                   , :loaded None
-          :examples $ []
           :schema $ quote $ Fn resource/ResourceState load-queue/ResourceLoadQueue QueuedFontLoadResult (-> FontLoadCompletion)
         'complete-font-registry-load! $ %{} 'CodeEntry
           :doc "|先复用既有queue/generation完成判定，再推进逻辑registry并执行安装；迟到结果不接纳，重放已接纳结果不误删活动字体。"
@@ -8507,11 +7776,9 @@
                             , host $ do (release-font! loaded) host
                         (:failed _) host
                 FontRegistryCompletion :queue (:queue completed) :host next-host :transition transition
-          :examples $ []
           :schema $ quote $ Fn FontResourceHost resource/ResourceRegistry load-queue/ResourceLoadQueue QueuedFontLoadResult (-> FontRegistryCompletion) (:features :js-ffi)
-        'empty-font-references $ %{} 'CodeEntry (:doc |)
+        'empty-font-references $ %{} 'CodeEntry
           :code $ quote $ defn empty-font-references () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List resource/ResourceIdentity
         'font-handle-matches? $ %{} 'CodeEntry (:doc "|完整资源身份与generation匹配，避免两个资源同generation时串释放。")
@@ -8519,19 +7786,16 @@
             and
               = (:identity handle) resource-id
               = (:generation handle) generation
-          :examples $ []
           :schema $ quote $ Fn FontResourceHandle resource/ResourceIdentity Number (-> Bool)
-        'font-identity $ %{} 'CodeEntry (:doc |)
+        'font-identity $ %{} 'CodeEntry
           :code $ quote $ defn font-identity (spec)
             assert |invalid-external-font $ and (scene/valid-font? spec)
               not= (:family spec) |
             resource/resource (resource/ResourceKind :font) (:family spec) (:version spec)
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec (-> resource/ResourceIdentity)
         'initial-font-resource-host $ %{} 'CodeEntry (:doc "|创建空的字体宿主所有权表，不创建FontFaceSet。")
           :code $ quote $ defn initial-font-resource-host ()
             FontResourceHost :handles ([]) :accepted 0 :released 0
-          :examples $ []
           :schema $ quote $ Fn (-> FontResourceHost)
         'install-font! $ %{} 'CodeEntry
           :doc "|只安装与当前Model描述完全一致的已加载结果；旧版本返回false且不触碰document.fonts。没有自动动画调度或资源队列。"
@@ -8543,7 +7807,6 @@
                 set .add! $ :face loaded
                 , true
               , false
-          :examples $ []
           :schema $ quote $ Fn LoadedFont scene/FontSpec (-> Bool) (:features :js-ffi)
         'installed-font $ %{} 'CodeEntry (:doc "|按完整identity/generation读取已安装字体；未ready或已释放明确none。")
           :code $ quote $ defn installed-font (host resource-id generation)
@@ -8552,7 +7815,6 @@
                   fn (handle)
                     and (:installed? handle) (font-handle-matches? handle resource-id generation)
               if (empty? matches) None $ Some $ :loaded (-> matches first .unwrap)
-          :examples $ []
           :schema $ quote $ Fn FontResourceHost resource/ResourceIdentity Number
             -> $ Option LoadedFont
         'load-font! $ %{} 'CodeEntry
@@ -8578,9 +7840,8 @@
                       FontLoadOutcome :failed $ :message $ shared/normalize-error error
                     , __err
               FontLoadOutcome :failed |invalid-font-load-request
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec String (-> FontLoadOutcome) (:features :js-ffi) (:async)
-        'presence-font-references $ %{} 'CodeEntry (:doc |)
+        'presence-font-references $ %{} 'CodeEntry
           :code $ quote $ defn presence-font-references (model)
             foldl (:items model) (empty-font-references)
               fn (references item)
@@ -8598,19 +7859,16 @@
                             any? references $ fn (previous) (= previous font-ref)
                             , references $ conj references font-ref
                   _ references
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel
             -> $ List resource/ResourceIdentity
         'raw-font-set $ %{} 'CodeEntry (:doc "|仅读取原生document.fonts；无平台时明确失败。")
           :code $ quote $ defn raw-font-set () (raise |js-only-font-set)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|()=>{if(typeof document==='undefined'||!document.fonts)throw new Error('font-set-unavailable');return document.fonts;}"
           :schema $ quote $ Fn (-> JsObject) (:features :js-ffi)
         'raw-load! $ %{} 'CodeEntry
           :doc "|仅原生创建和load；构造异常和异步失败都作为Promise拒绝，由Calcit js-await处理。"
           :code $ quote $ defn raw-load! (family source) (raise |js-only-font-load)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(family,source)=>Promise.resolve().then(()=>new FontFace(family,source).load())"
           :schema $ quote $ Fn String String (-> JsObject) (:features :js-ffi)
@@ -8619,7 +7877,6 @@
             let
                 set $ js-cast (raw-font-set) 'quamolit.font-resource/FontSetHost
               set .delete! $ :face loaded
-          :examples $ []
           :schema $ quote $ Fn LoadedFont (-> Bool) (:features :js-ffi)
         'run-font-load-task! $ %{} 'CodeEntry
           :doc "|复用通用加载队列的完整任务与token；平台Promise不能强制中断，完成后由当前queue/state决定是否接受。无自动安装。"
@@ -8630,9 +7887,8 @@
             assert |font-load-task-version-mismatch $ = (:version spec)
               :version $ :identity task
             QueuedFontLoadResult :task task :outcome $ calcit.js/js-await $ load-font! spec source
-          :examples $ []
           :schema $ quote $ Fn scene/FontSpec String load-queue/ResourceLoadTask (-> QueuedFontLoadResult) (:features :js-ffi) (:async)
-        'sync-font-leases $ %{} 'CodeEntry (:doc |)
+        'sync-font-leases $ %{} 'CodeEntry
           :code $ quote $ defn sync-font-leases (registry previous next budget)
             assert |invalid-font-budget $ and (motion/finite-number? budget) (> budget 0)
             .each (concat previous next)
@@ -8662,23 +7918,19 @@
                       changed $ resource/acquire-registry (:registry transition) font-ref budget
                     resource/registry-transition (:registry changed)
                       concat (:actions transition) (:actions changed)
-          :examples $ []
           :schema $ quote $ Fn resource/ResourceRegistry (List resource/ResourceIdentity) (List resource/ResourceIdentity) Number (-> resource/RegistryTransition)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.font-resource
-          :require (quamolit.scene-ir :as scene) (js-ffi.contract :as contract) (js-ffi.shared :as shared) (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (quamolit.presence :as presence) (quamolit.motion :as motion)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.font-resource $ :require (quamolit.scene-ir :as scene) (js-ffi.contract :as contract) (js-ffi.shared :as shared) (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (quamolit.presence :as presence) (quamolit.motion :as motion)
     'quamolit.frame-clock $ %{} 'FileEntry
       :defs $ {}
         'FrameSample $ %{} 'CodeEntry
           :doc "|Pure absolute-time frame sample in seconds; elapsed is zero for a repeated timestamp."
           :code $ quote $ defstruct FrameSample (:time Number) (:elapsed Number)
-          :examples $ []
           :schema $ quote StructDef
         'elapsed-between $ %{} 'CodeEntry
           :doc "|Return elapsed seconds for a monotonic absolute clock; reject rewinds. Reset the clock before seeking backward in tests."
           :code $ quote $ defn elapsed-between (previous current)
             if (< current previous) (raise |frame-time-must-be-monotonic) (- current previous)
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |fixed-and-repeated)
@@ -8700,7 +7952,6 @@
                 range 0 $ + steps 1
                 fn (index)
                   + start $ * (- end start) (/ index steps)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number
             -> $ List Number
           :tests $ []
@@ -8717,7 +7968,6 @@
           :doc "|Calculate a pure frame sample from two absolute times in seconds; reject rewinds."
           :code $ quote $ defn step-frame (previous current)
             FrameSample :time current :elapsed $ elapsed-between previous current
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> FrameSample)
           :tests $ []
             %{} 'TestEntry (:name |fixed-and-repeated)
@@ -8733,14 +7983,13 @@
             %{} 'TestEntry (:name |rejects-rewind)
               :code $ quote $ is-throws (step-frame 2 1)
               :tags $ #{} :frame-clock :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.frame-clock
-          :require $ calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.frame-clock $ :require
+          calcit.test :refer $ is= is-throws
     'quamolit.frame-eval $ %{} 'FileEntry
       :defs $ {}
         'EvaluatedFrame $ %{} 'CodeEntry (:doc "|一次显式求值的时间采样、模型和场景；泛型保留模型与场景的类型。")
           :code $ quote $ defstruct EvaluatedFrame (:generics M S) (:sample quamolit.frame-clock/FrameSample) (:model M) (:scene S)
-          :examples $ []
           :schema $ quote StructDef
         'evaluate-at $ %{} 'CodeEntry
           :doc "|以绝对秒数推进显式帧，先更新模型再求场景；重复时间复用模型与场景且 elapsed 为零，倒退报错。调用方提供纯函数。"
@@ -8755,7 +8004,6 @@
                 let
                     model $ update-model (:model previous) sample
                   EvaluatedFrame :sample sample :model model :scene $ view model
-          :examples $ []
           :schema $ quote $ Fn (EvaluatedFrame M S) Number
             Fn M FrameSample $ -> M
             Fn M $ -> S
@@ -8832,7 +8080,6 @@
         'initial-frame $ %{} 'CodeEntry (:doc "|从给定时间和模型建立起点，调用纯视图一次；可用于显式重置或重放。")
           :code $ quote $ defn initial-frame (time model view)
             EvaluatedFrame :sample (step-frame time time) :model model :scene $ view model
-          :examples $ []
           :schema $ quote $ Fn Number M
             Fn M $ -> S
             -> $ EvaluatedFrame M S
@@ -8858,7 +8105,6 @@
                           .unwrap $ last cursor
                           , dispatch! elapsed
                       , &unit
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic Number (-> Unit) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |parent-before-child)
             :code $ quote $ let
@@ -8880,97 +8126,83 @@
                 , 0.25
               is= ([] :parent :child) @seen
             :tags $ #{} :frame-clock :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.frame-eval
-          :require
-            quamolit.types :refer $ Component Shape
-            calcit.test :refer $ is= is-throws
-            quamolit.frame-clock :refer $ FrameSample step-frame
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.frame-eval $ :require
+          quamolit.types :refer $ Component Shape
+          calcit.test :refer $ is= is-throws
+          quamolit.frame-clock :refer $ FrameSample step-frame
     'quamolit.global $ %{} 'FileEntry
       :defs $ {}
-        '*stage-config $ %{} 'CodeEntry (:doc |)
+        '*stage-config $ %{} 'CodeEntry
           :code $ quote $ defref *stage-config
             {}
               :move $ [] 0 0
               :scale 1
-          :examples $ []
           :schema $ quote $ Ref (Map Tag Any)
-        '*touch-event-areas $ %{} 'CodeEntry (:doc |)
+        '*touch-event-areas $ %{} 'CodeEntry
           :code $ quote $ defref *touch-event-areas ([])
-          :examples $ []
           :schema $ quote $ Ref (List TouchArea)
-        '*tracked-transform $ %{} 'CodeEntry (:doc |)
+        '*tracked-transform $ %{} 'CodeEntry
           :code $ quote $ defref *tracked-transform
             ->
               assert-type ({}) (Map Tag TrackedTransformValue)
               assoc :offset $ [] 0 0
               assoc :transform $ [] 1 0
               assoc :alpha 1
-          :examples $ []
           :schema $ quote $ Ref (Map Tag TrackedTransformValue)
-        '*transforms-memory $ %{} 'CodeEntry (:doc |)
+        '*transforms-memory $ %{} 'CodeEntry
           :code $ quote $ defref *transforms-memory ([])
-          :examples $ []
           :schema $ quote $ Ref
             List $ Map Tag TrackedTransformValue
-        'TouchArea $ %{} 'CodeEntry (:doc |)
+        'TouchArea $ %{} 'CodeEntry
           :code $ quote $ defstruct TouchArea (:kind Tag) (:half-w Number) (:half-h Number) (:r Number)
             :transform $ List Number
             :offset $ List Number
             :coord JsValue
             :position $ List Number
-          :examples $ []
           :schema $ quote StructDef
-        'TrackedTransformValue $ %{} 'CodeEntry (:doc |)
+        'TrackedTransformValue $ %{} 'CodeEntry
           :code $ quote $ defunion TrackedTransformValue Number (List Number)
-          :examples $ []
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.global
+          :schema $ quote UnionDef
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.global
     'quamolit.gpu-component $ %{} 'FileEntry
       :defs $ {}
-        'BatchPlan $ %{} 'CodeEntry (:doc |)
+        'BatchPlan $ %{} 'CodeEntry
           :code $ quote $ defstruct BatchPlan (:source quamolit.retained-component/ComponentPlan) (:prepared quamolit.gpu-component/PreparedFrame) (:delta quamolit.gpu-component/RectUpdate)
             :indices $ List Number
             :full-builds Number
             :candidates Number
-          :examples $ []
           :schema $ quote StructDef
-        'FastResult $ %{} 'CodeEntry (:doc |)
+        'FastResult $ %{} 'CodeEntry
           :code $ quote $ defstruct FastResult (:prepared quamolit.gpu-component/PreparedFrame)
             :writes $ List quamolit.gpu-component/RectWrite
             :candidates Number
-          :examples $ []
           :schema $ quote StructDef
-        'PreparedFrame $ %{} 'CodeEntry (:doc |)
+        'PreparedFrame $ %{} 'CodeEntry
           :code $ quote $ defenum PreparedFrame (:rects quamolit.gpu-component/RectFrame) (:fallback String)
-          :examples $ []
           :schema $ quote EnumDef
-        'RectFrame $ %{} 'CodeEntry (:doc |)
+        'RectFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct RectFrame
             :records $ List quamolit.gpu-component/RectRecord
-          :examples $ []
           :schema $ quote StructDef
-        'RectRecord $ %{} 'CodeEntry (:doc |)
+        'RectRecord $ %{} 'CodeEntry
           :code $ quote $ defstruct RectRecord (:id String) (:rect quamolit.scene-ir/RectNode) (:matrix quamolit.scene-ir/Matrix2D)
-          :examples $ []
           :schema $ quote StructDef
-        'RectRendererHost $ %{} 'CodeEntry (:doc |)
+        'RectRendererHost $ %{} 'CodeEntry
           :code $ quote $ deftrait RectRendererHost (:capacity 'Number) (:disposed 'Bool)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'RectUpdate $ %{} 'CodeEntry (:doc |)
+        'RectUpdate $ %{} 'CodeEntry
           :code $ quote $ defstruct RectUpdate (:frame quamolit.gpu-component/RectFrame)
             :writes $ List quamolit.gpu-component/RectWrite
             :uploaded-bytes Number
             :instances Number
-          :examples $ []
           :schema $ quote StructDef
-        'RectWrite $ %{} 'CodeEntry (:doc |)
+        'RectWrite $ %{} 'CodeEntry
           :code $ quote $ defstruct RectWrite (:index Number) (:record quamolit.gpu-component/RectRecord)
-          :examples $ []
           :schema $ quote StructDef
-        'build-batch $ %{} 'CodeEntry (:doc |)
+        'build-batch $ %{} 'CodeEntry
           :code $ quote $ defn build-batch (plan)
             let
                 prepared $ prepare-plan plan
@@ -8979,16 +8211,14 @@
                 , :indices
                   unique-indices (:slots plan) ([])
                   , :full-builds 1 :candidates $ .len $ :nodes (:scene plan)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> BatchPlan)
-        'canvas-channel $ %{} 'CodeEntry (:doc |)
+        'canvas-channel $ %{} 'CodeEntry
           :code $ quote $ defn canvas-channel (value)
             /
               round $ * value 255
               , 255
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'collect-writes $ %{} 'CodeEntry (:doc |)
+        'collect-writes $ %{} 'CodeEntry
           :code $ quote $ defn collect-writes (before after index result)
             if
               >= index $ .len after
@@ -9000,7 +8230,6 @@
                     , false
                 recur before after (inc index)
                   if unchanged? result $ conj result $ RectWrite :index index :record record
-          :examples $ []
           :schema $ quote $ Fn (List RectRecord) (List RectRecord) Number (List RectWrite)
             -> $ List RectWrite
         'configure-viewport! $ %{} 'CodeEntry
@@ -9021,13 +8250,11 @@
                 - (:e projection) (/ view-width 2)
                 - (:f projection) (/ view-height 2)
                 , view-width view-height
-          :examples $ []
           :schema $ quote $ Fn RectRendererHost Number Number Number Number (-> Unit) (:features :js-ffi)
-        'create-renderer! $ %{} 'CodeEntry (:doc |)
+        'create-renderer! $ %{} 'CodeEntry
           :code $ quote $ defn create-renderer! (canvas device format capacity) (raw-create! canvas device format capacity)
-          :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> RectRendererHost) (:features :js-ffi)
-        'diagnose-plan $ %{} 'CodeEntry (:doc |)
+        'diagnose-plan $ %{} 'CodeEntry
           :code $ quote $ defn diagnose-plan (plan) (validate-plan! plan)
             map
               filter
@@ -9042,24 +8269,20 @@
                   scene/SceneDiagnostic :id (:id node) :key (:key node) :kind
                     scene/content-kind $ :content node
                     , :reason $ node-reason plan index
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan
             -> $ List scene/SceneDiagnostic
-        'dispose-renderer! $ %{} 'CodeEntry (:doc |)
+        'dispose-renderer! $ %{} 'CodeEntry
           :code $ quote $ defn dispose-renderer! (host) (raw-dispose! host)
-          :examples $ []
           :schema $ quote $ Fn RectRendererHost (-> Unit) (:features :js-ffi)
-        'empty-frame $ %{} 'CodeEntry (:doc |)
+        'empty-frame $ %{} 'CodeEntry
           :code $ quote $ defn empty-frame ()
             RectFrame :records $ []
-          :examples $ []
           :schema $ quote $ Fn (-> RectFrame)
-        'empty-writes $ %{} 'CodeEntry (:doc |)
+        'empty-writes $ %{} 'CodeEntry
           :code $ quote $ defn empty-writes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List RectWrite
-        'finite-corner? $ %{} 'CodeEntry (:doc |)
+        'finite-corner? $ %{} 'CodeEntry
           :code $ quote $ defn finite-corner? (m x y)
             and
               <=
@@ -9076,9 +8299,8 @@
                     abs $ * (:d m) y
                   abs $ :f m
                 , 1e37
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D Number Number (-> Bool)
-        'first-reason $ %{} 'CodeEntry (:doc |)
+        'first-reason $ %{} 'CodeEntry
           :code $ quote $ defn first-reason (plan index)
             if
               >= index $ .len $ :nodes (:scene plan)
@@ -9087,29 +8309,25 @@
                 if (= reason |)
                   recur plan $ inc index
                   , reason
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> String)
-        'frame-of $ %{} 'CodeEntry (:doc |)
+        'frame-of $ %{} 'CodeEntry
           :code $ quote $ defn frame-of (prepared)
             match prepared
               (:rects frame) frame
               (:fallback reason) (empty-frame)
-          :examples $ []
           :schema $ quote $ Fn PreparedFrame (-> RectFrame)
-        'identity-matrix $ %{} 'CodeEntry (:doc |)
+        'identity-matrix $ %{} 'CodeEntry
           :code $ quote $ defn identity-matrix ()
             scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn (-> scene/Matrix2D)
-        'matrix-at $ %{} 'CodeEntry (:doc |)
+        'matrix-at $ %{} 'CodeEntry
           :code $ quote $ defn matrix-at (plan index)
             if
               retained/transform-active? $ :transform-sampler plan
               &list:nth (:transforms plan) index
               identity-matrix
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> scene/Matrix2D)
-        'node-reason $ %{} 'CodeEntry (:doc |)
+        'node-reason $ %{} 'CodeEntry
           :code $ quote $ defn node-reason (plan index)
             let
                 node $ &list:nth
@@ -9123,9 +8341,8 @@
                       valid-record? $ RectRecord :id (:id node) :rect r :matrix $ matrix-at plan index
                       , | |geometry-outside-f32-domain
                   _ $ str |unsupported-node: $ scene/content-kind (:content node)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> String)
-        'prepare-plan $ %{} 'CodeEntry (:doc |)
+        'prepare-plan $ %{} 'CodeEntry
           :code $ quote $ defn prepare-plan (plan) (validate-plan! plan)
             let
                 reason $ first-reason plan 0
@@ -9133,49 +8350,42 @@
                 PreparedFrame :rects $ RectFrame :records $ map
                   range $ .len $ :nodes (:scene plan)
                   fn (index) (rect-record plan index)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> PreparedFrame)
-        'raw-check! $ %{} 'CodeEntry (:doc |)
+        'raw-check! $ %{} 'CodeEntry
           :code $ quote $ defn raw-check! (host instance-count) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count)=>{if(h.disposed)throw Error(\"gpu-component-disposed\");if(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error(\"gpu-component-capacity\");if(!Number.isSafeInteger(h.canvas.width)||h.canvas.width<=0||!Number.isSafeInteger(h.canvas.height)||h.canvas.height<=0)throw Error(\"gpu-component-viewport\");}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number (-> Unit) (:features :js-ffi)
-        'raw-create! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn RectRendererHost Number (-> Unit) (:features :js-ffi)
+        'raw-create! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create! (canvas device format capacity) (raise |js-only-gpu-component)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/gpu-component-create.mjs
-          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> quamolit.gpu-component/RectRendererHost) (:features :js-ffi)
-        'raw-dispose! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> RectRendererHost) (:features :js-ffi)
+        'raw-dispose! $ %{} 'CodeEntry
           :code $ quote $ defn raw-dispose! (host) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|h=>{if(h.disposed)return;h.disposed=true;h.scalarReady=false;h.scalarProgram=null;try{h.context.unconfigure();}finally{try{h.vertices.destroy();}finally{try{h.params.destroy();}finally{h.motions?.destroy();}}}}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost (-> Unit) (:features :js-ffi)
-        'raw-draw! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn RectRendererHost (-> Unit) (:features :js-ffi)
+        'raw-draw! $ %{} 'CodeEntry
           :code $ quote $ defn raw-draw! (host instance-count) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error('gpu-component-capacity');\nconst {width,height}=h.canvas;\nif(!Number.isSafeInteger(width)||width<=0||!Number.isSafeInteger(height)||height<=0)throw Error('gpu-component-viewport');\nh.viewScratch[0]=h.logicalWidth??width;h.viewScratch[1]=h.logicalHeight??height;h.device.queue.writeBuffer(h.params,0,h.viewScratch);\nconst encoder=h.device.createCommandEncoder(),pass=encoder.beginRenderPass({colorAttachments:[{view:h.context.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:{r:1,g:1,b:1,a:1}}]});\nif(h.viewport)pass.setViewport(...h.viewport,0,1);\nif(count>0){pass.setPipeline(h.pipeline);pass.setBindGroup(0,h.bindGroup);pass.setVertexBuffer(0,h.vertices);pass.draw(6,count);h.draws++;}\npass.end();h.device.queue.submit([encoder.finish()]);h.submits++;\n}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number (-> Unit) (:features :js-ffi)
-        'raw-viewport! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn RectRendererHost Number (-> Unit) (:features :js-ffi)
+        'raw-viewport! $ %{} 'CodeEntry
           :code $ quote $ defn raw-viewport!
             host width height logical-width logical-height x y view-width view-height
             , &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,width,height,lw,lh,x,y,vw,vh)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(width>h.device.limits.maxTextureDimension2D||height>h.device.limits.maxTextureDimension2D)throw Error('gpu-viewport-device-limit');\nconst w=Math.min(width,Math.fround(vw)),v=Math.min(height,Math.fround(vh));\nconst left=Math.max(0,Math.min(Math.fround(x),width-w)),top=Math.max(0,Math.min(Math.fround(y),height-v));\nif(h.canvas.width!==width)h.canvas.width=width;\nif(h.canvas.height!==height)h.canvas.height=height;\nh.logicalWidth=lw;h.logicalHeight=lh;h.viewport=[left,top,w,v];\n}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
-        'raw-write! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn RectRendererHost Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+        'raw-write! $ %{} 'CodeEntry
           :code $ quote $ defn raw-write!
             host index x y width height r g b alpha a mb c md e f
             , &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,index,x,y,w,height,r,g,b,alpha,a,mb,c,md,e,f)=>{\nif(h.disposed)throw Error('gpu-component-disposed');\nif(!Number.isSafeInteger(index)||index<0||index>=h.capacity)throw Error('gpu-component-capacity');\nconst values=[x,y,w,height,r,g,b,alpha,a,mb,c,md,e,f,0,0];\nif(!values.every(v=>Number.isFinite(v)&&Number.isFinite(Math.fround(v))))throw Error('gpu-component-nonfinite');\nh.recordScratch.set(values);h.device.queue.writeBuffer(h.vertices,index*64,h.recordScratch);h.uploadedBytes+=64;\n}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
-        'rebuild-batch $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn RectRendererHost Number Number Number Number Number Number Number Number Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+        'rebuild-batch $ %{} 'CodeEntry
           :code $ quote $ defn rebuild-batch (batch plan)
             let
                 fresh $ build-batch plan
@@ -9185,9 +8395,8 @@
                   frame-of $ :prepared fresh
                 :full-builds $ inc $ :full-builds batch
                 :candidates $ + (:candidates batch) (:candidates fresh)
-          :examples $ []
           :schema $ quote $ Fn BatchPlan retained/ComponentPlan (-> BatchPlan)
-        'record-values $ %{} 'CodeEntry (:doc |)
+        'record-values $ %{} 'CodeEntry
           :code $ quote $ defn record-values (record)
             let
                 r $ :rect record
@@ -9205,10 +8414,9 @@
                 :e m
                 :f m
                 , 0 0
-          :examples $ []
           :schema $ quote $ Fn RectRecord
             -> $ List Number
-        'rect-record $ %{} 'CodeEntry (:doc |)
+        'rect-record $ %{} 'CodeEntry
           :code $ quote $ defn rect-record (plan index)
             let
                 node $ &list:nth
@@ -9218,26 +8426,23 @@
                 (:rect r)
                   RectRecord :id (:id node) :rect r :matrix $ matrix-at plan index
                 _ $ raise |unsupported-gpu-rect-record
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number (-> RectRecord)
-        'submit-batch! $ %{} 'CodeEntry (:doc |)
+        'submit-batch! $ %{} 'CodeEntry
           :code $ quote $ defn submit-batch! (host batch)
             match (:prepared batch)
               (:fallback reason) (raise reason)
               (:rects frame)
                 submit-update! host $ :delta batch
-          :examples $ []
           :schema $ quote $ Fn RectRendererHost BatchPlan (-> Unit) (:features :js-ffi)
-        'submit-frame! $ %{} 'CodeEntry (:doc |)
+        'submit-frame! $ %{} 'CodeEntry
           :code $ quote $ defn submit-frame! (host previous next)
             let
                 delta $ update-frame previous next
               assert |invalid-gpu-component-frame $ every? (:records next) valid-record?
               submit-update! host delta
               , delta
-          :examples $ []
           :schema $ quote $ Fn RectRendererHost RectFrame RectFrame (-> RectUpdate) (:features :js-ffi)
-        'submit-update! $ %{} 'CodeEntry (:doc |)
+        'submit-update! $ %{} 'CodeEntry
           :code $ quote $ defn submit-update! (host delta)
             let
                 raw-host host
@@ -9276,18 +8481,16 @@
                       :e m
                       :f m
               raw-draw! raw-host $ :instances delta
-          :examples $ []
           :schema $ quote $ Fn RectRendererHost RectUpdate (-> Unit) (:features :js-ffi)
-        'unique-indices $ %{} 'CodeEntry (:doc |)
+        'unique-indices $ %{} 'CodeEntry
           :code $ quote $ defn unique-indices (slots result)
             if (empty? slots) result $ let
                 index $ :index $ &list:nth slots 0
               recur (rest slots)
                 if (includes? result index) result $ conj result index
-          :examples $ []
           :schema $ quote $ Fn (List retained/BoundScalar) (List Number)
             -> $ List Number
-        'update-batch $ %{} 'CodeEntry (:doc |)
+        'update-batch $ %{} 'CodeEntry
           :code $ quote $ defn update-batch (batch plan)
             let
                 old $ :source batch
@@ -9315,18 +8518,16 @@
                         :delta delta
                         :candidates $ + (:candidates batch) (:candidates result)
                 rebuild-batch batch plan
-          :examples $ []
           :schema $ quote $ Fn BatchPlan retained/ComponentPlan (-> BatchPlan)
-        'update-frame $ %{} 'CodeEntry (:doc |)
+        'update-frame $ %{} 'CodeEntry
           :code $ quote $ defn update-frame (previous next)
             let
                 writes $ collect-writes (:records previous) (:records next) 0 $ empty-writes
               RectUpdate :frame next :writes writes :uploaded-bytes
                 * 64 $ .len writes
                 , :instances $ .len $ :records next
-          :examples $ []
           :schema $ quote $ Fn RectFrame RectFrame (-> RectUpdate)
-        'valid-record? $ %{} 'CodeEntry (:doc |)
+        'valid-record? $ %{} 'CodeEntry
           :code $ quote $ defn valid-record? (record)
             let
                 r $ :rect record
@@ -9342,9 +8543,8 @@
                 finite-corner? m x bottom
                 finite-corner? m right bottom
                 scene/valid-content? $ scene/SceneContent :rect r
-          :examples $ []
           :schema $ quote $ Fn RectRecord (-> Bool)
-        'validate-plan! $ %{} 'CodeEntry (:doc |)
+        'validate-plan! $ %{} 'CodeEntry
           :code $ quote $ defn validate-plan! (plan)
             assert |invalid-gpu-component-scene $ scene/validate-scene $ :scene plan
             when
@@ -9355,9 +8555,8 @@
                   .len $ :nodes $ :scene plan
                 every? (:transforms plan) retained/valid-transform?
             , &unit
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> Unit)
-        'walk-indices $ %{} 'CodeEntry (:doc |)
+        'walk-indices $ %{} 'CodeEntry
           :code $ quote $ defn walk-indices (plan indices records writes checked)
             if (empty? indices)
               FastResult :prepared
@@ -9380,52 +8579,43 @@
                       if same? writes $ conj writes $ RectWrite :index index :record next
                       inc checked
                   FastResult :prepared (PreparedFrame :fallback |geometry-outside-f32-domain) :writes (empty-writes) :candidates $ inc checked
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (List Number) (List RectRecord) (List RectWrite) Number (-> FastResult)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.gpu-component
-          :require (quamolit.scene-ir :as scene) (quamolit.retained-component :as retained) (quamolit.gpu-vec2-translation :as f32)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.gpu-component $ :require (quamolit.scene-ir :as scene) (quamolit.retained-component :as retained) (quamolit.gpu-vec2-translation :as f32)
     'quamolit.gpu-scalar-program $ %{} 'FileEntry
       :defs $ {}
-        'InstanceParametersResult $ %{} 'CodeEntry (:doc |)
+        'InstanceParametersResult $ %{} 'CodeEntry
           :code $ quote $ defenum InstanceParametersResult
             :ready $ List quamolit.gpu-scalar-program/ScalarParameter
             :fallback String
-          :examples $ []
           :schema $ quote EnumDef
-        'InstanceProgram $ %{} 'CodeEntry (:doc |)
+        'InstanceProgram $ %{} 'CodeEntry
           :code $ quote $ defstruct InstanceProgram (:source quamolit.scene-ir/InstanceNode)
             :motions $ List quamolit.motion/Vec2Descriptor
             :frame quamolit.gpu-component/RectFrame
             :parameters $ List quamolit.gpu-scalar-program/ScalarParameter
             :precision-base Number
             :precision-slope Number
-          :examples $ []
           :schema $ quote StructDef
-        'InstanceProgramResult $ %{} 'CodeEntry (:doc |)
+        'InstanceProgramResult $ %{} 'CodeEntry
           :code $ quote $ defenum InstanceProgramResult (:ready quamolit.gpu-scalar-program/InstanceProgram) (:fallback String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ParameterResult $ %{} 'CodeEntry (:doc |)
+        'ParameterResult $ %{} 'CodeEntry
           :code $ quote $ defenum ParameterResult (:ready quamolit.gpu-scalar-program/ScalarParameter) (:fallback String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ProgramResult $ %{} 'CodeEntry (:doc |)
+        'ProgramResult $ %{} 'CodeEntry
           :code $ quote $ defenum ProgramResult (:ready quamolit.gpu-scalar-program/ScalarProgram) (:fallback String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ScalarParameter $ %{} 'CodeEntry (:doc |)
+        'ScalarParameter $ %{} 'CodeEntry
           :code $ quote $ defstruct ScalarParameter (:index Number) (:axis Number) (:start Number) (:duration Number) (:from Number) (:to Number) (:easing Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ScalarProgram $ %{} 'CodeEntry (:doc |)
+        'ScalarProgram $ %{} 'CodeEntry
           :code $ quote $ defstruct ScalarProgram (:source quamolit.retained-component/ComponentPlan) (:frame quamolit.gpu-component/RectFrame)
             :parameters $ List quamolit.gpu-scalar-program/ScalarParameter
             :precision-base Number
             :precision-slope Number
-          :examples $ []
           :schema $ quote StructDef
-        'axis-of $ %{} 'CodeEntry (:doc |)
+        'axis-of $ %{} 'CodeEntry
           :code $ quote $ defn axis-of (slot)
             match (:target slot)
               (:x) 0
@@ -9437,9 +8627,8 @@
               (:linear-green) 6
               (:linear-blue) 7
               _ -1
-          :examples $ []
           :schema $ quote $ Fn retained/BoundScalar (-> Number)
-        'axis-parameter $ %{} 'CodeEntry (:doc |)
+        'axis-parameter $ %{} 'CodeEntry
           :code $ quote $ defn axis-parameter (parameters index axis original)
             foldl parameters (constant-parameter index axis original)
               fn (acc p)
@@ -9448,15 +8637,13 @@
                     = (:index p) index
                     = (:axis p) axis
                   , p acc
-          :examples $ []
           :schema $ quote $ Fn (List ScalarParameter) Number Number Number (-> ScalarParameter)
-        'bounded? $ %{} 'CodeEntry (:doc |)
+        'bounded? $ %{} 'CodeEntry
           :code $ quote $ defn bounded? (value)
             and (f32/finite-f32? value)
               <= (abs value) 1e30
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-        'collect-instance-parameters $ %{} 'CodeEntry (:doc |)
+        'collect-instance-parameters $ %{} 'CodeEntry
           :code $ quote $ defn collect-instance-parameters (motions index parameters)
             if (empty? motions) (InstanceParametersResult :ready parameters)
               match
@@ -9469,9 +8656,8 @@
                     (:ready y)
                       recur (rest motions) (inc index)
                         append (append parameters x) y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2Descriptor) Number (List ScalarParameter) (-> InstanceParametersResult)
-        'collect-parameters $ %{} 'CodeEntry (:doc |)
+        'collect-parameters $ %{} 'CodeEntry
           :code $ quote $ defn collect-parameters (slots plan frame parameters)
             if (empty? slots) (finish-program plan frame parameters)
               let
@@ -9501,9 +8687,8 @@
                             = (:axis old) (:axis parameter)
                         ProgramResult :fallback $ str |duplicate-gpu-scalar-target context
                         recur (rest slots) plan frame $ append parameters parameter
-          :examples $ []
           :schema $ quote $ Fn (List retained/BoundScalar) retained/ComponentPlan gpu/RectFrame (List ScalarParameter) (-> ProgramResult)
-        'collect-transforms $ %{} 'CodeEntry (:doc |)
+        'collect-transforms $ %{} 'CodeEntry
           :code $ quote $ defn collect-transforms (descriptions index plan parameters)
             if (empty? descriptions) (InstanceParametersResult :ready parameters)
               match (&list:nth descriptions 0)
@@ -9524,9 +8709,8 @@
                       recur (rest descriptions) (+ index 1) plan $ concat values $ []
                         constant-parameter index 13 $ :x $ :pivot trs
                         constant-parameter index 14 $ :y $ :pivot trs
-          :examples $ []
           :schema $ quote $ Fn (List retained/TransformMotion) Number retained/ComponentPlan (List ScalarParameter) (-> InstanceParametersResult)
-        'collect-trs-fields $ %{} 'CodeEntry (:doc |)
+        'collect-trs-fields $ %{} 'CodeEntry
           :code $ quote $ defn collect-trs-fields (descriptors index axis parameters)
             if (empty? descriptors) (InstanceParametersResult :ready parameters)
               match
@@ -9541,14 +8725,12 @@
                         , 3
                     InstanceParametersResult :fallback |trs-angle-domain
                     recur (rest descriptors) index (+ axis 1) (append parameters parameter)
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) Number Number (List ScalarParameter) (-> InstanceParametersResult)
-        'constant-parameter $ %{} 'CodeEntry (:doc |)
+        'constant-parameter $ %{} 'CodeEntry
           :code $ quote $ defn constant-parameter (index axis value)
             ScalarParameter :index index :axis axis :start 0 :duration 0 :from value :to value :easing 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> ScalarParameter)
-        'corner-distance $ %{} 'CodeEntry (:doc |)
+        'corner-distance $ %{} 'CodeEntry
           :code $ quote $ defn corner-distance (position size pivot)
             max-absolute $ []
               - (:from position) pivot
@@ -9565,34 +8747,29 @@
               -
                 + (:to position) (:to size)
                 , pivot
-          :examples $ []
           :schema $ quote $ Fn ScalarParameter ScalarParameter Number (-> Number)
-        'create-renderer! $ %{} 'CodeEntry (:doc |)
+        'create-renderer! $ %{} 'CodeEntry
           :code $ quote $ defn create-renderer! (canvas device format capacity) (raw-create! canvas device format capacity true)
-          :examples $ []
           :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number (-> gpu/RectRendererHost) (:features :js-ffi)
-        'draw-at! $ %{} 'CodeEntry (:doc |)
+        'draw-at! $ %{} 'CodeEntry
           :code $ quote $ defn draw-at! (host program time)
             let
                 raw-host host
               assert |gpu-scalar-time-domain $ time-supported? program time
               gpu/raw-draw! raw-host $ raw-time! raw-host time $ js-value:from program
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarProgram Number (-> Unit) (:features :js-ffi)
-        'draw-instance-at! $ %{} 'CodeEntry (:doc |)
+        'draw-instance-at! $ %{} 'CodeEntry
           :code $ quote $ defn draw-instance-at! (host program time)
             let
                 raw-host host
               assert |gpu-scalar-time-domain $ precision-time-supported? (:precision-base program) (:precision-slope program) time
               gpu/raw-draw! raw-host $ raw-time! raw-host time $ js-value:from program
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost InstanceProgram Number (-> Unit) (:features :js-ffi)
-        'empty-parameters $ %{} 'CodeEntry (:doc |)
+        'empty-parameters $ %{} 'CodeEntry
           :code $ quote $ defn empty-parameters () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List ScalarParameter
-        'finish-program $ %{} 'CodeEntry (:doc |)
+        'finish-program $ %{} 'CodeEntry
           :code $ quote $ defn finish-program (plan frame parameters)
             let
                 precision $ program-precision frame parameters
@@ -9601,14 +8778,12 @@
                 time-supported? program $ :time plan
                 ProgramResult :ready program
                 ProgramResult :fallback |scalar-precision-budget
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan gpu/RectFrame (List ScalarParameter) (-> ProgramResult)
-        'first-slot $ %{} 'CodeEntry (:doc |)
+        'first-slot $ %{} 'CodeEntry
           :code $ quote $ defn first-slot (slots)
             -> (get slots 0) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List retained/BoundScalar) (-> retained/BoundScalar)
-        'install-instance-program! $ %{} 'CodeEntry (:doc |)
+        'install-instance-program! $ %{} 'CodeEntry
           :code $ quote $ defn install-instance-program! (host program time)
             let
                 raw-host host
@@ -9622,9 +8797,8 @@
                 fn (parameter) (write-parameter! host parameter)
               gpu/submit-frame! host (gpu/empty-frame) (:frame program)
               raw-ready! raw-host $ js-value:from program
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost InstanceProgram Number (-> Unit) (:features :js-ffi)
-        'install-program! $ %{} 'CodeEntry (:doc |)
+        'install-program! $ %{} 'CodeEntry
           :code $ quote $ defn install-program! (host program)
             let
                 raw-host host
@@ -9640,7 +8814,6 @@
                   fn (p) (write-parameter! host p)
                 gpu/submit-frame! host (gpu/empty-frame) (:frame program)
                 raw-ready! raw-host $ js-value:from program
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarProgram (-> Unit) (:features :js-ffi)
         'make-axis-parameter $ %{} 'CodeEntry
           :doc "|组件与instances共用标量编码：axis0/1/2/3/4为x/y/alpha/width/height，5/6/7为矩形线性RGB。alpha与线性RGB端点限[0,1]，宽高非负。"
@@ -9678,23 +8851,20 @@
                       (:linear) 0
                       (:smoothstep) 1
                     ParameterResult :fallback |scalar-parameters-outside-f32-domain
-          :examples $ []
           :schema $ quote $ Fn Number Number motion/ScalarTween (-> ParameterResult)
-        'make-parameter $ %{} 'CodeEntry (:doc |)
+        'make-parameter $ %{} 'CodeEntry
           :code $ quote $ defn make-parameter (slot tween)
             make-axis-parameter (:index slot) (axis-of slot) tween
-          :examples $ []
           :schema $ quote $ Fn retained/BoundScalar motion/ScalarTween (-> ParameterResult)
-        'max-absolute $ %{} 'CodeEntry (:doc |)
+        'max-absolute $ %{} 'CodeEntry
           :code $ quote $ defn max-absolute (values)
             foldl values 0 $ fn (acc value)
               if
                 > (abs value) acc
                 abs value
                 , acc
-          :examples $ []
           :schema $ quote $ Fn (List Number) (-> Number)
-        'parameter-error $ %{} 'CodeEntry (:doc |)
+        'parameter-error $ %{} 'CodeEntry
           :code $ quote $ defn parameter-error (p)
             let
                 from $ :from p
@@ -9722,9 +8892,8 @@
                         abs $ :start p
                         , duration
                     , :y $ * scale speed
-          :examples $ []
           :schema $ quote $ Fn ScalarParameter (-> motion/Vec2)
-        'parameter-precision $ %{} 'CodeEntry (:doc |)
+        'parameter-precision $ %{} 'CodeEntry
           :code $ quote $ defn parameter-precision (p)
             let
                 from $ :from p
@@ -9764,15 +8933,13 @@
                         abs $ :start p
                         , duration
                     , :y $ * scale speed
-          :examples $ []
           :schema $ quote $ Fn ScalarParameter (-> motion/Vec2)
-        'parameter-values $ %{} 'CodeEntry (:doc |)
+        'parameter-values $ %{} 'CodeEntry
           :code $ quote $ defn parameter-values (parameter)
             [] (:index parameter) (:axis parameter) (:start parameter) (:duration parameter) (:from parameter) (:to parameter) (:easing parameter) 0
-          :examples $ []
           :schema $ quote $ Fn ScalarParameter
             -> $ List Number
-        'precision-envelope $ %{} 'CodeEntry (:doc |)
+        'precision-envelope $ %{} 'CodeEntry
           :code $ quote $ defn precision-envelope (parameters)
             foldl parameters (motion/Vec2 :x 0 :y 0)
               fn (acc p)
@@ -9788,17 +8955,15 @@
                       > (:y acc) (:y cost)
                       :y acc
                       :y cost
-          :examples $ []
           :schema $ quote $ Fn (List ScalarParameter) (-> motion/Vec2)
-        'precision-time-supported? $ %{} 'CodeEntry (:doc |)
+        'precision-time-supported? $ %{} 'CodeEntry
           :code $ quote $ defn precision-time-supported? (base slope time)
             and (bounded? time)
               <=
                 + base $ * (abs time) slope
                 , 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Bool)
-        'prepare-descriptor $ %{} 'CodeEntry (:doc |)
+        'prepare-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn prepare-descriptor (index axis descriptor)
             match (lowering/lower-scalar descriptor)
               (:unsupported reason) (ParameterResult :fallback reason)
@@ -9830,9 +8995,8 @@
                           (:fallback reason) (ParameterResult :fallback reason)
                       ParameterResult :fallback |scalar-kernel-not-supported
                   _ $ ParameterResult :fallback |scalar-kernel-not-supported
-          :examples $ []
           :schema $ quote $ Fn Number Number motion/ScalarDescriptor (-> ParameterResult)
-        'prepare-instance-axis $ %{} 'CodeEntry (:doc |)
+        'prepare-instance-axis $ %{} 'CodeEntry
           :code $ quote $ defn prepare-instance-axis (index axis descriptor)
             match (lowering/lower-vec2 descriptor)
               (:unsupported reason) (ParameterResult :fallback reason)
@@ -9854,7 +9018,6 @@
                           :x $ :to tween
                           :y $ :to tween
                         , :easing $ :easing tween
-          :examples $ []
           :schema $ quote $ Fn Number Number motion/Vec2Descriptor (-> ParameterResult)
         'prepare-instance-program $ %{} 'CodeEntry
           :doc "|将一个逻辑 InstanceNode 和同源 Vec2 Motion 列表降为冷执行帧；复用现有 scalar shader，无逐帧组件树或位置上传。不支持精度域整层回退。"
@@ -9884,9 +9047,8 @@
                       precision-time-supported? (:precision-base program) (:precision-slope program) time
                       InstanceProgramResult :ready program
                       InstanceProgramResult :fallback |scalar-precision-budget
-          :examples $ []
           :schema $ quote $ Fn quamolit.scene-ir/InstanceNode (List motion/Vec2Descriptor) Number (-> InstanceProgramResult)
-        'prepare-program $ %{} 'CodeEntry (:doc |)
+        'prepare-program $ %{} 'CodeEntry
           :code $ quote $ defn prepare-program (plan)
             match (:transform-sampler plan)
               (:cpu _) (ProgramResult :fallback |cpu-transform-required)
@@ -9901,17 +9063,15 @@
                         (:ready parameters)
                           collect-parameters (:slots plan) plan (transform-frame frame descriptions) parameters
                     _ $ collect-parameters (:slots plan) plan frame $ empty-parameters
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> ProgramResult)
-        'prepare-slot $ %{} 'CodeEntry (:doc |)
+        'prepare-slot $ %{} 'CodeEntry
           :code $ quote $ defn prepare-slot (slot)
             if
               < (axis-of slot) 0
               ParameterResult :fallback |scalar-target-not-supported
               prepare-descriptor (:index slot) (axis-of slot) (:descriptor slot)
-          :examples $ []
           :schema $ quote $ Fn retained/BoundScalar (-> ParameterResult)
-        'program-precision $ %{} 'CodeEntry (:doc |)
+        'program-precision $ %{} 'CodeEntry
           :code $ quote $ defn program-precision (frame parameters)
             let
                 scalar $ precision-envelope $ filter parameters
@@ -9935,39 +9095,33 @@
                         > (:y acc) (:y cost)
                         :y acc
                         :y cost
-          :examples $ []
           :schema $ quote $ Fn gpu/RectFrame (List ScalarParameter) (-> motion/Vec2)
-        'raw-create! $ %{} 'CodeEntry (:doc |)
+        'raw-create! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create! (canvas device format capacity scalar) (raise |js-only-gpu-scalar)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/gpu-component-create.mjs
-          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number Bool (-> quamolit.gpu-component/RectRendererHost) (:features :js-ffi)
-        'raw-parameter! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn JsObject js-ffi.webgpu/DeviceHost String Number Bool (-> gpu/RectRendererHost) (:features :js-ffi)
+        'raw-parameter! $ %{} 'CodeEntry
           :code $ quote $ defn raw-parameter! (host index axis start duration from to easing) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,index,axis,start,duration,from,to,easing)=>{\n if(h.disposed||!h.motions)throw Error('gpu-scalar-host-required');\n if(!Number.isSafeInteger(index)||index<0||index>=h.scalarCount||(!Number.isSafeInteger(axis)||axis<0||axis>14))throw Error('gpu-scalar-index');\n h.scalarScratch.set([from,to,start,duration,1,easing,0,0]);\n h.device.queue.writeBuffer(h.motions,index*512+axis*32,h.scalarScratch);h.parameterBytes+=32;\n}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
-        'raw-ready! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn gpu/RectRendererHost Number Number Number Number Number Number Number (-> Unit) (:features :js-ffi)
+        'raw-ready! $ %{} 'CodeEntry
           :code $ quote $ defn raw-ready! (host program) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,program)=>{h.scalarProgram=program;h.scalarReady=true;}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost calcit.core/JsValue (-> Unit) (:features :js-ffi)
-        'raw-reset! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn gpu/RectRendererHost JsValue (-> Unit) (:features :js-ffi)
+        'raw-reset! $ %{} 'CodeEntry
           :code $ quote $ defn raw-reset! (host instances time) &unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,count,time)=>{\n if(h.disposed||!h.motions)throw Error('gpu-scalar-host-required');\n if(!Number.isSafeInteger(count)||count<0||count>h.capacity)throw Error('gpu-scalar-capacity');\n h.scalarReady=false;h.scalarProgram=null;h.scalarCount=count;h.viewScratch[2]=time;\n if(count>0){h.device.queue.writeBuffer(h.motions,0,new Float32Array(count*128));h.parameterBytes+=count*512;}\n}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number Number (-> Unit) (:features :js-ffi)
-        'raw-time! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn gpu/RectRendererHost Number Number (-> Unit) (:features :js-ffi)
+        'raw-time! $ %{} 'CodeEntry
           :code $ quote $ defn raw-time! (host time program) (raise |js-only-gpu-scalar)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(h,time,program)=>{if(h.disposed||!h.motions||!h.scalarReady)throw Error('gpu-scalar-not-installed');if(h.scalarProgram!==program)throw Error('gpu-scalar-program-not-installed');h.viewScratch[2]=time;return h.scalarCount;}"
-          :schema $ quote $ Fn quamolit.gpu-component/RectRendererHost Number calcit.core/JsValue (-> Number) (:features :js-ffi)
-        'reusable? $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn gpu/RectRendererHost Number JsValue (-> Number) (:features :js-ffi)
+        'reusable? $ %{} 'CodeEntry
           :code $ quote $ defn reusable? (program plan)
             and
               =
@@ -9981,28 +9135,24 @@
                 _ $ =
                   :transform-sampler $ :source program
                   :transform-sampler plan
-          :examples $ []
           :schema $ quote $ Fn ScalarProgram retained/ComponentPlan (-> Bool)
-        'scale-error $ %{} 'CodeEntry (:doc |)
+        'scale-error $ %{} 'CodeEntry
           :code $ quote $ defn scale-error (error factor)
             motion/Vec2 :x
               * (:x error) factor
               , :y $ * (:y error) factor
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 Number (-> motion/Vec2)
-        'sum-error $ %{} 'CodeEntry (:doc |)
+        'sum-error $ %{} 'CodeEntry
           :code $ quote $ defn sum-error (a b)
             motion/Vec2 :x
               + (:x a) (:x b)
               , :y $ + (:y a) (:y b)
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 (-> motion/Vec2)
-        'time-supported? $ %{} 'CodeEntry (:doc |)
+        'time-supported? $ %{} 'CodeEntry
           :code $ quote $ defn time-supported? (program time)
             precision-time-supported? (:precision-base program) (:precision-slope program) time
-          :examples $ []
           :schema $ quote $ Fn ScalarProgram Number (-> Bool)
-        'transform-frame $ %{} 'CodeEntry (:doc |)
+        'transform-frame $ %{} 'CodeEntry
           :code $ quote $ defn transform-frame (frame descriptions)
             gpu/RectFrame :records $ map
               range $ .len $ :records frame
@@ -10013,9 +9163,8 @@
                     (:constant _) record
                     (:trs _)
                       assoc record :matrix $ quamolit.scene-ir/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn gpu/RectFrame (List retained/TransformMotion) (-> gpu/RectFrame)
-        'trs-precision $ %{} 'CodeEntry (:doc |)
+        'trs-precision $ %{} 'CodeEntry
           :code $ quote $ defn trs-precision (record parameters index)
             let
                 rect $ :rect record
@@ -10062,7 +9211,6 @@
                   + (:x variable) constant
                   , 0.125
                 , :y $ / (:y variable) 0.125
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRecord (List ScalarParameter) Number (-> motion/Vec2)
         'update-program! $ %{} 'CodeEntry
           :doc "|推进已安装的标准动画程序：相同来源复用并仅提交时间；依赖改变则完整准备/安装。精度域或算子不支持时在上传前返回fallback，由调用方整层回退；不销毁宿主，也不自动转译CPU闭包。"
@@ -10078,47 +9226,39 @@
                 (:fallback reason) (ProgramResult :fallback reason)
                 (:ready next-program)
                   do (install-program! host next-program) (ProgramResult :ready next-program)
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarProgram retained/ComponentPlan (-> ProgramResult) (:features :js-ffi)
-        'write-parameter! $ %{} 'CodeEntry (:doc |)
+        'write-parameter! $ %{} 'CodeEntry
           :code $ quote $ defn write-parameter! (host p)
             let
                 raw-host host
               raw-parameter! raw-host (:index p) (:axis p) (:start p) (:duration p) (:from p) (:to p) (:easing p)
-          :examples $ []
           :schema $ quote $ Fn gpu/RectRendererHost ScalarParameter (-> Unit) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.gpu-scalar-program
-          :require (quamolit.motion :as motion) (quamolit.motion-gpu :as lowering) (quamolit.retained-component :as retained) (quamolit.gpu-component :as gpu) (quamolit.gpu-vec2-translation :as f32)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.gpu-scalar-program $ :require (quamolit.motion :as motion) (quamolit.motion-gpu :as lowering) (quamolit.retained-component :as retained) (quamolit.gpu-component :as gpu) (quamolit.gpu-vec2-translation :as f32)
     'quamolit.gpu-vec2-translation $ %{} 'FileEntry
       :defs $ {}
-        'GpuVec2TranslationFrame $ %{} 'CodeEntry (:doc |)
+        'GpuVec2TranslationFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct GpuVec2TranslationFrame (:from quamolit.motion/Vec2) (:to quamolit.motion/Vec2) (:time Number) (:start Number) (:duration Number) (:easing String)
-          :examples $ []
           :schema $ quote StructDef
-        'GpuVec2TranslationLowering $ %{} 'CodeEntry (:doc |)
+        'GpuVec2TranslationLowering $ %{} 'CodeEntry
           :code $ quote $ defenum GpuVec2TranslationLowering
             :ready quamolit.gpu-vec2-translation/GpuVec2TranslationPlan
             :unsupported String
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuVec2TranslationPlan $ %{} 'CodeEntry (:doc |)
+        'GpuVec2TranslationPlan $ %{} 'CodeEntry
           :code $ quote $ defstruct GpuVec2TranslationPlan (:id String) (:version Number) (:from quamolit.motion/Vec2) (:to quamolit.motion/Vec2) (:start Number) (:duration Number) (:easing String)
-          :examples $ []
           :schema $ quote StructDef
-        'finite-f32? $ %{} 'CodeEntry (:doc |)
+        'finite-f32? $ %{} 'CodeEntry
           :code $ quote $ defn finite-f32? (value)
             fn-type $ Fn Number $ -> Bool
             and (motion/finite-number? value)
               <= (abs value) 3.4028234663852886e38
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
         'frame-at $ %{} 'CodeEntry (:doc "|给已准备的位移计划附加绝对时间；WebGPU 宿主仍负责 f32 和资源契约的最终校验。")
           :code $ quote $ defn frame-at (plan time)
             fn-type $ Fn GpuVec2TranslationPlan Number $ -> GpuVec2TranslationFrame
             assert |gpu-translation-time-must-be-finite-f32 $ finite-f32? time
             GpuVec2TranslationFrame :from (:from plan) :to (:to plan) :time time :start (:start plan) :duration (:duration plan) :easing $ :easing plan
-          :examples $ []
           :schema $ quote $ Fn GpuVec2TranslationPlan Number (-> GpuVec2TranslationFrame)
           :tests $ [] $ %{} 'TestEntry (:name |time-validation)
             :code $ quote $ let
@@ -10153,7 +9293,6 @@
                         (:linear) |linear
                         (:smoothstep) |smoothstep
                       GpuVec2TranslationLowering :unsupported |valid-vec2-tween-required
-          :examples $ []
           :schema $ quote $ Fn motion-gpu/GpuVec2Lowering (-> GpuVec2TranslationLowering)
           :tests $ []
             %{} 'TestEntry (:name |typed-gpu-translation)
@@ -10192,7 +9331,6 @@
               (:ready plan) plan
               (:unsupported reason)
                 raise $ str |unexpected-gpu-translation-plan: reason
-          :examples $ []
           :schema $ quote $ Fn GpuVec2TranslationLowering (-> GpuVec2TranslationPlan)
       :ns $ %{} 'NsEntry
         :doc "|Quamolit 专属 GPU Vec2 Motion 参数解释；通用 WebGPU buffer 与绘制能力仍由 js-ffi 提供。"
@@ -10204,19 +9342,16 @@
         'HostClock $ %{} 'CodeEntry
           :doc "|Immutable mapping from a monotonic host timestamp to animation seconds. Negative speed is allowed for direct playback, not implicit reverse simulation."
           :code $ quote $ defstruct HostClock (:host-anchor Number) (:animation-anchor Number) (:speed Number) (:paused Bool)
-          :examples $ []
           :schema $ quote StructDef
         'pause-clock $ %{} 'CodeEntry
           :doc "|Freeze animation at the value sampled at this host timestamp."
           :code $ quote $ defn pause-clock (clock host-time)
             HostClock :host-anchor host-time :animation-anchor (sample-clock clock host-time) :speed (:speed clock) :paused true
-          :examples $ []
           :schema $ quote $ Fn HostClock Number (-> HostClock)
         'resume-clock $ %{} 'CodeEntry
           :doc "|Resume at the stored rate without counting paused host time."
           :code $ quote $ defn resume-clock (clock host-time)
             HostClock :host-anchor host-time :animation-anchor (sample-clock clock host-time) :speed (:speed clock) :paused false
-          :examples $ []
           :schema $ quote $ Fn HostClock Number (-> HostClock)
         'sample-clock $ %{} 'CodeEntry
           :doc "|Map a finite host timestamp at or after the anchor to finite animation seconds."
@@ -10232,7 +9367,6 @@
                       :speed clock
               assert |non-finite-animation-time $ finite-number? animation-time
               , animation-time
-          :examples $ []
           :schema $ quote $ Fn HostClock Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |timeline)
@@ -10277,14 +9411,12 @@
             assert |invalid-animation-time $ finite-number? animation-time
             sample-clock clock host-time
             HostClock :host-anchor host-time :animation-anchor animation-time :speed (:speed clock) :paused $ :paused clock
-          :examples $ []
           :schema $ quote $ Fn HostClock Number Number (-> HostClock)
         'set-clock-speed $ %{} 'CodeEntry
           :doc "|Change signed playback rate without jumping animation time; retain pause state."
           :code $ quote $ defn set-clock-speed (clock host-time speed)
             assert |invalid-clock-speed $ finite-number? speed
             HostClock :host-anchor host-time :animation-anchor (sample-clock clock host-time) :speed speed :paused $ :paused clock
-          :examples $ []
           :schema $ quote $ Fn HostClock Number Number (-> HostClock)
         'simulation-tick-at $ %{} 'CodeEntry
           :doc "|Map nonnegative animation seconds to a bounded target tick with explicit near-integer float snapping; never advance simulation state."
@@ -10305,7 +9437,6 @@
                       , 1e-9
                     , nearest $ floor quotient
                 , tick
-          :examples $ []
           :schema $ quote $ Fn HostClock Number Number (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |fractional-boundary)
             :code $ quote $ let
@@ -10322,7 +9453,6 @@
             assert |invalid-animation-time $ finite-number? animation-time
             assert |invalid-clock-speed $ finite-number? speed
             HostClock :host-anchor host-time :animation-anchor animation-time :speed speed :paused false
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> HostClock)
         'valid-host-clock? $ %{} 'CodeEntry
           :doc "|Check that all clock anchors and the signed playback rate are finite."
@@ -10331,88 +9461,73 @@
               finite-number? $ :host-anchor clock
               finite-number? $ :animation-anchor clock
               finite-number? $ :speed clock
-          :examples $ []
           :schema $ quote $ Fn HostClock (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.host-clock
-          :require
-            quamolit.motion :refer $ finite-number?
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.host-clock $ :require
+          quamolit.motion :refer $ finite-number?
+          calcit.test :refer $ is= is-throws
     'quamolit.hud-logs $ %{} 'FileEntry
       :defs $ {}
-        '*hud-logs $ %{} 'CodeEntry (:doc |)
+        '*hud-logs $ %{} 'CodeEntry
           :code $ quote $ defref *hud-logs ([])
-          :examples $ []
           :schema $ quote $ Ref (List String)
-        'clear-hud-logs! $ %{} 'CodeEntry (:doc |)
+        'clear-hud-logs! $ %{} 'CodeEntry
           :code $ quote $ defn clear-hud-logs! ()
             reset! *hud-logs $ []
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List String
             :features :state
-        'hud-log $ %{} 'CodeEntry (:doc |)
+        'hud-log $ %{} 'CodeEntry
           :code $ quote $ defmacro hud-log (& xs)
             quasiquote $ quamolit.hud-logs/hud-log-list $ [] ~@xs
-          :examples $ []
           :schema $ quote $ Macro
             & $ Expr Dynamic
             -> $ Expr $ List String
-        'hud-log-list $ %{} 'CodeEntry (:doc |)
+        'hud-log-list $ %{} 'CodeEntry
           :code $ quote $ defn hud-log-list (xs)
             swap! *hud-logs conj $ xs .join-string "|, "
-          :examples $ []
           :schema $ quote $ Fn (List Dynamic)
             -> $ List String
             :features :state
             :open :host
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.hud-logs
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.hud-logs
     'quamolit.image-resource-runner $ %{} 'FileEntry
       :defs $ {}
-        'ImageActionQueueResult $ %{} 'CodeEntry (:doc |)
+        'ImageActionQueueResult $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageActionQueueResult (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:backpressured Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageLoadCompletion $ %{} 'CodeEntry (:doc |)
+        'ImageLoadCompletion $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageLoadCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:host quamolit.image-resource-runner/ImageResourceHost) (:transition quamolit.resource-lifecycle/ResourceTransition)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageLoadOutcome $ %{} 'CodeEntry (:doc |)
+        'ImageLoadOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum ImageLoadOutcome (:ready Number) (:failed String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ImageRegistryCompletion $ %{} 'CodeEntry (:doc |)
+        'ImageRegistryCompletion $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageRegistryCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:host quamolit.image-resource-runner/ImageResourceHost) (:transition quamolit.resource-lifecycle/RegistryTransition)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageResourceDescriptor $ %{} 'CodeEntry (:doc |)
+        'ImageResourceDescriptor $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageResourceDescriptor (:identity quamolit.resource-lifecycle/ResourceIdentity) (:url String) (:width Number) (:height Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageResourceHandle $ %{} 'CodeEntry (:doc |)
+        'ImageResourceHandle $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageResourceHandle (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number) (:image js-ffi.browser/ImageHost) (:installed? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageResourceHost $ %{} 'CodeEntry (:doc |)
+        'ImageResourceHost $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageResourceHost
             :handles $ List quamolit.image-resource-runner/ImageResourceHandle
             :created Number
             :released Number
             :decoded-bytes Number
-          :examples $ []
           :schema $ quote StructDef
-        'ImageResourceMetrics $ %{} 'CodeEntry (:doc |)
+        'ImageResourceMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageResourceMetrics (:created Number) (:released Number) (:live Number) (:decoded-bytes Number)
-          :examples $ []
           :schema $ quote StructDef
-        'QueuedImageLoadResult $ %{} 'CodeEntry (:doc |)
+        'QueuedImageLoadResult $ %{} 'CodeEntry
           :code $ quote $ defstruct QueuedImageLoadResult (:token Number)
             :handle quamolit.image-resource-runner/ImageResourceHandle
             :outcome quamolit.image-resource-runner/ImageLoadOutcome
-          :examples $ []
           :schema $ quote StructDef
-        'apply-image-actions $ %{} 'CodeEntry (:doc |)
+        'apply-image-actions $ %{} 'CodeEntry
           :code $ quote $ defn apply-image-actions (host actions)
             if (empty? actions) host $ let
                 action $ -> actions first .unwrap
@@ -10421,9 +9536,8 @@
                   (:install generation descriptor) (install-image-generation host generation descriptor)
                   _ host
               recur next $ rest actions
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost (List resource/ResourceAction) (-> ImageResourceHost)
-        'apply-image-registry-actions $ %{} 'CodeEntry (:doc |)
+        'apply-image-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn apply-image-registry-actions (host actions)
             foldl actions host $ fn (current wrapped)
               match wrapped $
@@ -10438,9 +9552,8 @@
                         install-image-generation current generation resource-id
                     _ current
                   , current
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost (List resource/RegistryAction) (-> ImageResourceHost)
-        'complete-image-load $ %{} 'CodeEntry (:doc |)
+        'complete-image-load $ %{} 'CodeEntry
           :code $ quote $ defn complete-image-load (host state queue result)
             let
                 settled $ load-queue/finish-load queue $ :token result
@@ -10469,9 +9582,8 @@
                   ImageLoadCompletion :queue (:queue settled) :host discarded-host :transition $ resource/transition state $ resource/empty-actions
                 (:unknown)
                   ImageLoadCompletion :queue (:queue settled) :host discarded-host :transition $ resource/transition state $ resource/empty-actions
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost resource/ResourceState load-queue/ResourceLoadQueue QueuedImageLoadResult (-> ImageLoadCompletion)
-        'complete-image-registry-load $ %{} 'CodeEntry (:doc |)
+        'complete-image-registry-load $ %{} 'CodeEntry
           :code $ quote $ defn complete-image-registry-load (host registry queue result)
             let
                 handle $ :handle result
@@ -10491,9 +9603,8 @@
                           (:failed message) (resource/failed-registry registry resource-id generation message)
                       ImageRegistryCompletion :queue (:queue settled) :transition transition :host $ apply-image-registry-actions tracked $ :actions transition
                 _ $ ImageRegistryCompletion :queue (:queue settled) :host (discard-image-result host result) :transition $ resource/registry-transition registry (resource/empty-registry-actions)
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost resource/ResourceRegistry load-queue/ResourceLoadQueue QueuedImageLoadResult (-> ImageRegistryCompletion)
-        'discard-image-result $ %{} 'CodeEntry (:doc |)
+        'discard-image-result $ %{} 'CodeEntry
           :code $ quote $ defn discard-image-result (host result)
             if
               any? (:handles host)
@@ -10508,9 +9619,8 @@
                   :created $ inc $ :created host
                   :released $ inc $ :released host
                   :decoded-bytes $ + (:decoded-bytes host) bytes
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost QueuedImageLoadResult (-> ImageResourceHost)
-        'enqueue-image-actions $ %{} 'CodeEntry (:doc |)
+        'enqueue-image-actions $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-image-actions (queue runtime-generation actions)
             if (empty? actions) (ImageActionQueueResult :queue queue :backpressured 0)
               let
@@ -10528,9 +9638,8 @@
                     _ $ ImageActionQueueResult :queue queue :backpressured 0
                   remaining $ enqueue-image-actions (:queue current) runtime-generation $ rest actions
                 ImageActionQueueResult :queue (:queue remaining) :backpressured $ + (:backpressured current) (:backpressured remaining)
-          :examples $ []
           :schema $ quote $ Fn load-queue/ResourceLoadQueue Number (List resource/ResourceAction) (-> ImageActionQueueResult)
-        'enqueue-image-registry-actions $ %{} 'CodeEntry (:doc |)
+        'enqueue-image-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-image-registry-actions (queue runtime-generation actions)
             foldl actions (ImageActionQueueResult :queue queue :backpressured 0)
               fn (current wrapped)
@@ -10542,9 +9651,8 @@
                         next $ enqueue-image-actions (:queue current) runtime-generation $ [] action
                       ImageActionQueueResult :queue (:queue next) :backpressured $ + (:backpressured current) (:backpressured next)
                     , current
-          :examples $ []
           :schema $ quote $ Fn load-queue/ResourceLoadQueue Number (List resource/RegistryAction) (-> ImageActionQueueResult)
-        'image-descriptor $ %{} 'CodeEntry (:doc |)
+        'image-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn image-descriptor (id version url width height)
             assert |invalid-image-resource-width $ match (try-decode-map-as width Number)
               (:ok value) (> value 0)
@@ -10553,28 +9661,24 @@
               (:ok value) (> value 0)
               (:err _) false
             ImageResourceDescriptor :identity (resource/image-resource id version) :url url :width width :height height
-          :examples $ []
           :schema $ quote $ Fn String Number String Number Number (-> ImageResourceDescriptor)
-        'image-handle-matches? $ %{} 'CodeEntry (:doc |)
+        'image-handle-matches? $ %{} 'CodeEntry
           :code $ quote $ defn image-handle-matches? (handle resource-id generation)
             and
               = (:identity handle) resource-id
               = (:resource-generation handle) generation
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHandle resource/ResourceIdentity Number (-> Bool)
-        'image-resource-metrics $ %{} 'CodeEntry (:doc |)
+        'image-resource-metrics $ %{} 'CodeEntry
           :code $ quote $ defn image-resource-metrics (host)
             ImageResourceMetrics :created (:created host) :released (:released host) :live
               .len $ :handles host
               , :decoded-bytes $ :decoded-bytes host
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost (-> ImageResourceMetrics)
-        'initial-image-resource-host $ %{} 'CodeEntry (:doc |)
+        'initial-image-resource-host $ %{} 'CodeEntry
           :code $ quote $ defn initial-image-resource-host ()
             ImageResourceHost :handles ([]) :created 0 :released 0 :decoded-bytes 0
-          :examples $ []
           :schema $ quote $ Fn (-> ImageResourceHost)
-        'install-image-generation $ %{} 'CodeEntry (:doc |)
+        'install-image-generation $ %{} 'CodeEntry
           :code $ quote $ defn install-image-generation (host generation descriptor)
             assert |missing-image-resource-generation $ any? (:handles host)
               fn (handle) (image-handle-matches? handle descriptor generation)
@@ -10584,18 +9688,16 @@
                   = (:identity handle) descriptor
                   struct-with handle $ :installed? $ = (:resource-generation handle) generation
                   , handle
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost Number resource/ResourceIdentity (-> ImageResourceHost)
-        'installed-image $ %{} 'CodeEntry (:doc |)
+        'installed-image $ %{} 'CodeEntry
           :code $ quote $ defn installed-image (host)
             let
                 installed $ filter (:handles host)
                   fn (handle) (:installed? handle)
               if (empty? installed) None $ Some $ :image (-> installed first .unwrap)
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost
             -> $ Option browser/ImageHost
-        'installed-image-resource $ %{} 'CodeEntry (:doc |)
+        'installed-image-resource $ %{} 'CodeEntry
           :code $ quote $ defn installed-image-resource (host resource-id)
             let
                 installed $ filter (:handles host)
@@ -10603,10 +9705,9 @@
                     and (:installed? handle)
                       = (:identity handle) resource-id
               if (empty? installed) None $ Some $ :image (-> installed first .unwrap)
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost resource/ResourceIdentity
             -> $ Option browser/ImageHost
-        'release-image-generation $ %{} 'CodeEntry (:doc |)
+        'release-image-generation $ %{} 'CodeEntry
           :code $ quote $ defn release-image-generation (host generation)
             let
                 matched $ filter (:handles host)
@@ -10618,9 +9719,8 @@
               ImageResourceHost :handles kept :created (:created host) :released
                 + (:released host) (.len matched)
                 , :decoded-bytes $ :decoded-bytes host
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost Number (-> ImageResourceHost)
-        'release-image-resource $ %{} 'CodeEntry (:doc |)
+        'release-image-resource $ %{} 'CodeEntry
           :code $ quote $ defn release-image-resource (host resource-id generation)
             let
                 kept $ filter (:handles host)
@@ -10631,9 +9731,8 @@
                   -
                     .len $ :handles host
                     .len kept
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost resource/ResourceIdentity Number (-> ImageResourceHost)
-        'run-image-load-task! $ %{} 'CodeEntry (:doc |)
+        'run-image-load-task! $ %{} 'CodeEntry
           :code $ quote $ defn run-image-load-task! (descriptor task)
             fn-type $ Fn ImageResourceDescriptor load-queue/ResourceLoadTask (-> QueuedImageLoadResult) (:features :js-ffi) (:async)
             assert |image-load-task-identity-mismatch $ = (:identity descriptor) (:identity task)
@@ -10656,9 +9755,8 @@
                         ImageLoadOutcome :ready $ * 4 width height
                         ImageLoadOutcome :failed $ str |image-size-mismatch:expected= (:width descriptor) |x (:height descriptor) |,actual= width |x height
               QueuedImageLoadResult :token (:token task) :handle handle :outcome outcome
-          :examples $ []
           :schema $ quote $ Fn ImageResourceDescriptor load-queue/ResourceLoadTask (-> QueuedImageLoadResult) (:features :js-ffi) (:async)
-        'track-image-result $ %{} 'CodeEntry (:doc |)
+        'track-image-result $ %{} 'CodeEntry
           :code $ quote $ defn track-image-result (host result)
             let
                 handle $ :handle result
@@ -10673,29 +9771,24 @@
                 :handles $ conj (:handles host) handle
                 :created $ inc $ :created host
                 :decoded-bytes $ + bytes $ :decoded-bytes host
-          :examples $ []
           :schema $ quote $ Fn ImageResourceHost QueuedImageLoadResult (-> ImageResourceHost)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.image-resource-runner
-          :require (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (js-ffi.browser :as browser)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.image-resource-runner $ :require (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (js-ffi.browser :as browser)
     'quamolit.instance-ffi $ %{} 'FileEntry
       :defs $ {}
         'CanvasRectMetrics $ %{} 'CodeEntry
           :doc "|Canvas2D 矩形实例批次的边界调用、fillRect 调用、实例数和读取字节计数；不是 GPU 上传量。"
           :code $ quote $ defstruct CanvasRectMetrics (:boundary-calls Number) (:canvas-calls Number) (:instances Number) (:position-bytes-read Number)
-          :examples $ []
           :schema $ quote StructDef
         'at $ %{} 'CodeEntry (:doc "|诊断用有界读取；热帧不得逐实例调用。")
           :code $ quote $ defn at (snapshot index)
             fn-type $ Fn arrays/Float32SnapshotHost Number (-> Number) (:features :js-ffi)
             arrays/float32-at snapshot index
-          :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost Number (-> Number) (:features :js-ffi)
         'copy-range $ %{} 'CodeEntry (:doc "|只在源版本首次被宿主消费时复制范围，并缓存返回数组。")
           :code $ quote $ defn copy-range (snapshot start amount)
             fn-type $ Fn arrays/Float32SnapshotHost Number Number (-> arrays/Float32ArrayHost) (:features :js-ffi)
             arrays/float32-copy-range snapshot start amount
-          :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost Number Number (-> arrays/Float32ArrayHost) (:features :js-ffi)
         'draw-canvas! $ %{} 'CodeEntry (:doc "|Scene 矩形数据一次提交 js-ffi Canvas 批次，并返回类型化调用计数。")
           :code $ quote $ defn draw-canvas! (context positions start amount width height fill-style alpha)
@@ -10707,25 +9800,21 @@
                 instances $ contract/expect-number |CanvasRect.instances $ contract/object-field |CanvasRect.draw result |instances
                 bytes-read $ contract/expect-number |CanvasRect.positionBytesRead $ contract/object-field |CanvasRect.draw result |positionBytesRead
               CanvasRectMetrics :boundary-calls boundary-calls :canvas-calls canvas-calls :instances instances :position-bytes-read bytes-read
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> CanvasRectMetrics) (:features :js-ffi)
         'length $ %{} 'CodeEntry (:doc "|读取实例源快照元素数。")
           :code $ quote $ defn length (snapshot)
             fn-type $ Fn arrays/Float32SnapshotHost (-> Number) (:features :js-ffi)
             arrays/float32-length snapshot
-          :examples $ []
           :schema $ quote $ Fn arrays/Float32SnapshotHost (-> Number) (:features :js-ffi)
-        'raw-draw-canvas! $ %{} 'CodeEntry (:doc |)
+        'raw-draw-canvas! $ %{} 'CodeEntry
           :code $ quote $ defn raw-draw-canvas! (context positions start amount width height fill-style alpha) (raise |js-only-instance-canvas)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/canvas-rect-batches.mjs
-          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost js-ffi.typed-arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
+          :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost arrays/Float32ArrayHost Number Number Number Number String Number (-> JsObject) (:features :js-ffi)
         'snapshot $ %{} 'CodeEntry (:doc "|登记前一次复制并校验 Float32 交错位置；ID/version 由上层持有。")
           :code $ quote $ defn snapshot (positions)
             fn-type $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
             arrays/snapshot-float32 positions
-          :examples $ []
           :schema $ quote $ Fn arrays/Float32ArrayHost (-> arrays/Float32SnapshotHost) (:features :js-ffi)
       :ns $ %{} 'NsEntry
         :doc "|Scene 实例源到 js-ffi Calcit API 的薄适配；版本与缓存仍由 Quamolit 宿主层管理。"
@@ -10733,15 +9822,13 @@
           :require (js-ffi.typed-arrays :as arrays) (js-ffi.contract :as contract)
     'quamolit.instance-gpu $ %{} 'FileEntry
       :defs $ {}
-        'SourceDraw $ %{} 'CodeEntry (:doc |)
+        'SourceDraw $ %{} 'CodeEntry
           :code $ quote $ defstruct SourceDraw (:version Number) (:uploaded? Bool) (:upload-bytes Number) (:instances Number) (:draw-calls Number)
-          :examples $ []
           :schema $ quote StructDef
-        'SourceUpload $ %{} 'CodeEntry (:doc |)
+        'SourceUpload $ %{} 'CodeEntry
           :code $ quote $ defstruct SourceUpload (:version Number) (:bytes Number) (:uploaded? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'draw-source! $ %{} 'CodeEntry (:doc |)
+        'draw-source! $ %{} 'CodeEntry
           :code $ quote $ defn draw-source! (previous batch table instances)
             let
                 source $ :source instances
@@ -10752,9 +9839,8 @@
                   , 1 (gpu/no-translation)
                     Some $ :count source
               SourceDraw :version (:version source) :uploaded? (:uploaded? upload) :upload-bytes (:bytes upload) :instances (:instances draw) :draw-calls $ :draw-calls draw
-          :examples $ []
           :schema $ quote $ Fn Number gpu/RectBatchHost resource/InstanceTableHost quamolit.scene-ir/InstanceNode (-> SourceDraw)
-        'upload-source! $ %{} 'CodeEntry (:doc |)
+        'upload-source! $ %{} 'CodeEntry
           :code $ quote $ defn upload-source! (previous batch table source)
             let
                 version $ :version source
@@ -10767,11 +9853,9 @@
                       gpu/upload-patch! batch (:positions patch) (:start patch) (:count patch)
                       gpu/upload! batch (resource/resolve table source) (:count source)
                   SourceUpload :version version :bytes bytes :uploaded? true
-          :examples $ []
           :schema $ quote $ Fn Number gpu/RectBatchHost resource/InstanceTableHost quamolit.scene-ir/InstanceSource (-> SourceUpload) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.instance-gpu
-          :require (quamolit.instance-resource :as resource) (quamolit.webgpu-batches :as gpu) (js-ffi.typed-arrays :as arrays)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.instance-gpu $ :require (quamolit.instance-resource :as resource) (quamolit.webgpu-batches :as gpu) (js-ffi.typed-arrays :as arrays)
     'quamolit.instance-resource $ %{} 'FileEntry
       :defs $ {}
         'InstanceTableHost $ %{} 'CodeEntry
@@ -10783,16 +9867,13 @@
             .patch-info $ Fn quamolit.instance-resource/InstanceTableHost String Number Number $ -> JsObject
             .release $ Fn quamolit.instance-resource/InstanceTableHost String Number Number $ -> Bool
             .live-count $ Fn quamolit.instance-resource/InstanceTableHost $ -> Number
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PatchInfo $ %{} 'CodeEntry (:doc |)
+        'PatchInfo $ %{} 'CodeEntry
           :code $ quote $ defstruct PatchInfo (:available? Bool) (:base-version Number) (:start Number) (:count Number) (:positions js-ffi.typed-arrays/Float32ArrayHost)
-          :examples $ []
           :schema $ quote StructDef
-        'create-table! $ %{} 'CodeEntry (:doc |)
+        'create-table! $ %{} 'CodeEntry
           :code $ quote $ defn create-table! () (raw-create-table!)
-          :examples $ []
           :schema $ quote $ Fn (-> InstanceTableHost) (:features :js-ffi)
         'hit-source $ %{} 'CodeEntry
           :doc "|从版本化资源表构造纯 Calcit 实例命中快照；原生数组读取暂用局部 inline，js-ffi #112 评论5962743181 发布类型化内嵌接口后替换。只在命中计划构建时调用，热查询不读取宿主。"
@@ -10805,13 +9886,11 @@
                   motion/Vec2 :x
                     raw-hit-coordinate positions $ * index 2
                     , :y $ raw-hit-coordinate positions $ inc (* index 2)
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> hit/InstanceHitSource) (:features :js-ffi)
-        'live-count $ %{} 'CodeEntry (:doc |)
+        'live-count $ %{} 'CodeEntry
           :code $ quote $ defn live-count (table) (.live-count table)
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost (-> Number) (:features :js-ffi)
-        'patch-info $ %{} 'CodeEntry (:doc |)
+        'patch-info $ %{} 'CodeEntry
           :code $ quote $ defn patch-info (table source)
             let
                 raw $ .patch-info table (:id source) (:version source) (:count source)
@@ -10821,75 +9900,60 @@
                 amount $ contract/expect-number |InstancePatch.count $ contract/object-field |InstancePatch raw |count
                 positions $ js-cast (contract/object-field |InstancePatch raw |positions) js-ffi.typed-arrays/Float32ArrayHost
               PatchInfo :available? available :base-version base-version :start start :count amount :positions positions
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> PatchInfo) (:features :js-ffi)
-        'raw-create-table! $ %{} 'CodeEntry (:doc |)
+        'raw-create-table! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create-table! () (raise |js-only-instance-resource)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/instance-resource-table.mjs
-          :schema $ quote $ Fn (-> quamolit.instance-resource/InstanceTableHost) (:features :js-ffi)
-        'raw-hit-coordinate $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn (-> InstanceTableHost) (:features :js-ffi)
+        'raw-hit-coordinate $ %{} 'CodeEntry
           :code $ quote $ defn raw-hit-coordinate (positions index) (raise |js-only-hit-coordinate)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(positions, index) => { if (!(positions instanceof Float32Array) || !Number.isSafeInteger(index) || index < 0 || index >= positions.length || !Number.isFinite(positions[index])) throw new TypeError('invalid-instance-hit-coordinate'); return positions[index]; }"
           :schema $ quote $ Fn js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
-        'register! $ %{} 'CodeEntry (:doc |)
+        'register! $ %{} 'CodeEntry
           :code $ quote $ defn register! (table source positions)
             .register table (:id source) (:version source) (:count source) positions
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource js-ffi.typed-arrays/Float32ArrayHost (-> js-ffi.typed-arrays/Float32ArrayHost) (:features :js-ffi)
-        'register-patch! $ %{} 'CodeEntry (:doc |)
+        'register-patch! $ %{} 'CodeEntry
           :code $ quote $ defn register-patch! (table source base-version start positions)
             .register-patch table (:id source) (:version source) (:count source) base-version start positions
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource Number Number js-ffi.typed-arrays/Float32ArrayHost (-> Number) (:features :js-ffi)
-        'release! $ %{} 'CodeEntry (:doc |)
+        'release! $ %{} 'CodeEntry
           :code $ quote $ defn release! (table source)
             .release table (:id source) (:version source) (:count source)
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> Bool) (:features :js-ffi)
-        'resolve $ %{} 'CodeEntry (:doc |)
+        'resolve $ %{} 'CodeEntry
           :code $ quote $ defn resolve (table source)
             .resolve table (:id source) (:version source) (:count source)
-          :examples $ []
           :schema $ quote $ Fn InstanceTableHost scene/InstanceSource (-> js-ffi.typed-arrays/Float32ArrayHost) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.instance-resource
-          :require (quamolit.scene-ir :as scene) (js-ffi.contract :as contract) (quamolit.scene-hit :as hit) (quamolit.motion :as motion)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.instance-resource $ :require (quamolit.scene-ir :as scene) (js-ffi.contract :as contract) (quamolit.scene-hit :as hit) (quamolit.motion :as motion)
     'quamolit.layers $ %{} 'FileEntry
       :defs $ {}
-        'LayerBackend $ %{} 'CodeEntry (:doc |)
+        'LayerBackend $ %{} 'CodeEntry
           :code $ quote $ defenum LayerBackend (:canvas String) (:webgpu)
-          :examples $ []
           :schema $ quote EnumDef
-        'LayerFrame $ %{} 'CodeEntry (:doc |)
+        'LayerFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct LayerFrame (:time Number) (:viewport quamolit.layers/LayerViewport)
             :layers $ List quamolit.layers/RenderLayer
-          :examples $ []
           :schema $ quote StructDef
-        'LayerHit $ %{} 'CodeEntry (:doc |)
+        'LayerHit $ %{} 'CodeEntry
           :code $ quote $ defstruct LayerHit (:layer-id String) (:hit quamolit.scene-hit/HitResult)
-          :examples $ []
           :schema $ quote StructDef
-        'LayerHitPlan $ %{} 'CodeEntry (:doc |)
+        'LayerHitPlan $ %{} 'CodeEntry
           :code $ quote $ defstruct LayerHitPlan (:id String) (:plan quamolit.scene-hit/HitPlan)
-          :examples $ []
           :schema $ quote StructDef
-        'LayerPolicy $ %{} 'CodeEntry (:doc |)
+        'LayerPolicy $ %{} 'CodeEntry
           :code $ quote $ defenum LayerPolicy (:canvas) (:gpu-instances)
-          :examples $ []
           :schema $ quote EnumDef
-        'LayerViewport $ %{} 'CodeEntry (:doc |)
+        'LayerViewport $ %{} 'CodeEntry
           :code $ quote $ defstruct LayerViewport (:css-width Number) (:css-height Number) (:dpr Number) (:width Number) (:height Number)
-          :examples $ []
           :schema $ quote StructDef
-        'RenderLayer $ %{} 'CodeEntry (:doc |)
+        'RenderLayer $ %{} 'CodeEntry
           :code $ quote $ defstruct RenderLayer (:id String) (:policy quamolit.layers/LayerPolicy) (:scene quamolit.scene-ir/SceneDocument)
-          :examples $ []
           :schema $ quote StructDef
-        'backend-for $ %{} 'CodeEntry (:doc |)
+        'backend-for $ %{} 'CodeEntry
           :code $ quote $ defn backend-for (layer available)
             assert |invalid-layer-scene $ scene/validate-scene $ :scene layer
             match (:policy layer)
@@ -10901,18 +9965,16 @@
                   (not (gpu-instances? (:scene layer)))
                     LayerBackend :canvas |unsupported-instance-layer
                   true $ LayerBackend :webgpu
-          :examples $ []
           :schema $ quote $ Fn RenderLayer Bool (-> LayerBackend)
-        'compile-hit-layers $ %{} 'CodeEntry (:doc |)
+        'compile-hit-layers $ %{} 'CodeEntry
           :code $ quote $ defn compile-hit-layers (frame) (validate-frame! frame)
             map
               reverse $ :layers frame
               fn (layer)
                 LayerHitPlan :id (:id layer) :plan $ hit/compile-hit-plan $ :scene layer
-          :examples $ []
           :schema $ quote $ Fn LayerFrame
             -> $ List LayerHitPlan
-        'gpu-instances? $ %{} 'CodeEntry (:doc |)
+        'gpu-instances? $ %{} 'CodeEntry
           :code $ quote $ defn gpu-instances? (document)
             let
                 nodes $ :nodes document
@@ -10926,17 +9988,15 @@
                     match (:content node)
                       (:instances data) true
                       _ false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument (-> Bool)
-        'hit-at $ %{} 'CodeEntry (:doc |)
+        'hit-at $ %{} 'CodeEntry
           :code $ quote $ defn hit-at (plans view x y)
             hit-test-layers plans
               * x $ :dpr view
               * y $ :dpr view
-          :examples $ []
           :schema $ quote $ Fn (List LayerHitPlan) LayerViewport Number Number
             -> $ Option LayerHit
-        'hit-test-layers $ %{} 'CodeEntry (:doc |)
+        'hit-test-layers $ %{} 'CodeEntry
           :code $ quote $ defn hit-test-layers (plans x y)
             assert |invalid-layer-pointer $ and (motion/finite-number? x) (motion/finite-number? y)
             if (empty? plans) None $ let
@@ -10947,24 +10007,21 @@
                   Some $ LayerHit :layer-id (:id layer) :hit result
                 (:miss visited)
                   recur (rest plans) x y
-          :examples $ []
           :schema $ quote $ Fn (List LayerHitPlan) Number Number
             -> $ Option LayerHit
-        'pixel-size $ %{} 'CodeEntry (:doc |)
+        'pixel-size $ %{} 'CodeEntry
           :code $ quote $ defn pixel-size (css-size dpr)
             let
                 value $ round $ * css-size dpr
               if (< value 1) 1 value
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'plan-for $ %{} 'CodeEntry (:doc |)
+        'plan-for $ %{} 'CodeEntry
           :code $ quote $ defn plan-for (frame available) (validate-frame! frame)
             map (:layers frame)
               fn (layer) (backend-for layer available)
-          :examples $ []
           :schema $ quote $ Fn LayerFrame Bool
             -> $ List LayerBackend
-        'validate-frame! $ %{} 'CodeEntry (:doc |)
+        'validate-frame! $ %{} 'CodeEntry
           :code $ quote $ defn validate-frame! (frame)
             assert |invalid-layer-time $ motion/finite-number? $ :time frame
             let
@@ -10980,9 +10037,8 @@
                   assert |empty-layer-id $ not $ empty? (:id layer)
                   assert |invalid-layer-scene $ scene/validate-scene $ :scene layer
             , &unit
-          :examples $ []
           :schema $ quote $ Fn LayerFrame (-> Unit)
-        'viewport $ %{} 'CodeEntry (:doc |)
+        'viewport $ %{} 'CodeEntry
           :code $ quote $ defn viewport (css-width css-height dpr)
             assert |invalid-layer-viewport $ every? ([] css-width css-height dpr)
               fn (value)
@@ -10992,14 +10048,12 @@
                 height $ pixel-size css-height dpr
               assert |invalid-layer-pixels $ every? ([] width height) motion/finite-number?
               LayerViewport :css-width css-width :css-height css-height :dpr dpr :width width :height height
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> LayerViewport)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.layers
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.scene-hit :as hit)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.layers $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.scene-hit :as hit)
     'quamolit.math $ %{} 'FileEntry
       :defs $ {}
-        'bound-01 $ %{} 'CodeEntry (:doc |)
+        'bound-01 $ %{} 'CodeEntry
           :code $ quote $ defn bound-01 (x)
             cond
                 nil? x
@@ -11011,26 +10065,22 @@
                   (> x 1) 1
                   true x
               true $ js/console.warn "|invalid value to bound:" x
-          :examples $ []
           :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:features :js-ffi) (:open :reflect)
-        'bound-opacity $ %{} 'CodeEntry (:doc |)
+        'bound-opacity $ %{} 'CodeEntry
           :code $ quote $ defn bound-opacity (x) (bound-01 x)
-          :examples $ []
           :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:open :reflect)
-        'bound-x $ %{} 'CodeEntry (:doc |)
+        'bound-x $ %{} 'CodeEntry
           :code $ quote $ defn bound-x (left right x)
             decode-map-as
               if (> left right)
                 js/Math.min (js/Math.max right x) x
                 js/Math.min (js/Math.max left x) right
               , 'Number
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number) (:features :js-ffi)
-        'pi-ratio $ %{} 'CodeEntry (:doc |)
+        'pi-ratio $ %{} 'CodeEntry
           :code $ quote $ def pi-ratio 0.017453292519943295
-          :examples $ []
           :schema $ quote Number
-        'point-add $ %{} 'CodeEntry (:doc |)
+        'point-add $ %{} 'CodeEntry
           :code $ quote $ defn point-add (a b)
             []
               &+
@@ -11041,10 +10091,9 @@
                   nth a 1
                   , .unwrap-or 0
                 (nth b 1) .unwrap-or 0
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'point-divide $ %{} 'CodeEntry (:doc |)
+        'point-divide $ %{} 'CodeEntry
           :code $ quote $ defn point-divide (x y)
             let
                 a $
@@ -11067,11 +10116,10 @@
                 /
                   - (* b c) (* a d)
                   , length2
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
             :features :js-ffi
-        'point-minus $ %{} 'CodeEntry (:doc |)
+        'point-minus $ %{} 'CodeEntry
           :code $ quote $ defn point-minus (a b)
             []
               &-
@@ -11082,24 +10130,21 @@
                   nth a 1
                   , .unwrap-or 0
                 (nth b 1) .unwrap-or 0
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'point-negate $ %{} 'CodeEntry (:doc |)
+        'point-negate $ %{} 'CodeEntry
           :code $ quote $ defn point-negate (a)
             []
               negate $ .unwrap $ nth a 0
               negate $ .unwrap $ nth a 1
-          :examples $ []
           :schema $ quote $ Fn (List Number)
             -> $ List Number
-        'point-scale $ %{} 'CodeEntry (:doc |)
+        'point-scale $ %{} 'CodeEntry
           :code $ quote $ defn point-scale (pair v)
             map pair $ fn (x) (* v x)
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number
             -> $ List Number
-        'point-times $ %{} 'CodeEntry (:doc |)
+        'point-times $ %{} 'CodeEntry
           :code $ quote $ defn point-times (a b)
             let
                 a0 $
@@ -11117,125 +10162,102 @@
               []
                 - (* a0 b0) (* a1 b1)
                 + (* a0 b1) (* a1 b0)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ List Number
-        'vec-length $ %{} 'CodeEntry (:doc |)
+        'vec-length $ %{} 'CodeEntry
           :code $ quote $ defn vec-length (point)
             let
                 x $ .unwrap $ nth point 0
                 y $ .unwrap $ nth point 1
               sqrt $ &+ (&* x x) (&* y y)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.math
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.math
     'quamolit.motion $ %{} 'FileEntry
       :defs $ {}
         'ColorDescriptor $ %{} 'CodeEntry
           :doc "|Versioned identity for serializable color motion."
           :code $ quote $ defstruct ColorDescriptor (:id String) (:version Number) (:motion quamolit.motion/ColorMotion)
-          :examples $ []
           :schema $ quote StructDef
         'ColorMotion $ %{} 'CodeEntry
           :doc "|Closed color motion without host handles or closures."
           :code $ quote $ defenum ColorMotion (:constant quamolit.motion/ColorRgba) (:tween quamolit.motion/ColorTween)
-          :examples $ []
           :schema $ quote EnumDef
         'ColorRgba $ %{} 'CodeEntry
           :doc "|Straight-alpha sRGB channels in [0,1]; sampling validates their range."
           :code $ quote $ defstruct ColorRgba (:r Number) (:g Number) (:b Number) (:a Number)
-          :examples $ []
           :schema $ quote StructDef
         'ColorTween $ %{} 'CodeEntry
           :doc "|Color interval in seconds, interpolated in linear sRGB with separate alpha."
           :code $ quote $ defstruct ColorTween (:start Number) (:duration Number) (:from quamolit.motion/ColorRgba) (:to quamolit.motion/ColorRgba) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'CpuGpuStatus $ %{} 'CodeEntry
           :doc "|CPU callbacks cannot lower to GPU; retain a diagnostic reason."
           :code $ quote $ defenum CpuGpuStatus (:unsupported String)
-          :examples $ []
           :schema $ quote EnumDef
         'CpuScalarDescriptor $ %{} 'CodeEntry
           :doc "|Versioned serializable reference to a CPU sampler; never embeds a closure or GPU handle."
           :code $ quote $ defstruct CpuScalarDescriptor (:id String) (:version Number) (:callback-id String) (:gpu-status quamolit.motion/CpuGpuStatus)
-          :examples $ []
           :schema $ quote StructDef
         'CpuScalarRegistry $ %{} 'CodeEntry
           :doc "|Runtime-only immutable map of CPU scalar callbacks; excluded from Motion IR serialization and GPU lowering."
           :code $ quote $ defstruct CpuScalarRegistry
             :samplers $ Map String $ Fn Number (-> Number)
-          :examples $ []
           :schema $ quote StructDef
         'Easing $ %{} 'CodeEntry (:doc "|Scalar easing for interpolation.")
           :code $ quote $ defenum Easing (:linear) (:smoothstep)
-          :examples $ []
           :schema $ quote EnumDef
         'ScalarComposeOp $ %{} 'CodeEntry
           :doc "|Unitless scalar operations; mix has a normalized right-hand weight."
           :code $ quote $ defenum ScalarComposeOp (:add) (:multiply) (:mix Number)
-          :examples $ []
           :schema $ quote EnumDef
         'ScalarComposition $ %{} 'CodeEntry
           :doc "|两个描述符的版本化组合；可通过 ScalarMotion :compose 嵌套。公共采样最多12层，每个内部节点仅有两个子描述符，拒绝超深输入。"
           :code $ quote $ defstruct ScalarComposition (:id String) (:version Number) (:left quamolit.motion/ScalarDescriptor) (:right quamolit.motion/ScalarDescriptor) (:operation quamolit.motion/ScalarComposeOp)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarDescriptor $ %{} 'CodeEntry
           :doc "|Versioned identity for a serializable scalar motion."
           :code $ quote $ defstruct ScalarDescriptor (:id String) (:version Number) (:motion quamolit.motion/ScalarMotion)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarKeyframe $ %{} 'CodeEntry
           :doc "|A scalar keyframe; sampling requires finite instant/value and easing applies to the following segment."
           :code $ quote $ defstruct ScalarKeyframe (:at Number) (:value Number) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarMotion $ %{} 'CodeEntry
           :doc "|有限深度的纯数据标量表达式；compose复用两输入算子，at先采样clock再以其值采样value。不含闭包或宿主句柄；组合/时间重映射当前明确回退CPU。"
           :code $ quote $ defenum ScalarMotion (:constant Number) (:time Number Number) (:tween quamolit.motion/ScalarTween) (:keyframes quamolit.motion/ScalarTrack) (:compose quamolit.motion/ScalarComposition) (:at quamolit.motion/ScalarDescriptor quamolit.motion/ScalarDescriptor)
-          :examples $ []
           :schema $ quote EnumDef
         'ScalarTrack $ %{} 'CodeEntry
           :doc "|Keyframes and loop mode; sampling validates non-empty ordered frames."
           :code $ quote $ defstruct ScalarTrack
             :frames $ List quamolit.motion/ScalarKeyframe
             :loop quamolit.motion/TrackLoop
-          :examples $ []
           :schema $ quote StructDef
         'ScalarTrackCursor $ %{} 'CodeEntry
           :doc "|Private scan state for deterministic keyframe reference sampling."
           :code $ quote $ defstruct ScalarTrackCursor (:previous quamolit.motion/ScalarKeyframe) (:value Number) (:done Bool)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarTween $ %{} 'CodeEntry
           :doc "|A scalar interval in seconds; duration zero switches at start."
           :code $ quote $ defstruct ScalarTween (:start Number) (:duration Number) (:from Number) (:to Number) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'TrackLoop $ %{} 'CodeEntry (:doc "|Clamp, half-open repeat, or mirrored repeat.")
           :code $ quote $ defenum TrackLoop (:clamp) (:repeat) (:mirror)
-          :examples $ []
           :schema $ quote EnumDef
         'Vec2 $ %{} 'CodeEntry
           :doc "|Two-dimensional coordinates in caller-defined units; sampling requires finite values."
           :code $ quote $ defstruct Vec2 (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
         'Vec2Descriptor $ %{} 'CodeEntry
           :doc "|Versioned identity for a serializable Vec2 motion."
           :code $ quote $ defstruct Vec2Descriptor (:id String) (:version Number) (:motion quamolit.motion/Vec2Motion)
-          :examples $ []
           :schema $ quote StructDef
         'Vec2Motion $ %{} 'CodeEntry (:doc "|Closed two-dimensional expression.")
           :code $ quote $ defenum Vec2Motion (:constant quamolit.motion/Vec2) (:tween quamolit.motion/Vec2Tween)
-          :examples $ []
           :schema $ quote EnumDef
         'Vec2Tween $ %{} 'CodeEntry
           :doc "|A Vec2 interval in seconds with explicit easing."
           :code $ quote $ defstruct Vec2Tween (:start Number) (:duration Number) (:from quamolit.motion/Vec2) (:to quamolit.motion/Vec2) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'advance-track $ %{} 'CodeEntry
           :doc "|Scan one sorted keyframe; the rightmost duplicate wins at its timestamp."
@@ -11250,13 +10272,11 @@
                   value $ sample-tween tween time
                 ScalarTrackCursor :previous previous :value value :done true
               ScalarTrackCursor :previous frame :value (:value frame) :done false
-          :examples $ []
           :schema $ quote $ Fn ScalarTrackCursor ScalarKeyframe Number (-> ScalarTrackCursor)
         'finite-number? $ %{} 'CodeEntry
           :doc "|Detect NaN and either infinity on native and JS numeric paths."
           :code $ quote $ defn finite-number? (value)
             = 0 $ - value value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |reject-non-finite)
             :code $ quote $ do
@@ -11270,13 +10290,11 @@
             and
               finite-number? $ :x value
               finite-number? $ :y value
-          :examples $ []
           :schema $ quote $ Fn Vec2 (-> Bool)
         'first-keyframe $ %{} 'CodeEntry
           :doc "|Return the first keyframe; caller validates a non-empty ordered track."
           :code $ quote $ defn first-keyframe (frames)
             -> (first frames) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List ScalarKeyframe) (-> ScalarKeyframe)
         'interpolate-color $ %{} 'CodeEntry
           :doc "|Interpolate straight-alpha colors; hidden RGB is not premultiplied away."
@@ -11294,7 +10312,6 @@
                 result $ ColorRgba :r red :g green :b blue :a alpha
               assert |invalid-color-result $ valid-color? result
               , result
-          :examples $ []
           :schema $ quote $ Fn ColorRgba ColorRgba Number (-> ColorRgba)
           :tests $ []
             %{} 'TestEntry (:name |linear-midpoint)
@@ -11349,13 +10366,11 @@
               +
                 * (srgb-to-linear from) (- 1 ratio)
                 * (srgb-to-linear to) ratio
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
         'last-keyframe $ %{} 'CodeEntry
           :doc "|Return the last keyframe; caller validates a non-empty ordered track."
           :code $ quote $ defn last-keyframe (frames)
             -> (last frames) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List ScalarKeyframe) (-> ScalarKeyframe)
         'linear-to-srgb $ %{} 'CodeEntry
           :doc "|Encode a normalized linear-light channel to sRGB."
@@ -11368,7 +10383,6 @@
                     , 0.055
               assert |invalid-encoded-srgb $ unit-channel? result
               , result
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
         'register-cpu-scalar $ %{} 'CodeEntry
           :doc "|Add one uniquely named, typed CPU sampler to a new registry value."
@@ -11376,7 +10390,6 @@
             assert |empty-cpu-callback-id $ not $ empty? callback-id
             assert |duplicate-cpu-callback-id $ not $ contains? (:samplers registry) callback-id
             CpuScalarRegistry :samplers $ assoc (:samplers registry) callback-id sampler
-          :examples $ []
           :schema $ quote $ Fn CpuScalarRegistry String
             Fn Number $ -> Number
             -> CpuScalarRegistry
@@ -11400,7 +10413,6 @@
                         ScalarTween :start (:start tween) :duration (:duration tween) :from 0 :to 1 :easing $ :easing tween
                         , time
                     interpolate-color (:from tween) (:to tween) progress
-          :examples $ []
           :schema $ quote $ Fn ColorDescriptor Number (-> ColorRgba)
           :tests $ []
             %{} 'TestEntry (:name |arbitrary-time)
@@ -11434,7 +10446,7 @@
                   ColorDescriptor :id |red :version 2 :motion $ ColorMotion :constant value
                   , 0
               :tags $ #{} :motion :unit
-        'sample-composition-with-depth $ %{} 'CodeEntry (:doc |)
+        'sample-composition-with-depth $ %{} 'CodeEntry
           :code $ quote $ defn sample-composition-with-depth (composition time depth)
             assert |scalar-motion-depth-exceeded $ and (>= depth 0) (<= depth 12)
               = depth $ floor depth
@@ -11455,7 +10467,6 @@
                         * right weight
               assert |invalid-composition-result $ finite-number? result
               , result
-          :examples $ []
           :schema $ quote $ Fn ScalarComposition Number Number (-> Number)
         'sample-cpu-scalar $ %{} 'CodeEntry
           :doc "|Resolve and sample one CPU-only custom function at arbitrary finite seconds."
@@ -11475,7 +10486,6 @@
                 result $ sampler time
               assert |invalid-cpu-motion-result $ finite-number? result
               , result
-          :examples $ []
           :schema $ quote $ Fn CpuScalarDescriptor Number CpuScalarRegistry (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |arbitrary-time)
@@ -11547,7 +10557,6 @@
         'sample-scalar $ %{} 'CodeEntry
           :doc "|Sample a versioned scalar descriptor without reading previous frames."
           :code $ quote $ defn sample-scalar (descriptor time) (sample-scalar-with-depth descriptor time 12)
-          :examples $ []
           :schema $ quote $ Fn ScalarDescriptor Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |arbitrary-order-and-fade)
@@ -11613,7 +10622,6 @@
         'sample-scalar-composition $ %{} 'CodeEntry
           :doc "|Sample a fixed two-input composition at arbitrary finite seconds."
           :code $ quote $ defn sample-scalar-composition (composition time) (sample-composition-with-depth composition time 12)
-          :examples $ []
           :schema $ quote $ Fn ScalarComposition Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |bounded-values)
@@ -11654,7 +10662,7 @@
                 is-throws $ sample-scalar-composition (make |sum 1.5) 0
                 is= 5 $ sample-scalar-composition (make |sum 2) 0
               :tags $ #{} :motion :unit
-        'sample-scalar-with-depth $ %{} 'CodeEntry (:doc |)
+        'sample-scalar-with-depth $ %{} 'CodeEntry
           :code $ quote $ defn sample-scalar-with-depth (descriptor time depth)
             assert |scalar-motion-depth-exceeded $ and (>= depth 0) (<= depth 12)
               = depth $ floor depth
@@ -11681,7 +10689,6 @@
                 sample-scalar-with-depth value
                   sample-scalar-with-depth clock time $ dec depth
                   dec depth
-          :examples $ []
           :schema $ quote $ Fn ScalarDescriptor Number Number (-> Number)
         'sample-track $ %{} 'CodeEntry
           :doc "|Reference scalar keyframe sampler at arbitrary finite seconds."
@@ -11695,7 +10702,6 @@
                 wrapped-time $ wrap-track-time time (:at initial-frame) (:at final-frame) (:loop track)
                 cursor $ scan-track frames wrapped-time
               :value cursor
-          :examples $ []
           :schema $ quote $ Fn ScalarTrack Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |keyframe-order-and-duplicates)
@@ -11789,7 +10795,6 @@
                     high $ if (> from to) from to
                   assert |invalid-motion-result $ finite-number? value
                   if (< value low) low $ if (> value high) high value
-          :examples $ []
           :schema $ quote $ Fn ScalarTween Number (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |linear-smooth-and-boundaries)
@@ -11873,7 +10878,6 @@
                           * (:y to) progress
                     assert |invalid-vec2-result $ finite-vec2? result
                     , result
-          :examples $ []
           :schema $ quote $ Fn Vec2Descriptor Number (-> Vec2)
           :tests $ []
             %{} 'TestEntry (:name |arbitrary-order-and-boundaries)
@@ -11936,7 +10940,6 @@
                 , initial $ foldl (rest frames) initial $ fn (cursor frame)
                   fn-type $ Fn ScalarTrackCursor ScalarKeyframe $ -> ScalarTrackCursor
                   advance-track cursor frame time
-          :examples $ []
           :schema $ quote $ Fn (List ScalarKeyframe) Number (-> ScalarTrackCursor)
         'srgb-to-linear $ %{} 'CodeEntry (:doc "|Decode normalized sRGB channel to linear light.")
           :code $ quote $ defn srgb-to-linear (channel)
@@ -11945,12 +10948,10 @@
               pow
                 / (+ channel 0.055) 1.055
                 , 2.4
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
         'unit-channel? $ %{} 'CodeEntry (:doc "|Finite normalized channel predicate.")
           :code $ quote $ defn unit-channel? (value)
             and (finite-number? value) (>= value 0) (<= value 1)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
         'valid-color? $ %{} 'CodeEntry (:doc "|Check all straight-alpha sRGB channels.")
           :code $ quote $ defn valid-color? (color)
@@ -11959,13 +10960,11 @@
               unit-channel? $ :g color
               unit-channel? $ :b color
               unit-channel? $ :a color
-          :examples $ []
           :schema $ quote $ Fn ColorRgba (-> Bool)
         'valid-motion-version? $ %{} 'CodeEntry (:doc "|Motion 描述版本必须是有限、非负的整数；与 Scene 绑定及帧缓存使用同一身份规则。")
           :code $ quote $ defn valid-motion-version? (value)
             and (finite-number? value) (>= value 0)
               = value $ floor value
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |finite-nonnegative-integer)
             :code $ quote $ do
@@ -11992,7 +10991,6 @@
                   assert |unordered-keyframes $ >= (:at frame) (:at previous)
                   , frame
                 , true
-          :examples $ []
           :schema $ quote $ Fn ScalarTrack (-> Bool)
         'wrap-track-time $ %{} 'CodeEntry
           :doc "|Map finite time into a track according to explicit endpoint semantics."
@@ -12023,7 +11021,6 @@
                         - end $ - phase duration
                     assert |invalid-mirror-phase $ finite-number? result
                     , result
-          :examples $ []
           :schema $ quote $ Fn Number Number Number TrackLoop (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |shifted-bounds)
             :code $ quote $ do
@@ -12035,29 +11032,25 @@
               is= 2 $ wrap-track-time -99 2 2 $ TrackLoop :mirror
               is= 1 $ wrap-track-time 1 2 3 $ TrackLoop :clamp
             :tags $ #{} :motion :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.motion
-          :require $ calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.motion $ :require
+          calcit.test :refer $ is= is-throws
     'quamolit.motion-cpu $ %{} 'FileEntry
       :defs $ {}
-        'CpuFunctionDescriptor $ %{} 'CodeEntry (:doc |)
+        'CpuFunctionDescriptor $ %{} 'CodeEntry
           :code $ quote $ defstruct CpuFunctionDescriptor (:id String) (:version Number) (:callback-id String) (:gpu-status quamolit.motion/CpuGpuStatus)
-          :examples $ []
           :schema $ quote StructDef
-        'CpuFunctionFrame $ %{} 'CodeEntry (:doc |)
+        'CpuFunctionFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct CpuFunctionFrame (:generics O) (:descriptor-id String) (:descriptor-version Number) (:callback-id String) (:time Number) (:versions quamolit.direct-frame/FrameVersions) (:value O)
-          :examples $ []
           :schema $ quote StructDef
-        'CpuFunctionRegistry $ %{} 'CodeEntry (:doc |)
+        'CpuFunctionRegistry $ %{} 'CodeEntry
           :code $ quote $ defstruct CpuFunctionRegistry (:generics I O)
             :samplers $ Map String $ Fn I Number (-> O)
-          :examples $ []
           :schema $ quote StructDef
-        'CpuFunctionRequest $ %{} 'CodeEntry (:doc |)
+        'CpuFunctionRequest $ %{} 'CodeEntry
           :code $ quote $ defstruct CpuFunctionRequest (:generics I) (:descriptor quamolit.motion-cpu/CpuFunctionDescriptor) (:time Number) (:versions quamolit.direct-frame/FrameVersions) (:input I)
-          :examples $ []
           :schema $ quote StructDef
-        'gpu-reason $ %{} 'CodeEntry (:doc |)
+        'gpu-reason $ %{} 'CodeEntry
           :code $ quote $ defn gpu-reason (descriptor)
             assert |invalid-cpu-function-id $ not $ empty? (:id descriptor)
             assert |invalid-cpu-function-version $ motion/valid-motion-version? $ :version descriptor
@@ -12067,19 +11060,17 @@
                 do
                   assert |empty-cpu-function-gpu-reason $ not $ empty? reason
                   , reason
-          :examples $ []
           :schema $ quote $ Fn CpuFunctionDescriptor (-> String)
-        'register-function $ %{} 'CodeEntry (:doc |)
+        'register-function $ %{} 'CodeEntry
           :code $ quote $ defn register-function (registry callback-id sampler)
             assert |empty-cpu-function-id $ not $ empty? callback-id
             assert |duplicate-cpu-function-id $ not $ contains? (:samplers registry) callback-id
             CpuFunctionRegistry :samplers $ assoc (:samplers registry) callback-id sampler
-          :examples $ []
           :schema $ quote $ Fn (CpuFunctionRegistry I O) String
             Fn I Number $ -> O
             -> $ CpuFunctionRegistry I O
             :generics I O
-        'resample-function $ %{} 'CodeEntry (:doc |)
+        'resample-function $ %{} 'CodeEntry
           :code $ quote $ defn resample-function (previous request registry valid-output)
             assert |invalid-cpu-function-request $ valid-request? request
             let
@@ -12092,7 +11083,6 @@
                   = (:time previous) (:time request)
                   = (:versions previous) (:versions request)
                 , previous $ sample-function request registry valid-output
-          :examples $ []
           :schema $ quote $ Fn (CpuFunctionFrame O) (CpuFunctionRequest I) (CpuFunctionRegistry I O)
             Fn O $ -> Bool
             -> $ CpuFunctionFrame O
@@ -12111,7 +11101,7 @@
               is= 101 $ :x $ :value model
               is= |runtime-callback-vec2 $ quamolit.test.cpu-motion-fixture/unsupported-reason
             :tags $ #{} :motion-cpu :unit
-        'sample-function $ %{} 'CodeEntry (:doc |)
+        'sample-function $ %{} 'CodeEntry
           :code $ quote $ defn sample-function (request registry valid-output)
             assert |invalid-cpu-function-request $ valid-request? request
             let
@@ -12123,7 +11113,6 @@
                   value $ sampler (:input request) (:time request)
                 assert |invalid-cpu-function-output $ valid-output value
                 CpuFunctionFrame :descriptor-id (:id descriptor) :descriptor-version (:version descriptor) :callback-id callback-id :time (:time request) :versions (:versions request) :value value
-          :examples $ []
           :schema $ quote $ Fn (CpuFunctionRequest I) (CpuFunctionRegistry I O)
             Fn O $ -> Bool
             -> $ CpuFunctionFrame O
@@ -12151,7 +11140,7 @@
                 is-throws $ sample-function request registry reject-output
                 is-throws $ sample-function request empty-registry quamolit.test.cpu-motion-fixture/valid-output?
               :tags $ #{} :motion-cpu :unit
-        'valid-request? $ %{} 'CodeEntry (:doc |)
+        'valid-request? $ %{} 'CodeEntry
           :code $ quote $ defn valid-request? (request)
             let
                 descriptor $ :descriptor request
@@ -12166,7 +11155,6 @@
                 direct/valid-frame-versions? $ :versions request
                 = (:version descriptor)
                   :motion $ :versions request
-          :examples $ []
           :schema $ quote $ Fn (CpuFunctionRequest I) (-> Bool) (:generics I)
           :tests $ [] $ %{} 'TestEntry (:name |reject-invalid)
             :code $ quote $ let
@@ -12182,49 +11170,39 @@
               is= false $ valid-request? $ assoc request :versions
                 assoc (:versions request) :resources -1
             :tags $ #{} :motion-cpu :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.motion-cpu
-          :require (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.motion-cpu $ :require (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
+          calcit.test :refer $ is= is-throws
     'quamolit.motion-gpu $ %{} 'FileEntry
       :defs $ {}
-        'GpuCompositionLowering $ %{} 'CodeEntry (:doc |)
+        'GpuCompositionLowering $ %{} 'CodeEntry
           :code $ quote $ defenum GpuCompositionLowering (:supported quamolit.motion-gpu/GpuCompositionPlan) (:unsupported String)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuCompositionPlan $ %{} 'CodeEntry (:doc |)
+        'GpuCompositionPlan $ %{} 'CodeEntry
           :code $ quote $ defstruct GpuCompositionPlan (:id String) (:version Number) (:left quamolit.motion-gpu/GpuScalarPlan) (:right quamolit.motion-gpu/GpuScalarPlan) (:operation quamolit.motion/ScalarComposeOp)
-          :examples $ []
           :schema $ quote StructDef
-        'GpuScalarKernel $ %{} 'CodeEntry (:doc |)
+        'GpuScalarKernel $ %{} 'CodeEntry
           :code $ quote $ defenum GpuScalarKernel (:constant Number) (:time Number Number) (:tween quamolit.motion/ScalarTween) (:keyframes quamolit.motion/ScalarTrack)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuScalarLowering $ %{} 'CodeEntry (:doc |)
+        'GpuScalarLowering $ %{} 'CodeEntry
           :code $ quote $ defenum GpuScalarLowering (:supported quamolit.motion-gpu/GpuScalarPlan) (:unsupported String)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuScalarPlan $ %{} 'CodeEntry (:doc |)
+        'GpuScalarPlan $ %{} 'CodeEntry
           :code $ quote $ defstruct GpuScalarPlan (:id String) (:version Number) (:kernel quamolit.motion-gpu/GpuScalarKernel)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuVec2Kernel $ %{} 'CodeEntry (:doc |)
+        'GpuVec2Kernel $ %{} 'CodeEntry
           :code $ quote $ defenum GpuVec2Kernel (:constant quamolit.motion/Vec2) (:tween quamolit.motion/Vec2Tween)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuVec2Lowering $ %{} 'CodeEntry (:doc |)
+        'GpuVec2Lowering $ %{} 'CodeEntry
           :code $ quote $ defenum GpuVec2Lowering (:supported quamolit.motion-gpu/GpuVec2Plan) (:unsupported String)
-          :examples $ []
           :schema $ quote EnumDef
-        'GpuVec2Plan $ %{} 'CodeEntry (:doc |)
+        'GpuVec2Plan $ %{} 'CodeEntry
           :code $ quote $ defstruct GpuVec2Plan (:id String) (:version Number) (:kernel quamolit.motion-gpu/GpuVec2Kernel)
-          :examples $ []
           :schema $ quote StructDef
-        'gpu-keyframe-capacity $ %{} 'CodeEntry (:doc |)
+        'gpu-keyframe-capacity $ %{} 'CodeEntry
           :code $ quote $ defn gpu-keyframe-capacity () 16
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-        'lower-composition $ %{} 'CodeEntry (:doc |)
+        'lower-composition $ %{} 'CodeEntry
           :code $ quote $ defn lower-composition (composition) (motion/sample-scalar-composition composition 0)
             let
                 left $ lower-scalar $ :left composition
@@ -12236,7 +11214,6 @@
                     (:unsupported reason) (GpuCompositionLowering :unsupported reason)
                     (:supported right-plan)
                       GpuCompositionLowering :supported $ GpuCompositionPlan :id (:id composition) :version (:version composition) :left left-plan :right right-plan :operation $ :operation composition
-          :examples $ []
           :schema $ quote $ Fn motion/ScalarComposition (-> GpuCompositionLowering)
           :tests $ []
             %{} 'TestEntry (:name |bounded-two-inputs)
@@ -12267,7 +11244,7 @@
                 is= (GpuCompositionLowering :unsupported |keyframe-capacity-exceeded) (lower-composition composition)
                 is-throws $ lower-composition invalid
               :tags $ #{} :motion-gpu :unit
-        'lower-cpu-scalar $ %{} 'CodeEntry (:doc |)
+        'lower-cpu-scalar $ %{} 'CodeEntry
           :code $ quote $ defn lower-cpu-scalar (descriptor)
             assert |invalid-cpu-motion-id $ not $ empty? (:id descriptor)
             assert |invalid-cpu-motion-version $ motion/valid-motion-version? $ :version descriptor
@@ -12277,7 +11254,6 @@
                 do
                   assert |missing-cpu-gpu-diagnostic $ not $ empty? reason
                   GpuScalarLowering :unsupported reason
-          :examples $ []
           :schema $ quote $ Fn motion/CpuScalarDescriptor (-> GpuScalarLowering)
           :tests $ []
             %{} 'TestEntry (:name |explicit-cpu-diagnostic)
@@ -12298,7 +11274,7 @@
                 is= (GpuScalarLowering :unsupported |runtime-callback)
                   lower-cpu-scalar $ make |custom 2 |callback
               :tags $ #{} :motion-gpu :unit
-        'lower-scalar $ %{} 'CodeEntry (:doc |)
+        'lower-scalar $ %{} 'CodeEntry
           :code $ quote $ defn lower-scalar (descriptor) (motion/sample-scalar descriptor 0)
             match (:motion descriptor)
               (:constant amount)
@@ -12318,7 +11294,6 @@
                   GpuScalarLowering :unsupported |keyframe-capacity-exceeded
               (:compose composition) (GpuScalarLowering :unsupported |scalar-composition-kernel-not-supported)
               (:at value clock) (GpuScalarLowering :unsupported |scalar-time-remap-kernel-not-supported)
-          :examples $ []
           :schema $ quote $ Fn motion/ScalarDescriptor (-> GpuScalarLowering)
           :tests $ []
             %{} 'TestEntry (:name |standard-kernels)
@@ -12390,7 +11365,7 @@
                   lower-scalar descriptor16
                 is= (GpuScalarLowering :unsupported |keyframe-capacity-exceeded) (lower-scalar descriptor17)
               :tags $ #{} :motion-gpu :unit
-        'lower-vec2 $ %{} 'CodeEntry (:doc |)
+        'lower-vec2 $ %{} 'CodeEntry
           :code $ quote $ defn lower-vec2 (descriptor) (motion/sample-vec2 descriptor 0)
             match (:motion descriptor)
               (:constant value)
@@ -12399,7 +11374,6 @@
                 do
                   motion/sample-vec2 descriptor $ :start tween
                   GpuVec2Lowering :supported $ GpuVec2Plan :id (:id descriptor) :version (:version descriptor) :kernel $ GpuVec2Kernel :tween tween
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2Descriptor (-> GpuVec2Lowering)
           :tests $ []
             %{} 'TestEntry (:name |vector-kernels)
@@ -12430,10 +11404,9 @@
                 is-throws $ lower-vec2 bad
                 is-throws $ lower-vec2 bad-version
               :tags $ #{} :motion-gpu :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.motion-gpu
-          :require (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.motion-gpu $ :require (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.playback $ %{} 'FileEntry
       :defs $ {}
         'advance-to-host $ %{} 'CodeEntry
@@ -12442,7 +11415,6 @@
             fixed/advance-simulation checkpoint
               clock/simulation-tick-at timeline host-time $ :dt checkpoint
               , input-log max-steps update-state
-          :examples $ []
           :schema $ quote $ Fn clock/HostClock Number (fixed/SimulationState S) (Map Number I) Number
             Fn S I Number Number $ -> S
             -> $ fixed/SimulationState S
@@ -12480,14 +11452,12 @@
                 mapped $ direct/DirectRequest :id (:id request) :time (clock/sample-clock timeline host-time) :versions (:versions request) :motion (:motion request) :model (:model request) :input (:input request) :resources (:resources request) :viewport $ :viewport request
               assert |invalid-playback-request $ direct/valid-direct-request? mapped
               , mapped
-          :examples $ []
           :schema $ quote $ Fn clock/HostClock Number (direct/DirectRequest D M I R V)
             -> $ direct/DirectRequest D M I R V
             :generics D M I R V
         'resample-at-host $ %{} 'CodeEntry (:doc "|仅当映射后的动画时间、身份及所有版本相同才复用前帧；资源/输入变化须递增相应版本。")
           :code $ quote $ defn resample-at-host (previous timeline host-time request evaluate)
             direct/resample-at previous (request-at-host timeline host-time request) evaluate
-          :examples $ []
           :schema $ quote $ Fn (direct/DirectFrame S) clock/HostClock Number (direct/DirectRequest D M I R V)
             Fn D M I R V Number $ -> S
             -> $ direct/DirectFrame S
@@ -12497,7 +11467,6 @@
             archive/sample-archive-at saved
               clock/simulation-tick-at timeline host-time $ :dt $ :origin saved
               , max-steps update-state
-          :examples $ []
           :schema $ quote $ Fn clock/HostClock Number (archive/ReplayArchive S I) Number
             Fn S I Number Number $ -> S
             -> $ fixed/SimulationState S
@@ -12516,7 +11485,6 @@
         'sample-at-host $ %{} 'CodeEntry (:doc "|在任意宿主时间直接采样完整请求；不读取或推进固定步长模拟状态。")
           :code $ quote $ defn sample-at-host (timeline host-time request evaluate)
             direct/sample-at (request-at-host timeline host-time request) evaluate
-          :examples $ []
           :schema $ quote $ Fn clock/HostClock Number (direct/DirectRequest D M I R V)
             Fn D M I R V Number $ -> S
             -> $ direct/DirectFrame S
@@ -12551,49 +11519,41 @@
               is= 27.5 $ :scene $ sample-at-host seeked 20 request evaluate
               is-throws $ request-at-host timeline 9 request
             :tags $ #{} :playback :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.playback
-          :require (quamolit.host-clock :as clock) (quamolit.direct-frame :as direct) (quamolit.fixed-step :as fixed)
-            calcit.test :refer $ is= is-throws
-            quamolit.motion :as motion
-            quamolit.replay-archive :as archive
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.playback $ :require (quamolit.host-clock :as clock) (quamolit.direct-frame :as direct) (quamolit.fixed-step :as fixed)
+          calcit.test :refer $ is= is-throws
+          quamolit.motion :as motion
+          quamolit.replay-archive :as archive
     'quamolit.presence $ %{} 'FileEntry
       :defs $ {}
-        'InstanceResourcePlan $ %{} 'CodeEntry (:doc |)
+        'InstanceResourcePlan $ %{} 'CodeEntry
           :code $ quote $ defstruct InstanceResourcePlan
             :references $ List quamolit.presence/InstanceResourceRef
             :release $ List quamolit.scene-ir/InstanceSource
             :live-references Number
             :live-sources Number
-          :examples $ []
           :schema $ quote StructDef
-        'InstanceResourceRef $ %{} 'CodeEntry (:doc |)
+        'InstanceResourceRef $ %{} 'CodeEntry
           :code $ quote $ defstruct InstanceResourceRef (:key String) (:source quamolit.scene-ir/InstanceSource) (:count Number)
-          :examples $ []
           :schema $ quote StructDef
         'PresenceItem $ %{} 'CodeEntry (:doc "|稳定 Scene 路径、保留展示数据、阶段和局部 alpha 意图。")
           :code $ quote $ defstruct PresenceItem (:entry quamolit.scene-diff/SceneEntry) (:phase quamolit.presence/PresencePhase) (:alpha quamolit.motion/ScalarTween)
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceModel $ %{} 'CodeEntry (:doc |)
+        'PresenceModel $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceModel
             :items $ List quamolit.presence/PresenceItem
-          :examples $ []
           :schema $ quote StructDef
         'PresencePhase $ %{} 'CodeEntry (:doc "|Scene 逻辑实例的进入、稳定展示与退出阶段。")
           :code $ quote $ defenum PresencePhase (:enter) (:present) (:exit)
-          :examples $ []
           :schema $ quote EnumDef
-        'PresenceSample $ %{} 'CodeEntry (:doc |)
+        'PresenceSample $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceSample (:entry quamolit.scene-diff/SceneEntry) (:alpha Number) (:interactive Bool)
-          :examples $ []
           :schema $ quote StructDef
         'PresenceUpdate $ %{} 'CodeEntry (:doc "|返回新纯模型与恰好一次的逻辑释放通知，不持有宿主句柄。")
           :code $ quote $ defstruct PresenceUpdate (:model quamolit.presence/PresenceModel)
             :released $ List quamolit.scene-diff/SceneEntry
-          :examples $ []
           :schema $ quote StructDef
-        'alpha-active? $ %{} 'CodeEntry (:doc |)
+        'alpha-active? $ %{} 'CodeEntry
           :code $ quote $ defn alpha-active? (item time)
             let
                 tween $ :alpha item
@@ -12602,29 +11562,25 @@
                 > (:duration tween) 0
                 >= time $ :start tween
                 < time $ + (:start tween) (:duration tween)
-          :examples $ []
           :schema $ quote $ Fn PresenceItem Number (-> Bool)
-        'alpha-at $ %{} 'CodeEntry (:doc |)
+        'alpha-at $ %{} 'CodeEntry
           :code $ quote $ defn alpha-at (item time)
             motion/sample-tween (:alpha item) time
-          :examples $ []
           :schema $ quote $ Fn PresenceItem Number (-> Number)
-        'alpha-finished? $ %{} 'CodeEntry (:doc |)
+        'alpha-finished? $ %{} 'CodeEntry
           :code $ quote $ defn alpha-finished? (item time)
             let
                 tween $ :alpha item
               >= time $ + (:start tween) (:duration tween)
-          :examples $ []
           :schema $ quote $ Fn PresenceItem Number (-> Bool)
-        'alpha-tween $ %{} 'CodeEntry (:doc |)
+        'alpha-tween $ %{} 'CodeEntry
           :code $ quote $ defn alpha-tween (from to start duration easing)
             let
                 tween $ motion/ScalarTween :from from :to to :start start :duration duration :easing easing
               motion/sample-tween tween start
               , tween
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number motion/Easing (-> motion/ScalarTween)
-        'append-exits $ %{} 'CodeEntry (:doc |)
+        'append-exits $ %{} 'CodeEntry
           :code $ quote $ defn append-exits (remaining desired items time duration easing)
             if (empty? remaining) items $ let
                 item $ first-item remaining
@@ -12632,25 +11588,22 @@
                   path-in-entries? desired $ :path $ :entry item
                   , items $ append items (exit-item item time duration easing)
               recur (rest remaining) desired next time duration easing
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (List scene-diff/SceneEntry) (List PresenceItem) Number Number motion/Easing
             -> $ List PresenceItem
-        'bump-all-resource-refs $ %{} 'CodeEntry (:doc |)
+        'bump-all-resource-refs $ %{} 'CodeEntry
           :code $ quote $ defn bump-all-resource-refs (sources)
             if (empty? sources) (empty-resource-refs)
               bump-resource-ref
                 bump-all-resource-refs $ rest sources
                 first-source sources
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/InstanceSource)
             -> $ List InstanceResourceRef
-        'bump-resource-ref $ %{} 'CodeEntry (:doc |)
+        'bump-resource-ref $ %{} 'CodeEntry
           :code $ quote $ defn bump-resource-ref (refs source)
             let
                 key $ instance-source-key source
               if (resource-ref-present? refs key) (increment-ref-in-list refs key source)
                 append refs $ InstanceResourceRef :key key :source source :count 1
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) scene-ir/InstanceSource
             -> $ List InstanceResourceRef
           :tests $ [] $ %{} 'TestEntry (:name |shared-source-count)
@@ -12662,7 +11615,7 @@
               is= 1 $ .len refs
               is= 2 $ :count $ first-resource-ref refs
             :tags $ #{} :presence :unit
-        'desired-prefix $ %{} 'CodeEntry (:doc |)
+        'desired-prefix $ %{} 'CodeEntry
           :code $ quote $ defn desired-prefix (remaining earlier items time duration easing)
             if (empty? remaining) items $ let
                 entry $ first-entry remaining
@@ -12676,72 +11629,59 @@
                       retain-item old entry
                   make-enter entry time duration easing
               recur (rest remaining) earlier (append items next) time duration easing
-          :examples $ []
           :schema $ quote $ Fn (List scene-diff/SceneEntry) (List PresenceItem) (List PresenceItem) Number Number motion/Easing
             -> $ List PresenceItem
-        'empty-instance-resource-plan $ %{} 'CodeEntry (:doc |)
+        'empty-instance-resource-plan $ %{} 'CodeEntry
           :code $ quote $ defn empty-instance-resource-plan ()
             InstanceResourcePlan :references (empty-resource-refs) :release (empty-instance-sources) :live-references 0 :live-sources 0
-          :examples $ []
           :schema $ quote $ Fn (-> InstanceResourcePlan)
-        'empty-instance-sources $ %{} 'CodeEntry (:doc |)
+        'empty-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn empty-instance-sources () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene-ir/InstanceSource
-        'empty-items $ %{} 'CodeEntry (:doc |)
+        'empty-items $ %{} 'CodeEntry
           :code $ quote $ defn empty-items () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List PresenceItem
-        'empty-presence-model $ %{} 'CodeEntry (:doc |)
+        'empty-presence-model $ %{} 'CodeEntry
           :code $ quote $ defn empty-presence-model ()
             PresenceModel :items $ empty-items
-          :examples $ []
           :schema $ quote $ Fn (-> PresenceModel)
-        'empty-released $ %{} 'CodeEntry (:doc |)
+        'empty-released $ %{} 'CodeEntry
           :code $ quote $ defn empty-released () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene-diff/SceneEntry
-        'empty-resource-refs $ %{} 'CodeEntry (:doc |)
+        'empty-resource-refs $ %{} 'CodeEntry
           :code $ quote $ defn empty-resource-refs () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List InstanceResourceRef
-        'empty-samples $ %{} 'CodeEntry (:doc |)
+        'empty-samples $ %{} 'CodeEntry
           :code $ quote $ defn empty-samples () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List PresenceSample
-        'exit-item $ %{} 'CodeEntry (:doc |)
+        'exit-item $ %{} 'CodeEntry
           :code $ quote $ defn exit-item (item time duration easing)
             if
               = (:phase item) (PresencePhase :exit)
               , item $ PresenceItem :entry (:entry item) :phase (PresencePhase :exit) :alpha $ alpha-tween (alpha-at item time) 0 time duration easing
-          :examples $ []
           :schema $ quote $ Fn PresenceItem Number Number motion/Easing (-> PresenceItem)
-        'first-entry $ %{} 'CodeEntry (:doc |)
+        'first-entry $ %{} 'CodeEntry
           :code $ quote $ defn first-entry (entries)
             -> (first entries) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List scene-diff/SceneEntry) (-> scene-diff/SceneEntry)
-        'first-item $ %{} 'CodeEntry (:doc |)
+        'first-item $ %{} 'CodeEntry
           :code $ quote $ defn first-item (items)
             -> (first items) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (-> PresenceItem)
-        'first-resource-ref $ %{} 'CodeEntry (:doc |)
+        'first-resource-ref $ %{} 'CodeEntry
           :code $ quote $ defn first-resource-ref (refs)
             -> (first refs) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) (-> InstanceResourceRef)
-        'first-source $ %{} 'CodeEntry (:doc |)
+        'first-source $ %{} 'CodeEntry
           :code $ quote $ defn first-source (sources)
             -> (first sources) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/InstanceSource) (-> scene-ir/InstanceSource)
-        'gather-instance-sources $ %{} 'CodeEntry (:doc |)
+        'gather-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn gather-instance-sources (items)
             if (empty? items) (empty-instance-sources)
               let
@@ -12753,10 +11693,9 @@
                       , source
                   (:none)
                     gather-instance-sources $ rest items
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem)
             -> $ List scene-ir/InstanceSource
-        'increment-ref-in-list $ %{} 'CodeEntry (:doc |)
+        'increment-ref-in-list $ %{} 'CodeEntry
           :code $ quote $ defn increment-ref-in-list (refs key source)
             if (empty? refs) (empty-resource-refs)
               let
@@ -12769,29 +11708,25 @@
                   prepend
                     increment-ref-in-list (rest refs) key source
                     , head
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) String scene-ir/InstanceSource
             -> $ List InstanceResourceRef
-        'initialize-items $ %{} 'CodeEntry (:doc |)
+        'initialize-items $ %{} 'CodeEntry
           :code $ quote $ defn initialize-items (entries items)
             if (empty? entries) items $ recur (rest entries)
               append items $ make-present $ first-entry entries
-          :examples $ []
           :schema $ quote $ Fn (List scene-diff/SceneEntry) (List PresenceItem)
             -> $ List PresenceItem
-        'instance-resource-plan $ %{} 'CodeEntry (:doc |)
+        'instance-resource-plan $ %{} 'CodeEntry
           :code $ quote $ defn instance-resource-plan (model previous)
             let
                 references $ bump-all-resource-refs $ gather-instance-sources (:items model)
               InstanceResourcePlan :references references :release (plan-release-sources references previous) :live-references (foldl references 0 total-ref-count) :live-sources $ .len references
-          :examples $ []
           :schema $ quote $ Fn PresenceModel InstanceResourcePlan (-> InstanceResourcePlan)
-        'instance-source-key $ %{} 'CodeEntry (:doc |)
+        'instance-source-key $ %{} 'CodeEntry
           :code $ quote $ defn instance-source-key (source)
             str (:id source) |@ (:version source) |@ $ :count source
-          :examples $ []
           :schema $ quote $ Fn scene-ir/InstanceSource (-> String)
-        'item-for-path $ %{} 'CodeEntry (:doc |)
+        'item-for-path $ %{} 'CodeEntry
           :code $ quote $ defn item-for-path (items path)
             if (empty? items) (raise |missing-presence-path)
               let
@@ -12799,9 +11734,8 @@
                 if
                   = path $ :path $ :entry item
                   , item $ recur (rest items) path
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (List scene-diff/IdentitySegment) (-> PresenceItem)
-        'item-instance-source $ %{} 'CodeEntry (:doc |)
+        'item-instance-source $ %{} 'CodeEntry
           :code $ quote $ defn item-instance-source (item)
             let
                 content $ :content $ :node (:entry item)
@@ -12817,20 +11751,17 @@
                 (:cubic-path path) None
                 (:circle circle) None
                 (:arc arc) None
-          :examples $ []
           :schema $ quote $ Fn PresenceItem
             -> $ Option scene-ir/InstanceSource
-        'make-enter $ %{} 'CodeEntry (:doc |)
+        'make-enter $ %{} 'CodeEntry
           :code $ quote $ defn make-enter (entry time duration easing)
             PresenceItem :entry entry :phase (PresencePhase :enter) :alpha $ alpha-tween 0 1 time duration easing
-          :examples $ []
           :schema $ quote $ Fn scene-diff/SceneEntry Number Number motion/Easing (-> PresenceItem)
-        'make-present $ %{} 'CodeEntry (:doc |)
+        'make-present $ %{} 'CodeEntry
           :code $ quote $ defn make-present (entry)
             PresenceItem :entry entry :phase (PresencePhase :present) :alpha $ alpha-tween 1 1 0 0 $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn scene-diff/SceneEntry (-> PresenceItem)
-        'needs-frame-prefix? $ %{} 'CodeEntry (:doc |)
+        'needs-frame-prefix? $ %{} 'CodeEntry
           :code $ quote $ defn needs-frame-prefix? (items time)
             if (empty? items) false $ if
               or
@@ -12839,36 +11770,31 @@
                   :phase $ first-item items
                   PresencePhase :present
               , true $ recur (rest items) time
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) Number (-> Bool)
-        'path-in-entries? $ %{} 'CodeEntry (:doc |)
+        'path-in-entries? $ %{} 'CodeEntry
           :code $ quote $ defn path-in-entries? (entries path)
             if (empty? entries) false $ if
               = path $ :path $ first-entry entries
               , true $ recur (rest entries) path
-          :examples $ []
           :schema $ quote $ Fn (List scene-diff/SceneEntry) (List scene-diff/IdentitySegment) (-> Bool)
-        'path-in-items? $ %{} 'CodeEntry (:doc |)
+        'path-in-items? $ %{} 'CodeEntry
           :code $ quote $ defn path-in-items? (items path)
             if (empty? items) false $ if
               = path $ :path $ :entry (first-item items)
               , true $ recur (rest items) path
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (List scene-diff/IdentitySegment) (-> Bool)
-        'plan-release-loop $ %{} 'CodeEntry (:doc |)
+        'plan-release-loop $ %{} 'CodeEntry
           :code $ quote $ defn plan-release-loop (remaining references acc)
             if (empty? remaining) acc $ let
                 resource-reference $ first-resource-ref remaining
               recur (rest remaining) references $ if
                 resource-ref-present? references $ :key resource-reference
                 , acc $ append acc (:source resource-reference)
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) (List InstanceResourceRef) (List scene-ir/InstanceSource)
             -> $ List scene-ir/InstanceSource
-        'plan-release-sources $ %{} 'CodeEntry (:doc |)
+        'plan-release-sources $ %{} 'CodeEntry
           :code $ quote $ defn plan-release-sources (references previous)
             plan-release-loop (:references previous) references $ empty-instance-sources
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) InstanceResourcePlan
             -> $ List scene-ir/InstanceSource
           :tests $ [] $ %{} 'TestEntry (:name |release-only-when-absent)
@@ -12885,7 +11811,6 @@
               not $ motion/finite-number? time
               raise |invalid-presence-time
               needs-frame-prefix? (:items model) time
-          :examples $ []
           :schema $ quote $ Fn PresenceModel Number (-> Bool)
         'reconcile-presence $ %{} 'CodeEntry (:doc "|按稳定路径协调声明：重排复用，退出保留，重入取消退出，换父/类型重挂载。")
           :code $ quote $ defn reconcile-presence (model document time duration easing)
@@ -12899,7 +11824,6 @@
                   retained $ desired-prefix desired earlier (empty-items) time duration easing
                   items $ append-exits earlier desired retained time duration easing
                 PresenceUpdate :model (PresenceModel :items items) :released $ :released settled
-          :examples $ []
           :schema $ quote $ Fn PresenceModel scene-ir/SceneDocument Number Number motion/Easing (-> PresenceUpdate)
           :tests $ []
             %{} 'TestEntry (:name |reorder-exit-reentry-remount-parent)
@@ -12998,24 +11922,21 @@
                 is-throws $ reconcile-presence initial full (/ 0 0) 1 easing
                 is-throws $ reconcile-presence initial full 0 -1 easing
               :tags $ #{} :presence :unit
-        'resource-ref-present? $ %{} 'CodeEntry (:doc |)
+        'resource-ref-present? $ %{} 'CodeEntry
           :code $ quote $ defn resource-ref-present? (refs key)
             if (empty? refs) false $ if
               = key $ :key $ first-resource-ref refs
               , true $ recur (rest refs) key
-          :examples $ []
           :schema $ quote $ Fn (List InstanceResourceRef) String (-> Bool)
-        'retain-item $ %{} 'CodeEntry (:doc |)
+        'retain-item $ %{} 'CodeEntry
           :code $ quote $ defn retain-item (item entry)
             PresenceItem :entry entry :phase (:phase item) :alpha $ :alpha item
-          :examples $ []
           :schema $ quote $ Fn PresenceItem scene-diff/SceneEntry (-> PresenceItem)
-        'revive-item $ %{} 'CodeEntry (:doc |)
+        'revive-item $ %{} 'CodeEntry
           :code $ quote $ defn revive-item (item entry time duration easing)
             PresenceItem :entry entry :phase (PresencePhase :enter) :alpha $ alpha-tween (alpha-at item time) 1 time duration easing
-          :examples $ []
           :schema $ quote $ Fn PresenceItem scene-diff/SceneEntry Number Number motion/Easing (-> PresenceItem)
-        'sample-item $ %{} 'CodeEntry (:doc |)
+        'sample-item $ %{} 'CodeEntry
           :code $ quote $ defn sample-item (item time)
             let
                 node $ :node $ :entry item
@@ -13026,7 +11947,6 @@
                     (:target target) true
                     (:disabled) false
               PresenceSample :entry (:entry item) :alpha (alpha-at item time) :interactive interactive
-          :examples $ []
           :schema $ quote $ Fn PresenceItem Number (-> PresenceSample)
           :tests $ [] $ %{} 'TestEntry
             :name |disabled-node-remains-visible-but-not-interactive
@@ -13041,12 +11961,11 @@
               is= 1 $ :alpha sample
               is= a $ :node $ :entry sample
             :tags $ #{} :presence
-        'sample-prefix $ %{} 'CodeEntry (:doc |)
+        'sample-prefix $ %{} 'CodeEntry
           :code $ quote $ defn sample-prefix (items samples time)
             if (empty? items) samples $ recur (rest items)
               append samples $ sample-item (first-item items) time
               , time
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (List PresenceSample) Number
             -> $ List PresenceSample
         'sample-presence $ %{} 'CodeEntry (:doc "|在任意有限时间纯采样展示顺序、局部 alpha 与退出禁交互标记。")
@@ -13055,10 +11974,9 @@
               not $ motion/finite-number? time
               raise |invalid-presence-time
               sample-prefix (:items model) (empty-samples) time
-          :examples $ []
           :schema $ quote $ Fn PresenceModel Number
             -> $ List PresenceSample
-        'settle-prefix $ %{} 'CodeEntry (:doc |)
+        'settle-prefix $ %{} 'CodeEntry
           :code $ quote $ defn settle-prefix (remaining retained released time)
             if (empty? remaining)
               PresenceUpdate :model (PresenceModel :items retained) :released released
@@ -13080,7 +11998,6 @@
                       append retained $ make-present $ :entry item
                       , released time
                     recur (rest remaining) (append retained item) released time
-          :examples $ []
           :schema $ quote $ Fn (List PresenceItem) (List PresenceItem) (List scene-diff/SceneEntry) Number (-> PresenceUpdate)
         'settle-presence $ %{} 'CodeEntry (:doc "|在时间终点完成 enter/exit，移除退出项并按子先父后的顺序返回释放通知。")
           :code $ quote $ defn settle-presence (model time)
@@ -13088,7 +12005,6 @@
               not $ motion/finite-number? time
               raise |invalid-presence-time
               settle-prefix (:items model) (empty-items) (empty-released) time
-          :examples $ []
           :schema $ quote $ Fn PresenceModel Number (-> PresenceUpdate)
           :tests $ [] $ %{} 'TestEntry (:name |terminal-frame-and-once-release)
             :code $ quote $ let
@@ -13110,25 +12026,21 @@
         'start-presence $ %{} 'CodeEntry (:doc "|从已验证 Scene 建立全部为 present 的初始逻辑实例。")
           :code $ quote $ defn start-presence (document)
             PresenceModel :items $ initialize-items (scene-diff/index-scene document) (empty-items)
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneDocument (-> PresenceModel)
-        'total-ref-count $ %{} 'CodeEntry (:doc |)
+        'total-ref-count $ %{} 'CodeEntry
           :code $ quote $ defn total-ref-count (acc resource-reference)
             + acc $ :count resource-reference
-          :examples $ []
           :schema $ quote $ Fn Number InstanceResourceRef (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.presence
-          :require (quamolit.scene-diff :as scene-diff) (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.presence $ :require (quamolit.scene-diff :as scene-diff) (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.presence-component $ %{} 'FileEntry
       :defs $ {}
-        'animated-alpha? $ %{} 'CodeEntry (:doc |)
+        'animated-alpha? $ %{} 'CodeEntry
           :code $ quote $ defn animated-alpha? (item)
             not= (:phase item) (presence/PresencePhase :present)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> Bool)
-        'declare-flat $ %{} 'CodeEntry (:doc |)
+        'declare-flat $ %{} 'CodeEntry
           :code $ quote $ defn declare-flat (model descriptors)
             let
                 document $ scene/SceneDocument :nodes $ map (:items model) item-node
@@ -13138,17 +12050,14 @@
               scene/validate-scene document
               binding/validate-descriptors motions
               component/ComponentDeclaration :scene document :motions motions
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (List motion/ScalarDescriptor) (-> component/ComponentDeclaration)
-        'declare-tree $ %{} 'CodeEntry (:doc |)
+        'declare-tree $ %{} 'CodeEntry
           :code $ quote $ defn declare-tree (model descriptors fade-ids) (declare-tree-owned model descriptors fade-ids false)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (List motion/ScalarDescriptor) (List String) (-> component/ComponentDeclaration)
-        'declare-tree-coalesced $ %{} 'CodeEntry (:doc |)
+        'declare-tree-coalesced $ %{} 'CodeEntry
           :code $ quote $ defn declare-tree-coalesced (model descriptors fade-ids) (declare-tree-owned model descriptors fade-ids true)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (List motion/ScalarDescriptor) (List String) (-> component/ComponentDeclaration)
-        'declare-tree-owned $ %{} 'CodeEntry (:doc |)
+        'declare-tree-owned $ %{} 'CodeEntry
           :code $ quote $ defn declare-tree-owned (model descriptors fade-ids coalesce?)
             assert |invalid-presence-fade-owner $ every? fade-ids $ fn (id)
               not $ empty? id
@@ -13178,17 +12087,15 @@
                 scene/validate-scene document
                 binding/validate-descriptors motions
                 component/ComponentDeclaration :scene document :motions motions
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel (List motion/ScalarDescriptor) (List String) Bool (-> component/ComponentDeclaration)
-        'item-id $ %{} 'CodeEntry (:doc |)
+        'item-id $ %{} 'CodeEntry
           :code $ quote $ defn item-id (item)
             let
                 node $ :node $ :entry item
                 kind $ scene/content-kind $ :content node
               str |presence/ kind |/ $ :key node
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> String)
-        'item-motion $ %{} 'CodeEntry (:doc |)
+        'item-motion $ %{} 'CodeEntry
           :code $ quote $ defn item-motion (item)
             let
                 alpha $ leaf-alpha $ :content
@@ -13197,9 +12104,8 @@
               motion/ScalarDescriptor :id (item-id item) :version 0 :motion $ motion/ScalarMotion :tween $ struct-with tween
                 :from $ * alpha $ :from tween
                 :to $ * alpha $ :to tween
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> motion/ScalarDescriptor)
-        'item-node $ %{} 'CodeEntry (:doc |)
+        'item-node $ %{} 'CodeEntry
           :code $ quote $ defn item-node (item)
             let
                 node $ :node $ :entry item
@@ -13217,9 +12123,8 @@
                 :interaction $ match (:phase item)
                   (:exit) (scene/SceneInteraction :none)
                   _ $ :interaction node
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> scene/SceneNode)
-        'leaf-alpha $ %{} 'CodeEntry (:doc |)
+        'leaf-alpha $ %{} 'CodeEntry
           :code $ quote $ defn leaf-alpha (content)
             match content
               (:rect rect)
@@ -13231,16 +12136,14 @@
               (:arc arc)
                 :a $ :stroke arc
               _ $ raise |presence-requires-flat-leaf
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> Number)
-        'tree-alpha $ %{} 'CodeEntry (:doc |)
+        'tree-alpha $ %{} 'CodeEntry
           :code $ quote $ defn tree-alpha (content)
             match content
               (:group group) (:opacity group)
               _ $ leaf-alpha content
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> Number)
-        'tree-fade-owned? $ %{} 'CodeEntry (:doc |)
+        'tree-fade-owned? $ %{} 'CodeEntry
           :code $ quote $ defn tree-fade-owned? (model item fade-ids coalesce?)
             and (tree-fades? item fade-ids)
               if coalesce?
@@ -13256,20 +12159,17 @@
                         = (:phase ancestor) (:phase item)
                         = (:alpha ancestor) (:alpha item)
                 , true
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel presence/PresenceItem (List String) Bool (-> Bool)
-        'tree-fades? $ %{} 'CodeEntry (:doc |)
+        'tree-fades? $ %{} 'CodeEntry
           :code $ quote $ defn tree-fades? (item fade-ids)
             and (animated-alpha? item)
               includes? fade-ids $ :id $ :node (:entry item)
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (List String) (-> Bool)
-        'tree-item-id $ %{} 'CodeEntry (:doc |)
+        'tree-item-id $ %{} 'CodeEntry
           :code $ quote $ defn tree-item-id (item)
             tree-path-id $ :path $ :entry item
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> String)
-        'tree-motion $ %{} 'CodeEntry (:doc |)
+        'tree-motion $ %{} 'CodeEntry
           :code $ quote $ defn tree-motion (item)
             let
                 original-alpha $ tree-alpha $ :content
@@ -13278,9 +12178,8 @@
               motion/ScalarDescriptor :id (tree-item-id item) :version 0 :motion $ motion/ScalarMotion :tween $ struct-with tween
                 :from $ * original-alpha $ :from tween
                 :to $ * original-alpha $ :to tween
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (-> motion/ScalarDescriptor)
-        'tree-node $ %{} 'CodeEntry (:doc |)
+        'tree-node $ %{} 'CodeEntry
           :code $ quote $ defn tree-node (item fade-ids)
             let
                 original-node $ :node $ :entry item
@@ -13307,9 +12206,8 @@
                   = (:phase item) (presence/PresencePhase :exit)
                   scene/SceneInteraction :disabled
                   :interaction original-node
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceItem (List String) (-> scene/SceneNode)
-        'tree-order $ %{} 'CodeEntry (:doc |)
+        'tree-order $ %{} 'CodeEntry
           :code $ quote $ defn tree-order (nodes parent)
             foldl
               filter nodes $ fn (item)
@@ -13318,10 +12216,9 @@
               fn (out item)
                 concat (conj out item)
                   tree-order nodes $ :id item
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String
             -> $ List scene/SceneNode
-        'tree-path-id $ %{} 'CodeEntry (:doc |)
+        'tree-path-id $ %{} 'CodeEntry
           :code $ quote $ defn tree-path-id (path)
             foldl path |presence-tree $ fn (acc segment)
               str acc |/
@@ -13329,36 +12226,30 @@
                 , |: (:kind segment) |/
                   .len $ :key segment
                   , |: $ :key segment
-          :examples $ []
           :schema $ quote $ Fn (List quamolit.scene-diff/IdentitySegment) (-> String)
-        'tree-target $ %{} 'CodeEntry (:doc |)
+        'tree-target $ %{} 'CodeEntry
           :code $ quote $ defn tree-target (content)
             match content
               (:group group) (scene/ScalarTarget :opacity)
               _ $ scene/ScalarTarget :alpha
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> scene/ScalarTarget)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.presence-component
-          :require (quamolit.presence :as presence) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.component-sample :as component) (quamolit.scene-binding :as binding)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.presence-component $ :require (quamolit.presence :as presence) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.component-sample :as component) (quamolit.scene-binding :as binding)
     'quamolit.presence-device-coordinator $ %{} 'FileEntry
       :defs $ {}
-        'PresenceDeviceAction $ %{} 'CodeEntry (:doc |)
+        'PresenceDeviceAction $ %{} 'CodeEntry
           :code $ quote $ defenum PresenceDeviceAction (:device quamolit.device-recovery/RecoveryAction) (:resource Number quamolit.resource-lifecycle/RegistryAction)
-          :examples $ []
           :schema $ quote EnumDef
-        'PresenceDeviceState $ %{} 'CodeEntry (:doc |)
+        'PresenceDeviceState $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceDeviceState (:recovery quamolit.device-recovery/RecoveryState)
             :resources quamolit.presence-resource-registry/PresenceResources
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceDeviceTransition $ %{} 'CodeEntry (:doc |)
+        'PresenceDeviceTransition $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceDeviceTransition
             :state quamolit.presence-device-coordinator/PresenceDeviceState
             :actions $ List quamolit.presence-device-coordinator/PresenceDeviceAction
-          :examples $ []
           :schema $ quote StructDef
-        'accepted-create-ready? $ %{} 'CodeEntry (:doc |)
+        'accepted-create-ready? $ %{} 'CodeEntry
           :code $ quote $ defn accepted-create-ready? (state generation outcome)
             and
               = generation $ :generation $ :recovery state
@@ -13368,15 +12259,13 @@
               match outcome
                 (:ready) true
                 _ false
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number device/CreateOutcome (-> Bool)
-        'active-device-generation? $ %{} 'CodeEntry (:doc |)
+        'active-device-generation? $ %{} 'CodeEntry
           :code $ quote $ defn active-device-generation? (state generation)
             and (device-ready? state)
               = generation $ :generation $ :recovery state
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number (-> Bool)
-        'close $ %{} 'CodeEntry (:doc |)
+        'close $ %{} 'CodeEntry
           :code $ quote $ defn close (state)
             let
                 resource-result $ resources/close-presence-resources $ :resources state
@@ -13387,9 +12276,8 @@
                   :actions resource-result
                 device-actions $ wrap-device-actions $ :actions device-result
               transition next $ concat resource-actions device-actions
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState (-> PresenceDeviceTransition)
-        'create-resolved $ %{} 'CodeEntry (:doc |)
+        'create-resolved $ %{} 'CodeEntry
           :code $ quote $ defn create-resolved (state generation outcome)
             let
                 accepted? $ accepted-create-ready? state generation outcome
@@ -13403,51 +12291,44 @@
                     resource-actions $ wrap-resource-actions generation $ :actions rebuilt
                   transition rebuilt-state $ concat device-actions resource-actions
                 transition next device-actions
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number device/CreateOutcome (-> PresenceDeviceTransition)
-        'device-lost $ %{} 'CodeEntry (:doc |)
+        'device-lost $ %{} 'CodeEntry
           :code $ quote $ defn device-lost (state generation message)
             let
                 result $ device/device-lost (:recovery state) generation message
                 next $ PresenceDeviceState :recovery (:state result) :resources $ :resources state
               transition next $ wrap-device-actions $ :actions result
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number String (-> PresenceDeviceTransition)
-        'device-ready? $ %{} 'CodeEntry (:doc |)
+        'device-ready? $ %{} 'CodeEntry
           :code $ quote $ defn device-ready? (state)
             match
               :phase $ :recovery state
               (:ready) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState (-> Bool)
-        'empty-actions $ %{} 'CodeEntry (:doc |)
+        'empty-actions $ %{} 'CodeEntry
           :code $ quote $ defn empty-actions () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List PresenceDeviceAction
-        'initial-state $ %{} 'CodeEntry (:doc |)
+        'initial-state $ %{} 'CodeEntry
           :code $ quote $ defn initial-state (capacity-bytes resource-version)
             PresenceDeviceState :recovery (device/initial-state resource-version) :resources $ resources/initial-presence-resources capacity-bytes
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> PresenceDeviceState)
-        'probe-resolved $ %{} 'CodeEntry (:doc |)
+        'probe-resolved $ %{} 'CodeEntry
           :code $ quote $ defn probe-resolved (state generation outcome)
             let
                 result $ device/probe-resolved (:recovery state) generation outcome
                 next $ PresenceDeviceState :recovery (:state result) :resources $ :resources state
               transition next $ wrap-device-actions $ :actions result
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number device/ProbeOutcome (-> PresenceDeviceTransition)
-        'request-open $ %{} 'CodeEntry (:doc |)
+        'request-open $ %{} 'CodeEntry
           :code $ quote $ defn request-open (state resource-version)
             let
                 result $ device/request-open (:recovery state) resource-version
                 next $ PresenceDeviceState :recovery (:state result) :resources $ :resources state
               transition next $ wrap-device-actions $ :actions result
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number (-> PresenceDeviceTransition)
-        'resource-failed $ %{} 'CodeEntry (:doc |)
+        'resource-failed $ %{} 'CodeEntry
           :code $ quote $ defn resource-failed (state device-generation descriptor resource-generation message)
             if (active-device-generation? state device-generation)
               let
@@ -13455,9 +12336,8 @@
                   next $ PresenceDeviceState :recovery (:recovery state) :resources $ :state result
                 transition next $ wrap-resource-actions device-generation $ :actions result
               transition state $ empty-actions
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number resource/ResourceIdentity Number String (-> PresenceDeviceTransition)
-        'resource-ready $ %{} 'CodeEntry (:doc |)
+        'resource-ready $ %{} 'CodeEntry
           :code $ quote $ defn resource-ready (state device-generation descriptor resource-generation)
             if (active-device-generation? state device-generation)
               let
@@ -13465,15 +12345,13 @@
                   next $ PresenceDeviceState :recovery (:recovery state) :resources $ :state result
                 transition next $ wrap-resource-actions device-generation $ :actions result
               transition state $ stale-resource-release device-generation descriptor resource-generation
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState Number resource/ResourceIdentity Number (-> PresenceDeviceTransition)
-        'stale-resource-release $ %{} 'CodeEntry (:doc |)
+        'stale-resource-release $ %{} 'CodeEntry
           :code $ quote $ defn stale-resource-release (device-generation descriptor resource-generation)
             [] $ PresenceDeviceAction :resource device-generation $ resource/RegistryAction :resource descriptor (resource/ResourceAction :release resource-generation)
-          :examples $ []
           :schema $ quote $ Fn Number resource/ResourceIdentity Number
             -> $ List PresenceDeviceAction
-        'sync-presence $ %{} 'CodeEntry (:doc |)
+        'sync-presence $ %{} 'CodeEntry
           :code $ quote $ defn sync-presence (state model)
             let
                 result $ resources/sync-presence-resources (:resources state) model
@@ -13483,40 +12361,33 @@
                   :generation $ :recovery state
                   :actions result
                 transition next $ empty-actions
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState presence/PresenceModel (-> PresenceDeviceTransition)
-        'transition $ %{} 'CodeEntry (:doc |)
+        'transition $ %{} 'CodeEntry
           :code $ quote $ defn transition (state actions) (PresenceDeviceTransition :state state :actions actions)
-          :examples $ []
           :schema $ quote $ Fn PresenceDeviceState (List PresenceDeviceAction) (-> PresenceDeviceTransition)
-        'wrap-device-actions $ %{} 'CodeEntry (:doc |)
+        'wrap-device-actions $ %{} 'CodeEntry
           :code $ quote $ defn wrap-device-actions (actions)
             map actions $ fn (action) (PresenceDeviceAction :device action)
-          :examples $ []
           :schema $ quote $ Fn (List device/RecoveryAction)
             -> $ List PresenceDeviceAction
-        'wrap-resource-actions $ %{} 'CodeEntry (:doc |)
+        'wrap-resource-actions $ %{} 'CodeEntry
           :code $ quote $ defn wrap-resource-actions (device-generation actions)
             map actions $ fn (action) (PresenceDeviceAction :resource device-generation action)
-          :examples $ []
           :schema $ quote $ Fn Number (List resource/RegistryAction)
             -> $ List PresenceDeviceAction
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.presence-device-coordinator
-          :require (quamolit.device-recovery :as device) (quamolit.presence :as presence) (quamolit.presence-resource-registry :as resources) (quamolit.resource-lifecycle :as resource)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.presence-device-coordinator $ :require (quamolit.device-recovery :as device) (quamolit.presence :as presence) (quamolit.presence-resource-registry :as resources) (quamolit.resource-lifecycle :as resource)
     'quamolit.presence-resource-registry $ %{} 'FileEntry
       :defs $ {}
-        'PresenceResourceTransition $ %{} 'CodeEntry (:doc |)
+        'PresenceResourceTransition $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceResourceTransition
             :state quamolit.presence-resource-registry/PresenceResources
             :actions $ List quamolit.resource-lifecycle/RegistryAction
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceResources $ %{} 'CodeEntry (:doc |)
+        'PresenceResources $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceResources (:plan quamolit.presence/InstanceResourcePlan) (:registry quamolit.resource-lifecycle/ResourceRegistry)
-          :examples $ []
           :schema $ quote StructDef
-        'acquire-instance-sources $ %{} 'CodeEntry (:doc |)
+        'acquire-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn acquire-instance-sources (registry sources actions)
             if (empty? sources) (resource/registry-transition registry actions)
               let
@@ -13524,44 +12395,38 @@
                   acquired $ resource/acquire-registry registry (instance-resource-identity source) (instance-resource-bytes source)
                 recur (:registry acquired) (rest sources)
                   concat actions $ :actions acquired
-          :examples $ []
           :schema $ quote $ Fn resource/ResourceRegistry (List scene/InstanceSource) (List resource/RegistryAction) (-> resource/RegistryTransition)
-        'close-presence-resources $ %{} 'CodeEntry (:doc |)
+        'close-presence-resources $ %{} 'CodeEntry
           :code $ quote $ defn close-presence-resources (state)
             let
                 closed $ resource/close-registry $ :registry state
               PresenceResourceTransition :state
                 PresenceResources :plan (presence/empty-instance-resource-plan) :registry $ :registry closed
                 , :actions $ :actions closed
-          :examples $ []
           :schema $ quote $ Fn PresenceResources (-> PresenceResourceTransition)
-        'fail-presence-resource $ %{} 'CodeEntry (:doc |)
+        'fail-presence-resource $ %{} 'CodeEntry
           :code $ quote $ defn fail-presence-resource (state descriptor generation message)
             let
                 resolved $ resource/failed-registry (:registry state) descriptor generation message
               PresenceResourceTransition :state
                 PresenceResources :plan (:plan state) :registry $ :registry resolved
                 , :actions $ :actions resolved
-          :examples $ []
           :schema $ quote $ Fn PresenceResources resource/ResourceIdentity Number String (-> PresenceResourceTransition)
-        'initial-presence-resources $ %{} 'CodeEntry (:doc |)
+        'initial-presence-resources $ %{} 'CodeEntry
           :code $ quote $ defn initial-presence-resources (capacity-bytes)
             PresenceResources :plan (presence/empty-instance-resource-plan) :registry $ resource/initial-registry capacity-bytes
-          :examples $ []
           :schema $ quote $ Fn Number (-> PresenceResources)
-        'instance-resource-bytes $ %{} 'CodeEntry (:doc |)
+        'instance-resource-bytes $ %{} 'CodeEntry
           :code $ quote $ defn instance-resource-bytes (source)
             * 8 $ :count source
-          :examples $ []
           :schema $ quote $ Fn scene/InstanceSource (-> Number)
-        'instance-resource-identity $ %{} 'CodeEntry (:doc |)
+        'instance-resource-identity $ %{} 'CodeEntry
           :code $ quote $ defn instance-resource-identity (source)
             resource/resource (resource/ResourceKind :buffer)
               str |instances: (:id source) |@ $ :count source
               :version source
-          :examples $ []
           :schema $ quote $ Fn scene/InstanceSource (-> resource/ResourceIdentity)
-        'new-instance-sources $ %{} 'CodeEntry (:doc |)
+        'new-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn new-instance-sources (references previous retained)
             if (empty? references) retained $ let
                 reference $ presence/first-resource-ref references
@@ -13569,28 +12434,25 @@
                 presence/resource-ref-present? previous $ :key reference
                 recur (rest references) previous retained
                 recur (rest references) previous $ conj retained $ :source reference
-          :examples $ []
           :schema $ quote $ Fn (List presence/InstanceResourceRef) (List presence/InstanceResourceRef) (List scene/InstanceSource)
             -> $ List scene/InstanceSource
-        'ready-presence-resource $ %{} 'CodeEntry (:doc |)
+        'ready-presence-resource $ %{} 'CodeEntry
           :code $ quote $ defn ready-presence-resource (state descriptor generation)
             let
                 resolved $ resource/ready-registry (:registry state) descriptor generation
               PresenceResourceTransition :state
                 PresenceResources :plan (:plan state) :registry $ :registry resolved
                 , :actions $ :actions resolved
-          :examples $ []
           :schema $ quote $ Fn PresenceResources resource/ResourceIdentity Number (-> PresenceResourceTransition)
-        'rebuild-presence-resources $ %{} 'CodeEntry (:doc |)
+        'rebuild-presence-resources $ %{} 'CodeEntry
           :code $ quote $ defn rebuild-presence-resources (state)
             let
                 rebuilt $ resource/rebuild-registry $ :registry state
               PresenceResourceTransition :state
                 PresenceResources :plan (:plan state) :registry $ :registry rebuilt
                 , :actions $ :actions rebuilt
-          :examples $ []
           :schema $ quote $ Fn PresenceResources (-> PresenceResourceTransition)
-        'release-instance-sources $ %{} 'CodeEntry (:doc |)
+        'release-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn release-instance-sources (registry sources actions)
             if (empty? sources) (resource/registry-transition registry actions)
               let
@@ -13598,9 +12460,8 @@
                   released $ resource/release-registry registry $ instance-resource-identity source
                 recur (:registry released) (rest sources)
                   concat actions $ :actions released
-          :examples $ []
           :schema $ quote $ Fn resource/ResourceRegistry (List scene/InstanceSource) (List resource/RegistryAction) (-> resource/RegistryTransition)
-        'sync-presence-resources $ %{} 'CodeEntry (:doc |)
+        'sync-presence-resources $ %{} 'CodeEntry
           :code $ quote $ defn sync-presence-resources (state model)
             let
                 next-plan $ presence/instance-resource-plan model $ :plan state
@@ -13612,77 +12473,64 @@
               PresenceResourceTransition :state
                 PresenceResources :plan next-plan :registry $ :registry acquired
                 , :actions $ :actions acquired
-          :examples $ []
           :schema $ quote $ Fn PresenceResources presence/PresenceModel (-> PresenceResourceTransition)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.presence-resource-registry
-          :require (quamolit.presence :as presence) (quamolit.resource-lifecycle :as resource) (quamolit.scene-ir :as scene)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.presence-resource-registry $ :require (quamolit.presence :as presence) (quamolit.resource-lifecycle :as resource) (quamolit.scene-ir :as scene)
     'quamolit.presence-webgpu-resources $ %{} 'FileEntry
       :defs $ {}
-        'PresenceGpuHandle $ %{} 'CodeEntry (:doc |)
+        'PresenceGpuHandle $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceGpuHandle (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number) (:device-generation Number) (:source quamolit.scene-ir/InstanceSource) (:batch quamolit.webgpu-batches/RectBatchHost) (:installed? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceGpuHost $ %{} 'CodeEntry (:doc |)
+        'PresenceGpuHost $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceGpuHost
             :handles $ List quamolit.presence-webgpu-resources/PresenceGpuHandle
             :created Number
             :released Number
             :live-bytes Number
             :uploaded-bytes Number
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceGpuLoadOutcome $ %{} 'CodeEntry (:doc |)
+        'PresenceGpuLoadOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum PresenceGpuLoadOutcome
             :ready quamolit.presence-webgpu-resources/PresenceGpuHandle Number
             :failed String
-          :examples $ []
           :schema $ quote EnumDef
-        'PresenceGpuMetrics $ %{} 'CodeEntry (:doc |)
+        'PresenceGpuMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceGpuMetrics (:created Number) (:released Number) (:live Number) (:live-bytes Number) (:uploaded-bytes Number)
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceLoadCompletion $ %{} 'CodeEntry (:doc |)
+        'PresenceLoadCompletion $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceLoadCompletion
             :host quamolit.presence-webgpu-resources/PresenceGpuHost
             :transition quamolit.presence-device-coordinator/PresenceDeviceTransition
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceLoadRequest $ %{} 'CodeEntry (:doc |)
+        'PresenceLoadRequest $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceLoadRequest (:device-generation Number) (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number)
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceLoadTaskOutcome $ %{} 'CodeEntry (:doc |)
+        'PresenceLoadTaskOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum PresenceLoadTaskOutcome
             :ready quamolit.presence-webgpu-resources/PresenceGpuHandle Number
             :failed String
             :ignored
-          :examples $ []
           :schema $ quote EnumDef
-        'PresenceLoadTaskResult $ %{} 'CodeEntry (:doc |)
+        'PresenceLoadTaskResult $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceLoadTaskResult (:device-generation Number) (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number)
             :outcome quamolit.presence-webgpu-resources/PresenceLoadTaskOutcome
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceQueuedLoadCompletion $ %{} 'CodeEntry (:doc |)
+        'PresenceQueuedLoadCompletion $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceQueuedLoadCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :host quamolit.presence-webgpu-resources/PresenceGpuHost
             :transition quamolit.presence-device-coordinator/PresenceDeviceTransition
-          :examples $ []
           :schema $ quote StructDef
-        'PresenceQueuedLoadResult $ %{} 'CodeEntry (:doc |)
+        'PresenceQueuedLoadResult $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceQueuedLoadResult (:token Number)
             :result quamolit.presence-webgpu-resources/PresenceLoadTaskResult
-          :examples $ []
           :schema $ quote StructDef
-        'ReleaseResult $ %{} 'CodeEntry (:doc |)
+        'ReleaseResult $ %{} 'CodeEntry
           :code $ quote $ defstruct ReleaseResult
             :handles $ List quamolit.presence-webgpu-resources/PresenceGpuHandle
             :released? Bool
             :bytes Number
-          :examples $ []
           :schema $ quote StructDef
-        'accept-presence-gpu-handle $ %{} 'CodeEntry (:doc |)
+        'accept-presence-gpu-handle $ %{} 'CodeEntry
           :code $ quote $ defn accept-presence-gpu-handle (host handle uploaded-bytes)
             let
                 resource-id $ :identity handle
@@ -13697,26 +12545,23 @@
                     + (:live-bytes host)
                       presence-resource/instance-resource-bytes $ :source handle
                     , :uploaded-bytes $ + (:uploaded-bytes host) uploaded-bytes
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost PresenceGpuHandle Number (-> PresenceGpuHost)
-        'close-handle-loop! $ %{} 'CodeEntry (:doc |)
+        'close-handle-loop! $ %{} 'CodeEntry
           :code $ quote $ defn close-handle-loop! (handles released)
             if (empty? handles) released $ let
                 handle $ assert-type (-> handles first .unwrap) PresenceGpuHandle
                 _ $ gpu/dispose! $ :batch handle
               recur (rest handles) (inc released)
-          :examples $ []
           :schema $ quote $ Fn (List PresenceGpuHandle) Number (-> Number) (:features :js-ffi)
-        'close-presence-gpu-host! $ %{} 'CodeEntry (:doc |)
+        'close-presence-gpu-host! $ %{} 'CodeEntry
           :code $ quote $ defn close-presence-gpu-host! (host)
             let
                 released $ close-handle-loop! (:handles host) 0
               PresenceGpuHost :handles (empty-gpu-handles) :created (:created host) :released
                 + (:released host) released
                 , :live-bytes 0 :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost (-> PresenceGpuHost) (:features :js-ffi)
-        'complete-presence-load! $ %{} 'CodeEntry (:doc |)
+        'complete-presence-load! $ %{} 'CodeEntry
           :code $ quote $ defn complete-presence-load! (host state result)
             let
                 device-generation $ :device-generation result
@@ -13736,9 +12581,8 @@
                   (:failed _) host
                   (:ignored) host
               PresenceLoadCompletion :host next-host :transition transition
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost coordinator/PresenceDeviceState PresenceLoadTaskResult (-> PresenceLoadCompletion) (:features :js-ffi)
-        'complete-queued-presence-load! $ %{} 'CodeEntry (:doc |)
+        'complete-queued-presence-load! $ %{} 'CodeEntry
           :code $ quote $ defn complete-queued-presence-load! (host state queue queued-result)
             let
                 result $ :result queued-result
@@ -13758,14 +12602,12 @@
                 (:unknown)
                   do (dispose-presence-load-result! result)
                     PresenceQueuedLoadCompletion :queue (:queue settled) :host host :transition $ coordinator/transition state $ coordinator/empty-actions
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost coordinator/PresenceDeviceState load-queue/ResourceLoadQueue PresenceQueuedLoadResult (-> PresenceQueuedLoadCompletion) (:features :js-ffi)
-        'contains-handle? $ %{} 'CodeEntry (:doc |)
+        'contains-handle? $ %{} 'CodeEntry
           :code $ quote $ defn contains-handle? (handles resource-id generation)
             any? handles $ fn (handle) (same-handle? handle resource-id generation)
-          :examples $ []
           :schema $ quote $ Fn (List PresenceGpuHandle) resource/ResourceIdentity Number (-> Bool)
-        'dispose-presence-load-result! $ %{} 'CodeEntry (:doc |)
+        'dispose-presence-load-result! $ %{} 'CodeEntry
           :code $ quote $ defn dispose-presence-load-result! (result)
             match (:outcome result)
               (:ready handle _)
@@ -13773,30 +12615,26 @@
               (:failed _) &unit
               (:ignored) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PresenceLoadTaskResult (-> Unit) (:features :js-ffi)
-        'draw-presence-buffer! $ %{} 'CodeEntry (:doc |)
+        'draw-presence-buffer! $ %{} 'CodeEntry
           :code $ quote $ defn draw-presence-buffer! (host resource-id width height fill alpha)
             gpu/draw!
               .unwrap $ installed-batch host resource-id
               , width height fill alpha (gpu/no-translation) None
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity Number Number gpu/RectColor Number (-> gpu/RectMetrics) (:features :js-ffi)
-        'empty-gpu-handles $ %{} 'CodeEntry (:doc |)
+        'empty-gpu-handles $ %{} 'CodeEntry
           :code $ quote $ defn empty-gpu-handles () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List PresenceGpuHandle
-        'enqueue-presence-load $ %{} 'CodeEntry (:doc |)
+        'enqueue-presence-load $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-presence-load (queue action priority)
             match (presence-load-request action)
               (:none) None
               (:some request)
                 Some $ load-queue/enqueue-load queue (:device-generation request) (:identity request) (:resource-generation request) priority
-          :examples $ []
           :schema $ quote $ Fn load-queue/ResourceLoadQueue coordinator/PresenceDeviceAction load-queue/ResourceLoadPriority
             -> $ Option load-queue/ResourceLoadEnqueue
-        'execute-presence-device-action! $ %{} 'CodeEntry (:doc |)
+        'execute-presence-device-action! $ %{} 'CodeEntry
           :code $ quote $ defn execute-presence-device-action! (host active-device-generation canvas device format table references action)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) coordinator/PresenceDeviceAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
             match action
@@ -13809,9 +12647,8 @@
                   (:release generation)
                     if (= generation active-device-generation) (close-presence-gpu-host! host) host
                   _ host
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) coordinator/PresenceDeviceAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
-        'execute-presence-resource-action! $ %{} 'CodeEntry (:doc |)
+        'execute-presence-resource-action! $ %{} 'CodeEntry
           :code $ quote $ defn execute-presence-resource-action! (host device-generation canvas device format table references registry-action)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) resource/RegistryAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
             match registry-action $
@@ -13829,22 +12666,19 @@
                 (:release generation) (release-presence-buffer! host resource-id generation)
                 (:wake-frame _) host
                 (:show-error _ _) host
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) resource/RegistryAction (-> PresenceGpuHost) (:features :js-ffi) (:async)
-        'finish-presence-buffer-load $ %{} 'CodeEntry (:doc |)
+        'finish-presence-buffer-load $ %{} 'CodeEntry
           :code $ quote $ defn finish-presence-buffer-load (host device-generation source generation batch upload)
             let
                 resource-id $ presence-resource/instance-resource-identity source
                 handle $ PresenceGpuHandle :identity resource-id :resource-generation generation :device-generation device-generation :source source :batch batch :installed? false
               accept-presence-gpu-handle host handle $ :bytes upload
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number quamolit.scene-ir/InstanceSource Number gpu/RectBatchHost instance-gpu/SourceUpload (-> PresenceGpuHost)
-        'initial-presence-gpu-host $ %{} 'CodeEntry (:doc |)
+        'initial-presence-gpu-host $ %{} 'CodeEntry
           :code $ quote $ defn initial-presence-gpu-host ()
             PresenceGpuHost :handles (empty-gpu-handles) :created 0 :released 0 :live-bytes 0 :uploaded-bytes 0
-          :examples $ []
           :schema $ quote $ Fn (-> PresenceGpuHost)
-        'install-presence-buffer $ %{} 'CodeEntry (:doc |)
+        'install-presence-buffer $ %{} 'CodeEntry
           :code $ quote $ defn install-presence-buffer (host resource-id generation)
             assert |missing-presence-gpu-handle $ contains-handle? (:handles host) resource-id generation
             struct-with host $ :handles $ map (:handles host)
@@ -13852,15 +12686,13 @@
                 if (same-handle? handle resource-id generation)
                   struct-with handle $ :installed? true
                   , handle
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity Number (-> PresenceGpuHost)
-        'installed-batch $ %{} 'CodeEntry (:doc |)
+        'installed-batch $ %{} 'CodeEntry
           :code $ quote $ defn installed-batch (host resource-id)
             installed-batch-loop (:handles host) resource-id
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity
             -> $ Option gpu/RectBatchHost
-        'installed-batch-loop $ %{} 'CodeEntry (:doc |)
+        'installed-batch-loop $ %{} 'CodeEntry
           :code $ quote $ defn installed-batch-loop (handles resource-id)
             if (empty? handles) None $ let
                 handle $ assert-type (-> handles first .unwrap) PresenceGpuHandle
@@ -13870,10 +12702,9 @@
                   :installed? handle
                 Some $ :batch handle
                 recur (rest handles) resource-id
-          :examples $ []
           :schema $ quote $ Fn (List PresenceGpuHandle) resource/ResourceIdentity
             -> $ Option gpu/RectBatchHost
-        'load-presence-buffer! $ %{} 'CodeEntry (:doc |)
+        'load-presence-buffer! $ %{} 'CodeEntry
           :code $ quote $ defn load-presence-buffer! (host device-generation canvas device format table source generation)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
             let
@@ -13881,9 +12712,8 @@
               match loaded
                 (:ready handle uploaded-bytes) (accept-presence-gpu-handle host handle uploaded-bytes)
                 (:failed message) (raise message)
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuHost) (:features :js-ffi) (:async)
-        'load-presence-buffer-safe! $ %{} 'CodeEntry (:doc |)
+        'load-presence-buffer-safe! $ %{} 'CodeEntry
           :code $ quote $ defn load-presence-buffer-safe! (host device-generation canvas device format table source generation)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuLoadOutcome) (:features :js-ffi) (:async)
             let
@@ -13914,16 +12744,14 @@
                           normalized $ shared/normalize-error error
                         PresenceGpuLoadOutcome :failed $ :message normalized
                     , __err
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost quamolit.scene-ir/InstanceSource Number (-> PresenceGpuLoadOutcome) (:features :js-ffi) (:async)
-        'presence-gpu-metrics $ %{} 'CodeEntry (:doc |)
+        'presence-gpu-metrics $ %{} 'CodeEntry
           :code $ quote $ defn presence-gpu-metrics (host)
             PresenceGpuMetrics :created (:created host) :released (:released host) :live
               .len $ :handles host
               , :live-bytes (:live-bytes host) :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost (-> PresenceGpuMetrics)
-        'presence-load-request $ %{} 'CodeEntry (:doc |)
+        'presence-load-request $ %{} 'CodeEntry
           :code $ quote $ defn presence-load-request (action)
             match action
               (:device _) None
@@ -13939,10 +12767,9 @@
                     (:release _) None
                     (:wake-frame _) None
                     (:show-error _ _) None
-          :examples $ []
           :schema $ quote $ Fn coordinator/PresenceDeviceAction
             -> $ Option PresenceLoadRequest
-        'release-handle-loop! $ %{} 'CodeEntry (:doc |)
+        'release-handle-loop! $ %{} 'CodeEntry
           :code $ quote $ defn release-handle-loop! (handles retained resource-id generation)
             if (empty? handles) (ReleaseResult :handles retained :released? false :bytes 0)
               let
@@ -13954,9 +12781,8 @@
                       concat retained $ rest handles
                       , :released? true :bytes $ presence-resource/instance-resource-bytes $ :source handle
                   recur (rest handles) (conj retained handle) resource-id generation
-          :examples $ []
           :schema $ quote $ Fn (List PresenceGpuHandle) (List PresenceGpuHandle) resource/ResourceIdentity Number (-> ReleaseResult) (:features :js-ffi)
-        'release-presence-buffer! $ %{} 'CodeEntry (:doc |)
+        'release-presence-buffer! $ %{} 'CodeEntry
           :code $ quote $ defn release-presence-buffer! (host resource-id generation)
             let
                 result $ release-handle-loop! (:handles host) (empty-gpu-handles) resource-id generation
@@ -13966,9 +12792,8 @@
                 , :live-bytes
                   - (:live-bytes host) (:bytes result)
                   , :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity Number (-> PresenceGpuHost) (:features :js-ffi)
-        'run-presence-load-request! $ %{} 'CodeEntry (:doc |)
+        'run-presence-load-request! $ %{} 'CodeEntry
           :code $ quote $ defn run-presence-load-request! (host active-device-generation canvas device format table references request)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) PresenceLoadRequest (-> PresenceLoadTaskResult) (:features :js-ffi) (:async)
             let
@@ -13985,25 +12810,22 @@
                       PresenceLoadTaskResult :device-generation device-generation :identity resource-id :resource-generation resource-generation :outcome $ PresenceLoadTaskOutcome :ready handle uploaded-bytes
                     (:failed message)
                       PresenceLoadTaskResult :device-generation device-generation :identity resource-id :resource-generation resource-generation :outcome $ PresenceLoadTaskOutcome :failed message
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) PresenceLoadRequest (-> PresenceLoadTaskResult) (:features :js-ffi) (:async)
-        'run-presence-load-task! $ %{} 'CodeEntry (:doc |)
+        'run-presence-load-task! $ %{} 'CodeEntry
           :code $ quote $ defn run-presence-load-task! (host active-device-generation canvas device format table references task)
             fn-type $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
             let
                 request $ PresenceLoadRequest :device-generation (:device-generation task) :identity (:identity task) :resource-generation $ :resource-generation task
                 result $ calcit.js/js-await $ run-presence-load-request! host active-device-generation canvas device format table references request
               PresenceQueuedLoadResult :token (:token task) :result result
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHost Number browser/DomElementHost webgpu/DeviceHost String instances/InstanceTableHost (List presence/InstanceResourceRef) load-queue/ResourceLoadTask (-> PresenceQueuedLoadResult) (:features :js-ffi) (:async)
-        'same-handle? $ %{} 'CodeEntry (:doc |)
+        'same-handle? $ %{} 'CodeEntry
           :code $ quote $ defn same-handle? (handle resource-id generation)
             and
               = resource-id $ :identity handle
               = generation $ :resource-generation handle
-          :examples $ []
           :schema $ quote $ Fn PresenceGpuHandle resource/ResourceIdentity Number (-> Bool)
-        'source-for-identity $ %{} 'CodeEntry (:doc |)
+        'source-for-identity $ %{} 'CodeEntry
           :code $ quote $ defn source-for-identity (references resource-id)
             if (empty? references) None $ let
                 reference $ presence/first-resource-ref references
@@ -14012,10 +12834,9 @@
                 = resource-id $ presence-resource/instance-resource-identity source
                 Some source
                 recur (rest references) resource-id
-          :examples $ []
           :schema $ quote $ Fn (List presence/InstanceResourceRef) resource/ResourceIdentity
             -> $ Option quamolit.scene-ir/InstanceSource
-        'transition-installs-load? $ %{} 'CodeEntry (:doc |)
+        'transition-installs-load? $ %{} 'CodeEntry
           :code $ quote $ defn transition-installs-load? (transition device-generation resource-id resource-generation)
             any? (:actions transition)
               fn (action)
@@ -14033,22 +12854,19 @@
                             (:release _) false
                             (:wake-frame _) false
                             (:show-error _ _) false
-          :examples $ []
           :schema $ quote $ Fn coordinator/PresenceDeviceTransition Number resource/ResourceIdentity Number (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.presence-webgpu-resources
-          :require (quamolit.presence :as presence) (quamolit.presence-resource-registry :as presence-resource) (quamolit.resource-lifecycle :as resource) (quamolit.instance-resource :as instances) (quamolit.instance-gpu :as instance-gpu) (quamolit.webgpu-batches :as gpu) (js-ffi.browser :as browser) (js-ffi.webgpu :as webgpu) (quamolit.presence-device-coordinator :as coordinator) (js-ffi.shared :as shared) (quamolit.resource-load-queue :as load-queue)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.presence-webgpu-resources $ :require (quamolit.presence :as presence) (quamolit.presence-resource-registry :as presence-resource) (quamolit.resource-lifecycle :as resource) (quamolit.instance-resource :as instances) (quamolit.instance-gpu :as instance-gpu) (quamolit.webgpu-batches :as gpu) (js-ffi.browser :as browser) (js-ffi.webgpu :as webgpu) (quamolit.presence-device-coordinator :as coordinator) (js-ffi.shared :as shared) (quamolit.resource-load-queue :as load-queue)
     'quamolit.render.element $ %{} 'FileEntry
       :defs $ {}
-        'alpha $ %{} 'CodeEntry (:doc |)
+        'alpha $ %{} 'CodeEntry
           :code $ quote $ defmacro alpha (props & children)
             quasiquote $ quamolit.render.element/alpha-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag Dynamic
             & $ Expr Dynamic
             -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
-        'alpha-list $ %{} 'CodeEntry (:doc |)
+        'alpha-list $ %{} 'CodeEntry
           :code $ quote $ defcomp alpha-list (props children)
             {} $ :tree $ quamolit.alias/create-shape :group ({})
               .append
@@ -14056,11 +12874,10 @@
                   prepend children $ native-alpha $ merge (&{} :opacity 0.01) props
                   native-save $ {}
                 native-restore $ {}
-          :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
-        'button $ %{} 'CodeEntry (:doc |)
+        'button $ %{} 'CodeEntry
           :code $ quote $ defcomp button (style) (; js/console.log |button style)
             let
                 guide-text $ match (get style :text)
@@ -14131,11 +12948,10 @@
                   :x x
                   :y y
               group ({}) (rect style-bg) (text style-text)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :js-ffi
-        'input $ %{} 'CodeEntry (:doc |)
+        'input $ %{} 'CodeEntry
           :code $ quote $ defcomp input (style)
             let
                 style $ decode-map-as style $ Map Dynamic Dynamic
@@ -14180,19 +12996,17 @@
                     (:none) 400
               group ({}) (rect style-bg)
                 translate style-place-text $ text style-text
-          :examples $ []
           :schema $ quote $ Fn Dynamic
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
-        'rotate $ %{} 'CodeEntry (:doc |)
+        'rotate $ %{} 'CodeEntry
           :code $ quote $ defmacro rotate (props & children)
             quasiquote $ quamolit.render.element/rotate-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag Dynamic
             & $ Expr Dynamic
             -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
-        'rotate-list $ %{} 'CodeEntry (:doc |)
+        'rotate-list $ %{} 'CodeEntry
           :code $ quote $ defcomp rotate-list (props children)
             let
                 angle $ * pi-ratio $ decode-map-as
@@ -14204,19 +13018,17 @@
                     prepend children $ native-rotate $ &{} :angle angle
                     native-save $ {}
                   native-restore $ {}
-          :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
-        'scale $ %{} 'CodeEntry (:doc |)
+        'scale $ %{} 'CodeEntry
           :code $ quote $ defmacro scale (props & children)
             quasiquote $ quamolit.render.element/scale-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag Dynamic
             & $ Expr Dynamic
             -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
-        'scale-list $ %{} 'CodeEntry (:doc |)
+        'scale-list $ %{} 'CodeEntry
           :code $ quote $ defcomp scale-list (props children)
             quamolit.alias/create-shape :group ({})
               .append
@@ -14224,11 +13036,10 @@
                   prepend children $ native-scale $ merge (&{} :ratio 1) props
                   native-save $ {}
                 native-restore $ {}
-          :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
-        'textbox $ %{} 'CodeEntry (:doc |)
+        'textbox $ %{} 'CodeEntry
           :code $ quote $ defcomp textbox (states props)
             let
                 cursor $ .unwrap-or (get states :cursor) ([])
@@ -14256,20 +13067,18 @@
                           _ $ str text $ keycode->key (event :key-code) (event :shift-key?)
                       d! cursor $ assoc state :text next-text
                     raise |Expected-textbox-dispatch-function
-          :examples $ []
           :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :js-ffi
             :open :reflect
-        'translate $ %{} 'CodeEntry (:doc |)
+        'translate $ %{} 'CodeEntry
           :code $ quote $ defmacro translate (props & children)
             quasiquote $ quamolit.render.element/translate-list ~props $ [] ~@children
-          :examples $ []
           :schema $ quote $ Macro
             Expr $ Map Tag Dynamic
             & $ Expr Dynamic
             -> $ Expr $ quamolit.types/Component Dynamic Dynamic Dynamic
-        'translate-list $ %{} 'CodeEntry (:doc |)
+        'translate-list $ %{} 'CodeEntry
           :code $ quote $ defcomp translate-list (props children)
             quamolit.alias/create-shape :group ({})
               .append
@@ -14277,45 +13086,39 @@
                   prepend children $ native-translate $ merge (&{} :x 0 :y 0) props
                   native-save $ {}
                 native-restore $ {}
-          :examples $ []
           :schema $ quote $ Fn (Map Tag Dynamic) (List Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :open :decode
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.render.element
-          :require
-            quamolit.util.string :refer $ hsl
-            quamolit.alias :refer $ defcomp native-translate native-alpha native-save native-restore native-rotate native-scale group rect text arrange-children
-            quamolit.util.keyboard :refer $ keycode->key
-            quamolit.math :refer $ pi-ratio
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.render.element $ :require
+          quamolit.util.string :refer $ hsl
+          quamolit.alias :refer $ defcomp native-translate native-alpha native-save native-restore native-rotate native-scale group rect text arrange-children
+          quamolit.util.keyboard :refer $ keycode->key
+          quamolit.math :refer $ pi-ratio
     'quamolit.render.paint $ %{} 'FileEntry
       :defs $ {}
-        '*image-pool $ %{} 'CodeEntry (:doc |)
+        '*image-pool $ %{} 'CodeEntry
           :code $ quote $ defref *image-pool ({})
-          :examples $ []
           :schema $ quote $ Ref (Map String js-ffi.browser/ImageHost)
-        'PaintRectContext $ %{} 'CodeEntry (:doc |)
+        'PaintRectContext $ %{} 'CodeEntry
           :code $ quote $ deftrait PaintRectContext
             .beginPath $ Fn quamolit.render.paint/PaintRectContext $ -> Unit
             .rect $ Fn quamolit.render.paint/PaintRectContext Number Number Number Number $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PaintRectFillContext $ %{} 'CodeEntry (:doc |)
+        'PaintRectFillContext $ %{} 'CodeEntry
           :code $ quote $ deftrait PaintRectFillContext (:fillStyle 'JsValue)
             .fill $ Fn quamolit.render.paint/PaintRectFillContext $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :fillStyle
           :schema $ quote Trait
-        'PaintRectStrokeContext $ %{} 'CodeEntry (:doc |)
+        'PaintRectStrokeContext $ %{} 'CodeEntry
           :code $ quote $ deftrait PaintRectStrokeContext (:strokeStyle 'JsValue) (:lineWidth 'Number)
             .stroke $ Fn quamolit.render.paint/PaintRectStrokeContext $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :lineWidth :strokeStyle
           :schema $ quote Trait
-        'get-image $ %{} 'CodeEntry (:doc |)
+        'get-image $ %{} 'CodeEntry
           :code $ quote $ defn get-image (src)
             match (get @*image-pool src)
               (:some image) image
@@ -14325,22 +13128,19 @@
                   image-src! image src
                   swap! *image-pool assoc src image
                   , image
-          :examples $ []
           :schema $ quote $ Fn String (-> js-ffi.browser/ImageHost) (:features :js-ffi :state)
-        'legacy-number $ %{} 'CodeEntry (:doc |)
+        'legacy-number $ %{} 'CodeEntry
           :code $ quote $ defn legacy-number (value fallback)
             if
               or (nil? value)
                 and (bool? value) (not value)
               , fallback $ if (number? value) value $ raise |invalid-legacy-style-number
-          :examples $ []
           :schema $ quote $ Fn Input Number (-> Number) (:generics Input) (:open :reflect)
-        'paint $ %{} 'CodeEntry (:doc |)
+        'paint $ %{} 'CodeEntry
           :code $ quote $ defn paint (ctx tree coord dispatch! elapsed tick?) (; js/console.log |paint tree)
             paint-tree-with ctx tree coord dispatch! elapsed tick? $ fn (a b c) (paint-one a b c)
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (List Dynamic) Dynamic Number Bool (-> Unit) (:features :js-ffi :state)
-        'paint-alpha $ %{} 'CodeEntry (:doc |)
+        'paint-alpha $ %{} 'CodeEntry
           :code $ quote $ defn paint-alpha (ctx style)
             let
                 base-alpha $ decode-map-as
@@ -14353,9 +13153,8 @@
                   , 'Number
               calcit.js/set! (.-globalAlpha ctx) opacity
               swap! *tracked-transform assoc :alpha opacity
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
-        'paint-arc $ %{} 'CodeEntry (:doc |)
+        'paint-arc $ %{} 'CodeEntry
           :code $ quote $ defn paint-arc (ctx style coord event)
             let
                 x $ .unwrap-or (&map:get style :x) 0
@@ -14402,9 +13201,8 @@
                 calcit.js/set! (.-miterLimit ctx) miter-limit
                 .!stroke ctx
               , &unit
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
-        'paint-image $ %{} 'CodeEntry (:doc |)
+        'paint-image $ %{} 'CodeEntry
           :code $ quote $ defn paint-image (ctx style coord)
             let
                 sx $ match (get style :sx)
@@ -14459,9 +13257,8 @@
                   .unwrap $ get style :src
                   , 'String
               .!drawImage ctx image sx sy sw sh dx dy dw dh
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic (-> Dynamic) (:features :js-ffi :state)
-        'paint-line $ %{} 'CodeEntry (:doc |)
+        'paint-line $ %{} 'CodeEntry
           :code $ quote $ defn paint-line (ctx style)
             let
                 x0 $ .unwrap-or (&map:get style :x0) 0
@@ -14506,9 +13303,8 @@
               calcit.js/set! (.-lineCap ctx) line-cap
               calcit.js/set! (.-miterLimit ctx) miter-limit
               .!stroke ctx
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
-        'paint-one $ %{} 'CodeEntry (:doc |)
+        'paint-one $ %{} 'CodeEntry
           :code $ quote $ defn paint-one (ctx directive coord)
             let
                 op $ :name directive
@@ -14532,9 +13328,8 @@
                 (identical? op :image) (paint-image ctx style coord)
                 (identical? op :group) nil
                 true $ js/console.log "|painting not implemented" directive
-          :examples $ []
           :schema $ quote $ Fn Dynamic Shape (List Dynamic) (-> Dynamic) (:features :js-ffi :state)
-        'paint-path $ %{} 'CodeEntry (:doc |)
+        'paint-path $ %{} 'CodeEntry
           :code $ quote $ defn paint-path (ctx style)
             let
                 points $ decode-map-as
@@ -14581,9 +13376,8 @@
                   .unwrap $ &map:get style :fill-style
                 .!closePath ctx
                 .!fill ctx
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
-        'paint-rect $ %{} 'CodeEntry (:doc |)
+        'paint-rect $ %{} 'CodeEntry
           :code $ quote $ defn paint-rect (ctx style coord event)
             let
                 host $ js-cast ctx 'quamolit.render.paint/PaintRectContext
@@ -14639,9 +13433,8 @@
                   calcit.js/js-set stroke-host |lineWidth line-width
                   .stroke stroke-host
               , &unit
-          :examples $ []
           :schema $ quote $ Fn JsObject (Map Tag V) C E (-> Unit) (:generics V C E) (:features :js-ffi :state)
-        'paint-restore $ %{} 'CodeEntry (:doc |)
+        'paint-restore $ %{} 'CodeEntry
           :code $ quote $ defn paint-restore (ctx style) (.!restore ctx)
             if (empty? @*transforms-memory) (js/console.warn |nothing-to-restore)
               do
@@ -14649,9 +13442,8 @@
                   last @*transforms-memory
                   , .unwrap-or $ {}
                 swap! *transforms-memory butlast
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
-        'paint-rotate $ %{} 'CodeEntry (:doc |)
+        'paint-rotate $ %{} 'CodeEntry
           :code $ quote $ defn paint-rotate (ctx style)
             let
                 angle $ decode-map-as
@@ -14669,13 +13461,11 @@
                   []
                     decode-map-as (js/Math.cos angle) 'Number
                     decode-map-as (js/Math.sin angle) 'Number
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
-        'paint-save $ %{} 'CodeEntry (:doc |)
+        'paint-save $ %{} 'CodeEntry
           :code $ quote $ defn paint-save (ctx style) (.!save ctx) (swap! *transforms-memory conj @*tracked-transform)
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
-        'paint-scale $ %{} 'CodeEntry (:doc |)
+        'paint-scale $ %{} 'CodeEntry
           :code $ quote $ defn paint-scale (ctx style)
             let
                 ratio $ decode-map-as
@@ -14691,9 +13481,8 @@
                 point-times
                   decode-map-as point $ List Number
                   [] ratio 0
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
-        'paint-text $ %{} 'CodeEntry (:doc |)
+        'paint-text $ %{} 'CodeEntry
           :code $ quote $ defn paint-text (ctx style)
             calcit.js/set! (.-fillStyle ctx)
               match (get style :fill-style)
@@ -14772,9 +13561,8 @@
                       (:some present) present
                       (:none) 400
                   (:none) 400
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
-        'paint-translate $ %{} 'CodeEntry (:doc |)
+        'paint-translate $ %{} 'CodeEntry
           :code $ quote $ defn paint-translate (ctx style)
             let
                 x $ decode-map-as
@@ -14802,7 +13590,6 @@
                 point-add
                   decode-map-as point $ List Number
                   , delta
-          :examples $ []
           :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
         'paint-tree-only-with $ %{} 'CodeEntry
           :doc "|Paint a scene without invoking on-tick callbacks or advancing frame time."
@@ -14825,7 +13612,6 @@
                           append coord $ .unwrap $ first cursor
                           , paint-leaf
                       , &unit
-          :examples $ []
           :schema $ quote $ Fn C Dynamic (List Dynamic)
             Fn C Shape (List Dynamic) (-> R) (:features :js-ffi)
             -> Unit
@@ -14856,11 +13642,10 @@
               is= 1 @ticked
               is= 2 @painted
             :tags $ #{} :frame-clock :unit
-        'paint-tree-with $ %{} 'CodeEntry (:doc |)
+        'paint-tree-with $ %{} 'CodeEntry
           :code $ quote $ defn paint-tree-with (ctx tree coord dispatch! elapsed tick? paint-leaf)
             when tick? $ tick-tree tree dispatch! elapsed
             paint-tree-only-with ctx tree coord paint-leaf
-          :examples $ []
           :schema $ quote $ Fn C Dynamic (List Dynamic) Dynamic Number Bool
             Fn C Shape (List Dynamic) (-> R) (:features :js-ffi)
             -> Unit
@@ -14885,21 +13670,19 @@
                 , 0 false $ fn (ctx shape coord) &unit
               is= 0.25 @seen
             :tags $ #{} :frame-clock :unit
-        'pi-ratio $ %{} 'CodeEntry (:doc |)
+        'pi-ratio $ %{} 'CodeEntry
           :code $ quote $ def pi-ratio 0.017453292519943295
-          :examples $ []
           :schema $ quote Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.render.paint
-          :require
-            quamolit.util.string :refer $ hsl
-            quamolit.types :refer $ Component Shape
-            quamolit.util.string :refer $ gen-id!
-            quamolit.math :refer $ bound-opacity point-times point-add
-            quamolit.global :refer $ *transforms-memory *tracked-transform *touch-event-areas
-            js-ffi.browser :refer $ image-create image-src!
-            calcit.test :refer $ is=
-            quamolit.frame-eval :refer $ tick-tree
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.render.paint $ :require
+          quamolit.util.string :refer $ hsl
+          quamolit.types :refer $ Component Shape
+          quamolit.util.string :refer $ gen-id!
+          quamolit.math :refer $ bound-opacity point-times point-add
+          quamolit.global :refer $ *transforms-memory *tracked-transform *touch-event-areas
+          js-ffi.browser :refer $ image-create image-src!
+          calcit.test :refer $ is=
+          quamolit.frame-eval :refer $ tick-tree
     'quamolit.replay-archive $ %{} 'FileEntry
       :defs $ {}
         'ReplayArchive $ %{} 'CodeEntry (:doc "|完整 tick 输入日志与有界最近检查点的不可变 CPU 回放档案；原点永久保留。")
@@ -14910,7 +13693,6 @@
             :checkpoints $ List $ quamolit.fixed-step/SimulationState S
             :stride Number
             :max-checkpoints Number
-          :examples $ []
           :schema $ quote StructDef
         'nearest-checkpoint $ %{} 'CodeEntry (:doc "|内部按目标 tick 选择最近的不晚于目标的检查点；找不到则使用原点。")
           :code $ quote $ defn nearest-checkpoint (checkpoints target best)
@@ -14922,7 +13704,6 @@
                   <= (:tick candidate) target
                   , candidate best
               recur (rest checkpoints) target next-best
-          :examples $ []
           :schema $ quote $ Fn
             List $ fixed/SimulationState S
             , Number (fixed/SimulationState S)
@@ -14944,7 +13725,6 @@
                   rest checkpoints
                   , checkpoints
               ReplayArchive :origin (:origin archive) :latest next-state :inputs next-inputs :checkpoints retained :stride (:stride archive) :max-checkpoints $ :max-checkpoints archive
-          :examples $ []
           :schema $ quote $ Fn (ReplayArchive S I) I
             Fn S I Number Number $ -> S
             -> $ ReplayArchive S I
@@ -14969,7 +13749,6 @@
         'reset-archive $ %{} 'CodeEntry (:doc "|清空输入与额外检查点，保留原点和策略以重新开始。")
           :code $ quote $ defn reset-archive (archive)
             ReplayArchive :origin (:origin archive) :latest (:origin archive) :inputs ({}) :checkpoints ([]) :stride (:stride archive) :max-checkpoints $ :max-checkpoints archive
-          :examples $ []
           :schema $ quote $ Fn (ReplayArchive S I)
             -> $ ReplayArchive S I
             :generics S I
@@ -14981,7 +13760,6 @@
             let
                 checkpoint $ nearest-checkpoint (:checkpoints archive) target-tick $ :origin archive
               fixed/advance-simulation checkpoint target-tick (:inputs archive) max-steps update-state
-          :examples $ []
           :schema $ quote $ Fn (ReplayArchive S I) Number Number
             Fn S I Number Number $ -> S
             -> $ fixed/SimulationState S
@@ -15016,7 +13794,6 @@
             assert |invalid-archive-capacity $ and (motion/finite-number? max-checkpoints) (>= max-checkpoints 0)
               = max-checkpoints $ floor max-checkpoints
             ReplayArchive :origin origin :latest origin :inputs ({}) :checkpoints ([]) :stride stride :max-checkpoints max-checkpoints
-          :examples $ []
           :schema $ quote $ Fn (fixed/SimulationState S) Number Number
             -> $ ReplayArchive S I
             :generics S I
@@ -15032,75 +13809,61 @@
               is-throws $ start-archive origin 2 1.5
               is-throws $ start-archive origin 2 $ / 1 0
             :tags $ #{} :replay-archive :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.replay-archive
-          :require (quamolit.fixed-step :as fixed) (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.replay-archive $ :require (quamolit.fixed-step :as fixed) (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.resource-lifecycle $ %{} 'FileEntry
       :defs $ {}
-        'EvictionResult $ %{} 'CodeEntry (:doc |)
+        'EvictionResult $ %{} 'CodeEntry
           :code $ quote $ defstruct EvictionResult
             :entries $ List quamolit.resource-lifecycle/RegistryEntry
             :freed-bytes Number
             :actions $ List quamolit.resource-lifecycle/RegistryAction
-          :examples $ []
           :schema $ quote StructDef
-        'RegistryAction $ %{} 'CodeEntry (:doc |)
+        'RegistryAction $ %{} 'CodeEntry
           :code $ quote $ defenum RegistryAction (:resource quamolit.resource-lifecycle/ResourceIdentity quamolit.resource-lifecycle/ResourceAction)
-          :examples $ []
           :schema $ quote EnumDef
-        'RegistryEntry $ %{} 'CodeEntry (:doc |)
+        'RegistryEntry $ %{} 'CodeEntry
           :code $ quote $ defstruct RegistryEntry (:state quamolit.resource-lifecycle/ResourceState) (:references Number) (:bytes Number) (:last-used Number)
-          :examples $ []
           :schema $ quote StructDef
-        'RegistryMetrics $ %{} 'CodeEntry (:doc |)
+        'RegistryMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct RegistryMetrics (:resident Number) (:leased Number) (:idle Number) (:resident-bytes Number) (:loads Number) (:evictions Number)
-          :examples $ []
           :schema $ quote StructDef
-        'RegistryRebuild $ %{} 'CodeEntry (:doc |)
+        'RegistryRebuild $ %{} 'CodeEntry
           :code $ quote $ defstruct RegistryRebuild
             :entries $ List quamolit.resource-lifecycle/RegistryEntry
             :resident-bytes Number
             :loads Number
             :actions $ List quamolit.resource-lifecycle/RegistryAction
-          :examples $ []
           :schema $ quote StructDef
-        'RegistryTransition $ %{} 'CodeEntry (:doc |)
+        'RegistryTransition $ %{} 'CodeEntry
           :code $ quote $ defstruct RegistryTransition (:registry quamolit.resource-lifecycle/ResourceRegistry)
             :actions $ List quamolit.resource-lifecycle/RegistryAction
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceAction $ %{} 'CodeEntry (:doc |)
+        'ResourceAction $ %{} 'CodeEntry
           :code $ quote $ defenum ResourceAction (:load Number quamolit.resource-lifecycle/ResourceIdentity) (:install Number quamolit.resource-lifecycle/ResourceIdentity) (:release Number) (:wake-frame Number) (:show-error Number String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourceIdentity $ %{} 'CodeEntry (:doc |)
+        'ResourceIdentity $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceIdentity (:kind quamolit.resource-lifecycle/ResourceKind) (:id String) (:version Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceKind $ %{} 'CodeEntry (:doc |)
+        'ResourceKind $ %{} 'CodeEntry
           :code $ quote $ defenum ResourceKind (:image) (:texture) (:geometry) (:font) (:glyph) (:buffer) (:pipeline)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourcePhase $ %{} 'CodeEntry (:doc |)
+        'ResourcePhase $ %{} 'CodeEntry
           :code $ quote $ defenum ResourcePhase (:idle) (:loading) (:ready) (:error String) (:closed)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourceRegistry $ %{} 'CodeEntry (:doc |)
+        'ResourceRegistry $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceRegistry (:capacity-bytes Number) (:resident-bytes Number) (:clock Number) (:loads Number) (:evictions Number)
             :entries $ List quamolit.resource-lifecycle/RegistryEntry
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceState $ %{} 'CodeEntry (:doc |)
+        'ResourceState $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceState (:generation Number) (:identity quamolit.resource-lifecycle/ResourceIdentity) (:phase quamolit.resource-lifecycle/ResourcePhase) (:attempts Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceTransition $ %{} 'CodeEntry (:doc |)
+        'ResourceTransition $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceTransition (:state quamolit.resource-lifecycle/ResourceState)
             :actions $ List quamolit.resource-lifecycle/ResourceAction
-          :examples $ []
           :schema $ quote StructDef
-        'acquire-registry $ %{} 'CodeEntry (:doc |)
+        'acquire-registry $ %{} 'CodeEntry
           :code $ quote $ defn acquire-registry (registry descriptor bytes)
             assert |invalid-resource-bytes $ and (valid-version? bytes) (> bytes 0)
             assert |resource-larger-than-registry $ <= bytes $ :capacity-bytes registry
@@ -15134,17 +13897,15 @@
                         , :evictions (:evictions base) :entries $ conj (:entries base) entry
                   registry-transition next $ concat (:actions prepared)
                     wrap-actions descriptor $ :actions requested
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry ResourceIdentity Number (-> RegistryTransition)
-        'close-registry $ %{} 'CodeEntry (:doc |)
+        'close-registry $ %{} 'CodeEntry
           :code $ quote $ defn close-registry (registry)
             let
                 actions $ close-registry-actions (:entries registry) (empty-registry-actions)
                 next $ ResourceRegistry :capacity-bytes (:capacity-bytes registry) :resident-bytes 0 :clock (:clock registry) :loads (:loads registry) :evictions (:evictions registry) :entries $ empty-registry-entries
               registry-transition next actions
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry (-> RegistryTransition)
-        'close-registry-actions $ %{} 'CodeEntry (:doc |)
+        'close-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn close-registry-actions (entries actions)
             if (empty? entries) actions $ let
                 entry $ assert-type (-> entries first .unwrap) RegistryEntry
@@ -15152,10 +13913,9 @@
                 resource-id $ :identity $ :state entry
               recur (rest entries)
                 concat actions $ wrap-actions resource-id $ :actions closed
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) (List RegistryAction)
             -> $ List RegistryAction
-        'close-resource $ %{} 'CodeEntry (:doc |)
+        'close-resource $ %{} 'CodeEntry
           :code $ quote $ defn close-resource (state)
             let
                 next $ struct-with state
@@ -15165,29 +13925,24 @@
                 phase-holds-host? $ :phase state
                 transition next $ [] $ ResourceAction :release (:generation state)
                 transition next $ empty-actions
-          :examples $ []
           :schema $ quote $ Fn ResourceState (-> ResourceTransition)
-        'contains-entry? $ %{} 'CodeEntry (:doc |)
+        'contains-entry? $ %{} 'CodeEntry
           :code $ quote $ defn contains-entry? (entries descriptor)
             any? entries $ fn (entry) (same-identity? entry descriptor)
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) ResourceIdentity (-> Bool)
-        'empty-actions $ %{} 'CodeEntry (:doc |)
+        'empty-actions $ %{} 'CodeEntry
           :code $ quote $ defn empty-actions () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List ResourceAction
-        'empty-registry-actions $ %{} 'CodeEntry (:doc |)
+        'empty-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn empty-registry-actions () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List RegistryAction
-        'empty-registry-entries $ %{} 'CodeEntry (:doc |)
+        'empty-registry-entries $ %{} 'CodeEntry
           :code $ quote $ defn empty-registry-entries () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List RegistryEntry
-        'evict-first-idle $ %{} 'CodeEntry (:doc |)
+        'evict-first-idle $ %{} 'CodeEntry
           :code $ quote $ defn evict-first-idle (entries retained)
             assert |resource-registry-capacity-exhausted $ not $ empty? entries
             let
@@ -15201,9 +13956,8 @@
                     concat retained $ rest entries
                     , :freed-bytes (:bytes entry) :actions $ wrap-actions resource-id $ :actions closed
                 recur (rest entries) (conj retained entry)
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) (List RegistryEntry) (-> EvictionResult)
-        'evict-oldest $ %{} 'CodeEntry (:doc |)
+        'evict-oldest $ %{} 'CodeEntry
           :code $ quote $ defn evict-oldest (registry)
             let
                 result $ evict-first-idle (:entries registry) (empty-registry-entries)
@@ -15213,9 +13967,8 @@
                     inc $ :evictions registry
                     , :entries $ :entries result
               registry-transition next $ :actions result
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry (-> RegistryTransition)
-        'failed-registry $ %{} 'CodeEntry (:doc |)
+        'failed-registry $ %{} 'CodeEntry
           :code $ quote $ defn failed-registry (registry descriptor generation message)
             if
               contains-entry? (:entries registry) descriptor
@@ -15227,41 +13980,35 @@
                     replace-entry (:entries registry) descriptor next-entry
                 registry-transition next $ wrap-actions descriptor $ :actions resolved
               registry-transition registry $ stale-registry-actions descriptor generation
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry ResourceIdentity Number String (-> RegistryTransition)
-        'find-entry $ %{} 'CodeEntry (:doc |)
+        'find-entry $ %{} 'CodeEntry
           :code $ quote $ defn find-entry (entries descriptor)
             assert |missing-resource-registry-entry $ not $ empty? entries
             let
                 entry $ assert-type (-> entries first .unwrap) RegistryEntry
               if (same-identity? entry descriptor) entry $ recur (rest entries) descriptor
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) ResourceIdentity (-> RegistryEntry)
-        'image-resource $ %{} 'CodeEntry (:doc |)
+        'image-resource $ %{} 'CodeEntry
           :code $ quote $ defn image-resource (id version)
             resource (ResourceKind :image) id version
-          :examples $ []
           :schema $ quote $ Fn String Number (-> ResourceIdentity)
-        'initial-registry $ %{} 'CodeEntry (:doc |)
+        'initial-registry $ %{} 'CodeEntry
           :code $ quote $ defn initial-registry (capacity-bytes)
             assert |invalid-resource-registry-capacity $ and (valid-version? capacity-bytes) (> capacity-bytes 0)
             ResourceRegistry :capacity-bytes capacity-bytes :resident-bytes 0 :clock 0 :loads 0 :evictions 0 :entries $ empty-registry-entries
-          :examples $ []
           :schema $ quote $ Fn Number (-> ResourceRegistry)
-        'initial-state $ %{} 'CodeEntry (:doc |)
+        'initial-state $ %{} 'CodeEntry
           :code $ quote $ defn initial-state (descriptor)
             ResourceState :generation 0 :identity descriptor :phase (ResourcePhase :idle) :attempts 0
-          :examples $ []
           :schema $ quote $ Fn ResourceIdentity (-> ResourceState)
-        'phase-holds-host? $ %{} 'CodeEntry (:doc |)
+        'phase-holds-host? $ %{} 'CodeEntry
           :code $ quote $ defn phase-holds-host? (phase)
             match phase
               (:loading) true
               (:ready) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn ResourcePhase (-> Bool)
-        'prepare-capacity $ %{} 'CodeEntry (:doc |)
+        'prepare-capacity $ %{} 'CodeEntry
           :code $ quote $ defn prepare-capacity (registry required actions)
             if
               <=
@@ -15271,9 +14018,8 @@
               let
                   evicted $ evict-oldest registry
                 recur (:registry evicted) required $ concat actions $ :actions evicted
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry Number (List RegistryAction) (-> RegistryTransition)
-        'ready-registry $ %{} 'CodeEntry (:doc |)
+        'ready-registry $ %{} 'CodeEntry
           :code $ quote $ defn ready-registry (registry descriptor generation)
             if
               contains-entry? (:entries registry) descriptor
@@ -15285,9 +14031,8 @@
                     replace-entry (:entries registry) descriptor next-entry
                 registry-transition next $ wrap-actions descriptor $ :actions resolved
               registry-transition registry $ stale-registry-actions descriptor generation
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry ResourceIdentity Number (-> RegistryTransition)
-        'rebuild-registry $ %{} 'CodeEntry (:doc |)
+        'rebuild-registry $ %{} 'CodeEntry
           :code $ quote $ defn rebuild-registry (registry)
             let
                 rebuilt $ rebuild-registry-entries (:entries registry) (empty-registry-entries) 0 0 $ empty-registry-actions
@@ -15295,9 +14040,8 @@
                   + (:loads registry) (:loads rebuilt)
                   , :evictions (:evictions registry) :entries $ :entries rebuilt
               registry-transition next $ :actions rebuilt
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry (-> RegistryTransition)
-        'rebuild-registry-entries $ %{} 'CodeEntry (:doc |)
+        'rebuild-registry-entries $ %{} 'CodeEntry
           :code $ quote $ defn rebuild-registry-entries (entries retained resident-bytes loads actions)
             if (empty? entries)
               RegistryRebuild :entries retained :resident-bytes resident-bytes :loads loads :actions actions
@@ -15317,9 +14061,8 @@
                       + resident-bytes $ :bytes entry
                       inc loads
                       concat actions next-actions
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) (List RegistryEntry) Number Number (List RegistryAction) (-> RegistryRebuild)
-        'registry-metrics $ %{} 'CodeEntry (:doc |)
+        'registry-metrics $ %{} 'CodeEntry
           :code $ quote $ defn registry-metrics (registry)
             let
                 leased $ .len $ filter (:entries registry)
@@ -15327,13 +14070,11 @@
                     > (:references entry) 0
                 resident $ .len $ :entries registry
               RegistryMetrics :resident resident :leased leased :idle (- resident leased) :resident-bytes (:resident-bytes registry) :loads (:loads registry) :evictions $ :evictions registry
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry (-> RegistryMetrics)
-        'registry-transition $ %{} 'CodeEntry (:doc |)
+        'registry-transition $ %{} 'CodeEntry
           :code $ quote $ defn registry-transition (registry actions) (RegistryTransition :registry registry :actions actions)
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry (List RegistryAction) (-> RegistryTransition)
-        'release-registry $ %{} 'CodeEntry (:doc |)
+        'release-registry $ %{} 'CodeEntry
           :code $ quote $ defn release-registry (registry descriptor)
             assert |missing-resource-registry-entry $ contains-entry? (:entries registry) descriptor
             let
@@ -15345,16 +14086,14 @@
                   , :bytes (:bytes entry) :last-used next-clock
                 next $ ResourceRegistry :capacity-bytes (:capacity-bytes registry) :resident-bytes (:resident-bytes registry) :clock next-clock :loads (:loads registry) :evictions (:evictions registry) :entries $ touch-entry (:entries registry) descriptor next-entry
               registry-transition next $ empty-registry-actions
-          :examples $ []
           :schema $ quote $ Fn ResourceRegistry ResourceIdentity (-> RegistryTransition)
-        'replace-entry $ %{} 'CodeEntry (:doc |)
+        'replace-entry $ %{} 'CodeEntry
           :code $ quote $ defn replace-entry (entries descriptor next-entry)
             map entries $ fn (entry)
               if (same-identity? entry descriptor) next-entry entry
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) ResourceIdentity RegistryEntry
             -> $ List RegistryEntry
-        'request-resource $ %{} 'CodeEntry (:doc |)
+        'request-resource $ %{} 'CodeEntry
           :code $ quote $ defn request-resource (state descriptor)
             let
                 reusable? $ and
@@ -15375,9 +14114,8 @@
                       ResourceAction :release $ :generation state
                       , load
                     transition next $ [] load
-          :examples $ []
           :schema $ quote $ Fn ResourceState ResourceIdentity (-> ResourceTransition)
-        'resource $ %{} 'CodeEntry (:doc |)
+        'resource $ %{} 'CodeEntry
           :code $ quote $ defn resource (kind id version)
             assert |invalid-resource-id $ match (try-decode-map-as id String)
               (:ok text)
@@ -15385,9 +14123,8 @@
               (:err _) false
             assert |invalid-resource-version $ valid-version? version
             ResourceIdentity :kind kind :id id :version version
-          :examples $ []
           :schema $ quote $ Fn ResourceKind String Number (-> ResourceIdentity)
-        'resource-failed $ %{} 'CodeEntry (:doc |)
+        'resource-failed $ %{} 'CodeEntry
           :code $ quote $ defn resource-failed (state generation message)
             if
               or
@@ -15397,9 +14134,8 @@
               transition
                 struct-with state $ :phase $ ResourcePhase :error message
                 [] (ResourceAction :release generation) (ResourceAction :show-error generation message) (ResourceAction :wake-frame generation)
-          :examples $ []
           :schema $ quote $ Fn ResourceState Number String (-> ResourceTransition)
-        'resource-ready $ %{} 'CodeEntry (:doc |)
+        'resource-ready $ %{} 'CodeEntry
           :code $ quote $ defn resource-ready (state generation)
             if
               or
@@ -15411,33 +14147,28 @@
                 []
                   ResourceAction :install generation $ :identity state
                   ResourceAction :wake-frame generation
-          :examples $ []
           :schema $ quote $ Fn ResourceState Number (-> ResourceTransition)
-        'same-identity? $ %{} 'CodeEntry (:doc |)
+        'same-identity? $ %{} 'CodeEntry
           :code $ quote $ defn same-identity? (entry descriptor)
             = descriptor $ :identity $ :state entry
-          :examples $ []
           :schema $ quote $ Fn RegistryEntry ResourceIdentity (-> Bool)
-        'stale-registry-actions $ %{} 'CodeEntry (:doc |)
+        'stale-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn stale-registry-actions (descriptor generation)
             [] $ RegistryAction :resource descriptor $ ResourceAction :release generation
-          :examples $ []
           :schema $ quote $ Fn ResourceIdentity Number
             -> $ List RegistryAction
-        'touch-entry $ %{} 'CodeEntry (:doc |)
+        'touch-entry $ %{} 'CodeEntry
           :code $ quote $ defn touch-entry (entries descriptor next-entry)
             conj
               filter entries $ fn (entry)
                 not $ same-identity? entry descriptor
               , next-entry
-          :examples $ []
           :schema $ quote $ Fn (List RegistryEntry) ResourceIdentity RegistryEntry
             -> $ List RegistryEntry
-        'transition $ %{} 'CodeEntry (:doc |)
+        'transition $ %{} 'CodeEntry
           :code $ quote $ defn transition (state actions) (ResourceTransition :state state :actions actions)
-          :examples $ []
           :schema $ quote $ Fn ResourceState (List ResourceAction) (-> ResourceTransition)
-        'valid-version? $ %{} 'CodeEntry (:doc |)
+        'valid-version? $ %{} 'CodeEntry
           :code $ quote $ defn valid-version? (version)
             match (try-decode-map-as version Number)
               (:ok n)
@@ -15446,66 +14177,54 @@
                   >= n 0
                   = n $ round n
               (:err _) false
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-        'wrap-actions $ %{} 'CodeEntry (:doc |)
+        'wrap-actions $ %{} 'CodeEntry
           :code $ quote $ defn wrap-actions (descriptor actions)
             map actions $ fn (action) (RegistryAction :resource descriptor action)
-          :examples $ []
           :schema $ quote $ Fn ResourceIdentity (List ResourceAction)
             -> $ List RegistryAction
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.resource-lifecycle
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.resource-lifecycle
     'quamolit.resource-load-queue $ %{} 'FileEntry
       :defs $ {}
-        'ResourceLoadEnqueue $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadEnqueue $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadEnqueue (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :outcome quamolit.resource-load-queue/ResourceLoadEnqueueOutcome
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadEnqueueOutcome $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadEnqueueOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum ResourceLoadEnqueueOutcome (:queued quamolit.resource-load-queue/ResourceLoadTask) (:deduplicated quamolit.resource-load-queue/ResourceLoadTask) (:backpressured)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourceLoadFinish $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadFinish $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadFinish (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :outcome quamolit.resource-load-queue/ResourceLoadFinishOutcome
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadFinishOutcome $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadFinishOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum ResourceLoadFinishOutcome (:accepted quamolit.resource-load-queue/ResourceLoadTask) (:discarded quamolit.resource-load-queue/ResourceLoadTask) (:unknown)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourceLoadMetrics $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadMetrics (:pending Number) (:running Number) (:cancelled-running Number) (:available Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadPriority $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadPriority $ %{} 'CodeEntry
           :code $ quote $ defenum ResourceLoadPriority (:background) (:normal) (:interactive)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResourceLoadQueue $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadQueue $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadQueue (:concurrency-limit Number) (:pending-limit Number) (:next-token Number) (:next-sequence Number)
             :pending $ List quamolit.resource-load-queue/ResourceLoadTask
             :running $ List quamolit.resource-load-queue/ResourceLoadSlot
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadSlot $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadSlot $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadSlot (:task quamolit.resource-load-queue/ResourceLoadTask) (:cancelled? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadTake $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadTake $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadTake (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :task $ Option quamolit.resource-load-queue/ResourceLoadTask
-          :examples $ []
           :schema $ quote StructDef
-        'ResourceLoadTask $ %{} 'CodeEntry (:doc |)
+        'ResourceLoadTask $ %{} 'CodeEntry
           :code $ quote $ defstruct ResourceLoadTask (:token Number) (:device-generation Number) (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number)
             :priority quamolit.resource-load-queue/ResourceLoadPriority
             :sequence Number
-          :examples $ []
           :schema $ quote StructDef
-        'cancel-resource-loads $ %{} 'CodeEntry (:doc |)
+        'cancel-resource-loads $ %{} 'CodeEntry
           :code $ quote $ defn cancel-resource-loads (queue descriptor)
             let
                 next-pending $ filter (:pending queue)
@@ -15518,9 +14237,8 @@
                       ResourceLoadSlot :task (:task slot) :cancelled? true
                       , slot
               ResourceLoadQueue :concurrency-limit (:concurrency-limit queue) :pending-limit (:pending-limit queue) :next-token (:next-token queue) :next-sequence (:next-sequence queue) :pending next-pending :running next-running
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue resource/ResourceIdentity (-> ResourceLoadQueue)
-        'cancel-stale-device-loads $ %{} 'CodeEntry (:doc |)
+        'cancel-stale-device-loads $ %{} 'CodeEntry
           :code $ quote $ defn cancel-stale-device-loads (queue active-device-generation)
             let
                 next-pending $ filter (:pending queue)
@@ -15532,9 +14250,8 @@
                       = active-device-generation $ :device-generation $ :task slot
                       , slot $ ResourceLoadSlot :task (:task slot) :cancelled? true
               ResourceLoadQueue :concurrency-limit (:concurrency-limit queue) :pending-limit (:pending-limit queue) :next-token (:next-token queue) :next-sequence (:next-sequence queue) :pending next-pending :running next-running
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue Number (-> ResourceLoadQueue)
-        'enqueue-load $ %{} 'CodeEntry (:doc |)
+        'enqueue-load $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-load (queue device-generation descriptor resource-generation priority)
             assert |invalid-load-device-generation $ match (try-decode-map-as device-generation Number)
               (:ok value) (> value 0)
@@ -15583,18 +14300,16 @@
                               inc $ :next-sequence queue
                               , :pending (conj next-pending task) :running next-running
                         ResourceLoadEnqueue :queue next :outcome $ ResourceLoadEnqueueOutcome :queued task
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue Number resource/ResourceIdentity Number ResourceLoadPriority (-> ResourceLoadEnqueue)
-        'find-pending-load $ %{} 'CodeEntry (:doc |)
+        'find-pending-load $ %{} 'CodeEntry
           :code $ quote $ defn find-pending-load (tasks device-generation descriptor resource-generation)
             if (empty? tasks) None $ let
                 task $ assert-type (-> tasks first .unwrap) ResourceLoadTask
               if (same-load-request? task device-generation descriptor resource-generation) (Some task)
                 recur (rest tasks) device-generation descriptor resource-generation
-          :examples $ []
           :schema $ quote $ Fn (List ResourceLoadTask) Number resource/ResourceIdentity Number
             -> $ Option ResourceLoadTask
-        'find-running-load $ %{} 'CodeEntry (:doc |)
+        'find-running-load $ %{} 'CodeEntry
           :code $ quote $ defn find-running-load (slots device-generation descriptor resource-generation)
             if (empty? slots) None $ let
                 slot $ assert-type (-> slots first .unwrap) ResourceLoadSlot
@@ -15605,10 +14320,9 @@
                   same-load-request? task device-generation descriptor resource-generation
                 Some task
                 recur (rest slots) device-generation descriptor resource-generation
-          :examples $ []
           :schema $ quote $ Fn (List ResourceLoadSlot) Number resource/ResourceIdentity Number
             -> $ Option ResourceLoadTask
-        'finish-load $ %{} 'CodeEntry (:doc |)
+        'finish-load $ %{} 'CodeEntry
           :code $ quote $ defn finish-load (queue token)
             let
                 matched $ filter (:running queue)
@@ -15625,9 +14339,8 @@
                   ResourceLoadFinish :queue next :outcome $ if (:cancelled? slot)
                     ResourceLoadFinishOutcome :discarded $ :task slot
                     ResourceLoadFinishOutcome :accepted $ :task slot
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue Number (-> ResourceLoadFinish)
-        'initial-load-queue $ %{} 'CodeEntry (:doc |)
+        'initial-load-queue $ %{} 'CodeEntry
           :code $ quote $ defn initial-load-queue (concurrency-limit pending-limit)
             assert |invalid-resource-load-concurrency $ match (try-decode-map-as concurrency-limit Number)
               (:ok value) (> value 0)
@@ -15636,9 +14349,8 @@
               (:ok value) (> value 0)
               (:err _) false
             ResourceLoadQueue :concurrency-limit concurrency-limit :pending-limit pending-limit :next-token 1 :next-sequence 1 :pending ([]) :running $ []
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> ResourceLoadQueue)
-        'load-queue-metrics $ %{} 'CodeEntry (:doc |)
+        'load-queue-metrics $ %{} 'CodeEntry
           :code $ quote $ defn load-queue-metrics (queue)
             let
                 running-count $ .len $ :running queue
@@ -15648,32 +14360,28 @@
               ResourceLoadMetrics :pending
                 .len $ :pending queue
                 , :running running-count :cancelled-running cancelled :available $ if (> available 0) available 0
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue (-> ResourceLoadMetrics)
-        'priority-rank $ %{} 'CodeEntry (:doc |)
+        'priority-rank $ %{} 'CodeEntry
           :code $ quote $ defn priority-rank (priority)
             match priority
               (:background) 0
               (:normal) 1
               (:interactive) 2
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadPriority (-> Number)
-        'same-load-request? $ %{} 'CodeEntry (:doc |)
+        'same-load-request? $ %{} 'CodeEntry
           :code $ quote $ defn same-load-request? (task device-generation descriptor resource-generation)
             and
               = device-generation $ :device-generation task
               = descriptor $ :identity task
               = resource-generation $ :resource-generation task
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadTask Number resource/ResourceIdentity Number (-> Bool)
-        'same-logical-resource? $ %{} 'CodeEntry (:doc |)
+        'same-logical-resource? $ %{} 'CodeEntry
           :code $ quote $ defn same-logical-resource? (a b)
             and
               = (:kind a) (:kind b)
               = (:id a) (:id b)
-          :examples $ []
           :schema $ quote $ Fn resource/ResourceIdentity resource/ResourceIdentity (-> Bool)
-        'take-load $ %{} 'CodeEntry (:doc |)
+        'take-load $ %{} 'CodeEntry
           :code $ quote $ defn take-load (queue)
             if
               or
@@ -15690,9 +14398,8 @@
                       not= (:token candidate) (:token task)
                   next $ ResourceLoadQueue :concurrency-limit (:concurrency-limit queue) :pending-limit (:pending-limit queue) :next-token (:next-token queue) :next-sequence (:next-sequence queue) :pending next-pending :running $ conj (:running queue) (ResourceLoadSlot :task task :cancelled? false)
                 ResourceLoadTake :queue next :task $ Some task
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadQueue (-> ResourceLoadTake)
-        'task-order $ %{} 'CodeEntry (:doc |)
+        'task-order $ %{} 'CodeEntry
           :code $ quote $ defn task-order (a b)
             let
                 pa $ priority-rank $ :priority a
@@ -15700,16 +14407,13 @@
               if (= pa pb)
                 - (:sequence a) (:sequence b)
                 - pb pa
-          :examples $ []
           :schema $ quote $ Fn ResourceLoadTask ResourceLoadTask (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.resource-load-queue
-          :require $ quamolit.resource-lifecycle :as resource
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.resource-load-queue $ :require (quamolit.resource-lifecycle :as resource)
     'quamolit.retained-component $ %{} 'FileEntry
       :defs $ {}
         'BoundScalar $ %{} 'CodeEntry (:doc "|构建时解析的标量绑定：节点索引、目标与描述符，不含宿主句柄。")
           :code $ quote $ defstruct BoundScalar (:index Number) (:target quamolit.scene-ir/ScalarTarget) (:descriptor quamolit.motion/ScalarDescriptor)
-          :examples $ []
           :schema $ quote StructDef
         'ComponentPlan $ %{} 'CodeEntry
           :doc "|不可变组件保留计划；静态节点共享，更新返回新计划。计数为逻辑操作次数，不代表内存字节或 GPU 性能。"
@@ -15723,28 +14427,23 @@
             :transforms $ List quamolit.scene-ir/Matrix2D
             :transform-sampler quamolit.retained-component/TransformSampler
             :transform-samples Number
-          :examples $ []
           :schema $ quote StructDef
         'ExecutionDeclaration $ %{} 'CodeEntry (:doc "|统一组件执行声明：纯 Scene/Motion 描述 + 可选 CPU 变换提供者。")
           :code $ quote $ defstruct ExecutionDeclaration (:component quamolit.component-sample/ComponentDeclaration) (:transforms quamolit.retained-component/TransformSampler)
-          :examples $ []
           :schema $ quote StructDef
         'TransformMotion $ %{} 'CodeEntry
           :doc "|可序列化标准变换数据：constant为完整矩阵，trs按绝对时间独立采样。当前仅CPU参考与保留计划接线，尚未实现GPU变换kernel；任意闭包保留TransformSampler :cpu。"
           :code $ quote $ defenum TransformMotion (:constant quamolit.scene-ir/Matrix2D) (:trs quamolit.retained-component/TrsMotion)
-          :examples $ []
           :schema $ quote EnumDef
         'TransformSampler $ %{} 'CodeEntry
           :doc "|组件变换提供者：none、任意CPU函数或按Scene节点顺序一一对应的标准TransformMotion列表。标准数据不含闭包；数量严格匹配，当前时间采样在Calcit，GPU标准变换kernel尚未接通。"
           :code $ quote $ defenum TransformSampler (:none)
             :cpu $ Fn Number $ -> (List quamolit.scene-ir/Matrix2D)
             :motions $ List quamolit.retained-component/TransformMotion
-          :examples $ []
           :schema $ quote EnumDef
         'TrsMotion $ %{} 'CodeEntry
           :doc "|标准二维变换数据：x/y为CSS像素平移，rotation为顺时针弧度，scale-x/y允许镜像与零缩放，pivot为局部坐标。矩阵顺序T(x,y)·T(pivot)·R·S·T(-pivot)，不包含闭包或宿主。各字段沿用ScalarDescriptor时间/身份规则，修改须提升组件实际依赖版本。"
           :code $ quote $ defstruct TrsMotion (:x quamolit.motion/ScalarDescriptor) (:y quamolit.motion/ScalarDescriptor) (:rotation quamolit.motion/ScalarDescriptor) (:scale-x quamolit.motion/ScalarDescriptor) (:scale-y quamolit.motion/ScalarDescriptor) (:pivot quamolit.motion/Vec2)
-          :examples $ []
           :schema $ quote StructDef
         'build-component-plan $ %{} 'CodeEntry
           :doc "|声明并验证一次组件，解析 Motion 引用，直接生成首个指定时间帧；所有业务处理在 Calcit。"
@@ -15760,7 +14459,6 @@
                   slots $ compile-slots (:nodes document) descriptors 0 $ empty-slots
                   nodes $ evaluate-slots slots (:nodes document) (:time request)
                 ComponentPlan :id (:id request) :time (:time request) :versions (:versions request) :scene (scene/SceneDocument :nodes nodes) :slots slots :declarations 1 :plan-builds 1 :binding-samples (.len slots) :node-writes (.len slots) :skipped-updates 0 :transforms (empty-transforms) :transform-sampler (TransformSampler :none) :transform-samples 0
-          :examples $ []
           :schema $ quote $ Fn (component/ComponentRequest P M I R V)
             Fn P M I R V $ -> component/ComponentDeclaration
             -> ComponentPlan
@@ -15778,7 +14476,6 @@
                   :time request
               struct-with base (:transform-sampler sampler) (:transforms transforms)
                 :transform-samples $ if (transform-active? sampler) 1 0
-          :examples $ []
           :schema $ quote $ Fn (component/ComponentRequest P M I R V)
             Fn P M I R V $ -> ExecutionDeclaration
             -> ComponentPlan
@@ -15790,7 +14487,6 @@
                 next $ foldl (:bindings node) slots $ fn (acc item)
                   append acc $ BoundScalar :index index :target (:target item) :descriptor $ binding/find-descriptor descriptors (:motion-id item) (:version item)
               recur (rest nodes) descriptors (inc index) next
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) (List motion/ScalarDescriptor) Number (List BoundScalar)
             -> $ List BoundScalar
         'draw-plan! $ %{} 'CodeEntry
@@ -15815,16 +14511,13 @@
                   canvas/draw-content! context $ :content node
                   context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost ComponentPlan (-> Unit) (:features :js-ffi)
-        'empty-slots $ %{} 'CodeEntry (:doc |)
+        'empty-slots $ %{} 'CodeEntry
           :code $ quote $ defn empty-slots () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List BoundScalar
-        'empty-transforms $ %{} 'CodeEntry (:doc |)
+        'empty-transforms $ %{} 'CodeEntry
           :code $ quote $ defn empty-transforms () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene/Matrix2D
         'evaluate-slots $ %{} 'CodeEntry (:doc "|只更新预编译绑定；持久列表保留其他节点。失败不会修改调用者持有的旧帧。")
@@ -15837,10 +14530,9 @@
                 assert |invalid-retained-content $ scene/valid-content? content
                 assoc current (:index slot)
                   struct-with node $ :content content
-          :examples $ []
           :schema $ quote $ Fn (List BoundScalar) (List scene/SceneNode) Number
             -> $ List scene/SceneNode
-        'evaluate-transforms $ %{} 'CodeEntry (:doc |)
+        'evaluate-transforms $ %{} 'CodeEntry
           :code $ quote $ defn evaluate-transforms (sampler size time)
             match sampler
               (:none) (empty-transforms)
@@ -15855,13 +14547,11 @@
                 do
                   assert |invalid-component-transform-count $ = size $ .len descriptions
                   .map descriptions $ fn (description) (sample-transform description time)
-          :examples $ []
           :schema $ quote $ Fn TransformSampler Number Number
             -> $ List scene/Matrix2D
-        'node-at $ %{} 'CodeEntry (:doc |)
+        'node-at $ %{} 'CodeEntry
           :code $ quote $ defn node-at (nodes index)
             -> (get nodes index) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) Number (-> scene/SceneNode)
         'sample-plan-at $ %{} 'CodeEntry
           :doc "|仅时间更新入口，支持乱序/重复/倒放；输入变更必须调用 update-component-plan 并提升相关版本。"
@@ -15890,7 +14580,6 @@
                     and (not same?)
                       transform-active? $ :transform-sampler plan
                     , 1 0
-          :examples $ []
           :schema $ quote $ Fn ComponentPlan Number (-> ComponentPlan)
         'sample-transform $ %{} 'CodeEntry (:doc "|按有限绝对时间采样标准变换，并拒绝非法或溢出的矩阵；CPU正确性参考，不是GPU采样器。")
           :code $ quote $ defn sample-transform (description time)
@@ -15901,7 +14590,6 @@
                   (:trs fields) (sample-trs fields time)
               assert |invalid-component-transform $ valid-transform? result
               , result
-          :examples $ []
           :schema $ quote $ Fn TransformMotion Number (-> scene/Matrix2D)
         'sample-trs $ %{} 'CodeEntry (:doc "|标准TRS内部矩阵计算；公共调用优先sample-transform，以保留最终有限性检查。")
           :code $ quote $ defn sample-trs (description time)
@@ -15923,15 +14611,13 @@
               scene/Matrix2D :a a :b b :c c :d d :e
                 - (+ x px) (* a px) (* c py)
                 , :f $ - (+ y py) (* b px) (* d py)
-          :examples $ []
           :schema $ quote $ Fn TrsMotion Number (-> scene/Matrix2D)
-        'transform-active? $ %{} 'CodeEntry (:doc |)
+        'transform-active? $ %{} 'CodeEntry
           :code $ quote $ defn transform-active? (sampler)
             match sampler
               (:none) false
               (:cpu sample) true
               (:motions descriptions) true
-          :examples $ []
           :schema $ quote $ Fn TransformSampler (-> Bool)
         'update-component-plan $ %{} 'CodeEntry
           :doc "|完整身份/版本不变时只采样绑定；任一版本或身份变更保守重声明。替换声明函数须提升 component 版本。"
@@ -15950,7 +14636,6 @@
                   :binding-samples $ + (:binding-samples previous) (:binding-samples next)
                   :node-writes $ + (:node-writes previous) (:node-writes next)
                   :skipped-updates $ :skipped-updates previous
-          :examples $ []
           :schema $ quote $ Fn ComponentPlan (component/ComponentRequest P M I R V)
             Fn P M I R V $ -> component/ComponentDeclaration
             -> ComponentPlan
@@ -15973,21 +14658,18 @@
                   :node-writes $ + (:node-writes previous) (:node-writes next)
                   :skipped-updates $ :skipped-updates previous
                   :transform-samples $ + (:transform-samples previous) (:transform-samples next)
-          :examples $ []
           :schema $ quote $ Fn ComponentPlan (component/ComponentRequest P M I R V)
             Fn P M I R V $ -> ExecutionDeclaration
             -> ComponentPlan
             :generics P M I R V
-        'valid-transform? $ %{} 'CodeEntry (:doc |)
+        'valid-transform? $ %{} 'CodeEntry
           :code $ quote $ defn valid-transform? (m)
             every?
               [] (:a m) (:b m) (:c m) (:d m) (:e m) (:f m)
               , motion/finite-number?
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.retained-component
-          :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.scene-binding :as binding) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.retained-component $ :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.scene-binding :as binding) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas)
     'quamolit.retained-path $ %{} 'FileEntry
       :defs $ {}
         'PathPlan $ %{} 'CodeEntry
@@ -15998,7 +14680,6 @@
             :transforms $ List quamolit.scene-ir/Matrix2D
             :samples Number
             :skipped Number
-          :examples $ []
           :schema $ quote StructDef
         'build-plan $ %{} 'CodeEntry
           :doc "|验证静态 Scene 并采样首帧，仅支持顶层、无绑定的折线；props 或采样器改变必须重新构建。"
@@ -16013,7 +14694,6 @@
                   .len $ :nodes document
                 every? transforms valid-transform?
               PathPlan :scene document :props props :sample sample :time time :transforms transforms :samples 1 :skipped 0
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument P Number
             Fn P Number $ -> $ List scene/Matrix2D
             -> $ PathPlan P
@@ -16043,9 +14723,8 @@
                     (:arc arc) (raise |unsupported-retained-path-scene)
                   context .restore!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost (PathPlan P) (-> Unit) (:generics P) (:features :js-ffi)
-        'path-node? $ %{} 'CodeEntry (:doc |)
+        'path-node? $ %{} 'CodeEntry
           :code $ quote $ defn path-node? (node)
             and
               empty? $ :parent node
@@ -16061,7 +14740,6 @@
                 (:cubic-path path) false
                 (:circle circle) false
                 (:arc arc) false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> Bool)
         'sample-plan-at $ %{} 'CodeEntry
           :doc "|仅更新时间；同时间跳过，保留静态 Scene/props 身份。采样器必须是纯函数，不读取外部可变状态。"
@@ -16081,23 +14759,20 @@
                   every? transforms valid-transform?
                 struct-with plan (:time time) (:transforms transforms)
                   :samples $ inc $ :samples plan
-          :examples $ []
           :schema $ quote $ Fn (PathPlan P) Number
             -> $ PathPlan P
             :generics P
-        'valid-transform? $ %{} 'CodeEntry (:doc |)
+        'valid-transform? $ %{} 'CodeEntry
           :code $ quote $ defn valid-transform? (m)
             every?
               [] (:a m) (:b m) (:c m) (:d m) (:e m) (:f m)
               , motion/finite-number?
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.retained-path
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.retained-path $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas)
     'quamolit.retained-scene $ %{} 'FileEntry
       :defs $ {}
-        'append-changed-revisions $ %{} 'CodeEntry (:doc |)
+        'append-changed-revisions $ %{} 'CodeEntry
           :code $ quote $ defn append-changed-revisions (remain lasts currents acc)
             if (empty? remain) acc $ let
                 key $ -> (first remain) .unwrap
@@ -16105,21 +14780,18 @@
                 curr $ -> (first currents) .unwrap
               recur (rest remain) (rest lasts) (rest currents)
                 if (= prev curr) acc $ append acc key
-          :examples $ []
           :schema $ quote $ Fn (List String) (List Number) (List Number) (List String)
             -> $ List String
-        'revision-keys $ %{} 'CodeEntry (:doc |)
+        'revision-keys $ %{} 'CodeEntry
           :code $ quote $ defn revision-keys () ([] |model |input |resources |viewport |quality |motion)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List String
-        'revision-reasons $ %{} 'CodeEntry (:doc |)
+        'revision-reasons $ %{} 'CodeEntry
           :code $ quote $ defn revision-reasons (initial? time last-time last-values current-values)
             if initial? ([] |initial)
               let
                   base $ if (= time last-time) ([]) ([] |time)
                 append-changed-revisions (revision-keys) last-values current-values base
-          :examples $ []
           :schema $ quote $ Fn Bool Number Number (List Number) (List Number)
             -> $ List String
           :tests $ [] $ %{} 'TestEntry (:name |reasons-classification)
@@ -16132,7 +14804,7 @@
               assert= ([] |input) (revision-reasons false 0.5 0.5 current next)
               assert= ([] |time |input) (revision-reasons false 1 0 current next)
             :tags $ #{} :retained-scene :unit
-        'sampled-value-valid? $ %{} 'CodeEntry (:doc |)
+        'sampled-value-valid? $ %{} 'CodeEntry
           :code $ quote $ defn sampled-value-valid? (kind field value)
             and
               = 0 $ - value value
@@ -16143,7 +14815,6 @@
               if (= kind |group)
                 and (>= value 0) (<= value 1)
                 , true
-          :examples $ []
           :schema $ quote $ Fn String String Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |value-validation-rules)
             :code $ quote $ do
@@ -16153,27 +14824,24 @@
               assert= false $ sampled-value-valid? |rect |x $ sqrt -1
               assert= true $ sampled-value-valid? |group |opacity 0.5
             :tags $ #{} :retained-scene :unit
-        'supported-target-field? $ %{} 'CodeEntry (:doc |)
+        'supported-target-field? $ %{} 'CodeEntry
           :code $ quote $ defn supported-target-field? (kind field)
             if (= kind |rect)
               or (= field |x) (= field |y) (= field |width) (= field |height)
               if (= kind |group) (= field |opacity) false
-          :examples $ []
           :schema $ quote $ Fn String String (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.retained-scene
-          :require $ quamolit.motion :as motion
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.retained-scene $ :require (quamolit.motion :as motion)
     'quamolit.scene-binding $ %{} 'FileEntry
       :defs $ {}
-        'apply-group-scalar $ %{} 'CodeEntry (:doc |)
+        'apply-group-scalar $ %{} 'CodeEntry
           :code $ quote $ defn apply-group-scalar (group target value)
             match target
               (:opacity)
                 scene-ir/GroupNode :transform (:transform group) :clip (:clip group) :opacity value
               _ $ raise |unsupported-group-binding
-          :examples $ []
           :schema $ quote $ Fn scene-ir/GroupNode scene-ir/ScalarTarget Number (-> scene-ir/GroupNode)
-        'apply-rect-scalar $ %{} 'CodeEntry (:doc |)
+        'apply-rect-scalar $ %{} 'CodeEntry
           :code $ quote $ defn apply-rect-scalar (rect target value)
             if
               match target
@@ -16221,9 +14889,8 @@
                         (:srgb-blue)
                           struct-with (:fill rect) (:b value)
                         _ $ :fill rect
-          :examples $ []
           :schema $ quote $ Fn scene-ir/RectNode scene-ir/ScalarTarget Number (-> scene-ir/RectNode)
-        'apply-scalar $ %{} 'CodeEntry (:doc |)
+        'apply-scalar $ %{} 'CodeEntry
           :code $ quote $ defn apply-scalar (content target value)
             match content
               (:group group)
@@ -16256,9 +14923,8 @@
                     scene-ir/SceneContent :arc $ struct-with arc $ :stroke
                       struct-with (:stroke arc) (:a value)
                   _ $ raise |unsupported-arc-binding
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneContent scene-ir/ScalarTarget Number (-> scene-ir/SceneContent)
-        'descriptor-pair-in? $ %{} 'CodeEntry (:doc |)
+        'descriptor-pair-in? $ %{} 'CodeEntry
           :code $ quote $ defn descriptor-pair-in? (descriptors id version)
             if (empty? descriptors) false $ let
                 descriptor $ first-descriptor descriptors
@@ -16267,19 +14933,16 @@
                   = id $ :id descriptor
                   = version $ :version descriptor
                 , true $ recur (rest descriptors) id version
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) String Number (-> Bool)
-        'empty-descriptors $ %{} 'CodeEntry (:doc |)
+        'empty-descriptors $ %{} 'CodeEntry
           :code $ quote $ defn empty-descriptors () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/ScalarDescriptor
-        'empty-nodes $ %{} 'CodeEntry (:doc |)
+        'empty-nodes $ %{} 'CodeEntry
           :code $ quote $ defn empty-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List scene-ir/SceneNode
-        'find-descriptor $ %{} 'CodeEntry (:doc |)
+        'find-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn find-descriptor (descriptors id version)
             if (empty? descriptors) (raise |missing-motion-descriptor)
               let
@@ -16289,24 +14952,20 @@
                     = id $ :id descriptor
                     = version $ :version descriptor
                   , descriptor $ recur (rest descriptors) id version
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) String Number (-> motion/ScalarDescriptor)
-        'first-binding $ %{} 'CodeEntry (:doc |)
+        'first-binding $ %{} 'CodeEntry
           :code $ quote $ defn first-binding (bindings)
             -> (first bindings) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/ScalarBinding) (-> scene-ir/ScalarBinding)
-        'first-descriptor $ %{} 'CodeEntry (:doc |)
+        'first-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn first-descriptor (descriptors)
             -> (first descriptors) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) (-> motion/ScalarDescriptor)
-        'first-node $ %{} 'CodeEntry (:doc |)
+        'first-node $ %{} 'CodeEntry
           :code $ quote $ defn first-node (nodes)
             -> (first nodes) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/SceneNode) (-> scene-ir/SceneNode)
-        'resolve-bindings $ %{} 'CodeEntry (:doc |)
+        'resolve-bindings $ %{} 'CodeEntry
           :code $ quote $ defn resolve-bindings (bindings content descriptors time)
             if (empty? bindings) content $ let
                 binding $ first-binding bindings
@@ -16315,21 +14974,18 @@
               recur (rest bindings)
                 apply-scalar content (:target binding) value
                 , descriptors time
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/ScalarBinding) scene-ir/SceneContent (List motion/ScalarDescriptor) Number (-> scene-ir/SceneContent)
-        'resolve-node $ %{} 'CodeEntry (:doc |)
+        'resolve-node $ %{} 'CodeEntry
           :code $ quote $ defn resolve-node (node descriptors time)
             scene-ir/SceneNode :id (:id node) :parent (:parent node) :key (:key node) :content
               resolve-bindings (:bindings node) (:content node) descriptors time
               , :bindings (:bindings node) :interaction $ :interaction node
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneNode (List motion/ScalarDescriptor) Number (-> scene-ir/SceneNode)
-        'resolve-nodes-prefix $ %{} 'CodeEntry (:doc |)
+        'resolve-nodes-prefix $ %{} 'CodeEntry
           :code $ quote $ defn resolve-nodes-prefix (remaining resolved descriptors time)
             if (empty? remaining) resolved $ recur (rest remaining)
               append resolved $ resolve-node (first-node remaining) descriptors time
               , descriptors time
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/SceneNode) (List scene-ir/SceneNode) (List motion/ScalarDescriptor) Number
             -> $ List scene-ir/SceneNode
         'resolve-scene $ %{} 'CodeEntry
@@ -16342,7 +14998,6 @@
                   resolved $ scene-ir/SceneDocument :nodes $ resolve-nodes-prefix (:nodes document) (empty-nodes) descriptors time
                 scene-ir/validate-scene resolved
                 , resolved
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneDocument (List motion/ScalarDescriptor) Number (-> scene-ir/SceneDocument)
           :tests $ []
             %{} 'TestEntry (:name |absolute-time-and-preserved-bindings)
@@ -16430,9 +15085,8 @@
         'validate-descriptors $ %{} 'CodeEntry (:doc "|拒绝空 ID、非有限或非整数版本及重复的 ID/version 对；不同版本可以同时存在。")
           :code $ quote $ defn validate-descriptors (descriptors)
             validate-descriptors-prefix descriptors $ empty-descriptors
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) (-> Bool)
-        'validate-descriptors-prefix $ %{} 'CodeEntry (:doc |)
+        'validate-descriptors-prefix $ %{} 'CodeEntry
           :code $ quote $ defn validate-descriptors-prefix (remaining earlier)
             if (empty? remaining) true $ let
                 descriptor $ first-descriptor remaining
@@ -16446,18 +15100,15 @@
                   not $ descriptor-pair-in? earlier (:id descriptor) version
                 recur (rest remaining) (append earlier descriptor)
                 raise |invalid-or-duplicate-motion-descriptor
-          :examples $ []
           :schema $ quote $ Fn (List motion/ScalarDescriptor) (List motion/ScalarDescriptor) (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-binding
-          :require (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-binding $ :require (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.scene-diff $ %{} 'FileEntry
       :defs $ {}
         'DirtyFlags $ %{} 'CodeEntry
           :doc "|Independent reference flags; execution plan chooses actual work later."
           :code $ quote $ defstruct DirtyFlags (:reference Bool) (:order Bool) (:geometry Bool) (:resources Bool) (:properties Bool) (:bindings Bool) (:interaction Bool)
-          :examples $ []
           :schema $ quote StructDef
         'GeometrySignature $ %{} 'CodeEntry
           :doc "|Closed geometry-only projection of supported Scene content."
@@ -16469,34 +15120,28 @@
             :cubic-path quamolit.motion/Vec2 (List quamolit.scene-ir/CubicSegment) Number
             :circle Number Number Number Number
             :arc Number Number Number Number Number Bool Number
-          :examples $ []
           :schema $ quote EnumDef
         'IdentitySegment $ %{} 'CodeEntry
           :doc "|One stable path segment uses sibling key and content kind, never buffer slot or temporary node ID."
           :code $ quote $ defstruct IdentitySegment (:key String) (:kind String)
-          :examples $ []
           :schema $ quote StructDef
         'PropertySignature $ %{} 'CodeEntry
           :doc "|Closed visual-property projection; separate from geometry and resource versions."
           :code $ quote $ defenum PropertySignature (:group Number) (:rect quamolit.motion/ColorRgba) (:instances quamolit.motion/ColorRgba) (:polyline quamolit.motion/ColorRgba) (:text quamolit.motion/ColorRgba) (:image) (:polygon quamolit.motion/ColorRgba quamolit.motion/ColorRgba) (:cubic-path quamolit.motion/ColorRgba) (:circle quamolit.motion/ColorRgba quamolit.motion/ColorRgba) (:arc quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote EnumDef
         'ResourceSignature $ %{} 'CodeEntry
           :doc "|Versioned external instance source, or none for non-resource nodes."
           :code $ quote $ defenum ResourceSignature (:none) (:instances quamolit.scene-ir/InstanceSource) (:image quamolit.scene-ir/ImageSource) (:font quamolit.scene-ir/FontSpec)
-          :examples $ []
           :schema $ quote EnumDef
         'SceneChange $ %{} 'CodeEntry
           :doc "|Add/remove or retained-node update; no host handle or mutable cache."
           :code $ quote $ defenum SceneChange (:added quamolit.scene-diff/SceneEntry) (:removed quamolit.scene-diff/SceneEntry) (:updated quamolit.scene-diff/SceneEntry quamolit.scene-diff/DirtyFlags)
-          :examples $ []
           :schema $ quote EnumDef
         'SceneDelta $ %{} 'CodeEntry
           :doc "|Logical changes plus an independent animation-time invalidation bit."
           :code $ quote $ defstruct SceneDelta
             :changes $ List quamolit.scene-diff/SceneChange
             :time-changed Bool
-          :examples $ []
           :schema $ quote StructDef
         'SceneEntry $ %{} 'CodeEntry
           :doc "|Indexed node with resolved logical path and sibling position."
@@ -16504,14 +15149,12 @@
             :path $ List quamolit.scene-diff/IdentitySegment
             :sibling-index Number
             :node quamolit.scene-ir/SceneNode
-          :examples $ []
           :schema $ quote StructDef
-        'any-dirty? $ %{} 'CodeEntry (:doc |)
+        'any-dirty? $ %{} 'CodeEntry
           :code $ quote $ defn any-dirty? (flags)
             or (:reference flags) (:order flags) (:geometry flags) (:resources flags) (:properties flags) (:bindings flags) (:interaction flags)
-          :examples $ []
           :schema $ quote $ Fn DirtyFlags (-> Bool)
-        'collect-current $ %{} 'CodeEntry (:doc |)
+        'collect-current $ %{} 'CodeEntry
           :code $ quote $ defn collect-current (remaining old-entries changes)
             if (empty? remaining) changes $ let
                 entry $ first-entry remaining
@@ -16525,10 +15168,9 @@
                       , changes
                   append changes $ SceneChange :added entry
               recur (rest remaining) old-entries next-changes
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) (List SceneEntry) (List SceneChange)
             -> $ List SceneChange
-        'collect-removed $ %{} 'CodeEntry (:doc |)
+        'collect-removed $ %{} 'CodeEntry
           :code $ quote $ defn collect-removed (remaining current-entries changes)
             if (empty? remaining) changes $ let
                 entry $ first-entry remaining
@@ -16536,16 +15178,14 @@
                   path-in? current-entries $ :path entry
                   , changes $ append changes (SceneChange :removed entry)
               recur (rest remaining) current-entries next-changes
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) (List SceneEntry) (List SceneChange)
             -> $ List SceneChange
-        'count-siblings $ %{} 'CodeEntry (:doc |)
+        'count-siblings $ %{} 'CodeEntry
           :code $ quote $ defn count-siblings (entries parent-id seen)
             if (empty? entries) seen $ recur (rest entries) parent-id $ if
               = parent-id $ :parent $ :node (first-entry entries)
               + seen 1
               , seen
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) String Number (-> Number)
         'diff-scene $ %{} 'CodeEntry
           :doc "|Conservative O(n²) logical reference diff; time-only requests leave structural changes empty."
@@ -16559,7 +15199,6 @@
                   removed $ collect-removed old-entries new-entries $ empty-changes
                   changes $ collect-current new-entries old-entries removed
                 SceneDelta :changes changes :time-changed $ not= previous-time current-time
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneDocument scene-ir/SceneDocument Number Number (-> SceneDelta)
           :tests $ []
             %{} 'TestEntry (:name |reorder-keeps-identity)
@@ -16697,7 +15336,7 @@
                         (:added entry) |added
                         _ |updated
               :tags $ #{} :scene-diff :unit
-        'dirty-flags $ %{} 'CodeEntry (:doc |)
+        'dirty-flags $ %{} 'CodeEntry
           :code $ quote $ defn dirty-flags (previous current)
             let
                 old-node $ :node previous
@@ -16719,38 +15358,32 @@
                         , :bindings
                           not= (:bindings old-node) (:bindings new-node)
                           , :interaction $ not= (:interaction old-node) (:interaction new-node)
-          :examples $ []
           :schema $ quote $ Fn SceneEntry SceneEntry (-> DirtyFlags)
-        'empty-changes $ %{} 'CodeEntry (:doc |)
+        'empty-changes $ %{} 'CodeEntry
           :code $ quote $ defn empty-changes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List SceneChange
-        'empty-entries $ %{} 'CodeEntry (:doc |)
+        'empty-entries $ %{} 'CodeEntry
           :code $ quote $ defn empty-entries () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List SceneEntry
-        'empty-segments $ %{} 'CodeEntry (:doc |)
+        'empty-segments $ %{} 'CodeEntry
           :code $ quote $ defn empty-segments () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List IdentitySegment
-        'entry-for-path $ %{} 'CodeEntry (:doc |)
+        'entry-for-path $ %{} 'CodeEntry
           :code $ quote $ defn entry-for-path (entries path)
             if (empty? entries) (raise |missing-scene-path)
               if
                 = path $ :path $ first-entry entries
                 first-entry entries
                 recur (rest entries) path
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) (List IdentitySegment) (-> SceneEntry)
-        'first-entry $ %{} 'CodeEntry (:doc |)
+        'first-entry $ %{} 'CodeEntry
           :code $ quote $ defn first-entry (entries)
             -> (first entries) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) (-> SceneEntry)
-        'geometry-signature $ %{} 'CodeEntry (:doc |)
+        'geometry-signature $ %{} 'CodeEntry
           :code $ quote $ defn geometry-signature (content)
             match content
               (:group group)
@@ -16773,9 +15406,8 @@
                 GeometrySignature :circle (:cx circle) (:cy circle) (:radius circle) (:width circle)
               (:arc arc)
                 GeometrySignature :arc (:cx arc) (:cy arc) (:radius arc) (:start-angle arc) (:end-angle arc) (:counterclockwise arc) (:width arc)
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneContent (-> GeometrySignature)
-        'index-prefix $ %{} 'CodeEntry (:doc |)
+        'index-prefix $ %{} 'CodeEntry
           :code $ quote $ defn index-prefix (remaining entries)
             if (empty? remaining) entries $ let
                 node $ scene-ir/first-node remaining
@@ -16786,17 +15418,15 @@
                 position $ sibling-index entries $ :parent node
                 entry $ SceneEntry :path path :sibling-index position :node node
               recur (rest remaining) (append entries entry)
-          :examples $ []
           :schema $ quote $ Fn (List scene-ir/SceneNode) (List SceneEntry)
             -> $ List SceneEntry
         'index-scene $ %{} 'CodeEntry
           :doc "|Validate and resolve stable paths from preorder parent IDs."
           :code $ quote $ defn index-scene (document) (scene-ir/validate-scene document)
             index-prefix (:nodes document) (empty-entries)
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneDocument
             -> $ List SceneEntry
-        'parent-path $ %{} 'CodeEntry (:doc |)
+        'parent-path $ %{} 'CodeEntry
           :code $ quote $ defn parent-path (entries parent-id)
             if (empty? parent-id) (empty-segments)
               if (empty? entries) (raise |missing-scene-parent)
@@ -16808,17 +15438,15 @@
                       , parent-id
                     :path entry
                     recur (rest entries) parent-id
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) String
             -> $ List IdentitySegment
-        'path-in? $ %{} 'CodeEntry (:doc |)
+        'path-in? $ %{} 'CodeEntry
           :code $ quote $ defn path-in? (entries path)
             if (empty? entries) false $ if
               = path $ :path $ first-entry entries
               , true $ recur (rest entries) path
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) (List IdentitySegment) (-> Bool)
-        'property-signature $ %{} 'CodeEntry (:doc |)
+        'property-signature $ %{} 'CodeEntry
           :code $ quote $ defn property-signature (content)
             match content
               (:group group)
@@ -16840,9 +15468,8 @@
                 PropertySignature :circle (:fill circle) (:stroke circle)
               (:arc arc)
                 PropertySignature :arc $ :stroke arc
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneContent (-> PropertySignature)
-        'resource-signature $ %{} 'CodeEntry (:doc |)
+        'resource-signature $ %{} 'CodeEntry
           :code $ quote $ defn resource-signature (content)
             match content
               (:group group) (ResourceSignature :none)
@@ -16858,61 +15485,50 @@
               (:cubic-path path) (ResourceSignature :none)
               (:circle circle) (ResourceSignature :none)
               (:arc arc) (ResourceSignature :none)
-          :examples $ []
           :schema $ quote $ Fn scene-ir/SceneContent (-> ResourceSignature)
-        'sibling-index $ %{} 'CodeEntry (:doc |)
+        'sibling-index $ %{} 'CodeEntry
           :code $ quote $ defn sibling-index (entries parent-id) (count-siblings entries parent-id 0)
-          :examples $ []
           :schema $ quote $ Fn (List SceneEntry) String (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-diff
-          :require (quamolit.scene-ir :as scene-ir)
-            quamolit.motion :refer $ finite-number? ColorRgba
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-diff $ :require (quamolit.scene-ir :as scene-ir)
+          quamolit.motion :refer $ finite-number? ColorRgba
+          calcit.test :refer $ is= is-throws
     'quamolit.scene-hit $ %{} 'FileEntry
       :defs $ {}
-        'CubicStrokePart $ %{} 'CodeEntry (:doc |)
+        'CubicStrokePart $ %{} 'CodeEntry
           :code $ quote $ defstruct CubicStrokePart (:start quamolit.motion/Vec2) (:previous-guide quamolit.motion/Vec2) (:first-guide quamolit.motion/Vec2) (:width Number)
             :points $ List quamolit.motion/Vec2
-          :examples $ []
           :schema $ quote StructDef
-        'HitCandidate $ %{} 'CodeEntry (:doc |)
+        'HitCandidate $ %{} 'CodeEntry
           :code $ quote $ defstruct HitCandidate (:node quamolit.scene-ir/SceneNode)
             :curve-parts $ List quamolit.scene-hit/CubicStrokePart
             :instance-points $ List quamolit.motion/Vec2
             :text-bounds $ Option quamolit.scene-ir/ClipRect
-          :examples $ []
           :schema $ quote StructDef
-        'HitOutcome $ %{} 'CodeEntry (:doc |)
+        'HitOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum HitOutcome (:miss Number) (:hit quamolit.scene-hit/HitResult)
-          :examples $ []
           :schema $ quote EnumDef
         'HitPlan $ %{} 'CodeEntry
           :doc "|预编译的独立命中计划：保留完整 Scene 节点和逆绘制顺序的交互候选，可在同一 Scene 的多次指针查询间复用。"
           :code $ quote $ defstruct HitPlan
             :nodes $ List quamolit.scene-ir/SceneNode
             :candidates $ List quamolit.scene-hit/HitCandidate
-          :examples $ []
           :schema $ quote StructDef
-        'HitResult $ %{} 'CodeEntry (:doc |)
+        'HitResult $ %{} 'CodeEntry
           :code $ quote $ defstruct HitResult (:target String) (:node-id String) (:visited Number)
-          :examples $ []
           :schema $ quote StructDef
-        'InstanceHitSource $ %{} 'CodeEntry (:doc |)
+        'InstanceHitSource $ %{} 'CodeEntry
           :code $ quote $ defstruct InstanceHitSource (:source quamolit.scene-ir/InstanceSource)
             :points $ List quamolit.motion/Vec2
-          :examples $ []
           :schema $ quote StructDef
-        'PointProjection $ %{} 'CodeEntry (:doc |)
+        'PointProjection $ %{} 'CodeEntry
           :code $ quote $ defenum PointProjection (:singular) (:point Number Number)
-          :examples $ []
           :schema $ quote EnumDef
         'TextHitMetrics $ %{} 'CodeEntry
           :doc "|不含宿主句柄的原生文字墨迹度量快照。font/size/text必须与绘制相同；四个有符号距离对应left/middle/ltr绘制约定，不是advance width或glyph轮廓。调用方在字体ready/version变化后更新快照。"
           :code $ quote $ defstruct TextHitMetrics (:font quamolit.scene-ir/FontSpec) (:size Number) (:text String) (:left Number) (:right Number) (:ascent Number) (:descent Number)
-          :examples $ []
           :schema $ quote StructDef
-        'arc-endpoint-hit? $ %{} 'CodeEntry (:doc |)
+        'arc-endpoint-hit? $ %{} 'CodeEntry
           :code $ quote $ defn arc-endpoint-hit? (arc angle x y)
             let
                 dx $ - x $ + (:cx arc)
@@ -16923,7 +15539,6 @@
               <=
                 + (* dx dx) (* dy dy)
                 * half-width half-width
-          :examples $ []
           :schema $ quote $ Fn scene/ArcNode Number Number Number (-> Bool)
         'arc-hit? $ %{} 'CodeEntry
           :doc "|原生开放圆弧描边的纯 Calcit 命中：方向和跨零角域、整圆、零长度及圆头；没有折线离散或整圆降级。通过 HitPlan 复用祖先逆变换、clip、disabled 与绘制层序，零宽不命中。"
@@ -16964,9 +15579,8 @@
                       <= radial-offset half-width
                     and (< span tau)
                       or (arc-endpoint-hit? arc start x y) (arc-endpoint-hit? arc end x y)
-          :examples $ []
           :schema $ quote $ Fn scene/ArcNode Number Number (-> Bool)
-        'butt-segment-hit? $ %{} 'CodeEntry (:doc |)
+        'butt-segment-hit? $ %{} 'CodeEntry
           :code $ quote $ defn butt-segment-hit? (from to width x y)
             let
                 dx $ - (:x to) (:x from)
@@ -16988,7 +15602,6 @@
                   and (>= projection 0) (<= projection length-squared)
                     <= (* cross cross)
                       * (/ width 2) (/ width 2) length-squared
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 Number Number Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |butt-is-not-round)
             :code $ quote $ do
@@ -16996,12 +15609,11 @@
               is= false $ butt-segment-hit? (motion/Vec2 :x 20 :y 20) (motion/Vec2 :x 80 :y 20) 20 15 20
               is= false $ butt-segment-hit? (motion/Vec2 :x 20 :y 20) (motion/Vec2 :x 20 :y 20) 20 20 20
             :tags $ #{} :scene-hit
-        'candidate-count $ %{} 'CodeEntry (:doc |)
+        'candidate-count $ %{} 'CodeEntry
           :code $ quote $ defn candidate-count (plan)
             .len $ :candidates plan
-          :examples $ []
           :schema $ quote $ Fn HitPlan (-> Number)
-        'candidate-hit? $ %{} 'CodeEntry (:doc |)
+        'candidate-hit? $ %{} 'CodeEntry
           :code $ quote $ defn candidate-hit? (nodes candidate x y)
             let
                 node $ :node candidate
@@ -17037,9 +15649,8 @@
                           (:none)
                             local-hit? (:content node) local-x local-y
                       _ $ local-hit? (:content node) local-x local-y
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) HitCandidate Number Number (-> Bool)
-        'candidate-instance-index $ %{} 'CodeEntry (:doc |)
+        'candidate-instance-index $ %{} 'CodeEntry
           :code $ quote $ defn candidate-instance-index (nodes candidate x y)
             let
                 node $ :node candidate
@@ -17062,7 +15673,6 @@
                           , local-x local-y
                       _ None
                 , None
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) HitCandidate Number Number
             -> $ Option Number
         'closed-stroke-hit? $ %{} 'CodeEntry
@@ -17074,7 +15684,6 @@
                 or (<= width 0)
                   < (.len compact) 2
                 , false $ closed-stroke-scan? compact (last-point compact) (first-point compact) width x y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) Number Number Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |closed-miter-and-degenerate)
             :code $ quote $ let
@@ -17089,7 +15698,7 @@
                 [] (motion/Vec2 :x 20 :y 20) (motion/Vec2 :x 20 :y 20) (motion/Vec2 :x 20 :y 20)
                 , 20 20 20
             :tags $ #{} :scene-hit
-        'closed-stroke-scan? $ %{} 'CodeEntry (:doc |)
+        'closed-stroke-scan? $ %{} 'CodeEntry
           :code $ quote $ defn closed-stroke-scan? (remaining previous first-vertex width x y)
             if (empty? remaining) false $ let
                 vertex $ first-point remaining
@@ -17098,9 +15707,8 @@
               if
                 or (butt-segment-hit? vertex next width x y) (miter-join-hit? previous vertex next width x y)
                 , true $ recur tail vertex first-vertex width x y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) motion/Vec2 motion/Vec2 Number Number Number (-> Bool)
-        'collinear-cubic-ends $ %{} 'CodeEntry (:doc |)
+        'collinear-cubic-ends $ %{} 'CodeEntry
           :code $ quote $ defn collinear-cubic-ends (start control-1 control-2 end)
             let
                 guide $ cubic-start-guide start control-1 control-2 end
@@ -17136,10 +15744,9 @@
                 if valid2?
                   [] (cubic-point start control-1 control-2 end root2) end
                   [] end
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2
             -> $ List motion/Vec2
-        'collinear-cubic? $ %{} 'CodeEntry (:doc |)
+        'collinear-cubic? $ %{} 'CodeEntry
           :code $ quote $ defn collinear-cubic? (start control-1 control-2 end)
             let
                 guide $ cubic-start-guide start control-1 control-2 end
@@ -17155,9 +15762,8 @@
                 =
                   * dx $ - (:y end) (:y start)
                   * dy $ - (:x end) (:x start)
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 (-> Bool)
-        'compact-stroke-points $ %{} 'CodeEntry (:doc |)
+        'compact-stroke-points $ %{} 'CodeEntry
           :code $ quote $ defn compact-stroke-points (points)
             let
                 compact $ foldl points
@@ -17174,10 +15780,9 @@
                   = (first-point compact) (last-point compact)
                 butlast compact
                 , compact
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2)
             -> $ List motion/Vec2
-        'compile-cubic-parts $ %{} 'CodeEntry (:doc |)
+        'compile-cubic-parts $ %{} 'CodeEntry
           :code $ quote $ defn compile-cubic-parts (remaining start previous-guide width result)
             if (empty? remaining) result $ let
                 segment $ -> (first remaining) (.unwrap)
@@ -17191,10 +15796,9 @@
               recur (rest remaining) end
                 if (= last-guide end) previous-guide last-guide
                 , width $ append result part
-          :examples $ []
           :schema $ quote $ Fn (List scene/CubicSegment) motion/Vec2 motion/Vec2 Number (List CubicStrokePart)
             -> $ List CubicStrokePart
-        'compile-hit-candidate $ %{} 'CodeEntry (:doc |)
+        'compile-hit-candidate $ %{} 'CodeEntry
           :code $ quote $ defn compile-hit-candidate (node)
             HitCandidate :node node :curve-parts
               match (:content node)
@@ -17202,7 +15806,6 @@
                   compile-cubic-parts (:segments path) (:start path) (:start path) (:width path) (empty-cubic-parts)
                 _ $ empty-cubic-parts
               , :instance-points (empty-hit-points) :text-bounds None
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> HitCandidate)
         'compile-hit-plan $ %{} 'CodeEntry
           :doc "|校验 Scene 并排除无 target 或暂不支持的叶图元，生成可缓存候选索引；Scene 改变后必须重新编译。"
@@ -17218,7 +15821,6 @@
                         not $ empty? $ effective-target nodes node
                   , compile-hit-candidate
               HitPlan :nodes nodes :candidates candidates
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument (-> HitPlan)
           :tests $ [] $ %{} 'TestEntry (:name |exclude-noninteractive)
             :code $ quote $ let
@@ -17234,7 +15836,7 @@
                   is= 1 $ :visited result
                 (:miss _) (is= |hit |miss)
             :tags $ #{} :scene-hit
-        'compile-hit-plan-with-positions $ %{} 'CodeEntry (:doc |)
+        'compile-hit-plan-with-positions $ %{} 'CodeEntry
           :code $ quote $ defn compile-hit-plan-with-positions (document lookup)
             assert |invalid-scene-hit-document $ scene/validate-scene document
             let
@@ -17251,11 +15853,10 @@
                         not $ empty? $ effective-target nodes node
                   fn (node) (compile-resolved-hit-candidate node lookup)
               HitPlan :nodes nodes :candidates candidates
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument
             Fn scene/InstanceSource $ -> InstanceHitSource
             -> HitPlan
-        'compile-resolved-hit-candidate $ %{} 'CodeEntry (:doc |)
+        'compile-resolved-hit-candidate $ %{} 'CodeEntry
           :code $ quote $ defn compile-resolved-hit-candidate (node lookup)
             match (:content node)
               (:instances instances)
@@ -17263,11 +15864,10 @@
                   resolve-instance-hit-points (:source instances) lookup
                   , :text-bounds None
               _ $ compile-hit-candidate node
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode
             Fn scene/InstanceSource $ -> InstanceHitSource
             -> HitCandidate
-        'compiled-cubic-hit? $ %{} 'CodeEntry (:doc |)
+        'compiled-cubic-hit? $ %{} 'CodeEntry
           :code $ quote $ defn compiled-cubic-hit? (parts x y)
             if (empty? parts) false $ let
                 part $ -> (first parts) (.unwrap)
@@ -17276,27 +15876,24 @@
                   open-stroke-scan? (:points part) (:start part) (:width part) x y
                   miter-join-hit? (:previous-guide part) (:start part) (:first-guide part) (:width part) x y
                 , true $ recur (rest parts) x y
-          :examples $ []
           :schema $ quote $ Fn (List CubicStrokePart) Number Number (-> Bool)
-        'cubic-end-guide $ %{} 'CodeEntry (:doc |)
+        'cubic-end-guide $ %{} 'CodeEntry
           :code $ quote $ defn cubic-end-guide (start control-1 control-2 end)
             if
               not $ = end control-2
               , control-2 $ if
                 not $ = end control-1
                 , control-1 start
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 (-> motion/Vec2)
-        'cubic-path-hit? $ %{} 'CodeEntry (:doc |)
+        'cubic-path-hit? $ %{} 'CodeEntry
           :code $ quote $ defn cubic-path-hit? (path x y)
             if
               <= (:width path) 0
               , false $ compiled-cubic-hit?
                 compile-cubic-parts (:segments path) (:start path) (:start path) (:width path) (empty-cubic-parts)
                 , x y
-          :examples $ []
           :schema $ quote $ Fn scene/CubicPathNode Number Number (-> Bool)
-        'cubic-point $ %{} 'CodeEntry (:doc |)
+        'cubic-point $ %{} 'CodeEntry
           :code $ quote $ defn cubic-point (start control-1 control-2 end t)
             let
                 u $ - 1 t
@@ -17311,18 +15908,16 @@
                   * 3 u u t $ :y control-1
                   * 3 u t t $ :y control-2
                   * t t t $ :y end
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number (-> motion/Vec2)
-        'cubic-start-guide $ %{} 'CodeEntry (:doc |)
+        'cubic-start-guide $ %{} 'CodeEntry
           :code $ quote $ defn cubic-start-guide (start control-1 control-2 end)
             if
               not $ = start control-1
               , control-1 $ if
                 not $ = start control-2
                 , control-2 end
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 (-> motion/Vec2)
-        'effective-target $ %{} 'CodeEntry (:doc |)
+        'effective-target $ %{} 'CodeEntry
           :code $ quote $ defn effective-target (nodes node)
             if (interaction-enabled? nodes node)
               match (:interaction node)
@@ -17333,24 +15928,20 @@
                     , | $ effective-target nodes $ scene/node-for-id nodes (:parent node)
                 (:disabled) |
               , |
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) scene/SceneNode (-> String)
-        'empty-cubic-parts $ %{} 'CodeEntry (:doc |)
+        'empty-cubic-parts $ %{} 'CodeEntry
           :code $ quote $ defn empty-cubic-parts () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List CubicStrokePart
-        'empty-hit-points $ %{} 'CodeEntry (:doc |)
+        'empty-hit-points $ %{} 'CodeEntry
           :code $ quote $ defn empty-hit-points () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List motion/Vec2
-        'first-point $ %{} 'CodeEntry (:doc |)
+        'first-point $ %{} 'CodeEntry
           :code $ quote $ defn first-point (points)
             -> (first points) (.unwrap)
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) (-> motion/Vec2)
-        'flat-cubic? $ %{} 'CodeEntry (:doc |)
+        'flat-cubic? $ %{} 'CodeEntry
           :code $ quote $ defn flat-cubic? (start control-1 control-2 end width first? last?)
             if
               and (= start control-1) (= start control-2) (= start end)
@@ -17366,9 +15957,8 @@
                     flat-stroke-direction? start (cubic-start-guide start control-1 control-2 end) start end width true
                   or (not last?)
                     flat-stroke-direction? (cubic-end-guide start control-1 control-2 end) end start end width true
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number Bool Bool (-> Bool)
-        'flat-stroke-direction? $ %{} 'CodeEntry (:doc |)
+        'flat-stroke-direction? $ %{} 'CodeEntry
           :code $ quote $ defn flat-stroke-direction? (from to start end width endpoint?)
             let
                 dx $ - (:x to) (:x from)
@@ -17388,7 +15978,6 @@
                   >=
                     / dot $ * edge-length chord-length
                     , limit
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number Bool (-> Bool)
         'flatten-cubic-ends $ %{} 'CodeEntry
           :doc "|纯Cal cit命中参考的de Casteljau细分：中心线和方向分别受stroke-tolerance限制，原始端点额外约束butt方向；仅返回新增端点。不改原生绘制，不宣称缓存。最多20层，不足精度时明确诊断；共线往返用导数极值直接得到描边范围。"
@@ -17407,10 +15996,9 @@
                     concat
                       flatten-cubic-ends start a d middle width (- budget 1) first? false
                       flatten-cubic-ends middle e c end width (- budget 1) false last?
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 motion/Vec2 Number Number Bool Bool
             -> $ List motion/Vec2
-        'hit-midpoint $ %{} 'CodeEntry (:doc |)
+        'hit-midpoint $ %{} 'CodeEntry
           :code $ quote $ defn hit-midpoint (a b)
             motion/Vec2 :x
               /
@@ -17419,13 +16007,11 @@
               , :y $ /
                 + (:y a) (:y b)
                 , 2
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 (-> motion/Vec2)
         'hit-test $ %{} 'CodeEntry
           :doc "|一次性编译并查询 Scene 的便利入口；高频指针事件应改用 compile-hit-plan 与 hit-test-plan。"
           :code $ quote $ defn hit-test (document x y)
             hit-test-plan (compile-hit-plan document) x y
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument Number Number (-> HitOutcome)
           :tests $ [] $ %{} 'TestEntry (:name |group-fallback-and-reorder)
             :code $ quote $ let
@@ -17456,14 +16042,12 @@
           :doc "|在已编译 HitPlan 上执行纯 Calcit 命中查询；返回目标、实际叶节点和已访问候选数。"
           :code $ quote $ defn hit-test-plan (plan x y)
             scan-candidates (:nodes plan) (:candidates plan) 0 x y
-          :examples $ []
           :schema $ quote $ Fn HitPlan Number Number (-> HitOutcome)
-        'identity-matrix $ %{} 'CodeEntry (:doc |)
+        'identity-matrix $ %{} 'CodeEntry
           :code $ quote $ defn identity-matrix ()
             scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn (-> scene/Matrix2D)
-        'inside-ancestor-clips? $ %{} 'CodeEntry (:doc |)
+        'inside-ancestor-clips? $ %{} 'CodeEntry
           :code $ quote $ defn inside-ancestor-clips? (nodes parent-id x y)
             if (empty? parent-id) true $ let
                 parent $ scene/node-for-id nodes parent-id
@@ -17482,9 +16066,8 @@
                           (:rect clip)
                             point-in-rect? local-x local-y (:x clip) (:y clip) (:width clip) (:height clip)
                 _ false
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String Number Number (-> Bool)
-        'instance-hit-index $ %{} 'CodeEntry (:doc |)
+        'instance-hit-index $ %{} 'CodeEntry
           :code $ quote $ defn instance-hit-index (plan node-id x y)
             assert |invalid-hit-coordinate $ and (motion/finite-number? x) (motion/finite-number? y)
             foldl (:candidates plan) None $ fn (result candidate)
@@ -17492,10 +16075,9 @@
                 = node-id $ :id $ :node candidate
                 candidate-instance-index (:nodes plan) candidate x y
                 , result
-          :examples $ []
           :schema $ quote $ Fn HitPlan String Number Number
             -> $ Option Number
-        'instance-index-local $ %{} 'CodeEntry (:doc |)
+        'instance-index-local $ %{} 'CodeEntry
           :code $ quote $ defn instance-index-local (points index width height x y)
             if (empty? points) None $ let
                 point $ first-point points
@@ -17507,7 +16089,6 @@
                   <= y $ + (:y point) height
                 Some index
                 recur (rest points) (- index 1) width height x y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) Number Number Number Number Number
             -> $ Option Number
         'interaction-enabled? $ %{} 'CodeEntry
@@ -17519,9 +16100,8 @@
                 empty? $ :parent node
                 , true $ recur nodes
                   scene/node-for-id nodes $ :parent node
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) scene/SceneNode (-> Bool)
-        'inverse-point $ %{} 'CodeEntry (:doc |)
+        'inverse-point $ %{} 'CodeEntry
           :code $ quote $ defn inverse-point (matrix x y)
             let
                 a $ :a matrix
@@ -17542,15 +16122,13 @@
                     /
                       - (* a shifted-y) (* b shifted-x)
                       , determinant
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D Number Number (-> PointProjection)
-        'last-point $ %{} 'CodeEntry (:doc |)
+        'last-point $ %{} 'CodeEntry
           :code $ quote $ defn last-point (points)
             if
               empty? $ rest points
               first-point points
               recur $ rest points
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) (-> motion/Vec2)
         'local-hit? $ %{} 'CodeEntry
           :doc "|无度量的旧文字入口仍按字宽近似；精确文字须在compile-hit-plan后调用resolve-text-hit-plan，查询使用候选中的墨迹边界。其他图元保留独立几何合同。"
@@ -17589,12 +16167,10 @@
               (:cubic-path path) (cubic-path-hit? path x y)
               (:arc arc) (arc-hit? arc x y)
               _ false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent Number Number (-> Bool)
-        'matrix $ %{} 'CodeEntry (:doc |)
+        'matrix $ %{} 'CodeEntry
           :code $ quote $ defn matrix (a b c d e f)
             scene/Matrix2D :a a :b b :c c :d d :e e :f f
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number (-> scene/Matrix2D)
           :tests $ []
             %{} 'TestEntry (:name |basic)
@@ -17644,9 +16220,8 @@
                               * radius $ + ny0 ny1
                               , denominator
                       or (triangle-hit? vertex a tip x y) (triangle-hit? vertex tip b x y)
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 Number Number Number (-> Bool)
-        'multiply-matrix $ %{} 'CodeEntry (:doc |)
+        'multiply-matrix $ %{} 'CodeEntry
           :code $ quote $ defn multiply-matrix (parent child-matrix)
             let
                 pa $ :a parent
@@ -17668,9 +16243,8 @@
                 me $ + (* pa ce) (* pc cf) pe
                 mf $ + (* pb ce) (* pd cf) pf
               scene/Matrix2D :a ma :b mb :c mc :d md :e me :f mf
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D scene/Matrix2D (-> scene/Matrix2D)
-        'node-hit? $ %{} 'CodeEntry (:doc |)
+        'node-hit? $ %{} 'CodeEntry
           :code $ quote $ defn node-hit? (nodes node x y)
             and
               inside-ancestor-clips? nodes (:parent node) x y
@@ -17681,9 +16255,8 @@
                 (:singular) false
                 (:point local-x local-y)
                   local-hit? (:content node) local-x local-y
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) scene/SceneNode Number Number (-> Bool)
-        'open-stroke-scan? $ %{} 'CodeEntry (:doc |)
+        'open-stroke-scan? $ %{} 'CodeEntry
           :code $ quote $ defn open-stroke-scan? (points previous width x y)
             if
               or (empty? points)
@@ -17705,22 +16278,19 @@
                       = (* dx0 dy1) (* dy0 dx1)
                       segment-hit? vertex vertex width x y
                   , true $ recur tail vertex width x y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) motion/Vec2 Number Number Number (-> Bool)
-        'point-in-rect? $ %{} 'CodeEntry (:doc |)
+        'point-in-rect? $ %{} 'CodeEntry
           :code $ quote $ defn point-in-rect? (x y left top width height)
             and (>= x left)
               <= x $ + left width
               >= y top
               <= y $ + top height
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number (-> Bool)
-        'polygon-hit? $ %{} 'CodeEntry (:doc |)
+        'polygon-hit? $ %{} 'CodeEntry
           :code $ quote $ defn polygon-hit? (points x y)
             if
               < (.len points) 3
               , false $ polygon-scan points (last-point points) x y false
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) Number Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |square)
             :code $ quote $ let
@@ -17728,7 +16298,7 @@
               is= true $ polygon-hit? points 5 5
               is= false $ polygon-hit? points 15 5
             :tags $ #{} :scene-hit
-        'polygon-scan $ %{} 'CodeEntry (:doc |)
+        'polygon-scan $ %{} 'CodeEntry
           :code $ quote $ defn polygon-scan (remaining previous x y inside?)
             if (empty? remaining) inside? $ let
                 current $ first-point remaining
@@ -17742,9 +16312,8 @@
                     * (- previous-x current-x) (- y current-y)
                     - previous-y current-y
               recur (rest remaining) current x y $ if crosses? (not inside?) inside?
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) motion/Vec2 Number Number Bool (-> Bool)
-        'polyline-hit? $ %{} 'CodeEntry (:doc |)
+        'polyline-hit? $ %{} 'CodeEntry
           :code $ quote $ defn polyline-hit? (points width x y)
             if
               or (<= width 0) (empty? points)
@@ -17754,7 +16323,6 @@
                   first-point $ rest points
                   , width x y
                 , true $ recur (rest points) width x y
-          :examples $ []
           :schema $ quote $ Fn (List motion/Vec2) Number Number Number (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |stroke-width)
             :code $ quote $ let
@@ -17762,7 +16330,7 @@
               is= true $ polyline-hit? points 4 5 1
               is= false $ polyline-hit? points 4 5 3
             :tags $ #{} :scene-hit
-        'resolve-instance-hit-points $ %{} 'CodeEntry (:doc |)
+        'resolve-instance-hit-points $ %{} 'CodeEntry
           :code $ quote $ defn resolve-instance-hit-points (source lookup)
             let
                 resolved $ lookup source
@@ -17775,7 +16343,6 @@
                     motion/finite-number? $ :x point
                     motion/finite-number? $ :y point
               reverse points
-          :examples $ []
           :schema $ quote $ Fn scene/InstanceSource
             Fn scene/InstanceSource $ -> InstanceHitSource
             -> $ List motion/Vec2
@@ -17790,7 +16357,6 @@
                     struct-with candidate $ :text-bounds $ Some
                       text-hit-bounds text $ lookup text
                   _ candidate
-          :examples $ []
           :schema $ quote $ Fn HitPlan
             Fn scene/TextNode $ -> TextHitMetrics
             -> HitPlan
@@ -17827,7 +16393,7 @@
                   (:miss visited) (is= 1 visited)
                   (:hit _) (is= |empty |hit)
             :tags $ #{} :scene-hit
-        'scan-candidates $ %{} 'CodeEntry (:doc |)
+        'scan-candidates $ %{} 'CodeEntry
           :code $ quote $ defn scan-candidates (nodes candidates visited x y)
             if (empty? candidates) (HitOutcome :miss visited)
               let
@@ -17847,9 +16413,8 @@
                     if (candidate-hit? nodes candidate x y)
                       HitOutcome :hit $ HitResult :target target :node-id (:id node) :visited next-visited
                       recur nodes (rest candidates) next-visited x y
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) (List HitCandidate) Number Number Number (-> HitOutcome)
-        'segment-hit? $ %{} 'CodeEntry (:doc |)
+        'segment-hit? $ %{} 'CodeEntry
           :code $ quote $ defn segment-hit? (from to width x y)
             let
                 from-x $ :x from
@@ -17869,14 +16434,12 @@
               <=
                 + (* offset-x offset-x) (* offset-y offset-y)
                 * radius radius
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 Number Number Number (-> Bool)
-        'stroke-tolerance $ %{} 'CodeEntry (:doc |)
+        'stroke-tolerance $ %{} 'CodeEntry
           :code $ quote $ defn stroke-tolerance (width)
             if (< width 1) (* width 0.0009765625) 0.0009765625
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'supported-leaf? $ %{} 'CodeEntry (:doc |)
+        'supported-leaf? $ %{} 'CodeEntry
           :code $ quote $ defn supported-leaf? (content)
             match content
               (:rect _) true
@@ -17888,7 +16451,6 @@
               (:cubic-path _) true
               (:arc _) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneContent (-> Bool)
         'text-hit-bounds $ %{} 'CodeEntry
           :doc "|纯Calcit墨迹矩形：x-left、y-ascent、left+right、ascent+descent。保留负距离，验证度量身份与有限边界；位置不进入测量身份，移动可以复用度量。"
@@ -17915,7 +16477,6 @@
                 height $ + (:ascent metrics) (:descent metrics)
               assert |invalid-text-hit-bounds $ and (motion/finite-number? left) (motion/finite-number? top) (motion/finite-number? width) (motion/finite-number? height)
               scene/ClipRect :x left :y top :width width :height height
-          :examples $ []
           :schema $ quote $ Fn scene/TextNode TextHitMetrics (-> scene/ClipRect)
           :tests $ []
             %{} 'TestEntry (:name |signed-ink-distances-and-position-reuse)
@@ -17955,7 +16516,7 @@
                 is-throws $ text-hit-bounds text $ struct-with metrics
                   :ascent $ / 0 0
               :tags $ #{} :scene-hit
-        'triangle-hit? $ %{} 'CodeEntry (:doc |)
+        'triangle-hit? $ %{} 'CodeEntry
           :code $ quote $ defn triangle-hit? (a b c x y)
             let
                 ab $ -
@@ -17990,9 +16551,8 @@
                 or
                   and (>= ab 0) (>= bc 0) (>= ca 0)
                   and (<= ab 0) (<= bc 0) (<= ca 0)
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 motion/Vec2 motion/Vec2 Number Number (-> Bool)
-        'world-for-parent $ %{} 'CodeEntry (:doc |)
+        'world-for-parent $ %{} 'CodeEntry
           :code $ quote $ defn world-for-parent (nodes parent-id)
             if (empty? parent-id) (identity-matrix)
               let
@@ -18003,77 +16563,61 @@
                       world-for-parent nodes $ :parent parent
                       :transform group
                   _ $ raise |invalid-scene-parent
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String (-> scene/Matrix2D)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-hit
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-hit $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.scene-ir $ %{} 'FileEntry
       :defs $ {}
-        'ArcNode $ %{} 'CodeEntry (:doc |)
+        'ArcNode $ %{} 'CodeEntry
           :code $ quote $ defstruct ArcNode (:cx Number) (:cy Number) (:radius Number) (:start-angle Number) (:end-angle Number) (:counterclockwise Bool) (:width Number) (:stroke quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote StructDef
-        'CircleNode $ %{} 'CodeEntry (:doc |)
+        'CircleNode $ %{} 'CodeEntry
           :code $ quote $ defstruct CircleNode (:cx Number) (:cy Number) (:radius Number) (:width Number) (:fill quamolit.motion/ColorRgba) (:stroke quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote StructDef
         'ClipRect $ %{} 'CodeEntry (:doc "|Group-local rectangular clip in CSS pixels.")
           :code $ quote $ defstruct ClipRect (:x Number) (:y Number) (:width Number) (:height Number)
-          :examples $ []
           :schema $ quote StructDef
         'ClipSpec $ %{} 'CodeEntry
           :doc "|Closed clip declaration; no Canvas path or host resource handle."
           :code $ quote $ defenum ClipSpec (:none) (:rect quamolit.scene-ir/ClipRect)
-          :examples $ []
           :schema $ quote EnumDef
-        'CubicPathNode $ %{} 'CodeEntry (:doc |)
+        'CubicPathNode $ %{} 'CodeEntry
           :code $ quote $ defstruct CubicPathNode (:start quamolit.motion/Vec2)
             :segments $ List quamolit.scene-ir/CubicSegment
             :width Number
             :stroke quamolit.motion/ColorRgba
-          :examples $ []
           :schema $ quote StructDef
-        'CubicSegment $ %{} 'CodeEntry (:doc |)
+        'CubicSegment $ %{} 'CodeEntry
           :code $ quote $ defstruct CubicSegment (:control-1 quamolit.motion/Vec2) (:control-2 quamolit.motion/Vec2) (:end quamolit.motion/Vec2)
-          :examples $ []
           :schema $ quote StructDef
         'FontFallback $ %{} 'CodeEntry (:doc "|明确的通用字体回退，不携带DOM句柄。")
           :code $ quote $ defenum FontFallback (:monospace) (:sans-serif) (:serif)
-          :examples $ []
           :schema $ quote EnumDef
         'FontSpec $ %{} 'CodeEntry
           :doc "|单个命名字体及通用回退；family空串只用fallback。version标识字体来源/字形版本，加载与Scene必须一致；ready仅提升组件资源修订，不自动改字体版本。宿主别名隔离同名不同版本，不含FontFace句柄。"
           :code $ quote $ defstruct FontSpec (:family String) (:fallback quamolit.scene-ir/FontFallback) (:version Number)
-          :examples $ []
           :schema $ quote StructDef
         'GroupNode $ %{} 'CodeEntry
           :doc "|Group transform, clip and isolated opacity declaration."
           :code $ quote $ defstruct GroupNode (:transform quamolit.scene-ir/Matrix2D) (:clip quamolit.scene-ir/ClipSpec) (:opacity Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageNode $ %{} 'CodeEntry (:doc |)
+        'ImageNode $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageNode (:source quamolit.scene-ir/ImageSource) (:matrix quamolit.scene-ir/Matrix2D) (:sx Number) (:sy Number) (:sw Number) (:sh Number) (:dx Number) (:dy Number) (:dw Number) (:dh Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageSource $ %{} 'CodeEntry (:doc |)
+        'ImageSource $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageSource (:id String) (:version Number) (:width Number) (:height Number)
-          :examples $ []
           :schema $ quote StructDef
         'InstanceNode $ %{} 'CodeEntry
           :doc "|One logical instance layer referencing external positions and shared geometry/color."
           :code $ quote $ defstruct InstanceNode (:source quamolit.scene-ir/InstanceSource) (:width Number) (:height Number) (:fill quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote StructDef
         'InstanceSource $ %{} 'CodeEntry
           :doc "|Versioned external typed-array source; count does not create child nodes."
           :code $ quote $ defstruct InstanceSource (:id String) (:version Number) (:count Number)
-          :examples $ []
           :schema $ quote StructDef
         'Matrix2D $ %{} 'CodeEntry (:doc "|CSS-pixel affine matrix [a c e; b d f; 0 0 1].")
           :code $ quote $ defstruct Matrix2D (:a Number) (:b Number) (:c Number) (:d Number) (:e Number) (:f Number)
-          :examples $ []
           :schema $ quote StructDef
         'PolygonNode $ %{} 'CodeEntry
           :doc "|填充闭合多边形；points 至少三个，width=0 时只填充。用于 Solar 圆盘和 Icons 实心形变。"
@@ -18082,60 +16626,49 @@
             :width Number
             :fill quamolit.motion/ColorRgba
             :stroke quamolit.motion/ColorRgba
-          :examples $ []
           :schema $ quote StructDef
         'PolylineNode $ %{} 'CodeEntry (:doc "|开放圆头/圆连接折线；至少两点，有限非负宽度，直通道 sRGB 颜色，不含宿主句柄。")
           :code $ quote $ defstruct PolylineNode
             :points $ List quamolit.motion/Vec2
             :width Number
             :stroke quamolit.motion/ColorRgba
-          :examples $ []
           :schema $ quote StructDef
         'RectNode $ %{} 'CodeEntry
           :doc "|Solid rectangle geometry and straight-alpha sRGB color."
           :code $ quote $ defstruct RectNode (:x Number) (:y Number) (:width Number) (:height Number) (:fill quamolit.motion/ColorRgba)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarBinding $ %{} 'CodeEntry
           :doc "|Versioned reference to a Motion descriptor, never an executable closure."
           :code $ quote $ defstruct ScalarBinding (:target quamolit.scene-ir/ScalarTarget) (:motion-id String) (:version Number)
-          :examples $ []
           :schema $ quote StructDef
         'ScalarTarget $ %{} 'CodeEntry
           :doc "|实验性标量目标。矩形linear-red/green/blue接收[0,1]线性光值并编码为sRGB，srgb-red/green/blue直接替换[0,1]编码通道以保留既有UI渐变。相同通道的两种空间不能重复绑定；sRGB目标当前整层回退CPU。"
           :code $ quote $ defenum ScalarTarget (:x) (:y) (:width) (:height) (:opacity) (:alpha) (:linear-red) (:linear-green) (:linear-blue) (:srgb-red) (:srgb-green) (:srgb-blue)
-          :examples $ []
           :schema $ quote EnumDef
         'SceneContent $ %{} 'CodeEntry
           :doc "|Closed primitive/group/instance-layer union, independent from execution plans."
           :code $ quote $ defenum SceneContent (:group quamolit.scene-ir/GroupNode) (:rect quamolit.scene-ir/RectNode) (:instances quamolit.scene-ir/InstanceNode) (:polyline quamolit.scene-ir/PolylineNode) (:text quamolit.scene-ir/TextNode) (:image quamolit.scene-ir/ImageNode) (:polygon quamolit.scene-ir/PolygonNode) (:cubic-path quamolit.scene-ir/CubicPathNode) (:circle quamolit.scene-ir/CircleNode) (:arc quamolit.scene-ir/ArcNode)
-          :examples $ []
           :schema $ quote EnumDef
-        'SceneDiagnostic $ %{} 'CodeEntry (:doc |)
+        'SceneDiagnostic $ %{} 'CodeEntry
           :code $ quote $ defstruct SceneDiagnostic (:id String) (:key String) (:kind String) (:reason String)
-          :examples $ []
           :schema $ quote StructDef
         'SceneDocument $ %{} 'CodeEntry
           :doc "|Preorder node list; order is paint order, parent appears before child."
           :code $ quote $ defstruct SceneDocument
             :nodes $ List quamolit.scene-ir/SceneNode
-          :examples $ []
           :schema $ quote StructDef
         'SceneInteraction $ %{} 'CodeEntry
           :doc "|Logical event target reference; hit testing is not performed during paint."
           :code $ quote $ defenum SceneInteraction (:none) (:target String) (:disabled)
-          :examples $ []
           :schema $ quote EnumDef
         'SceneNode $ %{} 'CodeEntry
           :doc "|Flat node: stable unique id, parent id, sibling key, typed content and metadata."
           :code $ quote $ defstruct SceneNode (:id String) (:parent String) (:key String) (:content quamolit.scene-ir/SceneContent)
             :bindings $ List quamolit.scene-ir/ScalarBinding
             :interaction quamolit.scene-ir/SceneInteraction
-          :examples $ []
           :schema $ quote StructDef
-        'TextNode $ %{} 'CodeEntry (:doc |)
+        'TextNode $ %{} 'CodeEntry
           :code $ quote $ defstruct TextNode (:x Number) (:y Number) (:size Number) (:text String) (:fill quamolit.motion/ColorRgba) (:font quamolit.scene-ir/FontSpec)
-          :examples $ []
           :schema $ quote StructDef
         'canonical-scalar-target $ %{} 'CodeEntry
           :doc "|仅用于重复目标检测：同一颜色通道的linear/srgb别名相等，不改变实际采样单位或GPU能力。"
@@ -18145,7 +16678,6 @@
               (:srgb-green) (ScalarTarget :linear-green)
               (:srgb-blue) (ScalarTarget :linear-blue)
               _ target
-          :examples $ []
           :schema $ quote $ Fn ScalarTarget (-> ScalarTarget)
         'conflicts-with-earlier? $ %{} 'CodeEntry
           :doc "|Reject duplicate ID or sibling key in a preorder prefix."
@@ -18159,9 +16691,8 @@
                     = (:parent node) (:parent previous)
                     = (:key node) (:key previous)
                 , true $ recur node $ rest earlier
-          :examples $ []
           :schema $ quote $ Fn SceneNode (List SceneNode) (-> Bool)
-        'contain-matrix $ %{} 'CodeEntry (:doc |)
+        'contain-matrix $ %{} 'CodeEntry
           :code $ quote $ defn contain-matrix (width height logical-width logical-height anchor-x anchor-y)
             assert |invalid-contain-bounds $ and (finite-number? logical-width) (finite-number? logical-height) (> logical-width 0) (> logical-height 0)
             let
@@ -18170,7 +16701,6 @@
               frame-matrix width height
                 if (< horizontal vertical) horizontal vertical
                 , anchor-x anchor-y 0 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number (-> Matrix2D)
           :tests $ [] $ %{} 'TestEntry (:name |contain-aspect-anchor)
             :code $ quote $ let
@@ -18193,29 +16723,24 @@
               (:cubic-path path) |cubic-path
               (:circle circle) |circle
               (:arc arc) |arc
-          :examples $ []
           :schema $ quote $ Fn SceneContent (-> String)
-        'default-font $ %{} 'CodeEntry (:doc |)
+        'default-font $ %{} 'CodeEntry
           :code $ quote $ defn default-font ()
             FontSpec :family | :fallback (FontFallback :monospace) :version 0
-          :examples $ []
           :schema $ quote $ Fn (-> FontSpec)
         'empty-scene-nodes $ %{} 'CodeEntry (:doc "|Typed empty node prefix.")
           :code $ quote $ defn empty-scene-nodes () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List SceneNode
         'first-binding $ %{} 'CodeEntry
           :doc "|Typed first element helper for a nonempty binding list."
           :code $ quote $ defn first-binding (bindings)
             -> (first bindings) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List ScalarBinding) (-> ScalarBinding)
         'first-node $ %{} 'CodeEntry
           :doc "|Typed first element helper for a nonempty node list."
           :code $ quote $ defn first-node (nodes)
             -> (first nodes) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List SceneNode) (-> SceneNode)
         'font-host-family $ %{} 'CodeEntry (:doc "|字体来源版本对应的宿主别名，加载和绘制共用；不含宿主状态，空family仍只用通用回退。")
           :code $ quote $ defn font-host-family (font)
@@ -18223,7 +16748,6 @@
             if
               empty? $ :family font
               , | $ str |QuamolitFont: (:version font) |: $ :family font
-          :examples $ []
           :schema $ quote $ Fn FontSpec (-> String)
           :tests $ [] $ %{} 'TestEntry (:name |font-source-version)
             :code $ quote $ let
@@ -18235,7 +16759,7 @@
               assert |versions-isolated $ not= (font-host-family font-a) (font-host-family font-b)
               , &unit
             :tags $ #{} :font :scene
-        'frame-matrix $ %{} 'CodeEntry (:doc |)
+        'frame-matrix $ %{} 'CodeEntry
           :code $ quote $ defn frame-matrix (width height scale anchor-x anchor-y offset-x offset-y)
             assert |invalid-frame-viewport $ and (finite-number? width) (finite-number? height) (> width 0) (> height 0)
             assert |invalid-frame-projection $ and (finite-number? scale) (> scale 0) (finite-number? anchor-x) (finite-number? anchor-y) (finite-number? offset-x) (finite-number? offset-y)
@@ -18244,22 +16768,20 @@
                 y $ + (* height anchor-y) (* scale offset-y)
               assert |invalid-frame-translation $ and (finite-number? x) (finite-number? y)
               Matrix2D :a scale :b 0 :c 0 :d scale :e x :f y
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number Number (-> Matrix2D)
           :tests $ [] $ %{} 'TestEntry (:name |frame-anchor-offset)
             :code $ quote $ assert |frame-anchor-offset
               = (frame-matrix 1000 500 2 0.5 0 -10 20)
                 Matrix2D :a 2 :b 0 :c 0 :d 2 :e 480 :f 40
             :tags $ #{} :scene
-        'last-node $ %{} 'CodeEntry (:doc |)
+        'last-node $ %{} 'CodeEntry
           :code $ quote $ defn last-node (nodes)
             if
               empty? $ rest nodes
               first-node nodes
               recur $ rest nodes
-          :examples $ []
           :schema $ quote $ Fn (List SceneNode) (-> SceneNode)
-        'node-for-id $ %{} 'CodeEntry (:doc |)
+        'node-for-id $ %{} 'CodeEntry
           :code $ quote $ defn node-for-id (nodes id)
             if (empty? nodes) (raise |missing-scene-ancestor)
               let
@@ -18267,7 +16789,6 @@
                 if
                   = id $ :id node
                   , node $ recur (rest nodes) id
-          :examples $ []
           :schema $ quote $ Fn (List SceneNode) String (-> SceneNode)
         'parent-group? $ %{} 'CodeEntry
           :doc "|A non-root parent must already exist in the prefix and be a group."
@@ -18280,21 +16801,18 @@
                   content-kind $ :content previous
                   , |group
                 recur parent-id $ rest earlier
-          :examples $ []
           :schema $ quote $ Fn String (List SceneNode) (-> Bool)
-        'parent-on-spine? $ %{} 'CodeEntry (:doc |)
+        'parent-on-spine? $ %{} 'CodeEntry
           :code $ quote $ defn parent-on-spine? (parent-id earlier)
             if (empty? parent-id) true $ if (empty? earlier) false $ spine-contains?
               :id $ last-node earlier
               , parent-id earlier
-          :examples $ []
           :schema $ quote $ Fn String (List SceneNode) (-> Bool)
-        'spine-contains? $ %{} 'CodeEntry (:doc |)
+        'spine-contains? $ %{} 'CodeEntry
           :code $ quote $ defn spine-contains? (current-id target-id earlier)
             if (empty? current-id) false $ if (= current-id target-id) true $ recur
               :parent $ node-for-id earlier current-id
               , target-id earlier
-          :examples $ []
           :schema $ quote $ Fn String String (List SceneNode) (-> Bool)
         'target-in? $ %{} 'CodeEntry (:doc "|Check for another binding of the same target.")
           :code $ quote $ defn target-in? (target bindings)
@@ -18302,7 +16820,6 @@
               = (canonical-scalar-target target)
                 canonical-scalar-target $ :target $ first-binding bindings
               , true $ recur target (rest bindings)
-          :examples $ []
           :schema $ quote $ Fn ScalarTarget (List ScalarBinding) (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |encoded-and-linear-channel-aliases)
             :code $ quote $ let
@@ -18319,7 +16836,7 @@
               is= false $ valid-bindings? ([] srgb linear) content
               is= false $ valid-bindings? ([] linear srgb) content
             :tags $ #{} :scene :unit
-        'valid-arc? $ %{} 'CodeEntry (:doc |)
+        'valid-arc? $ %{} 'CodeEntry
           :code $ quote $ defn valid-arc? (arc)
             and
               finite-number? $ :cx arc
@@ -18331,7 +16848,6 @@
               finite-number? $ :width arc
               >= (:width arc) 0
               valid-color? $ :stroke arc
-          :examples $ []
           :schema $ quote $ Fn ArcNode (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |arc-numeric-contract)
             :code $ quote $ let
@@ -18388,7 +16904,6 @@
                   = (content-kind content) |rect
                 (:srgb-blue)
                   = (content-kind content) |rect
-          :examples $ []
           :schema $ quote $ Fn ScalarBinding SceneContent (-> Bool)
         'valid-bindings? $ %{} 'CodeEntry (:doc "|Reject duplicate or unsupported scalar targets.")
           :code $ quote $ defn valid-bindings? (bindings content)
@@ -18400,9 +16915,8 @@
                   not $ target-in? (:target binding) later
                 recur later content
                 , false
-          :examples $ []
           :schema $ quote $ Fn (List ScalarBinding) SceneContent (-> Bool)
-        'valid-circle? $ %{} 'CodeEntry (:doc |)
+        'valid-circle? $ %{} 'CodeEntry
           :code $ quote $ defn valid-circle? (circle)
             and
               finite-number? $ :cx circle
@@ -18413,7 +16927,6 @@
               >= (:width circle) 0
               valid-color? $ :fill circle
               valid-color? $ :stroke circle
-          :examples $ []
           :schema $ quote $ Fn CircleNode (-> Bool)
         'valid-color? $ %{} 'CodeEntry (:doc "|Validate straight-alpha sRGB channels.")
           :code $ quote $ defn valid-color? (color)
@@ -18422,7 +16935,6 @@
               valid-unit? $ :g color
               valid-unit? $ :b color
               valid-unit? $ :a color
-          :examples $ []
           :schema $ quote $ Fn ColorRgba (-> Bool)
         'valid-content? $ %{} 'CodeEntry
           :doc "|Validate the numeric and resource payload of one content variant."
@@ -18522,9 +17034,8 @@
               (:cubic-path path) (valid-cubic-path? path)
               (:circle circle) (valid-circle? circle)
               (:arc arc) (valid-arc? arc)
-          :examples $ []
           :schema $ quote $ Fn SceneContent (-> Bool)
-        'valid-cubic-path? $ %{} 'CodeEntry (:doc |)
+        'valid-cubic-path? $ %{} 'CodeEntry
           :code $ quote $ defn valid-cubic-path? (path)
             and
               finite-vec2? $ :start path
@@ -18533,17 +17044,15 @@
               finite-number? $ :width path
               > (:width path) 0
               valid-color? $ :stroke path
-          :examples $ []
           :schema $ quote $ Fn CubicPathNode (-> Bool)
-        'valid-cubic-segment? $ %{} 'CodeEntry (:doc |)
+        'valid-cubic-segment? $ %{} 'CodeEntry
           :code $ quote $ defn valid-cubic-segment? (segment)
             and
               finite-vec2? $ :control-1 segment
               finite-vec2? $ :control-2 segment
               finite-vec2? $ :end segment
-          :examples $ []
           :schema $ quote $ Fn CubicSegment (-> Bool)
-        'valid-font? $ %{} 'CodeEntry (:doc |)
+        'valid-font? $ %{} 'CodeEntry
           :code $ quote $ defn valid-font? (font)
             let
                 family $ :family font
@@ -18556,7 +17065,6 @@
                     and
                       >= (char .get-char-code) 32
                       not= (char .get-char-code) 127
-          :examples $ []
           :schema $ quote $ Fn FontSpec (-> Bool)
           :tests $ [] $ %{} 'TestEntry (:name |font-contract)
             :code $ quote $ let
@@ -18587,9 +17095,8 @@
                 (:target target)
                   not $ empty? target
                 (:disabled) true
-          :examples $ []
           :schema $ quote $ Fn SceneNode (-> Bool)
-        'valid-polygon? $ %{} 'CodeEntry (:doc |)
+        'valid-polygon? $ %{} 'CodeEntry
           :code $ quote $ defn valid-polygon? (polygon)
             and
               >=
@@ -18600,7 +17107,6 @@
               >= (:width polygon) 0
               valid-color? $ :fill polygon
               valid-color? $ :stroke polygon
-          :examples $ []
           :schema $ quote $ Fn PolygonNode (-> Bool)
         'valid-polyline? $ %{} 'CodeEntry (:doc "|验证折线点数、有限坐标、有限非负宽度和颜色。")
           :code $ quote $ defn valid-polyline? (path)
@@ -18612,7 +17118,6 @@
               finite-number? $ :width path
               >= (:width path) 0
               valid-color? $ :stroke path
-          :examples $ []
           :schema $ quote $ Fn PolylineNode (-> Bool)
         'valid-prefix? $ %{} 'CodeEntry
           :doc "|Walk preorder nodes and reject invalid topology or duplicate identities."
@@ -18626,18 +17131,15 @@
                 parent-group? (:parent node) earlier
               assert |non-preorder-parent $ parent-on-spine? (:parent node) earlier
               recur (rest remaining) (append earlier node)
-          :examples $ []
           :schema $ quote $ Fn (List SceneNode) (List SceneNode) (-> Bool)
         'valid-unit? $ %{} 'CodeEntry (:doc "|Validate a finite normalized channel.")
           :code $ quote $ defn valid-unit? (value)
             and (finite-number? value) (>= value 0) (<= value 1)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
         'validate-scene $ %{} 'CodeEntry
           :doc "|Validate the serializable preorder Scene IR before any drawing."
           :code $ quote $ defn validate-scene (document)
             valid-prefix? (:nodes document) (empty-scene-nodes)
-          :examples $ []
           :schema $ quote $ Fn SceneDocument (-> Bool)
           :tests $ []
             %{} 'TestEntry (:name |flat-valid-document)
@@ -18707,66 +17209,54 @@
                 is= true $ validate-scene $ SceneDocument :nodes ([] root p child q)
                 is-throws $ validate-scene $ SceneDocument :nodes ([] root p q child)
               :tags $ #{} :scene :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-ir
-          :require
-            quamolit.motion :refer $ finite-number? ColorRgba finite-vec2?
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-ir $ :require
+          quamolit.motion :refer $ finite-number? ColorRgba finite-vec2?
+          calcit.test :refer $ is= is-throws
     'quamolit.scene-pointer $ %{} 'FileEntry
       :defs $ {}
-        'EventTarget $ %{} 'CodeEntry (:doc |)
+        'EventTarget $ %{} 'CodeEntry
           :code $ quote $ defstruct EventTarget (:target String) (:node-id String)
-          :examples $ []
           :schema $ quote StructDef
-        'PointerCapture $ %{} 'CodeEntry (:doc |)
+        'PointerCapture $ %{} 'CodeEntry
           :code $ quote $ defenum PointerCapture (:none) (:captured Number String String)
-          :examples $ []
           :schema $ quote EnumDef
-        'PointerDispatch $ %{} 'CodeEntry (:doc |)
+        'PointerDispatch $ %{} 'CodeEntry
           :code $ quote $ defenum PointerDispatch (:none) (:routed quamolit.scene-pointer/PointerRoute)
-          :examples $ []
           :schema $ quote EnumDef
-        'PointerInput $ %{} 'CodeEntry (:doc |)
+        'PointerInput $ %{} 'CodeEntry
           :code $ quote $ defstruct PointerInput (:pointer-id Number) (:phase quamolit.scene-pointer/PointerPhase) (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
-        'PointerPhase $ %{} 'CodeEntry (:doc |)
+        'PointerPhase $ %{} 'CodeEntry
           :code $ quote $ defenum PointerPhase (:down) (:move) (:up) (:cancel)
-          :examples $ []
           :schema $ quote EnumDef
-        'PointerReconcile $ %{} 'CodeEntry (:doc |)
+        'PointerReconcile $ %{} 'CodeEntry
           :code $ quote $ defstruct PointerReconcile (:state quamolit.scene-pointer/PointerState) (:capture-released Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'PointerRoute $ %{} 'CodeEntry (:doc |)
+        'PointerRoute $ %{} 'CodeEntry
           :code $ quote $ defstruct PointerRoute (:pointer-id Number) (:phase quamolit.scene-pointer/PointerPhase) (:x Number) (:y Number) (:captured Bool) (:source-node String)
             :targets $ List quamolit.scene-pointer/EventTarget
-          :examples $ []
           :schema $ quote StructDef
-        'PointerState $ %{} 'CodeEntry (:doc |)
+        'PointerState $ %{} 'CodeEntry
           :code $ quote $ defstruct PointerState (:capture quamolit.scene-pointer/PointerCapture) (:hover-target String) (:hover-node String)
-          :examples $ []
           :schema $ quote StructDef
-        'PointerUpdate $ %{} 'CodeEntry (:doc |)
+        'PointerUpdate $ %{} 'CodeEntry
           :code $ quote $ defstruct PointerUpdate (:state quamolit.scene-pointer/PointerState) (:dispatch quamolit.scene-pointer/PointerDispatch) (:capture-released Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'capture-dispatch $ %{} 'CodeEntry (:doc |)
+        'capture-dispatch $ %{} 'CodeEntry
           :code $ quote $ defn capture-dispatch (state dispatch)
             match dispatch
               (:none) state
               (:routed route)
                 capture-target state route $ :target $ -> (:targets route) (first) (.unwrap)
-          :examples $ []
           :schema $ quote $ Fn PointerState PointerDispatch (-> PointerState)
         'capture-target $ %{} 'CodeEntry
           :doc "|仅允许捕获最近一次 PointerRoute 目标链中的逻辑 target，同时保留原 source 节点用于画布外继续路由。"
           :code $ quote $ defn capture-target (state route target)
             assert |missing-pointer-route-target $ target-chain-has? (:targets route) target
             struct-with state $ :capture $ PointerCapture :captured (:pointer-id route) target (:source-node route)
-          :examples $ []
           :schema $ quote $ Fn PointerState PointerRoute String (-> PointerState)
-        'capture-valid? $ %{} 'CodeEntry (:doc |)
+        'capture-valid? $ %{} 'CodeEntry
           :code $ quote $ defn capture-valid? (plan target node-id)
             match
               find-node (:nodes plan) node-id
@@ -18775,7 +17265,6 @@
                 target-chain-has?
                   target-chain (:nodes plan) node
                   , target
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan String String (-> Bool)
         'clear-pointer-capture $ %{} 'CodeEntry
           :doc "|宿主失焦或画布卸载时幂等清空任意活动捕获，并只在首次清理时返回 capture-released=true。"
@@ -18786,14 +17275,12 @@
                 PointerReconcile :state
                   struct-with state $ :capture $ PointerCapture :none
                   , :capture-released true
-          :examples $ []
           :schema $ quote $ Fn PointerState (-> PointerReconcile)
-        'empty-targets $ %{} 'CodeEntry (:doc |)
+        'empty-targets $ %{} 'CodeEntry
           :code $ quote $ defn empty-targets () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List EventTarget
-        'find-node $ %{} 'CodeEntry (:doc |)
+        'find-node $ %{} 'CodeEntry
           :code $ quote $ defn find-node (nodes node-id)
             if (empty? nodes) None $ let
                 node $ scene/first-node nodes
@@ -18801,10 +17288,9 @@
                 = node-id $ :id node
                 Some node
                 recur (rest nodes) node-id
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String
             -> $ Option scene/SceneNode
-        'hit-dispatch $ %{} 'CodeEntry (:doc |)
+        'hit-dispatch $ %{} 'CodeEntry
           :code $ quote $ defn hit-dispatch (plan input)
             match
               hit/hit-test-plan plan (:x input) (:y input)
@@ -18813,12 +17299,10 @@
                 route-node (:nodes plan)
                   scene/node-for-id (:nodes plan) (:node-id result)
                   , input false
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan PointerInput (-> PointerDispatch)
-        'initial-pointer-state $ %{} 'CodeEntry (:doc |)
+        'initial-pointer-state $ %{} 'CodeEntry
           :code $ quote $ defn initial-pointer-state ()
             PointerState :capture (PointerCapture :none) :hover-target | :hover-node |
-          :examples $ []
           :schema $ quote $ Fn (-> PointerState)
         'lose-pointer-capture $ %{} 'CodeEntry
           :doc "|处理 DOM lostpointercapture：仅当 pointer id 匹配当前所有者时清理，避免其他指针误释放。"
@@ -18827,7 +17311,6 @@
               (:none) (PointerReconcile :state state :capture-released false)
               (:captured captured-id _ _)
                 if (= captured-id pointer-id) (clear-pointer-capture state) (PointerReconcile :state state :capture-released false)
-          :examples $ []
           :schema $ quote $ Fn PointerState Number (-> PointerReconcile)
         'reconcile-pointer-state $ %{} 'CodeEntry
           :doc "|在Scene提交后清理已卸载或被disabled子树屏蔽的hover和capture；无效捕获仅报告一次释放，不等待下一次输入。"
@@ -18846,7 +17329,6 @@
                     PointerReconcile :state
                       struct-with next-state $ :capture $ PointerCapture :none
                       , :capture-released true
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan PointerState (-> PointerReconcile)
         'reconcile-pointer-state-at $ %{} 'CodeEntry
           :doc "|按新HitPlan与可选局部CSS位置重算hover，同时保留原身份/disabled捕获协调。none清空hover，不猜0,0；不返回业务输入投递，不按up/cancel释放有效capture，调用者须沿原输入协议处理取消与失焦。"
@@ -18862,16 +17344,14 @@
                         motion/finite-number? $ :y point
                       hit-dispatch plan $ PointerInput :pointer-id 0 :phase (PointerPhase :move) :x (:x point) :y $ :y point
               struct-with reconciled $ :state $ state-with-hover (:state reconciled) dispatch
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan PointerState (Option motion/Vec2) (-> PointerReconcile)
-        'release-phase? $ %{} 'CodeEntry (:doc |)
+        'release-phase? $ %{} 'CodeEntry
           :code $ quote $ defn release-phase? (phase)
             or
               = phase $ PointerPhase :up
               = phase $ PointerPhase :cancel
-          :examples $ []
           :schema $ quote $ Fn PointerPhase (-> Bool)
-        'route-node $ %{} 'CodeEntry (:doc |)
+        'route-node $ %{} 'CodeEntry
           :code $ quote $ defn route-node (nodes node input captured?)
             let
                 targets $ target-chain nodes node
@@ -18882,7 +17362,6 @@
                 source-node $ :id node
               if (empty? targets) (PointerDispatch :none)
                 PointerDispatch :routed $ PointerRoute :pointer-id pointer-id :phase phase :x x :y y :captured captured? :source-node source-node :targets targets
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) scene/SceneNode PointerInput Bool (-> PointerDispatch)
         'route-pointer $ %{} 'CodeEntry
           :doc "|以新 HitPlan 协调旧捕获后路由一个归一化指针输入；返回纯状态、逻辑投递及恰好一次的捕获释放信号。"
@@ -18907,9 +17386,8 @@
                             :capture $ PointerCapture :none
                           state-with-hover current dispatch
                       PointerUpdate :state next-state :dispatch dispatch :capture-released $ or released-before? should-release?
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan PointerState PointerInput (-> PointerUpdate)
-        'route-uncaptured $ %{} 'CodeEntry (:doc |)
+        'route-uncaptured $ %{} 'CodeEntry
           :code $ quote $ defn route-uncaptured (plan state input released?)
             match (:phase input)
               (:cancel)
@@ -18919,9 +17397,8 @@
               _ $ let
                   dispatch $ hit-dispatch plan input
                 PointerUpdate :state (state-with-hover state dispatch) :dispatch dispatch :capture-released released?
-          :examples $ []
           :schema $ quote $ Fn hit/HitPlan PointerState PointerInput Bool (-> PointerUpdate)
-        'state-with-hover $ %{} 'CodeEntry (:doc |)
+        'state-with-hover $ %{} 'CodeEntry
           :code $ quote $ defn state-with-hover (state dispatch)
             match dispatch
               (:none)
@@ -18934,7 +17411,6 @@
                   struct-with
                     struct-with state $ :hover-target $ :target first-target
                     :hover-node $ :source-node route
-          :examples $ []
           :schema $ quote $ Fn PointerState PointerDispatch (-> PointerState)
         'target-chain $ %{} 'CodeEntry (:doc "|从命中叶节点向根收集显式事件 target，保持由内向外的逻辑冒泡顺序。")
           :code $ quote $ defn target-chain (nodes node)
@@ -18950,36 +17426,31 @@
                     prepend parent-targets $ EventTarget :target target :node-id $ :id node
                   (:disabled) (empty-targets)
               empty-targets
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) scene/SceneNode
             -> $ List EventTarget
-        'target-chain-has? $ %{} 'CodeEntry (:doc |)
+        'target-chain-has? $ %{} 'CodeEntry
           :code $ quote $ defn target-chain-has? (targets target)
             if (empty? targets) false $ if
               = target $ :target $ -> (first targets) (.unwrap)
               , true $ recur (rest targets) target
-          :examples $ []
           :schema $ quote $ Fn (List EventTarget) String (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-pointer
-          :require (quamolit.scene-ir :as scene) (quamolit.scene-hit :as hit)
-            calcit.test :refer $ is=
-            quamolit.motion :as motion
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-pointer $ :require (quamolit.scene-ir :as scene) (quamolit.scene-hit :as hit)
+          calcit.test :refer $ is=
+          quamolit.motion :as motion
     'quamolit.scene-pointer-browser $ %{} 'FileEntry
       :defs $ {}
-        'PointerBoundsHost $ %{} 'CodeEntry (:doc |)
+        'PointerBoundsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PointerBoundsHost (:left 'Number) (:top 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'PointerEventHost $ %{} 'CodeEntry (:doc |)
+        'PointerEventHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PointerEventHost (:pointer-id 'Number) (:client-x 'Number) (:client-y 'Number)
             .prevent-default! $ Fn quamolit.scene-pointer-browser/PointerEventHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:client-x |clientX) (:client-y |clientY) (:pointer-id |pointerId) (:prevent-default! |preventDefault)
           :schema $ quote Trait
-        'PointerSurfaceHost $ %{} 'CodeEntry (:doc |)
+        'PointerSurfaceHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PointerSurfaceHost
             .get-pointer-bounds $ Fn quamolit.scene-pointer-browser/PointerSurfaceHost $ -> quamolit.scene-pointer-browser/PointerBoundsHost
             .set-pointer-capture! $ Fn quamolit.scene-pointer-browser/PointerSurfaceHost Number $ -> Unit
@@ -18988,7 +17459,6 @@
             .add-pointer-listener! $ Fn quamolit.scene-pointer-browser/PointerSurfaceHost String
               Fn quamolit.scene-pointer-browser/PointerEventHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:add-pointer-listener! |addEventListener) (:get-pointer-bounds |getBoundingClientRect) (:has-pointer-capture? |hasPointerCapture) (:release-pointer-capture! |releasePointerCapture) (:set-pointer-capture! |setPointerCapture)
           :schema $ quote Trait
@@ -18999,7 +17469,6 @@
                 state $ pointer/capture-dispatch (:state routed) (:dispatch routed)
               ensure-native-capture! surface input state
               , state
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerInput pointer/PointerUpdate (-> pointer/PointerState) (:features :js-ffi)
         'dispose-pointer-surface! $ %{} 'CodeEntry
           :doc "|canvas/surface 卸载前的显式清理：释放仍持有的 DOM capture，并返回幂等的纯状态协调结果。"
@@ -19008,9 +17477,8 @@
                 reconciled $ pointer/clear-pointer-capture state
               release-state-native-capture! surface state
               , reconciled
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerState (-> pointer/PointerReconcile) (:features :js-ffi)
-        'ensure-native-capture! $ %{} 'CodeEntry (:doc |)
+        'ensure-native-capture! $ %{} 'CodeEntry
           :code $ quote $ defn ensure-native-capture! (surface input state)
             match (:capture state)
               (:none) &unit
@@ -19019,17 +17487,14 @@
                   = pointer-id $ :pointer-id input
                   if (surface .has-pointer-capture? pointer-id) &unit $ surface .set-pointer-capture! pointer-id
                   , &unit
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerInput pointer/PointerState (-> Unit) (:features :js-ffi)
         'pointer-event-host $ %{} 'CodeEntry
           :doc "|临时平台边界：expect-object 只验证非空对象，unsafe-coerce 显式信任浏览器派发的 PointerEventHost 契约，不证明其字段形状；只暴露 #34 所需原始字段，上游 js-ffi #149 发布后替换。"
           :code $ quote $ defn pointer-event-host (value)
             unsafe-coerce (contract/expect-object |PointerEvent.host value) 'quamolit.scene-pointer-browser/PointerEventHost
-          :examples $ []
           :schema $ quote $ Fn T (-> PointerEventHost) (:generics T) (:features :js-ffi)
-        'pointer-id-from-event $ %{} 'CodeEntry (:doc |)
+        'pointer-id-from-event $ %{} 'CodeEntry
           :code $ quote $ defn pointer-id-from-event (event) (.-pointer-id event)
-          :examples $ []
           :schema $ quote $ Fn PointerEventHost (-> Number) (:features :js-ffi)
         'pointer-input-from-event $ %{} 'CodeEntry
           :doc "|把 PointerEvent client 坐标减去元素边界，得到 HitPlan 使用的 CSS px；不乘 DPR。"
@@ -19040,13 +17505,11 @@
                 x $ - (.-client-x event) (.-left bounds)
                 y $ - (.-client-y event) (.-top bounds)
               pointer/PointerInput :pointer-id pointer-id :phase phase :x x :y y
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerPhase PointerEventHost (-> pointer/PointerInput) (:features :js-ffi)
         'pointer-surface-host $ %{} 'CodeEntry
           :doc "|临时平台边界：expect-object 只验证非空对象，unsafe-coerce 显式信任浏览器元素的 PointerSurfaceHost 契约，不证明其方法形状。上游 js-ffi #149 发布等价接口后删除；事件路由和捕获决策仍为 Calcit。"
           :code $ quote $ defn pointer-surface-host (value)
             unsafe-coerce (contract/expect-object |PointerSurface.host value) 'quamolit.scene-pointer-browser/PointerSurfaceHost
-          :examples $ []
           :schema $ quote $ Fn T (-> PointerSurfaceHost) (:generics T) (:features :js-ffi)
         'reconcile-pointer-surface! $ %{} 'CodeEntry
           :doc "|提交新HitPlan后立即协调逻辑hover/capture并恰好一次释放DOM捕获；不等待PointerEvent，不绘制或修改Scene。"
@@ -19055,7 +17518,6 @@
                 reconciled $ pointer/reconcile-pointer-state plan state
               when (:capture-released reconciled) (release-state-native-capture! surface state)
               , reconciled
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost hit/HitPlan pointer/PointerState (-> pointer/PointerReconcile) (:features :js-ffi)
         'reconcile-pointer-surface-at! $ %{} 'CodeEntry
           :doc "|Scene提交时按可选client CSS位置重算hover，每次读取元素当前边界，不乘DPR。只接纯数据Vec2，不保存PointerEvent/DOM；none停止hover，不复活旧位置。捕获按身份/disabled协调，原生release仍精确一次，无synthetic DOM事件。"
@@ -19072,16 +17534,14 @@
                 reconciled $ pointer/reconcile-pointer-state-at plan state local
               when (:capture-released reconciled) (release-state-native-capture! surface state)
               , reconciled
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost hit/HitPlan pointer/PointerState (Option motion/Vec2) (-> pointer/PointerReconcile) (:features :js-ffi)
-        'release-native-capture! $ %{} 'CodeEntry (:doc |)
+        'release-native-capture! $ %{} 'CodeEntry
           :code $ quote $ defn release-native-capture! (surface input routed)
             let
                 pointer-id $ :pointer-id input
               if (:capture-released routed)
                 if (surface .has-pointer-capture? pointer-id) (surface .release-pointer-capture! pointer-id) &unit
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerInput pointer/PointerUpdate (-> Unit) (:features :js-ffi)
         'release-state-native-capture! $ %{} 'CodeEntry
           :doc "|窗口失焦或 surface 卸载前，按纯状态中的 pointer id 幂等释放仍由该元素持有的 DOM capture。"
@@ -19090,7 +17550,6 @@
               (:none) &unit
               (:captured pointer-id _ _)
                 if (surface .has-pointer-capture? pointer-id) (surface .release-pointer-capture! pointer-id) &unit
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerState (-> Unit) (:features :js-ffi)
         'route-event! $ %{} 'CodeEntry
           :doc "|归一化一个浏览器事件、执行纯 Calcit 路由，并只按 capture-released 决策同步原生释放。"
@@ -19100,14 +17559,12 @@
                 routed $ pointer/route-pointer plan state input
               release-native-capture! surface input routed
               , routed
-          :examples $ []
           :schema $ quote $ Fn PointerSurfaceHost hit/HitPlan pointer/PointerState pointer/PointerPhase PointerEventHost (-> pointer/PointerUpdate) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.scene-pointer-browser
-          :require (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (js-ffi.contract :as contract) (quamolit.motion :as motion)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.scene-pointer-browser $ :require (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (js-ffi.contract :as contract) (quamolit.motion :as motion)
     'quamolit.test.component-fixture $ %{} 'FileEntry
       :defs $ {}
-        'declare-badge $ %{} 'CodeEntry (:doc |)
+        'declare-badge $ %{} 'CodeEntry
           :code $ quote $ defn declare-badge (props model input resources viewport)
             let
                 color $ if resources
@@ -19121,12 +17578,10 @@
               component/ComponentDeclaration :scene
                 scene-ir/SceneDocument :nodes $ [] node
                 , :motions $ [] descriptor
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (time model ready viewport)
             component/sample-component-at (make-request time model ready viewport) declare-badge
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ direct/DirectFrame scene-ir/SceneDocument
           :tests $ [] $ %{} 'TestEntry (:name |complete-version-reuse-and-host-clock)
@@ -19156,26 +17611,23 @@
                   :g $ :fill value
                 _ -1
             :tags $ #{} :component-sample :unit
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             scene-ir/validate-scene $ scene-at 0.5 40 false 100
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
-        'make-request $ %{} 'CodeEntry (:doc |)
+        'make-request $ %{} 'CodeEntry
           :code $ quote $ defn make-request (time model ready viewport)
             component/ComponentRequest :id |badge :time time :versions
               direct/FrameVersions :component 0 :motion 0 :model model :input 0 :resources (if ready 1 0) :viewport viewport
               , :props 20 :model model :input 2 :resources ready :viewport viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ component/ComponentRequest Number Number Number Bool Number
-        'rect-at $ %{} 'CodeEntry (:doc |)
+        'rect-at $ %{} 'CodeEntry
           :code $ quote $ defn rect-at (time model ready viewport)
             match
               :content $ scene-ir/first-node $ :nodes (scene-at time model ready viewport)
               (:rect value) value
               _ $ raise |expected-rect
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> scene-ir/RectNode)
           :tests $ [] $ %{} 'TestEntry (:name |arbitrary-time-and-snapshot-inputs)
             :code $ quote $ let
@@ -19193,48 +17645,41 @@
               is= 11 $ :width changed-viewport
               is-throws $ frame-at (/ 0 0) 40 false 100
             :tags $ #{} :component-sample :unit
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
-        'scene-at $ %{} 'CodeEntry (:doc |)
+        'scene-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-at (time model ready viewport)
             :scene $ frame-at time model ready viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> scene-ir/SceneDocument)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.component-fixture
-          :require (quamolit.component-sample :as component) (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion) (quamolit.direct-frame :as direct) (quamolit.host-clock :as clock)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.component-fixture $ :require (quamolit.component-sample :as component) (quamolit.scene-ir :as scene-ir) (quamolit.motion :as motion) (quamolit.direct-frame :as direct) (quamolit.host-clock :as clock)
+          calcit.test :refer $ is= is-throws
     'quamolit.test.cpu-motion-fixture $ %{} 'FileEntry
       :defs $ {}
-        'CustomInput $ %{} 'CodeEntry (:doc |)
+        'CustomInput $ %{} 'CodeEntry
           :code $ quote $ defstruct CustomInput (:base quamolit.motion/Vec2) (:ready Bool) (:viewport Number)
-          :examples $ []
           :schema $ quote StructDef
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (time model ready viewport)
             cpu/sample-function (make-request time model ready viewport) (make-registry) valid-output?
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ cpu/CpuFunctionFrame motion/Vec2
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             [] (sample-x-at 0.5 0 false 100) (sample-y-at 0.5 0 false 100)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
-        'make-registry $ %{} 'CodeEntry (:doc |)
+        'make-registry $ %{} 'CodeEntry
           :code $ quote $ defn make-registry ()
             let
                 base-registry $ assert-type
                   cpu/CpuFunctionRegistry :samplers $ {}
                   cpu/CpuFunctionRegistry CustomInput motion/Vec2
               cpu/register-function base-registry |move sample-custom
-          :examples $ []
           :schema $ quote $ Fn
             -> $ cpu/CpuFunctionRegistry CustomInput motion/Vec2
-        'make-request $ %{} 'CodeEntry (:doc |)
+        'make-request $ %{} 'CodeEntry
           :code $ quote $ defn make-request (time model ready viewport)
             let
                 descriptor $ cpu/CpuFunctionDescriptor :id |custom-vec2 :version 1 :callback-id |move :gpu-status $ motion/CpuGpuStatus :unsupported |runtime-callback-vec2
@@ -19243,21 +17688,18 @@
                   motion/Vec2 :x (+ 80 model) :y 60
                   , :ready ready :viewport viewport
               cpu/CpuFunctionRequest :descriptor descriptor :time time :versions versions :input input
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ cpu/CpuFunctionRequest CustomInput
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
-        'resample-at $ %{} 'CodeEntry (:doc |)
+        'resample-at $ %{} 'CodeEntry
           :code $ quote $ defn resample-at (previous time model ready viewport)
             cpu/resample-function previous (make-request time model ready viewport) (make-registry) valid-output?
-          :examples $ []
           :schema $ quote $ Fn (cpu/CpuFunctionFrame motion/Vec2) Number Number Bool Number
             -> $ cpu/CpuFunctionFrame motion/Vec2
-        'sample-custom $ %{} 'CodeEntry (:doc |)
+        'sample-custom $ %{} 'CodeEntry
           :code $ quote $ defn sample-custom (input time)
             motion/Vec2 :x
               +
@@ -19267,40 +17709,32 @@
               , :y $ +
                 :y $ :base input
                 / (:viewport input) 10
-          :examples $ []
           :schema $ quote $ Fn CustomInput Number (-> motion/Vec2)
-        'sample-x-at $ %{} 'CodeEntry (:doc |)
+        'sample-x-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-x-at (time model ready viewport)
             :x $ :value $ frame-at time model ready viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> Number)
-        'sample-y-at $ %{} 'CodeEntry (:doc |)
+        'sample-y-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-y-at (time model ready viewport)
             :y $ :value $ frame-at time model ready viewport
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> Number)
-        'unsupported-reason $ %{} 'CodeEntry (:doc |)
+        'unsupported-reason $ %{} 'CodeEntry
           :code $ quote $ defn unsupported-reason ()
             cpu/gpu-reason $ :descriptor $ make-request 0 0 false 100
-          :examples $ []
           :schema $ quote $ Fn (-> String)
-        'valid-output? $ %{} 'CodeEntry (:doc |)
+        'valid-output? $ %{} 'CodeEntry
           :code $ quote $ defn valid-output? (value) (motion/finite-vec2? value)
-          :examples $ []
           :schema $ quote $ Fn motion/Vec2 (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.cpu-motion-fixture
-          :require (quamolit.motion-cpu :as cpu) (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.cpu-motion-fixture $ :require (quamolit.motion-cpu :as cpu) (quamolit.motion :as motion) (quamolit.direct-frame :as direct)
+          calcit.test :refer $ is= is-throws
     'quamolit.test.fade-migration-fixture $ %{} 'FileEntry
       :defs $ {}
         'FadeModel $ %{} 'CodeEntry (:doc "|旧 fade 迁移用的显式应用 Model：保存过渡意图、描述版本和进入/退出阶段。")
           :code $ quote $ defstruct FadeModel (:intent quamolit.transition/TransitionIntent) (:revision Number) (:phase quamolit.test.fade-migration-fixture/FadePhase)
-          :examples $ []
           :schema $ quote StructDef
-        'FadePhase $ %{} 'CodeEntry (:doc |)
+        'FadePhase $ %{} 'CodeEntry
           :code $ quote $ defenum FadePhase (:enter) (:exit)
-          :examples $ []
           :schema $ quote EnumDef
         'declare-fade $ %{} 'CodeEntry
           :doc "|声明一个 group 与单矩形 Scene；group opacity 仅保存 Motion 引用，组件与绘制无缓存副作用。"
@@ -19320,19 +17754,16 @@
               component/ComponentDeclaration :scene
                 scene-ir/SceneDocument :nodes $ [] group rect
                 , :motions $ [] descriptor
-          :examples $ []
           :schema $ quote $ Fn Number FadeModel Number Bool Number (-> component/ComponentDeclaration)
         'enter-model $ %{} 'CodeEntry (:doc "|把旧 v=4 的淡入速度映射为从 0 到 1、持续 0.25 秒的绝对时间意图。")
           :code $ quote $ defn enter-model ()
             FadeModel :intent
               transition/start-transition |fade 0 1 0 0.25 $ motion/Easing :linear
               , :revision 1 :phase $ FadePhase :enter
-          :examples $ []
           :schema $ quote $ Fn (-> FadeModel)
-        'enter-opacity-at $ %{} 'CodeEntry (:doc |)
+        'enter-opacity-at $ %{} 'CodeEntry
           :code $ quote $ defn enter-opacity-at (time)
             opacity-for-model time $ enter-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |legacy-speed-four-equivalence)
             :code $ quote $ do
@@ -19342,10 +17773,9 @@
               is= 0 $ enter-opacity-at -1
               is-throws $ enter-opacity-at $ / 0 0
             :tags $ #{} :fade-migration :unit
-        'enter-scene-at $ %{} 'CodeEntry (:doc |)
+        'enter-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn enter-scene-at (time)
             scene-for-model time $ enter-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene-ir/SceneDocument)
         'exit-model $ %{} 'CodeEntry (:doc "|在 t=0.5 从淡入完成值建立淡出意图，保证切换处透明度连续。")
           :code $ quote $ defn exit-model ()
@@ -19354,12 +17784,10 @@
               FadeModel :intent
                 transition/interrupt-transition (:intent initial) 0 0.5 0.25 $ motion/Easing :linear
                 , :revision 2 :phase $ FadePhase :exit
-          :examples $ []
           :schema $ quote $ Fn (-> FadeModel)
-        'exit-opacity-at $ %{} 'CodeEntry (:doc |)
+        'exit-opacity-at $ %{} 'CodeEntry
           :code $ quote $ defn exit-opacity-at (time)
             opacity-for-model time $ exit-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |exit-and-interruption-continuity)
             :code $ quote $ do
@@ -19374,22 +17802,19 @@
               is= 0 $ interrupt-opacity-at 0.375
               is= 0.5 $ interrupt-opacity-at 0.125
             :tags $ #{} :fade-migration :unit
-        'exit-scene-at $ %{} 'CodeEntry (:doc |)
+        'exit-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn exit-scene-at (time)
             scene-for-model time $ exit-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene-ir/SceneDocument)
         'fade-descriptor $ %{} 'CodeEntry
           :doc "|从 FadeModel 生成纯数据的版本化标量 tween，供 Scene opacity 绑定与 GPU 候选计划共用。"
           :code $ quote $ defn fade-descriptor (model)
             assert |invalid-fade-revision $ motion/valid-motion-version? $ :revision model
             motion/ScalarDescriptor :id |fade-alpha :version (:revision model) :motion $ motion/ScalarMotion :tween $ :tween (:intent model)
-          :examples $ []
           :schema $ quote $ Fn FadeModel (-> motion/ScalarDescriptor)
         'gpu-enter-plan $ %{} 'CodeEntry (:doc "|将同一 fade 描述降为受限 GPU 候选数据计划，不表示 WGSL 已执行。")
           :code $ quote $ defn gpu-enter-plan ()
             motion-gpu/lower-scalar $ fade-descriptor $ enter-model
-          :examples $ []
           :schema $ quote $ Fn (-> motion-gpu/GpuScalarLowering)
           :tests $ [] $ %{} 'TestEntry (:name |serializable-fade-candidate)
             :code $ quote $ match (gpu-enter-plan)
@@ -19413,49 +17838,41 @@
               FadeModel :intent
                 transition/interrupt-transition (:intent initial) 0 0.125 0.25 $ motion/Easing :linear
                 , :revision 2 :phase $ FadePhase :exit
-          :examples $ []
           :schema $ quote $ Fn (-> FadeModel)
-        'interrupt-opacity-at $ %{} 'CodeEntry (:doc |)
+        'interrupt-opacity-at $ %{} 'CodeEntry
           :code $ quote $ defn interrupt-opacity-at (time)
             opacity-for-model time $ interrupt-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'interrupt-scene-at $ %{} 'CodeEntry (:doc |)
+        'interrupt-scene-at $ %{} 'CodeEntry
           :code $ quote $ defn interrupt-scene-at (time)
             scene-for-model time $ interrupt-model
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene-ir/SceneDocument)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             [] (enter-opacity-at 0.125) (exit-opacity-at 0.625) (interrupt-opacity-at 0.25)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
-        'make-request $ %{} 'CodeEntry (:doc |)
+        'make-request $ %{} 'CodeEntry
           :code $ quote $ defn make-request (time model)
             component/ComponentRequest :id |fade :time time :versions
               direct/FrameVersions :component 0 :motion (:revision model) :model (:revision model) :input 0 :resources 0 :viewport 0
               , :props 80 :model model :input 50 :resources false :viewport 100
-          :examples $ []
           :schema $ quote $ Fn Number FadeModel
             -> $ component/ComponentRequest Number FadeModel Number Bool Number
-        'opacity-for-model $ %{} 'CodeEntry (:doc |)
+        'opacity-for-model $ %{} 'CodeEntry
           :code $ quote $ defn opacity-for-model (time model)
             match
               :content $ scene-ir/first-node $ :nodes (scene-for-model time model)
               (:group value) (:opacity value)
               _ $ raise |expected-fade-group
-          :examples $ []
           :schema $ quote $ Fn Number FadeModel (-> Number)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
         'scene-for-model $ %{} 'CodeEntry (:doc "|在任意绝对时间直接求旧 fade 迁移组件的 Scene；这是 CPU 全量正确性参考。")
           :code $ quote $ defn scene-for-model (time model)
             :scene $ component/sample-component-at (make-request time model) declare-fade
-          :examples $ []
           :schema $ quote $ Fn Number FadeModel (-> scene-ir/SceneDocument)
           :tests $ [] $ %{} 'TestEntry (:name |scene-binding-and-model-version)
             :code $ quote $ let
@@ -19476,35 +17893,31 @@
               is= 0.5 $ opacity-for-model 0.625 exiting
               is-throws $ scene-for-model (/ 0 0) enter
             :tags $ #{} :fade-migration :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.fade-migration-fixture
-          :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.motion :as motion) (quamolit.motion-gpu :as motion-gpu) (quamolit.scene-ir :as scene-ir) (quamolit.transition :as transition)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.fade-migration-fixture $ :require (quamolit.component-sample :as component) (quamolit.direct-frame :as direct) (quamolit.motion :as motion) (quamolit.motion-gpu :as motion-gpu) (quamolit.scene-ir :as scene-ir) (quamolit.transition :as transition)
+          calcit.test :refer $ is= is-throws
     'quamolit.test.frame-fixture $ %{} 'FileEntry
       :defs $ {}
-        '*frame $ %{} 'CodeEntry (:doc |)
+        '*frame $ %{} 'CodeEntry
           :code $ quote $ defref *frame (initial-frame 0 0 scene)
-          :examples $ []
           :schema $ quote $ Ref
             quamolit.frame-eval/EvaluatedFrame Number $ Shape (Map Tag FixtureStyleValue) Unit $ List Unit
-        '*path-sample-calls $ %{} 'CodeEntry (:doc |)
+        '*path-sample-calls $ %{} 'CodeEntry
           :code $ quote $ defref *path-sample-calls 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        'FixtureStyleValue $ %{} 'CodeEntry (:doc |)
+        'FixtureStyleValue $ %{} 'CodeEntry
           :code $ quote $ defunion FixtureStyleValue Number String
-          :examples $ []
-        'constant-path-sample-plan $ %{} 'CodeEntry (:doc |)
+          :schema $ quote UnionDef
+        'constant-path-sample-plan $ %{} 'CodeEntry
           :code $ quote $ defn constant-path-sample-plan (plan transforms)
             struct-with plan $ :sample $ fn (slots time)
               fn-type $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
               , transforms
-          :examples $ []
           :schema $ quote $ Fn
             quamolit.retained-path/PathPlan $ List tree/BranchSlot
             List quamolit.scene-ir/Matrix2D
             -> $ quamolit.retained-path/PathPlan $ List tree/BranchSlot
-        'counted-tree-plan $ %{} 'CodeEntry (:doc |)
+        'counted-tree-plan $ %{} 'CodeEntry
           :code $ quote $ defn counted-tree-plan (time depth)
             let
                 plan $ tree/build-plan time depth
@@ -19512,52 +17925,44 @@
               struct-with plan $ :sample $ fn (a b)
                 fn-type $ Fn (List tree/BranchSlot) Number $ -> (List quamolit.scene-ir/Matrix2D)
                 counted-tree-transforms a b
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ quamolit.retained-path/PathPlan $ List tree/BranchSlot
             :features :state
-        'counted-tree-transforms $ %{} 'CodeEntry (:doc |)
+        'counted-tree-transforms $ %{} 'CodeEntry
           :code $ quote $ defn counted-tree-transforms (slots time)
             reset! *path-sample-calls $ inc $ deref *path-sample-calls
             tree/sample-transforms slots time
-          :examples $ []
           :schema $ quote $ Fn (List tree/BranchSlot) Number
             -> $ List quamolit.scene-ir/Matrix2D
             :features :state
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (reset-fixture!)
             [] (js-value:from step-fixture!) (js-value:from redraw-fixture!) (js-value:from progress)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List JsValue
             :features :js-ffi :state
-        'path-sample-calls $ %{} 'CodeEntry (:doc |)
+        'path-sample-calls $ %{} 'CodeEntry
           :code $ quote $ defn path-sample-calls () (deref *path-sample-calls)
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :state)
-        'progress $ %{} 'CodeEntry (:doc |)
+        'progress $ %{} 'CodeEntry
           :code $ quote $ defn progress () (:model @*frame)
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :state)
-        'redraw-fixture! $ %{} 'CodeEntry (:doc |)
+        'redraw-fixture! $ %{} 'CodeEntry
           :code $ quote $ defn redraw-fixture! (ctx)
             let
                 shape $ :scene @*frame
                 empty-coord $ assert-type ([]) (List Unit)
               paint-rect ctx (:style shape) empty-coord $ :event shape
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'reset-fixture! $ %{} 'CodeEntry (:doc |)
+        'reset-fixture! $ %{} 'CodeEntry
           :code $ quote $ defn reset-fixture! ()
             reset! *frame $ initial-frame 0 0 scene
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
-        'scene $ %{} 'CodeEntry (:doc |)
+        'scene $ %{} 'CodeEntry
           :code $ quote $ defn scene (progress)
             let
                 style $ ->
@@ -19569,31 +17974,27 @@
                   assoc :x $ + 48 $ * 160 progress
                 empty-children $ assert-type ([]) (List Unit)
               Shape :name :rect :style style :event &unit :children empty-children
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ Shape (Map Tag FixtureStyleValue) Unit $ List Unit
-        'step-fixture! $ %{} 'CodeEntry (:doc |)
+        'step-fixture! $ %{} 'CodeEntry
           :code $ quote $ defn step-fixture! (ctx seconds)
             reset! *frame $ evaluate-at @*frame seconds update-progress scene
             redraw-fixture! ctx
-          :examples $ []
           :schema $ quote $ Fn JsObject Number (-> Unit) (:features :js-ffi :state)
-        'update-progress $ %{} 'CodeEntry (:doc |)
+        'update-progress $ %{} 'CodeEntry
           :code $ quote $ defn update-progress (model sample)
             + model $ :elapsed sample
-          :examples $ []
           :schema $ quote $ Fn Number quamolit.frame-clock/FrameSample (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.frame-fixture
-          :require
-            quamolit.alias :refer $ rect
-            quamolit.types :refer $ Component Shape
-            quamolit.render.paint :refer $ paint-tree-only-with paint-rect
-            quamolit.frame-eval :refer $ initial-frame evaluate-at
-            quamolit.examples.binary-tree :as tree
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.frame-fixture $ :require
+          quamolit.alias :refer $ rect
+          quamolit.types :refer $ Component Shape
+          quamolit.render.paint :refer $ paint-tree-only-with paint-rect
+          quamolit.frame-eval :refer $ initial-frame evaluate-at
+          quamolit.examples.binary-tree :as tree
     'quamolit.test.gpu-component-fixture $ %{} 'FileEntry
       :defs $ {}
-        'extreme-plan $ %{} 'CodeEntry (:doc |)
+        'extreme-plan $ %{} 'CodeEntry
           :code $ quote $ defn extreme-plan (time)
             let
                 plan $ fixture/start 0 40 false 100
@@ -19603,20 +18004,17 @@
                 changed $ struct-with plan $ :slots
                   [] $ struct-with slot $ :descriptor descriptor
               retained/sample-plan-at changed time
-          :examples $ []
           :schema $ quote $ Fn Number (-> retained/ComponentPlan)
-        'frame-at $ %{} 'CodeEntry (:doc |)
+        'frame-at $ %{} 'CodeEntry
           :code $ quote $ defn frame-at (time)
             match
               gpu/prepare-plan $ fixture/start time 40 false 100
               (:rects frame) frame
               (:fallback reason) (raise reason)
-          :examples $ []
           :schema $ quote $ Fn Number (-> gpu/RectFrame)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             .len $ :records $ frame-at 0
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
           :tests $ []
             %{} 'TestEntry (:name |gpu-component-delta)
@@ -19650,32 +18048,28 @@
                   (:ready program)
                     is= 1 $ .len $ :parameters program
               :tags $ #{} :gpu-component
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-        'scalar-program-at $ %{} 'CodeEntry (:doc |)
+        'scalar-program-at $ %{} 'CodeEntry
           :code $ quote $ defn scalar-program-at (time)
             scalar-program/prepare-program $ fixture/start time 40 false 100
-          :examples $ []
           :schema $ quote $ Fn Number (-> scalar-program/ProgramResult)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.gpu-component-fixture
-          :require (quamolit.gpu-component :as gpu) (quamolit.test.retained-component-fixture :as fixture)
-            calcit.test :refer $ is=
-            quamolit.retained-component :as retained
-            quamolit.motion :as motion
-            quamolit.gpu-scalar-program :as scalar-program
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.gpu-component-fixture $ :require (quamolit.gpu-component :as gpu) (quamolit.test.retained-component-fixture :as fixture)
+          calcit.test :refer $ is=
+          quamolit.retained-component :as retained
+          quamolit.motion :as motion
+          quamolit.gpu-scalar-program :as scalar-program
     'quamolit.test.motion-fixture $ %{} 'FileEntry
       :defs $ {}
-        'PresenceFixtureFrame $ %{} 'CodeEntry (:doc |)
+        'PresenceFixtureFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct PresenceFixtureFrame
             :samples $ List quamolit.presence/PresenceSample
             :released $ List quamolit.scene-diff/SceneEntry
             :needs-frame Bool
-          :examples $ []
           :schema $ quote StructDef
-        'bound-scene-document-at $ %{} 'CodeEntry (:doc |)
+        'bound-scene-document-at $ %{} 'CodeEntry
           :code $ quote $ defn bound-scene-document-at (time)
             let
                 base $ scene-document-at 0
@@ -19690,53 +18084,45 @@
                   ScalarTween :start 0 :duration 1 :from 80 :to 120 :easing $ Easing :linear
                 descriptors $ append (scene-binding/empty-descriptors) descriptor
               scene-binding/resolve-scene unresolved descriptors time
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene-ir/SceneDocument)
-        'cpu-gpu-reason $ %{} 'CodeEntry (:doc |)
+        'cpu-gpu-reason $ %{} 'CodeEntry
           :code $ quote $ defn cpu-gpu-reason ()
             let
                 descriptor $ CpuScalarDescriptor :id |test-custom :version 1 :callback-id |test-pure-function :gpu-status $ CpuGpuStatus :unsupported |runtime-callback
               match (:gpu-status descriptor)
                 (:unsupported reason) reason
-          :examples $ []
           :schema $ quote $ Fn (-> String)
         'draw-reference-scene-at! $ %{} 'CodeEntry
           :doc "|固定时间浏览器夹具：绑定 Scene 由 Quamolit Calcit 绘制纯色矩形；不表示完整 Scene 后端。"
           :code $ quote $ defn draw-reference-scene-at! (context time)
             fn-type $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit) (:features :js-ffi)
             canvas-reference/draw-reference-rects! context $ bound-scene-document-at time
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number (-> Unit) (:features :js-ffi)
-        'gpu-fade-plan $ %{} 'CodeEntry (:doc |)
+        'gpu-fade-plan $ %{} 'CodeEntry
           :code $ quote $ defn gpu-fade-plan ()
             let
                 tween $ ScalarTween :start 0 :duration 1 :from 10 :to 20 :easing $ Easing :linear
                 descriptor $ ScalarDescriptor :id |old-fade :version 1 :motion $ ScalarMotion :tween tween
               motion-gpu/lower-scalar descriptor
-          :examples $ []
           :schema $ quote $ Fn (-> motion-gpu/GpuScalarLowering)
-        'gpu-keyframes-plan $ %{} 'CodeEntry (:doc |)
+        'gpu-keyframes-plan $ %{} 'CodeEntry
           :code $ quote $ defn gpu-keyframes-plan (mode)
             motion-gpu/lower-scalar $ keyframes-descriptor mode
-          :examples $ []
           :schema $ quote $ Fn TrackLoop (-> motion-gpu/GpuScalarLowering)
-        'gpu-keyframes-repeat-plan $ %{} 'CodeEntry (:doc |)
+        'gpu-keyframes-repeat-plan $ %{} 'CodeEntry
           :code $ quote $ defn gpu-keyframes-repeat-plan ()
             gpu-keyframes-plan $ TrackLoop :repeat
-          :examples $ []
           :schema $ quote $ Fn (-> motion-gpu/GpuScalarLowering)
-        'gpu-translation-plan $ %{} 'CodeEntry (:doc |)
+        'gpu-translation-plan $ %{} 'CodeEntry
           :code $ quote $ defn gpu-translation-plan ()
             fn-type $ Fn $ -> gpu-translation/GpuVec2TranslationLowering
             gpu-translation/prepare $ gpu-vec2-plan
-          :examples $ []
           :schema $ quote $ Fn (-> gpu-translation/GpuVec2TranslationLowering)
-        'gpu-vec2-plan $ %{} 'CodeEntry (:doc |)
+        'gpu-vec2-plan $ %{} 'CodeEntry
           :code $ quote $ defn gpu-vec2-plan ()
             motion-gpu/lower-vec2 $ vec2-descriptor
-          :examples $ []
           :schema $ quote $ Fn (-> motion-gpu/GpuVec2Lowering)
-        'instance-presence-document $ %{} 'CodeEntry (:doc |)
+        'instance-presence-document $ %{} 'CodeEntry
           :code $ quote $ defn instance-presence-document (version present?)
             let
                 base $ scene-document-at 0
@@ -19749,14 +18135,12 @@
                   scene-ir/SceneDocument :nodes $ [] root
               scene-ir/validate-scene document
               , document
-          :examples $ []
           :schema $ quote $ Fn Number Bool (-> scene-ir/SceneDocument)
-        'instance-presence-reconcile $ %{} 'CodeEntry (:doc |)
+        'instance-presence-reconcile $ %{} 'CodeEntry
           :code $ quote $ defn instance-presence-reconcile (model version time present?)
             presence/reconcile-presence model (instance-presence-document version present?) time 0.25 $ Easing :linear
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number Number Bool (-> presence/PresenceUpdate)
-        'keyframes-descriptor $ %{} 'CodeEntry (:doc |)
+        'keyframes-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn keyframes-descriptor (mode)
             let
                 f0 $ ScalarKeyframe :at 0 :value 48 :easing $ Easing :linear
@@ -19765,7 +18149,6 @@
                 f3 $ ScalarKeyframe :at 1 :value 208 :easing $ Easing :linear
                 track $ ScalarTrack :frames ([] f0 f1 f2 f3) :loop mode
               ScalarDescriptor :id |keyframe-track :version 1 :motion $ ScalarMotion :keyframes track
-          :examples $ []
           :schema $ quote $ Fn TrackLoop (-> ScalarDescriptor)
         'main! $ %{} 'CodeEntry (:doc "|Motion 浏览器入口同时校验 Scene 绑定夹具，确保编译产物包含页面所需的绑定函数。")
           :code $ quote $ defn main! ()
@@ -19775,11 +18158,10 @@
               assert |invalid-bound-scene-fixture $ scene-ir/validate-scene $ bound-scene-document-at 0
               assert |missing-webgpu-host-exports $ and (fn? webgpu-batches/clear!) (fn? webgpu-batches/read-pixel!) (fn? webgpu-batches/read-translation!)
               [] (sample-scalar descriptor 1) (sample-scalar descriptor 0) (sample-scalar descriptor 0.5) (sample-scalar descriptor 0.25) (sample-scalar descriptor 1)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
             :open :reflect
-        'presence-document $ %{} 'CodeEntry (:doc |)
+        'presence-document $ %{} 'CodeEntry
           :code $ quote $ defn presence-document (mode)
             let
                 matrix $ scene-ir/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
@@ -19798,17 +18180,15 @@
                   if (= mode |reordered)
                     scene-ir/SceneDocument :nodes $ [] root a b
                     raise |unknown-presence-scene
-          :examples $ []
           :schema $ quote $ Fn String (-> scene-ir/SceneDocument)
-        'presence-frame-at $ %{} 'CodeEntry (:doc |)
+        'presence-frame-at $ %{} 'CodeEntry
           :code $ quote $ defn presence-frame-at (time reenter?)
             let
                 result $ presence-update-at time reenter?
                 model $ :model result
               PresenceFixtureFrame :samples (presence/sample-presence model time) :released (:released result) :needs-frame $ presence/presence-needs-frame? model time
-          :examples $ []
           :schema $ quote $ Fn Number Bool (-> PresenceFixtureFrame)
-        'presence-update-at $ %{} 'CodeEntry (:doc |)
+        'presence-update-at $ %{} 'CodeEntry
           :code $ quote $ defn presence-update-at (time reenter?)
             let
                 initial $ presence/start-presence $ presence-document |base
@@ -19827,31 +18207,26 @@
                   :model $ presence/reconcile-presence exiting (presence-document |full) 0.875 0.5 easing
                   , exiting
               presence/settle-presence revived time
-          :examples $ []
           :schema $ quote $ Fn Number Bool (-> presence/PresenceUpdate)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'sample-at $ %{} 'CodeEntry (:doc |)
+        'sample-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-at (time)
             let
                 tween $ ScalarTween :start 0 :duration 1 :from 10 :to 20 :easing $ Easing :linear
                 descriptor $ ScalarDescriptor :id |old-fade :version 1 :motion $ ScalarMotion :tween tween
               sample-scalar descriptor time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-clock-x $ %{} 'CodeEntry (:doc |)
+        'sample-clock-x $ %{} 'CodeEntry
           :code $ quote $ defn sample-clock-x (clock host-time)
             sample-direct-x (host-clock/sample-clock clock host-time) 0 0 false 100 0 0 0 0
-          :examples $ []
           :schema $ quote $ Fn host-clock/HostClock Number (-> Number)
-        'sample-color-a-at $ %{} 'CodeEntry (:doc |)
+        'sample-color-a-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-color-a-at (time)
             :a $ sample-color-at time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-color-at $ %{} 'CodeEntry (:doc |)
+        'sample-color-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-color-at (time)
             let
                 from $ ColorRgba :r 1 :g 0 :b 0 :a 0
@@ -19859,19 +18234,16 @@
                 tween $ ColorTween :start 0 :duration 1 :from from :to to :easing $ Easing :linear
                 descriptor $ ColorDescriptor :id |transparent-red-to-blue :version 1 :motion $ ColorMotion :tween tween
               sample-color descriptor time
-          :examples $ []
           :schema $ quote $ Fn Number (-> ColorRgba)
-        'sample-color-b-at $ %{} 'CodeEntry (:doc |)
+        'sample-color-b-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-color-b-at (time)
             :b $ sample-color-at time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-color-r-at $ %{} 'CodeEntry (:doc |)
+        'sample-color-r-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-color-r-at (time)
             :r $ sample-color-at time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-composition-at $ %{} 'CodeEntry (:doc |)
+        'sample-composition-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-composition-at (time)
             let
                 left $ ScalarDescriptor :id |fade :version 1 :motion $ ScalarMotion :tween
@@ -19879,9 +18251,8 @@
                 right $ ScalarDescriptor :id |clock :version 1 :motion $ ScalarMotion :time 2 1
                 composition $ ScalarComposition :id |fade-plus-clock :version 1 :left left :right right :operation $ ScalarComposeOp :add
               sample-scalar-composition composition time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-cpu-at $ %{} 'CodeEntry (:doc |)
+        'sample-cpu-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-cpu-at (time)
             let
                 sampler $ fn (at)
@@ -19891,9 +18262,8 @@
                   , |test-pure-function sampler
                 descriptor $ CpuScalarDescriptor :id |test-custom :version 1 :callback-id |test-pure-function :gpu-status $ CpuGpuStatus :unsupported |runtime-callback
               sample-cpu-scalar descriptor time registry
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-direct-x $ %{} 'CodeEntry (:doc |)
+        'sample-direct-x $ %{} 'CodeEntry
           :code $ quote $ defn sample-direct-x
             time model input ready viewport model-version input-version resource-version viewport-version
             let
@@ -19911,29 +18281,24 @@
                       if resources 20 0
                     / viewport 10
               :scene $ direct-frame/sample-at request evaluate
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number Number Number Number Number (-> Number)
-        'sample-keyframes-at $ %{} 'CodeEntry (:doc |)
+        'sample-keyframes-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-keyframes-at (time mode)
             sample-scalar (keyframes-descriptor mode) time
-          :examples $ []
           :schema $ quote $ Fn Number TrackLoop (-> Number)
-        'sample-keyframes-clamp-at $ %{} 'CodeEntry (:doc |)
+        'sample-keyframes-clamp-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-keyframes-clamp-at (time)
             sample-keyframes-at time $ TrackLoop :clamp
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-keyframes-mirror-at $ %{} 'CodeEntry (:doc |)
+        'sample-keyframes-mirror-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-keyframes-mirror-at (time)
             sample-keyframes-at time $ TrackLoop :mirror
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-keyframes-repeat-at $ %{} 'CodeEntry (:doc |)
+        'sample-keyframes-repeat-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-keyframes-repeat-at (time)
             sample-keyframes-at time $ TrackLoop :repeat
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-simulation-direct $ %{} 'CodeEntry (:doc |)
+        'sample-simulation-direct $ %{} 'CodeEntry
           :code $ quote $ defn sample-simulation-direct (tick)
             let
                 update-state $ fn (state input dt seed)
@@ -19941,9 +18306,8 @@
                 inputs $ {} (1 2) (2 4) (3 -2) (4 0)
                 initial $ start-simulation 0.25 7 0
               :state $ advance-simulation initial tick inputs 4 update-state
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-simulation-staged $ %{} 'CodeEntry (:doc |)
+        'sample-simulation-staged $ %{} 'CodeEntry
           :code $ quote $ defn sample-simulation-staged (tick)
             let
                 update-state $ fn (state input dt seed)
@@ -19956,29 +18320,24 @@
                 let
                     checkpoint $ advance-simulation initial 2 inputs 2 update-state
                   :state $ advance-simulation checkpoint tick inputs 2 update-state
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-vec2-at $ %{} 'CodeEntry (:doc |)
+        'sample-vec2-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-vec2-at (time)
             sample-vec2 (vec2-descriptor) time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Vec2)
-        'sample-vec2-x-at $ %{} 'CodeEntry (:doc |)
+        'sample-vec2-x-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-vec2-x-at (time)
             :x $ sample-vec2-at time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'sample-vec2-y-at $ %{} 'CodeEntry (:doc |)
+        'sample-vec2-y-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-vec2-y-at (time)
             :y $ sample-vec2-at time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'scene-delta-at $ %{} 'CodeEntry (:doc |)
+        'scene-delta-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-delta-at (previous-time current-time)
             scene-diff/diff-scene (scene-document-at previous-time) (scene-document-at current-time) previous-time current-time
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> scene-diff/SceneDelta)
-        'scene-document-at $ %{} 'CodeEntry (:doc |)
+        'scene-document-at $ %{} 'CodeEntry
           :code $ quote $ defn scene-document-at (time)
             let
                 matrix $ scene-ir/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
@@ -19993,14 +18352,12 @@
                 document $ scene-ir/SceneDocument :nodes $ [] group badge instances
               scene-ir/validate-scene document
               , document
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene-ir/SceneDocument)
-        'transition-active-at? $ %{} 'CodeEntry (:doc |)
+        'transition-active-at? $ %{} 'CodeEntry
           :code $ quote $ defn transition-active-at? (time)
             transition/replay-active? (transition-initial) (transition-events) time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Bool)
-        'transition-events $ %{} 'CodeEntry (:doc |)
+        'transition-events $ %{} 'CodeEntry
           :code $ quote $ defn transition-events ()
             let
                 easing $ Easing :linear
@@ -20009,67 +18366,59 @@
               append
                 append (transition/empty-events) first-event
                 , second-event
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List transition/TransitionEvent
-        'transition-initial $ %{} 'CodeEntry (:doc |)
+        'transition-initial $ %{} 'CodeEntry
           :code $ quote $ defn transition-initial ()
             transition/start-transition |badge 80 120 0 1 $ Easing :linear
-          :examples $ []
           :schema $ quote $ Fn (-> transition/TransitionIntent)
-        'transition-x-at $ %{} 'CodeEntry (:doc |)
+        'transition-x-at $ %{} 'CodeEntry
           :code $ quote $ defn transition-x-at (time)
             transition/sample-replay (transition-initial) (transition-events) time
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'vec2-descriptor $ %{} 'CodeEntry (:doc |)
+        'vec2-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn vec2-descriptor ()
             let
                 from $ Vec2 :x 48 :y 80
                 to $ Vec2 :x 208 :y 120
                 tween $ Vec2Tween :start 0 :duration 1 :from from :to to :easing $ Easing :linear
               Vec2Descriptor :id |moving-rect :version 1 :motion $ Vec2Motion :tween tween
-          :examples $ []
           :schema $ quote $ Fn (-> Vec2Descriptor)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.motion-fixture
-          :require
-            quamolit.motion :refer $ Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar Vec2 Vec2Tween Vec2Motion Vec2Descriptor sample-vec2 ScalarKeyframe ScalarTrack TrackLoop ColorRgba ColorTween ColorMotion ColorDescriptor sample-color ScalarComposeOp ScalarComposition sample-scalar-composition CpuScalarDescriptor CpuGpuStatus CpuScalarRegistry register-cpu-scalar sample-cpu-scalar
-            quamolit.fixed-step :refer $ start-simulation advance-simulation
-            quamolit.direct-frame :as direct-frame
-            quamolit.host-clock :as host-clock
-            quamolit.scene-ir :as scene-ir
-            quamolit.scene-diff :as scene-diff
-            quamolit.scene-binding :as scene-binding
-            quamolit.transition :as transition
-            quamolit.presence :as presence
-            quamolit.motion-gpu :as motion-gpu
-            quamolit.canvas-reference :as canvas-reference
-            quamolit.gpu-vec2-translation :as gpu-translation
-            quamolit.webgpu-batches :as webgpu-batches
-            quamolit.webgpu-texture-runner :as texture-runner
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.motion-fixture $ :require
+          quamolit.motion :refer $ Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar Vec2 Vec2Tween Vec2Motion Vec2Descriptor sample-vec2 ScalarKeyframe ScalarTrack TrackLoop ColorRgba ColorTween ColorMotion ColorDescriptor sample-color ScalarComposeOp ScalarComposition sample-scalar-composition CpuScalarDescriptor CpuGpuStatus CpuScalarRegistry register-cpu-scalar sample-cpu-scalar
+          quamolit.fixed-step :refer $ start-simulation advance-simulation
+          quamolit.direct-frame :as direct-frame
+          quamolit.host-clock :as host-clock
+          quamolit.scene-ir :as scene-ir
+          quamolit.scene-diff :as scene-diff
+          quamolit.scene-binding :as scene-binding
+          quamolit.transition :as transition
+          quamolit.presence :as presence
+          quamolit.motion-gpu :as motion-gpu
+          quamolit.canvas-reference :as canvas-reference
+          quamolit.gpu-vec2-translation :as gpu-translation
+          quamolit.webgpu-batches :as webgpu-batches
+          quamolit.webgpu-texture-runner :as texture-runner
     'quamolit.test.playback-fixture $ %{} 'FileEntry
       :defs $ {}
-        'PlaybackFixtureFrame $ %{} 'CodeEntry (:doc |)
+        'PlaybackFixtureFrame $ %{} 'CodeEntry
           :code $ quote $ defstruct PlaybackFixtureFrame (:animation-time Number) (:value Number) (:tick Number) (:state Number) (:ready Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             :value $ playback-frame-at (host-clock/start-clock 10 0 1) 10 false
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-        'make-playback-request $ %{} 'CodeEntry (:doc |)
+        'make-playback-request $ %{} 'CodeEntry
           :code $ quote $ defn make-playback-request (ready)
             let
                 descriptor $ ScalarDescriptor :id |playback-fade :version 1 :motion $ ScalarMotion :tween
                   ScalarTween :start 0 :duration 1 :from 10 :to 20 :easing $ Easing :linear
                 versions $ direct-frame/FrameVersions :component 0 :motion 0 :model 0 :input 0 :resources (if ready 1 0) :viewport 0
               direct-frame/DirectRequest :id |playback-badge :time 0 :versions versions :motion descriptor :model 5 :input 0 :resources ready :viewport 100
-          :examples $ []
           :schema $ quote $ Fn Bool
             -> $ direct-frame/DirectRequest ScalarDescriptor Number Number Bool Number
-        'playback-frame-at $ %{} 'CodeEntry (:doc |)
+        'playback-frame-at $ %{} 'CodeEntry
           :code $ quote $ defn playback-frame-at (timeline host-time ready)
             let
                 request $ make-playback-request ready
@@ -20082,7 +18431,6 @@
                   + state $ * input dt
                 simulation $ playback/advance-to-host timeline host-time (start-simulation 0.25 7 0) inputs 4 update-state
               PlaybackFixtureFrame :animation-time (:time direct-frame) :value (:scene direct-frame) :tick (:tick simulation) :state (:state simulation) :ready ready
-          :examples $ []
           :schema $ quote $ Fn host-clock/HostClock Number Bool (-> PlaybackFixtureFrame)
           :tests $ [] $ %{} 'TestEntry (:name |fixed-time-reference)
             :code $ quote $ let
@@ -20110,38 +18458,33 @@
                 PlaybackFixtureFrame :animation-time 1 :value 35 :tick 4 :state 1 :ready false
                 , finished
             :tags $ #{} :playback :unit
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.playback-fixture
-          :require
-            quamolit.motion :refer $ Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar
-            quamolit.fixed-step :refer $ start-simulation
-            quamolit.direct-frame :as direct-frame
-            quamolit.host-clock :as host-clock
-            quamolit.playback :as playback
-            calcit.test :refer $ is=
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.playback-fixture $ :require
+          quamolit.motion :refer $ Easing ScalarTween ScalarMotion ScalarDescriptor sample-scalar
+          quamolit.fixed-step :refer $ start-simulation
+          quamolit.direct-frame :as direct-frame
+          quamolit.host-clock :as host-clock
+          quamolit.playback :as playback
+          calcit.test :refer $ is=
     'quamolit.test.replay-archive-fixture $ %{} 'FileEntry
       :defs $ {}
-        'checkpoint-count $ %{} 'CodeEntry (:doc |)
+        'checkpoint-count $ %{} 'CodeEntry
           :code $ quote $ defn checkpoint-count ()
             .len $ :checkpoints $ make-archive
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-        'input-count $ %{} 'CodeEntry (:doc |)
+        'input-count $ %{} 'CodeEntry
           :code $ quote $ defn input-count ()
             .len $ :inputs $ make-archive
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             [] (sample-at 6 0) (sample-at 0 0) (sample-at 2 2) (sample-at 4 0) (sample-at 5 1)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
-        'make-archive $ %{} 'CodeEntry (:doc |)
+        'make-archive $ %{} 'CodeEntry
           :code $ quote $ defn make-archive ()
             let
                 base-archive $ assert-type
@@ -20153,30 +18496,25 @@
                 a4 $ archive/record-input a3 0 update-state
                 a5 $ archive/record-input a4 6 update-state
               archive/record-input a5 -2 update-state
-          :examples $ []
           :schema $ quote $ Fn
             -> $ archive/ReplayArchive Number Number
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List Number
-        'sample-at $ %{} 'CodeEntry (:doc |)
+        'sample-at $ %{} 'CodeEntry
           :code $ quote $ defn sample-at (tick budget)
             :state $ archive/sample-archive-at (make-archive) tick budget update-state
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'update-state $ %{} 'CodeEntry (:doc |)
+        'update-state $ %{} 'CodeEntry
           :code $ quote $ defn update-state (state input dt seed)
             + state $ * input dt
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.replay-archive-fixture
-          :require (quamolit.replay-archive :as archive) (quamolit.fixed-step :as fixed)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.replay-archive-fixture $ :require (quamolit.replay-archive :as archive) (quamolit.fixed-step :as fixed)
     'quamolit.test.retained-component-fixture $ %{} 'FileEntry
       :defs $ {}
-        'arc-presence-document $ %{} 'CodeEntry (:doc |)
+        'arc-presence-document $ %{} 'CodeEntry
           :code $ quote $ defn arc-presence-document ()
             let
                 node $ &list:nth
@@ -20190,9 +18528,8 @@
               scene/SceneDocument :nodes $ [] $ struct-with node (:content content)
                 :bindings $ []
                 :interaction $ scene/SceneInteraction :target |arc-action
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'declare-colored-demo $ %{} 'CodeEntry (:doc |)
+        'declare-colored-demo $ %{} 'CodeEntry
           :code $ quote $ defn declare-colored-demo (props model input resources viewport)
             component/with-rect-color-motion (declare-demo props model input resources viewport) |tile-0 $ motion/ColorDescriptor :id |tile-fill :version 1 :motion $ motion/ColorMotion :tween
               motion/ColorTween :start 0 :duration 1 :from
@@ -20200,9 +18537,8 @@
                 , :to
                   motion/ColorRgba :r 1 :g 0 :b (motion/linear-to-srgb 0.75) :a 1
                   , :easing $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-demo $ %{} 'CodeEntry (:doc |)
+        'declare-demo $ %{} 'CodeEntry
           :code $ quote $ defn declare-demo (props model input resources viewport)
             let
                 moving $ badge/declare-badge props model input resources viewport
@@ -20222,9 +18558,8 @@
               component/ComponentDeclaration :scene
                 scene/SceneDocument :nodes $ concat tiles $ :nodes (:scene moving)
                 , :motions $ :motions moving
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-fading-arc $ %{} 'CodeEntry (:doc |)
+        'declare-fading-arc $ %{} 'CodeEntry
           :code $ quote $ defn declare-fading-arc (props model input resources viewport)
             let
                 content $ scene/SceneContent :arc $ scene/ArcNode :cx 64 :cy 64 :radius 40 :start-angle 0.2 :end-angle 2.4 :counterclockwise false :width 8 :stroke
@@ -20237,9 +18572,8 @@
               component/ComponentDeclaration :scene
                 scene/SceneDocument :nodes $ [] node
                 , :motions $ [] descriptor
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> component/ComponentDeclaration)
-        'declare-mixed $ %{} 'CodeEntry (:doc |)
+        'declare-mixed $ %{} 'CodeEntry
           :code $ quote $ defn declare-mixed (props model input resources viewport)
             let
                 zero $ motion/ScalarDescriptor :id |zero :version 1 :motion $ motion/ScalarMotion :constant 0
@@ -20262,19 +18596,16 @@
                         motion/ScalarDescriptor :id |mixed-path-x :version 1 :motion $ motion/ScalarMotion :time 10 model
                         , :y zero :rotation zero :scale-x one :scale-y one :pivot $ motion/Vec2 :x 0 :y 0
                       retained/TransformMotion :constant $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Bool Number (-> retained/ExecutionDeclaration)
-        'draw-plan! $ %{} 'CodeEntry (:doc |)
+        'draw-plan! $ %{} 'CodeEntry
           :code $ quote $ defn draw-plan! (context plan)
             canvas/draw-reference-rects! context $ :scene plan
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost retained/ComponentPlan (-> Unit) (:features :js-ffi)
-        'draw-reference! $ %{} 'CodeEntry (:doc |)
+        'draw-reference! $ %{} 'CodeEntry
           :code $ quote $ defn draw-reference! (context time model ready viewport)
             canvas/draw-reference-rects! context $ reference-at time model ready viewport
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost Number Number Bool Number (-> Unit) (:features :js-ffi)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             let
                 first-plan $ start 0.5 40 false 100
@@ -20282,7 +18613,6 @@
               and
                 = 1 $ :declarations final-plan
                 = 1 $ :plan-builds final-plan
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
           :tests $ []
             %{} 'TestEntry (:name |retained-component-replay)
@@ -20315,16 +18645,14 @@
                     is= 1 $ :a $ :stroke arc
                   _ $ is= |arc |other
               :tags $ #{} :retained-component
-        'make-request $ %{} 'CodeEntry (:doc |)
+        'make-request $ %{} 'CodeEntry
           :code $ quote $ defn make-request (time model ready viewport) (badge/make-request time model ready viewport)
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number
             -> $ component/ComponentRequest Number Number Number Bool Number
-        'plan-scene $ %{} 'CodeEntry (:doc |)
+        'plan-scene $ %{} 'CodeEntry
           :code $ quote $ defn plan-scene (plan) (:scene plan)
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan (-> scene/SceneDocument)
-        'presence-document $ %{} 'CodeEntry (:doc |)
+        'presence-document $ %{} 'CodeEntry
           :code $ quote $ defn presence-document ()
             let
                 nodes $ :nodes $ :scene
@@ -20336,28 +18664,24 @@
                   :bindings $ []
                   :interaction $ scene/SceneInteraction :target |badge
                 , path
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'presence-exit $ %{} 'CodeEntry (:doc |)
+        'presence-exit $ %{} 'CodeEntry
           :code $ quote $ defn presence-exit ()
             :model $ presence/reconcile-presence (presence-initial)
               scene/SceneDocument :nodes $ []
               , 0 1 $ motion/Easing :linear
-          :examples $ []
           :schema $ quote $ Fn (-> presence/PresenceModel)
-        'presence-initial $ %{} 'CodeEntry (:doc |)
+        'presence-initial $ %{} 'CodeEntry
           :code $ quote $ defn presence-initial ()
             presence/start-presence $ presence-document
-          :examples $ []
           :schema $ quote $ Fn (-> presence/PresenceModel)
-        'presence-plan $ %{} 'CodeEntry (:doc |)
+        'presence-plan $ %{} 'CodeEntry
           :code $ quote $ defn presence-plan (model time)
             retained/build-execution-plan (make-request time 40 false 100)
               fn (props ignored input resources viewport)
                 retained/ExecutionDeclaration :component
                   presence-component/declare-flat model $ binding/empty-descriptors
                   , :transforms $ retained/TransformSampler :none
-          :examples $ []
           :schema $ quote $ Fn presence/PresenceModel Number (-> retained/ComponentPlan)
           :tests $ []
             %{} 'TestEntry (:name |presence-binding-continuity)
@@ -20419,36 +18743,30 @@
                 is= 0 $ .len $ :released
                   presence/settle-presence (:model complete) 1
               :tags $ #{} :presence-component
-        'reference-at $ %{} 'CodeEntry (:doc |)
+        'reference-at $ %{} 'CodeEntry
           :code $ quote $ defn reference-at (time model ready viewport)
             :scene $ component/sample-component-at (make-request time model ready viewport) declare-demo
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> scene/SceneDocument)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (main!)
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
-        'start $ %{} 'CodeEntry (:doc |)
+        'start $ %{} 'CodeEntry
           :code $ quote $ defn start (time model ready viewport)
             retained/build-component-plan (make-request time model ready viewport) declare-demo
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-colored $ %{} 'CodeEntry (:doc |)
+        'start-colored $ %{} 'CodeEntry
           :code $ quote $ defn start-colored (time)
             retained/build-component-plan (make-request time 40 false 100) declare-colored-demo
-          :examples $ []
           :schema $ quote $ Fn Number (-> retained/ComponentPlan)
-        'start-fading-arc $ %{} 'CodeEntry (:doc |)
+        'start-fading-arc $ %{} 'CodeEntry
           :code $ quote $ defn start-fading-arc (time)
             retained/build-component-plan (make-request time 40 false 100) declare-fading-arc
-          :examples $ []
           :schema $ quote $ Fn Number (-> retained/ComponentPlan)
-        'start-mixed $ %{} 'CodeEntry (:doc |)
+        'start-mixed $ %{} 'CodeEntry
           :code $ quote $ defn start-mixed (time model ready viewport)
             retained/build-execution-plan (make-request time model ready viewport) declare-mixed
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> retained/ComponentPlan)
-        'start-transform $ %{} 'CodeEntry (:doc |)
+        'start-transform $ %{} 'CodeEntry
           :code $ quote $ defn start-transform (time angle pivot scale)
             retained/build-execution-plan (make-request time 40 false 100)
               fn (props model input resources viewport)
@@ -20467,52 +18785,45 @@
                         = (:id node) |badge
                         retained/TransformMotion :trs transform
                         retained/TransformMotion :constant $ scene/Matrix2D :a 1 :b 0 :c 0 :d 1 :e 0 :f 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> retained/ComponentPlan)
-        'update-mixed $ %{} 'CodeEntry (:doc |)
+        'update-mixed $ %{} 'CodeEntry
           :code $ quote $ defn update-mixed (plan time model ready viewport)
             retained/update-execution-plan plan (make-request time model ready viewport) declare-mixed
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'update-plan $ %{} 'CodeEntry (:doc |)
+        'update-plan $ %{} 'CodeEntry
           :code $ quote $ defn update-plan (previous time model ready viewport)
             retained/update-component-plan previous (make-request time model ready viewport) declare-demo
-          :examples $ []
           :schema $ quote $ Fn retained/ComponentPlan Number Number Bool Number (-> retained/ComponentPlan)
-        'verify-sequence $ %{} 'CodeEntry (:doc |)
+        'verify-sequence $ %{} 'CodeEntry
           :code $ quote $ defn verify-sequence (times plan)
             if (empty? times) plan $ let
                 time $ -> (first times) .unwrap
                 next $ update-plan plan time 40 false 100
               assert= (reference-at time 40 false 100) (:scene next)
               recur (rest times) next
-          :examples $ []
           :schema $ quote $ Fn (List Number) retained/ComponentPlan (-> retained/ComponentPlan)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.retained-component-fixture
-          :require (quamolit.retained-component :as retained) (quamolit.component-sample :as component) (quamolit.test.component-fixture :as badge) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas) (quamolit.presence :as presence) (quamolit.presence-component :as presence-component)
-            calcit.test :refer $ is= is-throws
-            quamolit.scene-binding :as binding
-            quamolit.gpu-component :as gpu-component
-            quamolit.gpu-scalar-program :as gpu-scalar-program
-            quamolit.webgpu-capabilities :as webgpu-capabilities
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.retained-component-fixture $ :require (quamolit.retained-component :as retained) (quamolit.component-sample :as component) (quamolit.test.component-fixture :as badge) (quamolit.direct-frame :as direct) (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.canvas-reference :as canvas) (quamolit.presence :as presence) (quamolit.presence-component :as presence-component)
+          calcit.test :refer $ is= is-throws
+          quamolit.scene-binding :as binding
+          quamolit.gpu-component :as gpu-component
+          quamolit.gpu-scalar-program :as gpu-scalar-program
+          quamolit.webgpu-capabilities :as webgpu-capabilities
     'quamolit.test.scene-hit-fixture $ %{} 'FileEntry
       :defs $ {}
-        'arc-content $ %{} 'CodeEntry (:doc |)
+        'arc-content $ %{} 'CodeEntry
           :code $ quote $ defn arc-content (start end ccw width)
             scene/SceneContent :arc $ scene/ArcNode :cx 0 :cy 0 :radius 20 :start-angle start :end-angle end :counterclockwise ccw :width width :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Bool Number (-> scene/SceneContent)
-        'cubic-stroke-content $ %{} 'CodeEntry (:doc |)
+        'cubic-stroke-content $ %{} 'CodeEntry
           :code $ quote $ defn cubic-stroke-content ()
             scene/SceneContent :cubic-path $ scene/CubicPathNode :start (motion/Vec2 :x 20 :y 70) :segments
               []
                 scene/CubicSegment :control-1 (motion/Vec2 :x 40 :y 70) :control-2 (motion/Vec2 :x 60 :y 70) :end $ motion/Vec2 :x 80 :y 70
                 scene/CubicSegment :control-1 (motion/Vec2 :x 80 :y 50) :control-2 (motion/Vec2 :x 80 :y 30) :end $ motion/Vec2 :x 80 :y 10
               , :width 20 :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneContent)
-        'cubic-stroke-profile $ %{} 'CodeEntry (:doc |)
+        'cubic-stroke-profile $ %{} 'CodeEntry
           :code $ quote $ defn cubic-stroke-profile (profile)
             scene/SceneContent :cubic-path $ scene/CubicPathNode :start (motion/Vec2 :x 20 :y 70) :segments
               match profile
@@ -20533,14 +18844,12 @@
               , :width
                 if (= profile |thin) 0.1 20
                 , :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn String (-> scene/SceneContent)
-        'cubic-stroke-scene $ %{} 'CodeEntry (:doc |)
+        'cubic-stroke-scene $ %{} 'CodeEntry
           :code $ quote $ defn cubic-stroke-scene (profile)
             scene/SceneDocument :nodes $ [] $ scene/SceneNode :id |curve :key |curve :parent | :bindings ([]) :interaction (scene/SceneInteraction :target |curve-action) :content (cubic-stroke-profile profile)
-          :examples $ []
           :schema $ quote $ Fn String (-> scene/SceneDocument)
-        'decoration-nodes $ %{} 'CodeEntry (:doc |)
+        'decoration-nodes $ %{} 'CodeEntry
           :code $ quote $ defn decoration-nodes (amount)
             loop
                 index 0
@@ -20551,10 +18860,9 @@
                   content $ scene/SceneContent :rect $ scene/RectNode :x (* index 2) :y 200 :width 1 :height 1 :fill color
                   node $ scene/SceneNode :id id :parent | :key id :bindings ([]) :interaction (scene/SceneInteraction :none) :content content
                 recur (inc index) (append nodes node)
-          :examples $ []
           :schema $ quote $ Fn Number
             -> $ List scene/SceneNode
-        'instance-hit-document $ %{} 'CodeEntry (:doc |)
+        'instance-hit-document $ %{} 'CodeEntry
           :code $ quote $ defn instance-hit-document (version)
             scene/SceneDocument :nodes $ []
               scene/SceneNode :id |instance-root :parent | :key |instance-root :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :group $ scene/GroupNode :transform (hit/matrix 0 2 -2 0 100 100) :clip
@@ -20562,9 +18870,8 @@
                 , :opacity 1
               scene/SceneNode :id |dots :parent |instance-root :key |dots :bindings ([]) :interaction (scene/SceneInteraction :target |dots-action) :content $ scene/SceneContent :instances $ scene/InstanceNode :source (scene/InstanceSource :id |dots :version version :count 2) :width 20 :height 20 :fill
                 motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'instance-hit-source $ %{} 'CodeEntry (:doc |)
+        'instance-hit-source $ %{} 'CodeEntry
           :code $ quote $ defn instance-hit-source (source)
             let
                 offset $ if
@@ -20572,32 +18879,28 @@
                   , 0 40
               hit/InstanceHitSource :source source :points $ [] (motion/Vec2 :x offset :y 0)
                 motion/Vec2 :x (+ offset 8) :y 0
-          :examples $ []
           :schema $ quote $ Fn scene/InstanceSource (-> hit/InstanceHitSource)
-        'large-decoration-scene $ %{} 'CodeEntry (:doc |)
+        'large-decoration-scene $ %{} 'CodeEntry
           :code $ quote $ defn large-decoration-scene (amount)
             let
                 color $ motion/ColorRgba :r 0.3 :g 0.6 :b 0.9 :a 1
                 content $ scene/SceneContent :rect $ scene/RectNode :x 0 :y 0 :width 20 :height 20 :fill color
                 target $ scene/SceneNode :id |only-target :parent | :key |only-target :bindings ([]) :interaction (scene/SceneInteraction :target |tap) :content content
               scene/SceneDocument :nodes $ append (decoration-nodes amount) target
-          :examples $ []
           :schema $ quote $ Fn Number (-> scene/SceneDocument)
-        'pointer-input $ %{} 'CodeEntry (:doc |)
+        'pointer-input $ %{} 'CodeEntry
           :code $ quote $ defn pointer-input (pointer-id phase x y)
             pointer/PointerInput :pointer-id pointer-id :phase phase :x x :y y
-          :examples $ []
           :schema $ quote $ Fn Number pointer/PointerPhase Number Number (-> pointer/PointerInput)
-        'polygon-stroke-content $ %{} 'CodeEntry (:doc |)
+        'polygon-stroke-content $ %{} 'CodeEntry
           :code $ quote $ defn polygon-stroke-content ()
             scene/SceneContent :polygon $ scene/PolygonNode :points
               [] (motion/Vec2 :x 20 :y 70) (motion/Vec2 :x 80 :y 70) (motion/Vec2 :x 80 :y 10)
               , :width 20 :fill
                 motion/ColorRgba :r 1 :g 0 :b 0 :a 0
                 , :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneContent)
-        'polygon-stroke-profile $ %{} 'CodeEntry (:doc |)
+        'polygon-stroke-profile $ %{} 'CodeEntry
           :code $ quote $ defn polygon-stroke-profile (profile)
             scene/SceneContent :polygon $ scene/PolygonNode :points
               match profile
@@ -20613,9 +18916,8 @@
                 , :fill
                   motion/ColorRgba :r 1 :g 0 :b 0 :a 0
                   , :stroke $ motion/ColorRgba :r 1 :g 0 :b 0 :a 1
-          :examples $ []
           :schema $ quote $ Fn String (-> scene/SceneContent)
-        'rotated-scene $ %{} 'CodeEntry (:doc |)
+        'rotated-scene $ %{} 'CodeEntry
           :code $ quote $ defn rotated-scene ()
             let
                 color $ motion/ColorRgba :r 0.4 :g 0.6 :b 0.8 :a 1
@@ -20629,9 +18931,8 @@
                 front-rect $ scene/RectNode :x 20 :y 20 :width 60 :height 60 :fill color
                 front $ scene/SceneNode :id |front :parent |root :key |front :bindings ([]) :interaction (scene/SceneInteraction :target |front-action) :content $ scene/SceneContent :rect front-rect
               scene/SceneDocument :nodes $ [] root back front
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'routing-scene $ %{} 'CodeEntry (:doc |)
+        'routing-scene $ %{} 'CodeEntry
           :code $ quote $ defn routing-scene ()
             let
                 color $ motion/ColorRgba :r 0.3 :g 0.6 :b 0.9 :a 1
@@ -20643,9 +18944,8 @@
                 b-content $ scene/SceneContent :rect $ scene/RectNode :x 100 :y 0 :width 80 :height 80 :fill color
                 b $ scene/SceneNode :id |b :parent |root :key |b :bindings ([]) :interaction (scene/SceneInteraction :target |b-action) :content b-content
               scene/SceneDocument :nodes $ [] root a b
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'routing-scene-exiting-a $ %{} 'CodeEntry (:doc |)
+        'routing-scene-exiting-a $ %{} 'CodeEntry
           :code $ quote $ defn routing-scene-exiting-a ()
             let
                 color $ motion/ColorRgba :r 0.3 :g 0.6 :b 0.9 :a 1
@@ -20657,9 +18957,8 @@
                 b-content $ scene/SceneContent :rect $ scene/RectNode :x 100 :y 0 :width 80 :height 80 :fill color
                 b $ scene/SceneNode :id |b :parent |root :key |b :bindings ([]) :interaction (scene/SceneInteraction :target |b-action) :content b-content
               scene/SceneDocument :nodes $ [] root a b
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'routing-scene-subtree $ %{} 'CodeEntry (:doc |)
+        'routing-scene-subtree $ %{} 'CodeEntry
           :code $ quote $ defn routing-scene-subtree (disabled?)
             let
                 nodes $ :nodes $ routing-scene
@@ -20679,9 +18978,8 @@
                       scene/SceneContent :rect $ struct-with r $ :x 200
                     _ $ raise |expected-routing-rectangle
               scene/SceneDocument :nodes $ [] outer panel inner a b outside
-          :examples $ []
           :schema $ quote $ Fn Bool (-> scene/SceneDocument)
-        'routing-scene-without-a $ %{} 'CodeEntry (:doc |)
+        'routing-scene-without-a $ %{} 'CodeEntry
           :code $ quote $ defn routing-scene-without-a ()
             let
                 color $ motion/ColorRgba :r 0.3 :g 0.6 :b 0.9 :a 1
@@ -20691,9 +18989,8 @@
                 b-content $ scene/SceneContent :rect $ scene/RectNode :x 100 :y 0 :width 80 :height 80 :fill color
                 b $ scene/SceneNode :id |b :parent |root :key |b :bindings ([]) :interaction (scene/SceneInteraction :target |b-action) :content b-content
               scene/SceneDocument :nodes $ [] root b
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'routing-scene-without-panel $ %{} 'CodeEntry (:doc |)
+        'routing-scene-without-panel $ %{} 'CodeEntry
           :code $ quote $ defn routing-scene-without-panel ()
             let
                 color $ motion/ColorRgba :r 0.3 :g 0.6 :b 0.9 :a 1
@@ -20702,9 +18999,8 @@
                 b-content $ scene/SceneContent :rect $ scene/RectNode :x 100 :y 0 :width 80 :height 80 :fill color
                 b $ scene/SceneNode :id |b :parent | :key |b :bindings ([]) :interaction (scene/SceneInteraction :target |b-action) :content b-content
               scene/SceneDocument :nodes $ [] a b
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'singular-scene $ %{} 'CodeEntry (:doc |)
+        'singular-scene $ %{} 'CodeEntry
           :code $ quote $ defn singular-scene ()
             let
                 color $ motion/ColorRgba :r 0.2 :g 0.4 :b 0.6 :a 1
@@ -20713,11 +19009,9 @@
                 child $ scene/SceneNode :id |singular-target :parent |singular :key |singular-target :bindings ([]) :interaction (scene/SceneInteraction :target |tap) :content $ scene/SceneContent :rect
                   scene/RectNode :x 0 :y 0 :width 80 :height 80 :fill color
               scene/SceneDocument :nodes $ [] group child
-          :examples $ []
           :schema $ quote $ Fn (-> scene/SceneDocument)
-        'verify-hit-semantics $ %{} 'CodeEntry (:doc |)
+        'verify-hit-semantics $ %{} 'CodeEntry
           :code $ quote $ defn verify-hit-semantics () true
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
           :tests $ []
             %{} 'TestEntry (:name |rotation-clip-opacity)
@@ -20837,9 +19131,8 @@
                 is= true $ hit/local-hit? (arc-content 1 1 false 4) 10.806046117362795 16.82941969615793
                 is= false $ hit/local-hit? (arc-content 0 2 false 0) 20 0
               :tags $ #{} :scene-hit
-        'verify-pointer-routing $ %{} 'CodeEntry (:doc |)
+        'verify-pointer-routing $ %{} 'CodeEntry
           :code $ quote $ defn verify-pointer-routing () true
-          :examples $ []
           :schema $ quote $ Fn (-> Bool)
           :tests $ []
             %{} 'TestEntry (:name |bubble-capture-outside-release)
@@ -21090,44 +19383,38 @@
                     :capture $ :state outside
                   is= false $ :capture-released outside
               :tags $ #{} :scene-pointer
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.scene-hit-fixture
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.scene-hit :as hit)
-            calcit.test :refer $ is=
-            quamolit.scene-pointer :as pointer
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.scene-hit-fixture $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (quamolit.scene-hit :as hit)
+          calcit.test :refer $ is=
+          quamolit.scene-pointer :as pointer
     'quamolit.test.scene-pointer-browser-fixture $ %{} 'FileEntry
       :defs $ {}
-        'BrowserDisposeTrace $ %{} 'CodeEntry (:doc |)
+        'BrowserDisposeTrace $ %{} 'CodeEntry
           :code $ quote $ defstruct BrowserDisposeTrace (:capture-released Bool) (:capture-cleared Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'BrowserPointerTrace $ %{} 'CodeEntry (:doc |)
+        'BrowserPointerTrace $ %{} 'CodeEntry
           :code $ quote $ defstruct BrowserPointerTrace (:down-target String) (:move-target String) (:move-captured Bool) (:up-released Bool) (:capture-cleared Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'capture-cleared? $ %{} 'CodeEntry (:doc |)
+        'capture-cleared? $ %{} 'CodeEntry
           :code $ quote $ defn capture-cleared? (state)
             match (:capture state)
               (:none) true
               (:captured _ _ _) false
-          :examples $ []
           :schema $ quote $ Fn pointer/PointerState (-> Bool)
-        'dispatch-captured? $ %{} 'CodeEntry (:doc |)
+        'dispatch-captured? $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-captured? (dispatch)
             match dispatch
               (:none) false
               (:routed route) (:captured route)
-          :examples $ []
           :schema $ quote $ Fn pointer/PointerDispatch (-> Bool)
-        'dispatch-target $ %{} 'CodeEntry (:doc |)
+        'dispatch-target $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-target (dispatch)
             match dispatch
               (:none) |
               (:routed route)
                 :target $ -> (:targets route) (first) (.unwrap)
-          :examples $ []
           :schema $ quote $ Fn pointer/PointerDispatch (-> String)
-        'exercise-browser-capture! $ %{} 'CodeEntry (:doc |)
+        'exercise-browser-capture! $ %{} 'CodeEntry
           :code $ quote $ defn exercise-browser-capture! (surface down-event move-event up-event)
             let
                 plan $ hit/compile-hit-plan $ fixture/routing-scene
@@ -21143,9 +19430,8 @@
                   , :move-captured
                     dispatch-captured? $ :dispatch moved
                     , :up-released (:capture-released ended) :capture-cleared $ capture-cleared? $ :state ended
-          :examples $ []
           :schema $ quote $ Fn browser/PointerSurfaceHost browser/PointerEventHost browser/PointerEventHost browser/PointerEventHost (-> BrowserPointerTrace) (:features :js-ffi)
-        'exercise-browser-dispose! $ %{} 'CodeEntry (:doc |)
+        'exercise-browser-dispose! $ %{} 'CodeEntry
           :code $ quote $ defn exercise-browser-dispose! (surface down-event)
             let
                 plan $ hit/compile-hit-plan $ fixture/routing-scene
@@ -21154,9 +19440,8 @@
                 captured $ browser/capture-dispatch! surface input down
                 disposed $ browser/dispose-pointer-surface! surface captured
               BrowserDisposeTrace :capture-released (:capture-released disposed) :capture-cleared $ capture-cleared? $ :state disposed
-          :examples $ []
           :schema $ quote $ Fn browser/PointerSurfaceHost browser/PointerEventHost (-> BrowserDisposeTrace) (:features :js-ffi)
-        'exercise-browser-subtree-exit! $ %{} 'CodeEntry (:doc |)
+        'exercise-browser-subtree-exit! $ %{} 'CodeEntry
           :code $ quote $ defn exercise-browser-subtree-exit! (surface down-event)
             let
                 plan $ hit/compile-hit-plan $ fixture/routing-scene-subtree false
@@ -21168,15 +19453,13 @@
                 again $ browser/reconcile-pointer-surface! surface blocked $ :state released
               assert |subtree-release-must-be-once $ not $ :capture-released again
               BrowserDisposeTrace :capture-released (:capture-released released) :capture-cleared $ capture-cleared? $ :state released
-          :examples $ []
           :schema $ quote $ Fn browser/PointerSurfaceHost browser/PointerEventHost (-> BrowserDisposeTrace) (:features :js-ffi)
-        'install-browser-capture! $ %{} 'CodeEntry (:doc |)
+        'install-browser-capture! $ %{} 'CodeEntry
           :code $ quote $ defn install-browser-capture! (element)
             install-browser-plan! element $ hit/compile-hit-plan $ fixture/routing-scene-subtree false
             , &unit
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost (-> Unit) (:features :js-ffi)
-        'install-browser-plan! $ %{} 'CodeEntry (:doc |)
+        'install-browser-plan! $ %{} 'CodeEntry
           :code $ quote $ defn install-browser-plan! (element initial-plan)
             let
                 surface $ browser/pointer-surface-host element
@@ -21263,11 +19546,10 @@
                   dom/element-set-attribute! element |data-capture-cleared $ str $ capture-cleared? (:state reconciled)
                   dom/element-set-attribute! element |data-candidates $ str $ hit/candidate-count next-plan
                   , &unit
-          :examples $ []
           :schema $ quote $ Fn dom/DomElementHost hit/HitPlan
             -> $ Fn hit/HitPlan (-> Unit) (:features :js-ffi)
             :features :js-ffi
-        'instance-pointer-plan $ %{} 'CodeEntry (:doc |)
+        'instance-pointer-plan $ %{} 'CodeEntry
           :code $ quote $ defn instance-pointer-plan (version interactive? mounted?)
             if mounted?
               let
@@ -21281,37 +19563,30 @@
                         , node
                 hit/compile-hit-plan-with-positions next-document fixture/instance-hit-source
               hit/compile-hit-plan $ scene/SceneDocument :nodes $ []
-          :examples $ []
           :schema $ quote $ Fn Number Bool Bool (-> hit/HitPlan)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             match (dom/query-selector |#pointer-surface)
               (:none) (raise |missing-pointer-surface)
               (:some element) (install-browser-capture! element)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.test.scene-pointer-browser-fixture
-          :require (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as browser) (quamolit.test.scene-hit-fixture :as fixture) (js-ffi.browser :as dom) (quamolit.scene-ir :as scene)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.test.scene-pointer-browser-fixture $ :require (quamolit.scene-hit :as hit) (quamolit.scene-pointer :as pointer) (quamolit.scene-pointer-browser :as browser) (quamolit.test.scene-hit-fixture :as fixture) (js-ffi.browser :as dom) (quamolit.scene-ir :as scene)
     'quamolit.transition $ %{} 'FileEntry
       :defs $ {}
         'TransitionEvent $ %{} 'CodeEntry (:doc "|固定输入日志中的一次目标变更；事件时间必须按非降序排列。")
           :code $ quote $ defstruct TransitionEvent (:at Number) (:to Number) (:duration Number) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'TransitionIntent $ %{} 'CodeEntry (:doc "|组件 key 与显式 ScalarTween 意图；只保证位置连续的 CPU 过渡模型。")
           :code $ quote $ defstruct TransitionIntent (:key String) (:tween quamolit.motion/ScalarTween)
-          :examples $ []
           :schema $ quote StructDef
-        'empty-events $ %{} 'CodeEntry (:doc |)
+        'empty-events $ %{} 'CodeEntry
           :code $ quote $ defn empty-events () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List TransitionEvent
-        'first-event $ %{} 'CodeEntry (:doc |)
+        'first-event $ %{} 'CodeEntry
           :code $ quote $ defn first-event (events)
             -> (first events) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (List TransitionEvent) (-> TransitionEvent)
         'interrupt-transition $ %{} 'CodeEntry (:doc "|在打断时间采样旧意图，并以该值作为新意图的 from。")
           :code $ quote $ defn interrupt-transition (intent to at duration easing)
@@ -21319,7 +19594,6 @@
               < at $ :start $ :tween intent
               raise |retroactive-transition-event
               start-transition (:key intent) (sample-transition intent at) to at duration easing
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent Number Number Number motion/Easing (-> TransitionIntent)
           :tests $ [] $ %{} 'TestEntry (:name |interrupt-continuity-quarter-half-three-quarter)
             :code $ quote $ let
@@ -21347,17 +19621,15 @@
         'replay-active? $ %{} 'CodeEntry (:doc "|重放到给定时间后判断是否仍需连续过渡帧。")
           :code $ quote $ defn replay-active? (initial events time) (replay-transition initial events)
             transition-active? (replay-prefix-until initial events time) time
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent (List TransitionEvent) Number (-> Bool)
-        'replay-prefix $ %{} 'CodeEntry (:doc |)
+        'replay-prefix $ %{} 'CodeEntry
           :code $ quote $ defn replay-prefix (intent events)
             if (empty? events) intent $ let
                 event $ first-event events
                 next $ interrupt-transition intent (:to event) (:at event) (:duration event) (:easing event)
               recur next $ rest events
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent (List TransitionEvent) (-> TransitionIntent)
-        'replay-prefix-until $ %{} 'CodeEntry (:doc |)
+        'replay-prefix-until $ %{} 'CodeEntry
           :code $ quote $ defn replay-prefix-until (intent events time)
             if (empty? events) intent $ let
                 event $ first-event events
@@ -21367,11 +19639,9 @@
                   interrupt-transition intent (:to event) (:at event) (:duration event) (:easing event)
                   rest events
                   , time
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent (List TransitionEvent) Number (-> TransitionIntent)
         'replay-transition $ %{} 'CodeEntry (:doc "|按非降序事件序列重建最终过渡意图。")
           :code $ quote $ defn replay-transition (initial events) (replay-prefix initial events)
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent (List TransitionEvent) (-> TransitionIntent)
           :tests $ [] $ %{} 'TestEntry (:name |fixed-events-and-invalid-input)
             :code $ quote $ let
@@ -21400,7 +19670,6 @@
         'sample-replay $ %{} 'CodeEntry (:doc "|按固定事件序列在任意绝对时间重放并采样，不依赖上一次绘制帧。")
           :code $ quote $ defn sample-replay (initial events time) (replay-transition initial events)
             sample-transition (replay-prefix-until initial events time) time
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent (List TransitionEvent) Number (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |arbitrary-time-replay)
             :code $ quote $ let
@@ -21423,13 +19692,12 @@
               is= false $ replay-active? initial events 1.25
               is-throws $ sample-replay initial events $ / 0 0
             :tags $ #{} :transition :unit
-        'sample-transition $ %{} 'CodeEntry (:doc |)
+        'sample-transition $ %{} 'CodeEntry
           :code $ quote $ defn sample-transition (intent time)
             if
               empty? $ :key intent
               raise |empty-transition-key
               motion/sample-tween (:tween intent) time
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent Number (-> Number)
         'start-transition $ %{} 'CodeEntry (:doc "|构造带 key 的标量过渡意图并验证全部数值。")
           :code $ quote $ defn start-transition (key from to start duration easing)
@@ -21438,7 +19706,6 @@
                   tween $ motion/ScalarTween :start start :duration duration :from from :to to :easing easing
                 motion/sample-tween tween start
                 TransitionIntent :key key :tween tween
-          :examples $ []
           :schema $ quote $ Fn String Number Number Number Number motion/Easing (-> TransitionIntent)
         'transition-active? $ %{} 'CodeEntry (:doc "|当前时间段是否需要连续请求过渡帧；终点后为 false。")
           :code $ quote $ defn transition-active? (intent time)
@@ -21452,54 +19719,44 @@
                   > (:duration tween) 0
                   >= time $ :start tween
                   < time $ + (:start tween) (:duration tween)
-          :examples $ []
           :schema $ quote $ Fn TransitionIntent Number (-> Bool)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.transition
-          :require (quamolit.motion :as motion)
-            calcit.test :refer $ is= is-throws
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.transition $ :require (quamolit.motion :as motion)
+          calcit.test :refer $ is= is-throws
     'quamolit.types $ %{} 'FileEntry
       :defs $ {}
-        'Component $ %{} 'CodeEntry (:doc |)
+        'Component $ %{} 'CodeEntry
           :code $ quote $ defstruct Component (:generics N T R) (:name N) (:on-tick T) (:tree R)
-          :examples $ []
           :schema $ quote StructDef
-        'LegacyNode $ %{} 'CodeEntry (:doc |)
+        'LegacyNode $ %{} 'CodeEntry
           :code $ quote $ defunion LegacyNode quamolit.types/Shape quamolit.types/Component
-          :examples $ []
           :schema $ quote UnionDef
-        'Shape $ %{} 'CodeEntry (:doc |)
+        'Shape $ %{} 'CodeEntry
           :code $ quote $ defstruct Shape (:generics S E C) (:name Tag) (:style S) (:event E) (:children C)
-          :examples $ []
           :schema $ quote StructDef
-        'read-legacy-node $ %{} 'CodeEntry (:doc |)
+        'read-legacy-node $ %{} 'CodeEntry
           :code $ quote $ defn read-legacy-node (tree)
             let
                 candidate $ unsafe-coerce tree LegacyNode
               match candidate
                 (Shape _) candidate
                 (Component _) candidate
-          :examples $ []
           :schema $ quote $ Fn T (-> LegacyNode) (:generics T) (:features :erased-cache) (:open :reflect)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.types
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.types
     'quamolit.ui-motion $ %{} 'FileEntry
       :defs $ {}
         'PresenceFrame $ %{} 'CodeEntry (:doc "|进入与退出合成后的展示帧；mounted 为 false 时调用方应从 Scene 移除节点。")
           :code $ quote $ defstruct PresenceFrame (:alpha Number) (:offset Number) (:mounted Bool)
-          :examples $ []
           :schema $ quote StructDef
         'StaggerSpec $ %{} 'CodeEntry (:doc "|描述一组按稳定索引错峰进入的绝对时间参数。")
           :code $ quote $ defstruct StaggerSpec (:start Number) (:gap Number) (:duration Number) (:easing quamolit.motion/Easing)
-          :examples $ []
           :schema $ quote StructDef
         'crossfade-in $ %{} 'CodeEntry (:doc "|返回新界面的交叉渐入 alpha。")
           :code $ quote $ defn crossfade-in (position) (morph-number 0 1 position)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
         'crossfade-out $ %{} 'CodeEntry (:doc "|返回旧界面的交叉渐出 alpha。")
           :code $ quote $ defn crossfade-out (position) (morph-number 1 0 position)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
         'make-stagger $ %{} 'CodeEntry (:doc "|构造错峰参数并拒绝负起点、负间隔或非正时长。")
           :code $ quote $ defn make-stagger (start gap duration easing)
@@ -21507,12 +19764,10 @@
             assert |invalid-stagger-gap $ and (motion/finite-number? gap) (>= gap 0)
             assert |invalid-stagger-duration $ and (motion/finite-number? duration) (> duration 0)
             StaggerSpec :start start :gap gap :duration duration :easing easing
-          :examples $ []
           :schema $ quote $ Fn Number Number Number motion/Easing (-> StaggerSpec)
         'morph-integer $ %{} 'CodeEntry (:doc "|插值后向下取整，适合计数器和不允许小数的 KPI。")
           :code $ quote $ defn morph-integer (from to position)
             floor $ morph-number from to position
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
         'morph-number $ %{} 'CodeEntry (:doc "|按归一化位置插值图表数值，不依赖帧历史。")
           :code $ quote $ defn morph-number (from to position)
@@ -21522,7 +19777,6 @@
             +
               * from $ - 1 position
               * to position
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
         'presence-frame $ %{} 'CodeEntry (:doc "|把进入和退出进度合成为 alpha、位移与卸载信号；稳定 key 仍由组件负责。")
           :code $ quote $ defn presence-frame (enter exit enter-distance exit-distance)
@@ -21532,12 +19786,10 @@
                   * (crossfade-out enter) enter-distance
                   * exit exit-distance
               PresenceFrame :alpha alpha :offset offset :mounted $ > alpha 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> PresenceFrame)
         'smooth-stagger $ %{} 'CodeEntry (:doc "|以 smoothstep 构造 UI 常用的错峰进入参数。")
           :code $ quote $ defn smooth-stagger (start gap duration)
             make-stagger start gap duration $ motion/Easing :smoothstep
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> StaggerSpec)
         'stagger-at $ %{} 'CodeEntry (:doc "|按稳定索引计算 0..1 的错峰进度；允许乱序、倒放与固定时间截图。")
           :code $ quote $ defn stagger-at (spec index time)
@@ -21548,7 +19800,6 @@
                   * (:gap spec) index
                 , :duration (:duration spec) :from 0 :to 1 :easing $ :easing spec
               , time
-          :examples $ []
           :schema $ quote $ Fn StaggerSpec Number Number (-> Number)
         'tween-at $ %{} 'CodeEntry
           :doc "|使用 smoothstep 在绝对时间直接采样标量，是旧 demo tween-at 的公共替代。"
@@ -21556,14 +19807,13 @@
             motion/sample-tween
               motion/ScalarTween :start start :duration duration :from from :to to :easing $ motion/Easing :smoothstep
               , time
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Number)
       :ns $ %{} 'NsEntry (:doc "|面向图表和交互 UI 的可直接采样动画构件；不保存宿主状态，也不负责绘制。")
         :code $ quote $ ns quamolit.ui-motion
           :require $ quamolit.motion :as motion
     'quamolit.util.detect $ %{} 'FileEntry
       :defs $ {}
-        '=seq $ %{} 'CodeEntry (:doc |)
+        '=seq $ %{} 'CodeEntry
           :code $ quote $ defn =seq (xs ys)
             let
                 xs-empty? $ empty? xs
@@ -21574,7 +19824,6 @@
                   .unwrap $ first ys
                 recur (rest xs) (rest ys)
                 , false
-          :examples $ []
           :schema $ quote $ Fn C D (-> Bool) (:generics C D)
             :where (C Sliceable Countable Sequence) (D Sliceable Countable Sequence)
           :tests $ [] $ %{} 'TestEntry (:name |compares-present-element-identities)
@@ -21582,15 +19831,14 @@
               assert= true $ =seq ([] 1 2) ([] 1 2)
               assert= false $ =seq ([] 1 2) ([] 1 3)
             :tags $ #{} :legacy :unit
-        'compare-more $ %{} 'CodeEntry (:doc |)
+        'compare-more $ %{} 'CodeEntry
           :code $ quote $ defn compare-more (x y)
             let
                 tx $ type-as-int x
                 ty $ type-as-int y
               if (identical? tx ty) (compare-number x y) (compare-number tx ty)
-          :examples $ []
           :schema $ quote $ Fn X Y (-> Number) (:generics X Y)
-        'compare-number $ %{} 'CodeEntry (:doc |)
+        'compare-number $ %{} 'CodeEntry
           :code $ quote $ defn compare-number (x y)
             let
                 x $ decode-map-as x 'Number
@@ -21600,17 +19848,15 @@
                   , -1
                 (&> x y) 1
                 true 0
-          :examples $ []
           :schema $ quote $ Fn X Y (-> Number) (:generics X Y)
-        'legacy-option $ %{} 'CodeEntry (:doc |)
+        'legacy-option $ %{} 'CodeEntry
           :code $ quote $ defn legacy-option (x)
             if (nil? x) None $ Some x
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ Option T
             :generics T
             :open :decode
-        'type-as-int $ %{} 'CodeEntry (:doc |)
+        'type-as-int $ %{} 'CodeEntry
           :code $ quote $ defn type-as-int (x)
             cond
                 number? x
@@ -21618,7 +19864,6 @@
               (tag? x) 1
               (string? x) 2
               true 3
-          :examples $ []
           :schema $ quote $ Fn T (-> Number) (:generics T) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |legacy-type-rank)
             :code $ quote $ do
@@ -21629,59 +19874,51 @@
               assert= 3 $ type-as-int false
               assert= 3 $ type-as-int $ [] 1
             :tags $ #{} :legacy :migration :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.util.detect
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.util.detect
     'quamolit.util.keyboard $ %{} 'FileEntry
       :defs $ {} $ 'keycode->key
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn keycode->key (k shift?)
             if
               and (<= k 90) (>= k 65)
               char-from-code $ + (floor k) (if shift? 0 32)
               , |
-          :examples $ []
           :schema $ quote $ Fn Number Bool (-> String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.util.keyboard
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.util.keyboard
     'quamolit.util.ref $ %{} 'FileEntry
       :defs $ {}
-        'new-ref $ %{} 'CodeEntry (:doc |)
+        'new-ref $ %{} 'CodeEntry
           :code $ quote $ defn new-ref (x) (calcit.js/js-array x)
-          :examples $ []
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
-        'ref-get $ %{} 'CodeEntry (:doc |)
+        'ref-get $ %{} 'CodeEntry
           :code $ quote $ defn ref-get (o) (.-0 o)
-          :examples $ []
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
-        'ref-set! $ %{} 'CodeEntry (:doc |)
+        'ref-set! $ %{} 'CodeEntry
           :code $ quote $ defn ref-set! (o v)
             calcit.js/set! (.-0 o) v
-          :examples $ []
           :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.util.ref
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.util.ref
     'quamolit.util.string $ %{} 'FileEntry
       :defs $ {}
-        '*counter $ %{} 'CodeEntry (:doc |)
+        '*counter $ %{} 'CodeEntry
           :code $ quote $ defref *counter 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        'HslChannel $ %{} 'CodeEntry (:doc |)
+        'HslChannel $ %{} 'CodeEntry
           :code $ quote $ defunion HslChannel Number String
-          :examples $ []
           :schema $ quote UnionDef
-        'channel-text $ %{} 'CodeEntry (:doc |)
+        'channel-text $ %{} 'CodeEntry
           :code $ quote $ defn channel-text (channel)
             match channel
               (Number n) (str n)
               (String text) text
-          :examples $ []
           :schema $ quote $ Fn HslChannel (-> String)
-        'gen-id! $ %{} 'CodeEntry (:doc |)
+        'gen-id! $ %{} 'CodeEntry
           :code $ quote $ defn gen-id! () (swap! *counter inc) @*counter
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :state)
-        'hsl $ %{} 'CodeEntry (:doc |)
+        'hsl $ %{} 'CodeEntry
           :code $ quote $ defn hsl (h s l alpha)
             let
                 hue $ channel-text h
@@ -21693,24 +19930,22 @@
                   let
                       a $ channel-text a-val
                     str "|hsla(" hue |, saturation |%, lightness |%, a "|)"
-          :examples $ []
           :schema $ quote $ Fn HslChannel HslChannel HslChannel (Option HslChannel) (-> String)
           :tests $ [] $ %{} 'TestEntry (:name |formats-css-color)
             :code $ quote $ do
               assert= "|hsl(200,70%,80%)" $ hsl 200 70 80
               assert= "|hsla(0,0%,0%,0.5)" $ hsl 0 0 0 $ Some 0.5
             :tags $ #{} :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.util.string
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.util.string
     'quamolit.util.time $ %{} 'FileEntry
       :defs $ {} $ 'get-tick
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn get-tick ()
             * 0.001 $ js-ffi.shared/performance-now
-          :examples $ []
           :schema $ quote $ Fn (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.util.time
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.util.time
     'quamolit.webgpu-batches $ %{} 'FileEntry
       :defs $ {}
         'RectBatchHost $ %{} 'CodeEntry
@@ -21722,45 +19957,36 @@
             .read-translation $ Fn quamolit.webgpu-batches/RectBatchHost $ -> JsObject
             .read-pixel $ Fn quamolit.webgpu-batches/RectBatchHost Number Number $ -> JsObject
             .dispose $ Fn quamolit.webgpu-batches/RectBatchHost $ -> Bool
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
         'RectColor $ %{} 'CodeEntry (:doc "|矩形图层的 RGBA 直通道颜色；shader 输出时转预乘 alpha。")
           :code $ quote $ defstruct RectColor (:r Number) (:g Number) (:b Number) (:a Number)
-          :examples $ []
           :schema $ quote StructDef
         'RectMetrics $ %{} 'CodeEntry (:doc "|单次矩形图层绘制的批次、实例、上传及资源创建指标。")
           :code $ quote $ defstruct RectMetrics (:draw-calls Number) (:instances Number) (:position-bytes-uploaded Number) (:uniform-bytes-uploaded Number) (:pipelines-created Number) (:buffers-created Number)
-          :examples $ []
           :schema $ quote StructDef
         'RectPixel $ %{} 'CodeEntry (:doc "|测试诊断读回的单个 RGBA 像素。")
           :code $ quote $ defstruct RectPixel (:r Number) (:g Number) (:b Number) (:a Number)
-          :examples $ []
           :schema $ quote StructDef
         'RectTranslation $ %{} 'CodeEntry (:doc "|Quamolit 矩形图层共享的 Vec2 绝对时间位移参数。")
           :code $ quote $ defstruct RectTranslation (:from quamolit.webgpu-batches/RectVec2) (:to quamolit.webgpu-batches/RectVec2) (:time Number) (:start Number) (:duration Number) (:easing String)
-          :examples $ []
           :schema $ quote StructDef
         'RectTranslationSample $ %{} 'CodeEntry (:doc "|GPU 诊断读回的单个 f32 Vec2 位移样本。")
           :code $ quote $ defstruct RectTranslationSample (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
         'RectVec2 $ %{} 'CodeEntry (:doc "|Quamolit 矩形图层的实际像素坐标二维向量。")
           :code $ quote $ defstruct RectVec2 (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
         'clear! $ %{} 'CodeEntry (:doc "|提交零实例帧，在完整图层边界清屏。")
           :code $ quote $ defn clear! (batch)
             fn-type $ Fn RectBatchHost (-> RectMetrics) (:features :js-ffi)
             draw! batch 0 0 (color 1 1 1 1) 1 (no-translation) (Some 0)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost (-> RectMetrics) (:features :js-ffi)
         'color $ %{} 'CodeEntry (:doc "|把 Scene 颜色数值构造成 Quamolit 的类型化 RGBA。")
           :code $ quote $ defn color (r g b a)
             fn-type $ Fn Number Number Number Number $ -> RectColor
             RectColor :r r :g g :b b :a a
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn Number Number Number Number (-> RectColor)
         'create! $ %{} 'CodeEntry (:doc "|创建保留式 GPU 实例图层，所有权留给调用者。")
@@ -21769,23 +19995,20 @@
             js-cast
               calcit.js/js-await $ raw-create! canvas device format capacity
               , quamolit.webgpu-batches/RectBatchHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> RectBatchHost) (:features :js-ffi) (:async)
         'dispose! $ %{} 'CodeEntry (:doc "|幂等释放图层宿主资源，不释放调用者持有的 device。")
           :code $ quote $ defn dispose! (batch)
             fn-type $ Fn RectBatchHost (-> Bool) (:features :js-ffi)
             batch .dispose
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost (-> Bool) (:features :js-ffi)
         'draw! $ %{} 'CodeEntry (:doc "|提交一个实例图层帧；缺省 count 复用活跃实例，count=0 清空画布。")
           :code $ quote $ defn draw! (batch width height fill alpha motion instance-count)
             draw-cleared! batch width height fill alpha motion instance-count $ color 1 1 1 1
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost Number Number RectColor Number (Option RectTranslation) (Option Number) (-> RectMetrics) (:features :js-ffi)
-        'draw-cleared! $ %{} 'CodeEntry (:doc |)
+        'draw-cleared! $ %{} 'CodeEntry
           :code $ quote $ defn draw-cleared! (batch width height fill alpha motion instance-count clear)
             let
                 translation $ if (.some? motion)
@@ -21830,16 +20053,13 @@
                 pipelines $ contract/expect-number |RectBatch.pipelinesCreated $ contract/object-field |RectBatch.draw result |pipelinesCreated
                 buffers $ contract/expect-number |RectBatch.buffersCreated $ contract/object-field |RectBatch.draw result |buffersCreated
               RectMetrics :draw-calls draws :instances instances :position-bytes-uploaded uploaded :uniform-bytes-uploaded uniform :pipelines-created pipelines :buffers-created buffers
-          :examples $ []
           :schema $ quote $ Fn RectBatchHost Number Number RectColor Number (Option RectTranslation) (Option Number) RectColor (-> RectMetrics) (:features :js-ffi)
-        'no-translation $ %{} 'CodeEntry (:doc |)
+        'no-translation $ %{} 'CodeEntry
           :code $ quote $ defn no-translation () None
-          :examples $ []
           :schema $ quote $ Fn
             -> $ Option RectTranslation
-        'raw-create! $ %{} 'CodeEntry (:doc |)
+        'raw-create! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create! (canvas device format capacity) (raise |js-only-webgpu-batch)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/webgpu-rect-batch-create.js
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> JsObject) (:features :js-ffi)
@@ -21853,7 +20073,6 @@
                 b $ contract/expect-number |RectBatch.pixel.b $ contract/object-field |RectBatch.pixel raw |2
                 a $ contract/expect-number |RectBatch.pixel.a $ contract/object-field |RectBatch.pixel raw |3
               RectPixel :r r :g g :b b :a a
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost Number Number (-> RectPixel) (:features :js-ffi) (:async)
         'read-translation! $ %{} 'CodeEntry (:doc "|测试诊断 GPU f32 时间位移；生产帧不得调用。")
@@ -21864,7 +20083,6 @@
                 x $ contract/expect-number |RectBatch.translation.x $ contract/object-field |RectBatch.translation raw |x
                 y $ contract/expect-number |RectBatch.translation.y $ contract/object-field |RectBatch.translation raw |y
               RectTranslationSample :x x :y y
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost (-> RectTranslationSample) (:features :js-ffi) (:async)
         'translation $ %{} 'CodeEntry (:doc "|把已验证的 Vec2 tween 参数构造成绝对时间 GPU 位移。")
@@ -21874,7 +20092,6 @@
                 from $ RectVec2 :x from-x :y from-y
                 to $ RectVec2 :x to-x :y to-y
               RectTranslation :from from :to to :time time :start start :duration duration :easing easing
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn Number Number Number Number Number Number Number String (-> RectTranslation)
         'upload! $ %{} 'CodeEntry (:doc "|上传当前版本实例位置，调用次数按资源版本而非帧数增长。")
@@ -21883,27 +20100,23 @@
             let
                 result $ batch .upload positions 0 instance-count
               contract/expect-number |RectBatch.positionBytesUploaded $ contract/object-field |RectBatch.upload result |positionBytesUploaded
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number (-> Number) (:features :js-ffi)
-        'upload-patch! $ %{} 'CodeEntry (:doc |)
+        'upload-patch! $ %{} 'CodeEntry
           :code $ quote $ defn upload-patch! (batch positions start amount)
             fn-type $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number Number (-> Number) (:features :js-ffi)
             let
                 result $ batch .upload-patch positions start amount
               contract/expect-number |RectBatch.positionBytesUploaded $ contract/object-field |RectBatch.uploadPatch result |positionBytesUploaded
-          :examples $ []
           :schema $ quote $ Fn RectBatchHost js-ffi.typed-arrays/Float32ArrayHost Number Number (-> Number) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.webgpu-batches
-          :require $ js-ffi.contract :as contract
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.webgpu-batches $ :require (js-ffi.contract :as contract)
     'quamolit.webgpu-capabilities $ %{} 'FileEntry
       :defs $ {} $ 'probe!
         %{} 'CodeEntry (:doc "|获取上游封闭能力结果；调用方只在 ready 分支使用并最终释放设备。")
           :code $ quote $ defn probe! (navigator-host)
             fn-type $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
             calcit.js/js-await $ capabilities/probe-device! navigator-host
-          :examples $ []
           :schema $ quote $ Fn (JsNullish capabilities/NavigatorHost) (-> capabilities/DeviceProbe) (:features :js-ffi) (:async)
       :ns $ %{} 'NsEntry
         :doc "|Quamolit 的 WebGPU 设备探测薄适配；状态、失败与设备所有权由上游 Calcit API 定义。"
@@ -21911,40 +20124,34 @@
           :require $ js-ffi.webgpu-capabilities :as capabilities
     'quamolit.webgpu-images $ %{} 'FileEntry
       :defs $ {}
-        'BoundImage $ %{} 'CodeEntry (:doc |)
+        'BoundImage $ %{} 'CodeEntry
           :code $ quote $ defstruct BoundImage (:texture quamolit.webgpu-texture-runner/WebGpuTextureHost)
             :parameters $ List Number
-          :examples $ []
           :schema $ quote StructDef
-        'ImageLayerHost $ %{} 'CodeEntry (:doc |)
+        'ImageLayerHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ImageLayerHost (:capacity 'Number)
             .begin $ Fn quamolit.webgpu-images/ImageLayerHost Number Number Number Number Number Number $ -> Unit
             .image $ Fn quamolit.webgpu-images/ImageLayerHost quamolit.webgpu-texture-runner/WebGpuTextureHost JsObject $ -> Unit
             .submit $ Fn quamolit.webgpu-images/ImageLayerHost $ -> JsObject
             .dispose $ Fn quamolit.webgpu-images/ImageLayerHost $ -> Bool
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'ImageMetrics $ %{} 'CodeEntry (:doc |)
+        'ImageMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageMetrics (:frames Number) (:draw-calls Number) (:uniform-bytes-uploaded Number) (:pipelines-created Number) (:buffers-created Number) (:bind-groups-created Number)
-          :examples $ []
           :schema $ quote StructDef
-        'ImageRenderDecision $ %{} 'CodeEntry (:doc |)
+        'ImageRenderDecision $ %{} 'CodeEntry
           :code $ quote $ defenum ImageRenderDecision (:webgpu) (:canvas String)
-          :examples $ []
           :schema $ quote EnumDef
-        'ImageRuntime $ %{} 'CodeEntry (:doc |)
+        'ImageRuntime $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageRuntime (:layer quamolit.webgpu-images/ImageLayerHost)
             :resources quamolit.webgpu-texture-runner/TextureResourceHost
             :registry quamolit.resource-lifecycle/ResourceRegistry
             :identity quamolit.resource-lifecycle/ResourceIdentity
-          :examples $ []
           :schema $ quote StructDef
-        'ImageScope $ %{} 'CodeEntry (:doc |)
+        'ImageScope $ %{} 'CodeEntry
           :code $ quote $ defstruct ImageScope (:matrix quamolit.scene-ir/Matrix2D) (:clip quamolit.scene-ir/ClipRect)
-          :examples $ []
           :schema $ quote StructDef
-        'checked-parameters $ %{} 'CodeEntry (:doc |)
+        'checked-parameters $ %{} 'CodeEntry
           :code $ quote $ defn checked-parameters (image scope width height)
             let
                 clip $ :clip scope
@@ -21957,10 +20164,9 @@
                 and (motion/finite-number? number)
                   <= (abs number) 3.402823466e38
               , values
-          :examples $ []
           :schema $ quote $ Fn scene/ImageNode ImageScope Number Number
             -> $ List Number
-        'close-runtime! $ %{} 'CodeEntry (:doc |)
+        'close-runtime! $ %{} 'CodeEntry
           :code $ quote $ defn close-runtime! (runtime)
             when
               dispose! $ :layer runtime
@@ -21968,9 +20174,8 @@
                   closed $ resource/close-registry $ :registry runtime
                 textures/apply-texture-actions! (:resources runtime) (:actions closed)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn ImageRuntime (-> Unit) (:features :js-ffi)
-        'compose-matrix $ %{} 'CodeEntry (:doc |)
+        'compose-matrix $ %{} 'CodeEntry
           :code $ quote $ defn compose-matrix (view local)
             scene/Matrix2D :a
               +
@@ -21997,17 +20202,14 @@
                         * (:b view) (:e local)
                         * (:d view) (:f local)
                         :f view
-          :examples $ []
           :schema $ quote $ Fn scene/Matrix2D scene/Matrix2D (-> scene/Matrix2D)
-        'create! $ %{} 'CodeEntry (:doc |)
+        'create! $ %{} 'CodeEntry
           :code $ quote $ defn create! (canvas device format capacity) (raw-create! canvas device format capacity)
-          :examples $ []
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> ImageLayerHost) (:features :js-ffi)
-        'dispose! $ %{} 'CodeEntry (:doc |)
+        'dispose! $ %{} 'CodeEntry
           :code $ quote $ defn dispose! (host) (host .dispose)
-          :examples $ []
           :schema $ quote $ Fn ImageLayerHost (-> Bool) (:features :js-ffi)
-        'draw-document! $ %{} 'CodeEntry (:doc |)
+        'draw-document! $ %{} 'CodeEntry
           :code $ quote $ defn draw-document! (host document lookup view width height clear)
             assert |invalid-image-clear-color $ scene/valid-color? clear
             let
@@ -22022,25 +20224,22 @@
                     (:some arr) arr
                     (:none) (raise |invalid-image-parameters)
               metrics $ host .submit
-          :examples $ []
           :schema $ quote $ Fn ImageLayerHost scene/SceneDocument
             Fn String Number $ -> textures/WebGpuTextureHost
             , scene/Matrix2D Number Number motion/ColorRgba (-> ImageMetrics) (:features :js-ffi)
-        'draw-runtime! $ %{} 'CodeEntry (:doc |)
+        'draw-runtime! $ %{} 'CodeEntry
           :code $ quote $ defn draw-runtime! (runtime document view width height clear)
             draw-document! (:layer runtime) document
               fn (id version) (runtime-texture runtime id version)
               , view width height clear
-          :examples $ []
           :schema $ quote $ Fn ImageRuntime scene/SceneDocument scene/Matrix2D Number Number motion/ColorRgba (-> ImageMetrics) (:features :js-ffi)
-        'image-node? $ %{} 'CodeEntry (:doc |)
+        'image-node? $ %{} 'CodeEntry
           :code $ quote $ defn image-node? (node)
             match (:content node)
               (:image _) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> Bool)
-        'intersect-clip $ %{} 'CodeEntry (:doc |)
+        'intersect-clip $ %{} 'CodeEntry
           :code $ quote $ defn intersect-clip (left right)
             let
                 x $ max-number (:x left) (:x right)
@@ -22054,9 +20253,8 @@
               scene/ClipRect :x x :y y :width
                 max-number 0 $ - end-x x
                 , :height $ max-number 0 $ - end-y y
-          :examples $ []
           :schema $ quote $ Fn scene/ClipRect scene/ClipRect (-> scene/ClipRect)
-        'matrix-for $ %{} 'CodeEntry (:doc |)
+        'matrix-for $ %{} 'CodeEntry
           :code $ quote $ defn matrix-for (nodes id view)
             if (empty? id) view $ let
                 node $ scene/node-for-id nodes id
@@ -22065,14 +20263,12 @@
                 (:group group)
                   compose-matrix parent $ :transform group
                 _ $ raise |invalid-image-scope-parent
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String scene/Matrix2D (-> scene/Matrix2D)
-        'max-number $ %{} 'CodeEntry (:doc |)
+        'max-number $ %{} 'CodeEntry
           :code $ quote $ defn max-number (a b)
             if (> a b) a b
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'metrics $ %{} 'CodeEntry (:doc |)
+        'metrics $ %{} 'CodeEntry
           :code $ quote $ defn metrics (result)
             ImageMetrics :frames
               contract/expect-number |ImageLayer.frames $ contract/object-field |ImageLayer result |frames
@@ -22085,14 +20281,12 @@
                     , :buffers-created
                       contract/expect-number |ImageLayer.buffersCreated $ contract/object-field |ImageLayer result |buffersCreated
                       , :bind-groups-created $ contract/expect-number |ImageLayer.bindGroupsCreated $ contract/object-field |ImageLayer result |bindGroupsCreated
-          :examples $ []
           :schema $ quote $ Fn JsObject (-> ImageMetrics) (:features :js-ffi)
-        'min-number $ %{} 'CodeEntry (:doc |)
+        'min-number $ %{} 'CodeEntry
           :code $ quote $ defn min-number (a b)
             if (< a b) a b
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'open-runtime! $ %{} 'CodeEntry (:doc |)
+        'open-runtime! $ %{} 'CodeEntry
           :code $ quote $ defn open-runtime! (canvas device format descriptor generation capacity)
             fn-type $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String textures/TextureResourceDescriptor Number Number (-> ImageRuntime) (:features :js-ffi) (:async)
             let
@@ -22120,9 +20314,8 @@
                         textures/apply-texture-actions! host $ :actions closed
                         raise error
                     , __err
-          :examples $ []
           :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String textures/TextureResourceDescriptor Number Number (-> ImageRuntime) (:features :js-ffi) (:async)
-        'parameters $ %{} 'CodeEntry (:doc |)
+        'parameters $ %{} 'CodeEntry
           :code $ quote $ defn parameters (image view width height)
             let
                 m $ compose-matrix view $ :matrix image
@@ -22132,10 +20325,9 @@
                 / (:sy image) (:height source)
                 / (:sw image) (:width source)
                 / (:sh image) (:height source)
-          :examples $ []
           :schema $ quote $ Fn scene/ImageNode scene/Matrix2D Number Number
             -> $ List Number
-        'pixel-aligned-clips? $ %{} 'CodeEntry (:doc |)
+        'pixel-aligned-clips? $ %{} 'CodeEntry
           :code $ quote $ defn pixel-aligned-clips? (document view)
             every? (:nodes document)
               fn (node)
@@ -22154,9 +20346,8 @@
                               and (motion/finite-number? value)
                                 = value $ round value
                   _ true
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument scene/Matrix2D (-> Bool)
-        'prepare-document $ %{} 'CodeEntry (:doc |)
+        'prepare-document $ %{} 'CodeEntry
           :code $ quote $ defn prepare-document (document lookup view width height)
             assert |unsupported-webgpu-image-scene $ supported-document? document
             assert |invalid-image-viewport $ and (motion/finite-number? width) (> width 0) (motion/finite-number? height) (> height 0)
@@ -22180,19 +20371,17 @@
                           &= (calcit.js/js-get texture :height) (:height source)
                         BoundImage :texture texture :parameters $ checked-parameters image scope width height
                     _ $ raise |unsupported-webgpu-image-node
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument
             Fn String Number $ -> textures/WebGpuTextureHost
             , scene/Matrix2D Number Number
               -> $ List BoundImage
               :features :js-ffi
-        'raw-create! $ %{} 'CodeEntry (:doc |)
+        'raw-create! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create! (canvas device format capacity) (raise |js-only-image-layer)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :file |src/host/webgpu-image-layer-create.js
-          :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> quamolit.webgpu-images/ImageLayerHost) (:features :js-ffi)
-        'render-decision $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn js-ffi.browser/DomElementHost js-ffi.webgpu/DeviceHost String Number (-> ImageLayerHost) (:features :js-ffi)
+        'render-decision $ %{} 'CodeEntry
           :code $ quote $ defn render-decision (document view available)
             assert |invalid-image-scene $ scene/validate-scene document
             assert |invalid-image-view $ every?
@@ -22208,17 +20397,15 @@
               (not (pixel-aligned-clips? document view))
                 ImageRenderDecision :canvas |fractional-image-clip
               true $ ImageRenderDecision :webgpu
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument scene/Matrix2D Bool (-> ImageRenderDecision)
-        'runtime-texture $ %{} 'CodeEntry (:doc |)
+        'runtime-texture $ %{} 'CodeEntry
           :code $ quote $ defn runtime-texture (runtime id version)
             ->
               textures/installed-texture (:resources runtime)
                 resource/resource (resource/ResourceKind :texture) id version
               .unwrap
-          :examples $ []
           :schema $ quote $ Fn ImageRuntime String Number (-> textures/WebGpuTextureHost)
-        'scope-for $ %{} 'CodeEntry (:doc |)
+        'scope-for $ %{} 'CodeEntry
           :code $ quote $ defn scope-for (nodes id view width height)
             if (empty? id)
               ImageScope :matrix view :clip $ scene/ClipRect :x 0 :y 0 :width width :height height
@@ -22235,9 +20422,8 @@
                             intersect-clip (:clip parent) (transform-clip rectangle matrix)
                       ImageScope :matrix matrix :clip clip
                   _ $ raise |invalid-image-scope-parent
-          :examples $ []
           :schema $ quote $ Fn (List scene/SceneNode) String scene/Matrix2D Number Number (-> ImageScope)
-        'supported-clips? $ %{} 'CodeEntry (:doc |)
+        'supported-clips? $ %{} 'CodeEntry
           :code $ quote $ defn supported-clips? (document view)
             every? (:nodes document)
               fn (node)
@@ -22252,15 +20438,13 @@
                             = (:b matrix) 0
                             = (:c matrix) 0
                   _ true
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument scene/Matrix2D (-> Bool)
-        'supported-document? $ %{} 'CodeEntry (:doc |)
+        'supported-document? $ %{} 'CodeEntry
           :code $ quote $ defn supported-document? (document)
             and (scene/validate-scene document)
               every? (:nodes document) supported-node?
-          :examples $ []
           :schema $ quote $ Fn scene/SceneDocument (-> Bool)
-        'supported-node? $ %{} 'CodeEntry (:doc |)
+        'supported-node? $ %{} 'CodeEntry
           :code $ quote $ defn supported-node? (node)
             and
               empty? $ :bindings node
@@ -22278,9 +20462,8 @@
                       + (:sy image) (:sh image)
                       :height $ :source image
                 _ false
-          :examples $ []
           :schema $ quote $ Fn scene/SceneNode (-> Bool)
-        'transform-clip $ %{} 'CodeEntry (:doc |)
+        'transform-clip $ %{} 'CodeEntry
           :code $ quote $ defn transform-clip (clip matrix)
             assert |unsupported-rotated-image-clip $ and
               = (:b matrix) 0
@@ -22299,77 +20482,64 @@
               scene/ClipRect :x (min-number x0 x1) :y (min-number y0 y1) :width
                 abs $ - x1 x0
                 , :height $ abs $ - y1 y0
-          :examples $ []
           :schema $ quote $ Fn scene/ClipRect scene/Matrix2D (-> scene/ClipRect)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.webgpu-images
-          :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (js-ffi.contract :as contract) (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (quamolit.webgpu-texture-runner :as textures)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.webgpu-images $ :require (quamolit.scene-ir :as scene) (quamolit.motion :as motion) (js-ffi.contract :as contract) (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (quamolit.webgpu-texture-runner :as textures)
     'quamolit.webgpu-texture-runner $ %{} 'FileEntry
       :defs $ {}
-        'QueuedTextureLoadResult $ %{} 'CodeEntry (:doc |)
+        'QueuedTextureLoadResult $ %{} 'CodeEntry
           :code $ quote $ defstruct QueuedTextureLoadResult (:token Number) (:device-generation Number) (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number)
             :outcome quamolit.webgpu-texture-runner/TextureLoadOutcome
-          :examples $ []
           :schema $ quote StructDef
-        'TextureActionQueueResult $ %{} 'CodeEntry (:doc |)
+        'TextureActionQueueResult $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureActionQueueResult (:queue quamolit.resource-load-queue/ResourceLoadQueue) (:backpressured Number)
-          :examples $ []
           :schema $ quote StructDef
-        'TextureDeviceRebuild $ %{} 'CodeEntry (:doc |)
+        'TextureDeviceRebuild $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureDeviceRebuild (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :host quamolit.webgpu-texture-runner/TextureResourceHost
             :transition quamolit.resource-lifecycle/RegistryTransition
             :backpressured Number
-          :examples $ []
           :schema $ quote StructDef
-        'TextureLoadCompletion $ %{} 'CodeEntry (:doc |)
+        'TextureLoadCompletion $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureLoadCompletion (:queue quamolit.resource-load-queue/ResourceLoadQueue)
             :host quamolit.webgpu-texture-runner/TextureResourceHost
             :transition quamolit.resource-lifecycle/RegistryTransition
-          :examples $ []
           :schema $ quote StructDef
-        'TextureLoadOutcome $ %{} 'CodeEntry (:doc |)
+        'TextureLoadOutcome $ %{} 'CodeEntry
           :code $ quote $ defenum TextureLoadOutcome
             :ready quamolit.webgpu-texture-runner/TextureResourceHandle Number
             :failed
               Option quamolit.webgpu-texture-runner/TextureResourceHandle
               , String
-          :examples $ []
           :schema $ quote EnumDef
-        'TextureReleaseResult $ %{} 'CodeEntry (:doc |)
+        'TextureReleaseResult $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureReleaseResult
             :handles $ List quamolit.webgpu-texture-runner/TextureResourceHandle
             :released? Bool
             :bytes Number
-          :examples $ []
           :schema $ quote StructDef
-        'TextureResourceDescriptor $ %{} 'CodeEntry (:doc |)
+        'TextureResourceDescriptor $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureResourceDescriptor (:identity quamolit.resource-lifecycle/ResourceIdentity) (:url String) (:width Number) (:height Number) (:format String)
-          :examples $ []
           :schema $ quote StructDef
-        'TextureResourceHandle $ %{} 'CodeEntry (:doc |)
+        'TextureResourceHandle $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureResourceHandle (:identity quamolit.resource-lifecycle/ResourceIdentity) (:resource-generation Number) (:device-generation Number) (:texture quamolit.webgpu-texture-runner/WebGpuTextureHost) (:bytes Number) (:installed? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'TextureResourceHost $ %{} 'CodeEntry (:doc |)
+        'TextureResourceHost $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureResourceHost
             :handles $ List quamolit.webgpu-texture-runner/TextureResourceHandle
             :created Number
             :released Number
             :uploaded-bytes Number
-          :examples $ []
           :schema $ quote StructDef
-        'TextureResourceMetrics $ %{} 'CodeEntry (:doc |)
+        'TextureResourceMetrics $ %{} 'CodeEntry
           :code $ quote $ defstruct TextureResourceMetrics (:created Number) (:released Number) (:live Number) (:live-bytes Number) (:uploaded-bytes Number)
-          :examples $ []
           :schema $ quote StructDef
-        'WebGpuTextureHost $ %{} 'CodeEntry (:doc |)
+        'WebGpuTextureHost $ %{} 'CodeEntry
           :code $ quote $ deftrait WebGpuTextureHost (:width 'Number) (:height 'Number) (:format 'String)
             .destroy $ Fn quamolit.webgpu-texture-runner/WebGpuTextureHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'accept-texture-handle $ %{} 'CodeEntry (:doc |)
+        'accept-texture-handle $ %{} 'CodeEntry
           :code $ quote $ defn accept-texture-handle (host handle uploaded-bytes)
             assert |duplicate-texture-resource-generation $ not $ any? (:handles host)
               fn (candidate)
@@ -22381,9 +20551,8 @@
               , :created
                 inc $ :created host
                 , :released (:released host) :uploaded-bytes $ + (:uploaded-bytes host) uploaded-bytes
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost TextureResourceHandle Number (-> TextureResourceHost)
-        'apply-texture-actions! $ %{} 'CodeEntry (:doc |)
+        'apply-texture-actions! $ %{} 'CodeEntry
           :code $ quote $ defn apply-texture-actions! (host actions)
             if (empty? actions) host $ let
                 action $ -> actions first .unwrap
@@ -22396,9 +20565,8 @@
                       (:install generation descriptor) (install-texture-generation host descriptor generation)
                       _ host
               recur next $ rest actions
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost (List resource/RegistryAction) (-> TextureResourceHost) (:features :js-ffi)
-        'complete-texture-load! $ %{} 'CodeEntry (:doc |)
+        'complete-texture-load! $ %{} 'CodeEntry
           :code $ quote $ defn complete-texture-load! (host registry queue result)
             let
                 settled $ load-queue/finish-load queue $ :token result
@@ -22423,24 +20591,20 @@
                   TextureLoadCompletion :queue (:queue settled) :host (dispose-texture-load-result! host result) :transition $ resource/registry-transition registry $ resource/empty-registry-actions
                 (:unknown)
                   TextureLoadCompletion :queue (:queue settled) :host (dispose-texture-load-result! host result) :transition $ resource/registry-transition registry $ resource/empty-registry-actions
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceRegistry load-queue/ResourceLoadQueue QueuedTextureLoadResult (-> TextureLoadCompletion) (:features :js-ffi)
-        'copy-image-to-texture! $ %{} 'CodeEntry (:doc |)
+        'copy-image-to-texture! $ %{} 'CodeEntry
           :code $ quote $ defn copy-image-to-texture! (device image texture width height) (raw-copy-image-to-texture! device image texture width height)
-          :examples $ []
           :schema $ quote $ Fn webgpu/DeviceHost browser/ImageHost WebGpuTextureHost Number Number (-> Unit) (:features :js-ffi)
-        'create-texture! $ %{} 'CodeEntry (:doc |)
+        'create-texture! $ %{} 'CodeEntry
           :code $ quote $ defn create-texture! (device width height format) (raw-create-texture! device width height format)
-          :examples $ []
           :schema $ quote $ Fn webgpu/DeviceHost Number Number String (-> WebGpuTextureHost) (:features :js-ffi)
-        'destroy-texture! $ %{} 'CodeEntry (:doc |)
+        'destroy-texture! $ %{} 'CodeEntry
           :code $ quote $ defn destroy-texture! (texture)
             fn-type $ Fn WebGpuTextureHost (-> Unit) (:features :js-ffi)
             texture .destroy
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
           :schema $ quote $ Fn WebGpuTextureHost (-> Unit) (:features :js-ffi)
-        'dispose-texture-load-result! $ %{} 'CodeEntry (:doc |)
+        'dispose-texture-load-result! $ %{} 'CodeEntry
           :code $ quote $ defn dispose-texture-load-result! (host result)
             match (:outcome result)
               (:ready handle bytes)
@@ -22462,14 +20626,12 @@
                           inc $ :released host
                           , :uploaded-bytes $ :uploaded-bytes host
                   (:none) host
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost QueuedTextureLoadResult (-> TextureResourceHost) (:features :js-ffi)
-        'empty-texture-handles $ %{} 'CodeEntry (:doc |)
+        'empty-texture-handles $ %{} 'CodeEntry
           :code $ quote $ defn empty-texture-handles () ([])
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List TextureResourceHandle
-        'enqueue-texture-actions $ %{} 'CodeEntry (:doc |)
+        'enqueue-texture-actions $ %{} 'CodeEntry
           :code $ quote $ defn enqueue-texture-actions (queue device-generation actions)
             if (empty? actions) (TextureActionQueueResult :queue queue :backpressured 0)
               let
@@ -22489,14 +20651,12 @@
                         _ $ TextureActionQueueResult :queue queue :backpressured 0
                   remaining $ enqueue-texture-actions (:queue current) device-generation $ rest actions
                 TextureActionQueueResult :queue (:queue remaining) :backpressured $ + (:backpressured current) (:backpressured remaining)
-          :examples $ []
           :schema $ quote $ Fn load-queue/ResourceLoadQueue Number (List resource/RegistryAction) (-> TextureActionQueueResult)
-        'initial-texture-resource-host $ %{} 'CodeEntry (:doc |)
+        'initial-texture-resource-host $ %{} 'CodeEntry
           :code $ quote $ defn initial-texture-resource-host ()
             TextureResourceHost :handles ([]) :created 0 :released 0 :uploaded-bytes 0
-          :examples $ []
           :schema $ quote $ Fn (-> TextureResourceHost)
-        'install-texture-generation $ %{} 'CodeEntry (:doc |)
+        'install-texture-generation $ %{} 'CodeEntry
           :code $ quote $ defn install-texture-generation (host resource-id generation)
             let
                 found? $ any? (:handles host)
@@ -22513,9 +20673,8 @@
                       = generation $ :resource-generation handle
                       :installed? handle
                 , :created (:created host) :released (:released host) :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceIdentity Number (-> TextureResourceHost)
-        'installed-texture $ %{} 'CodeEntry (:doc |)
+        'installed-texture $ %{} 'CodeEntry
           :code $ quote $ defn installed-texture (host resource-id)
             let
                 matched $ filter (:handles host)
@@ -22524,30 +20683,26 @@
                       = resource-id $ :identity handle
                       :installed? handle
               if (empty? matched) None $ Some $ :texture (-> matched first .unwrap)
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceIdentity
             -> $ Option WebGpuTextureHost
-        'live-texture-bytes $ %{} 'CodeEntry (:doc |)
+        'live-texture-bytes $ %{} 'CodeEntry
           :code $ quote $ defn live-texture-bytes (handles total)
             if (empty? handles) total $ let
                 handle $ assert-type (-> handles first .unwrap) TextureResourceHandle
               recur (rest handles)
                 + total $ :bytes handle
-          :examples $ []
           :schema $ quote $ Fn (List TextureResourceHandle) Number (-> Number)
-        'raw-copy-image-to-texture! $ %{} 'CodeEntry (:doc |)
+        'raw-copy-image-to-texture! $ %{} 'CodeEntry
           :code $ quote $ defn raw-copy-image-to-texture! (device image texture width height) (raise |js-only-copy-image-to-texture)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(device,image,texture,width,height)=>{device.queue.copyExternalImageToTexture({source:image},{texture},{width,height,depthOrArrayLayers:1});}"
-          :schema $ quote $ Fn js-ffi.webgpu/DeviceHost js-ffi.browser/ImageHost quamolit.webgpu-texture-runner/WebGpuTextureHost Number Number (-> Unit) (:features :js-ffi)
-        'raw-create-texture! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn webgpu/DeviceHost browser/ImageHost WebGpuTextureHost Number Number (-> Unit) (:features :js-ffi)
+        'raw-create-texture! $ %{} 'CodeEntry
           :code $ quote $ defn raw-create-texture! (device width height format) (raise |js-only-create-texture)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :browser)
             :js $ {} $ :inline "|(device,width,height,format)=>device.createTexture({size:{width,height,depthOrArrayLayers:1},format,usage:23})"
-          :schema $ quote $ Fn js-ffi.webgpu/DeviceHost Number Number String (-> quamolit.webgpu-texture-runner/WebGpuTextureHost) (:features :js-ffi)
-        'rebuild-texture-device! $ %{} 'CodeEntry (:doc |)
+          :schema $ quote $ Fn webgpu/DeviceHost Number Number String (-> WebGpuTextureHost) (:features :js-ffi)
+        'rebuild-texture-device! $ %{} 'CodeEntry
           :code $ quote $ defn rebuild-texture-device! (host registry queue device-generation)
             let
                 transition $ resource/rebuild-registry registry
@@ -22555,9 +20710,8 @@
                 clean-queue $ load-queue/cancel-stale-device-loads queue device-generation
                 queued $ enqueue-texture-actions clean-queue device-generation $ :actions transition
               TextureDeviceRebuild :queue (:queue queued) :host released :transition transition :backpressured $ :backpressured queued
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceRegistry load-queue/ResourceLoadQueue Number (-> TextureDeviceRebuild) (:features :js-ffi)
-        'release-texture-generation! $ %{} 'CodeEntry (:doc |)
+        'release-texture-generation! $ %{} 'CodeEntry
           :code $ quote $ defn release-texture-generation! (host resource-id generation)
             let
                 result $ release-texture-loop! (:handles host) (empty-texture-handles) resource-id generation
@@ -22565,9 +20719,8 @@
                 + (:released host)
                   if (:released? result) 1 0
                 , :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost resource/ResourceIdentity Number (-> TextureResourceHost) (:features :js-ffi)
-        'release-texture-loop! $ %{} 'CodeEntry (:doc |)
+        'release-texture-loop! $ %{} 'CodeEntry
           :code $ quote $ defn release-texture-loop! (handles retained resource-id generation)
             if (empty? handles) (TextureReleaseResult :handles retained :released? false :bytes 0)
               let
@@ -22582,9 +20735,8 @@
                       concat retained $ rest handles
                       , :released? true :bytes $ :bytes handle
                   recur (rest handles) (conj retained handle) resource-id generation
-          :examples $ []
           :schema $ quote $ Fn (List TextureResourceHandle) (List TextureResourceHandle) resource/ResourceIdentity Number (-> TextureReleaseResult) (:features :js-ffi)
-        'run-texture-load-task! $ %{} 'CodeEntry (:doc |)
+        'run-texture-load-task! $ %{} 'CodeEntry
           :code $ quote $ defn run-texture-load-task! (descriptor device task)
             fn-type $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
             assert |texture-load-task-identity-mismatch $ = (:identity descriptor) (:identity task)
@@ -22626,9 +20778,8 @@
                                   TextureLoadOutcome :failed None $ :message normalized
                               , __err
               QueuedTextureLoadResult :token (:token task) :device-generation (:device-generation task) :identity (:identity task) :resource-generation (:resource-generation task) :outcome outcome
-          :examples $ []
           :schema $ quote $ Fn TextureResourceDescriptor webgpu/DeviceHost load-queue/ResourceLoadTask (-> QueuedTextureLoadResult) (:features :js-ffi) (:async)
-        'texture-descriptor $ %{} 'CodeEntry (:doc |)
+        'texture-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn texture-descriptor (id version url width height format)
             assert |invalid-texture-width $ match (try-decode-map-as width Number)
               (:ok value) (> value 0)
@@ -22640,22 +20791,18 @@
             TextureResourceDescriptor :identity
               resource/resource (resource/ResourceKind :texture) id version
               , :url url :width width :height height :format format
-          :examples $ []
           :schema $ quote $ Fn String Number String Number Number String (-> TextureResourceDescriptor)
-        'texture-resource-bytes $ %{} 'CodeEntry (:doc |)
+        'texture-resource-bytes $ %{} 'CodeEntry
           :code $ quote $ defn texture-resource-bytes (descriptor)
             * 4 (:width descriptor) (:height descriptor)
-          :examples $ []
           :schema $ quote $ Fn TextureResourceDescriptor (-> Number)
-        'texture-resource-metrics $ %{} 'CodeEntry (:doc |)
+        'texture-resource-metrics $ %{} 'CodeEntry
           :code $ quote $ defn texture-resource-metrics (host)
             TextureResourceMetrics :created (:created host) :released (:released host) :live
               .len $ :handles host
               , :live-bytes
                 live-texture-bytes (:handles host) 0
                 , :uploaded-bytes $ :uploaded-bytes host
-          :examples $ []
           :schema $ quote $ Fn TextureResourceHost (-> TextureResourceMetrics)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns quamolit.webgpu-texture-runner
-          :require (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (js-ffi.browser :as browser) (js-ffi.webgpu :as webgpu) (js-ffi.shared :as shared)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.webgpu-texture-runner $ :require (quamolit.resource-lifecycle :as resource) (quamolit.resource-load-queue :as load-queue) (js-ffi.browser :as browser) (js-ffi.webgpu :as webgpu) (js-ffi.shared :as shared)
