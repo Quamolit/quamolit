@@ -6,6 +6,7 @@
 
 - **看效果**：`yarn demo` 打开[统一导航](demos/README.md)。原有动画与图表 UI 作品使用全屏 Canvas、可收起 DOM 浮层；[恢复清单](docs/demo-restoration.md)说明原有11个示例的验收边界。
 - **写动画**：稳定 alpha 入口目前只有 [`quamolit.ui-motion`](docs/ui-motion-components.md)。下面的代码可直接执行，不是拟议 API。
+- **多态组件与状态槽（实验）**：`quamolit.hooks` 提供 `QuamolitPlugin`（`.ui` 统一投影）、`DrawableTransformable`（在 `Shape` 上提供不可变链式变换 `.at` / `.with-alpha` / `.with-rotation` / `.with-scale`，可直接用 `->` 组合），以及面向组件状态树的类型化 `QuamolitStateSlot<S>`（`.get` / `.cursor` / `.set!` / `.update!` / `.reset!`）、`use-toggle`、`use-number`、`bind-states-op` 与 `dispatch-state!`。
 - **声明和绘制组件**：[独立 Calcit 消费者](examples/retained-consumer/README.md)贯通安装、组件、可控时间、Canvas 与受限 WebGPU。它仍使用实验 API，不代表完整渲染面已稳定。
 - **迁移旧项目**：[API 清单与迁移合同](docs/api-contract.md)区分稳定、实验、旧入口和内部实现。旧 `paint` / `tick-tree` 的迁移说明集中在那里；不再以旧 DSL 作为首页教程，历史示例仍可查 Git 历史，旧实现不在本轮删除。
 
@@ -56,6 +57,8 @@ Upload 保留原来的手动生产部署与 `repo.tiye.me/Quamolit/quamolit/` �
 Quamolit is a declarative animation library written in Calcit. Components describe the scene; explicit models and time determine animation values. Stateless motion supports direct seeking and deterministic frames; stateful simulation uses fixed ticks.
 
 Start with the [demo gallery](demos/README.md) (`yarn demo`) and the [API stability inventory](docs/api-contract.md). Only `quamolit.ui-motion` currently has a guarded alpha contract. The executable example above staggers the third bar, samples its midpoint at 0.4 seconds, and prints a width of 72. It is pure animation data—not a complete renderer—and uses only stable definitions. `yarn check:api-inventory` validates and executes every Cirru example in this README.
+
+For polymorphic canvas widgets and typed local state (experimental), `quamolit.hooks` provides `QuamolitPlugin` (`.ui`), `DrawableTransformable` on `Shape` (fluent immutable `.at`, `.with-alpha`, `.with-rotation`, `.with-scale` composable with `->`), and `QuamolitStateSlot<S>` (`.get`, `.cursor`, `.set!`, `.update!`, `.reset!`) with `use-toggle`, `use-number`, `bind-states-op`, and `dispatch-state!`.
 
 The [standalone consumer](examples/retained-consumer/README.md) demonstrates component declarations, retained execution, Canvas and a supported WebGPU subset through Calcit imports. Those renderer/resource interfaces remain experimental. See the [verification rules](docs/verification.md) for actual coverage and hardware limits; passing compilation is not proof of application behavior or performance. The [migration contract](docs/api-contract.md#旧入口弃用计划) replaces the old homepage DSL tutorial; historical code remains in Git history and is not removed here.
 

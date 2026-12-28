@@ -3,68 +3,67 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |quamolit
   :entries $ {}
-    :binary-tree $ {} (:description "|原有编译入口 compile:binary-tree") (:init-fn 'quamolit.examples.binary-tree/main!) (:mode :js) (:reload-fn 'quamolit.examples.binary-tree/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :bootstrap $ {} (:description "|runtime合同诊断入口") (:init-fn 'quamolit.bootstrap/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :clock $ {} (:description "|原有编译入口 compile:clock") (:init-fn 'quamolit.examples.clock/main!) (:mode :js) (:reload-fn 'quamolit.examples.clock/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :cohort-pulse $ {} (:description "|原有编译入口 compile:cohort-pulse") (:init-fn 'quamolit.examples.cohort-pulse/main!) (:mode :js) (:reload-fn 'quamolit.examples.cohort-pulse/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :component $ {} (:description "|原有编译入口 compile:component") (:init-fn 'quamolit.test.component-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.component-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :cpu-motion $ {} (:description "|原有编译入口 compile:cpu-motion") (:init-fn 'quamolit.test.cpu-motion-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.cpu-motion-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :curve $ {} (:description "|原有编译入口 compile:curve") (:init-fn 'quamolit.examples.curve/main!) (:mode :js) (:reload-fn 'quamolit.examples.curve/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :default $ {} (:init-fn 'quamolit.bootstrap/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :drag-demo $ {} (:description "|原有编译入口 compile:drag-demo") (:init-fn 'quamolit.examples.drag-demo/main!) (:mode :js) (:reload-fn 'quamolit.examples.drag-demo/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :fade $ {} (:description "|原有编译入口 compile:fade") (:init-fn 'quamolit.test.fade-migration-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.fade-migration-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :finder $ {} (:description "|原有编译入口 compile:finder") (:init-fn 'quamolit.examples.finder/main!) (:mode :js) (:reload-fn 'quamolit.examples.finder/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :folding-fan $ {} (:description "|原有编译入口 compile:folding-fan") (:init-fn 'quamolit.examples.folding-fan/main!) (:mode :js) (:reload-fn 'quamolit.examples.folding-fan/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :gpu-component $ {} (:description "|原有编译入口 compile:gpu-component") (:init-fn 'quamolit.test.gpu-component-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.gpu-component-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :icons $ {} (:description "|原有编译入口 compile:icons") (:init-fn 'quamolit.examples.icons/main!) (:mode :js) (:reload-fn 'quamolit.examples.icons/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :layer-composition $ {} (:description "|原有编译入口 compile:layer-composition") (:init-fn 'quamolit.examples.layer-composition/main!) (:mode :js) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :layered-dashboard $ {} (:description "|原有编译入口 compile:layered-dashboard") (:init-fn 'quamolit.examples.layered-dashboard/main!) (:mode :js) (:reload-fn 'quamolit.examples.layered-dashboard/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :motion $ {} (:description "|原有编译入口 compile:motion") (:init-fn 'quamolit.test.motion-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.motion-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :playback $ {} (:description "|原有编译入口 compile:playback") (:init-fn 'quamolit.test.playback-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.playback-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :raining $ {} (:description "|原有编译入口 compile:raining") (:init-fn 'quamolit.examples.raining/main!) (:mode :js) (:reload-fn 'quamolit.examples.raining/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :replay-archive $ {} (:description "|原有编译入口 compile:replay-archive") (:init-fn 'quamolit.test.replay-archive-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.replay-archive-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :retained-component $ {} (:description "|原有编译入口 compile:retained-component") (:init-fn 'quamolit.test.retained-component-fixture/main!) (:mode :js)
+    :binary-tree $ {} (:description "|原有编译入口 compile:binary-tree") (:init-fn 'quamolit.examples.binary-tree/main!) (:reload-fn 'quamolit.examples.binary-tree/reload!) (:target :browser)
+      :modules $ []
+    :bootstrap $ {} (:description "|runtime合同诊断入口") (:init-fn 'quamolit.bootstrap/main!) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
+      :modules $ []
+    :clock $ {} (:description "|原有编译入口 compile:clock") (:init-fn 'quamolit.examples.clock/main!) (:reload-fn 'quamolit.examples.clock/reload!) (:target :browser)
+      :modules $ []
+    :cohort-pulse $ {} (:description "|原有编译入口 compile:cohort-pulse") (:init-fn 'quamolit.examples.cohort-pulse/main!) (:reload-fn 'quamolit.examples.cohort-pulse/reload!) (:target :browser)
+      :modules $ []
+    :component $ {} (:description "|原有编译入口 compile:component") (:init-fn 'quamolit.test.component-fixture/main!) (:reload-fn 'quamolit.test.component-fixture/reload!) (:target :browser)
+      :modules $ []
+    :cpu-motion $ {} (:description "|原有编译入口 compile:cpu-motion") (:init-fn 'quamolit.test.cpu-motion-fixture/main!) (:reload-fn 'quamolit.test.cpu-motion-fixture/reload!) (:target :browser)
+      :modules $ []
+    :curve $ {} (:description "|原有编译入口 compile:curve") (:init-fn 'quamolit.examples.curve/main!) (:reload-fn 'quamolit.examples.curve/reload!) (:target :browser)
+      :modules $ []
+    :default $ {} (:init-fn 'quamolit.bootstrap/main!) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
+      :modules $ []
+    :drag-demo $ {} (:description "|原有编译入口 compile:drag-demo") (:init-fn 'quamolit.examples.drag-demo/main!) (:reload-fn 'quamolit.examples.drag-demo/reload!) (:target :browser)
+      :modules $ []
+    :fade $ {} (:description "|原有编译入口 compile:fade") (:init-fn 'quamolit.test.fade-migration-fixture/main!) (:reload-fn 'quamolit.test.fade-migration-fixture/reload!) (:target :browser)
+      :modules $ []
+    :finder $ {} (:description "|原有编译入口 compile:finder") (:init-fn 'quamolit.examples.finder/main!) (:reload-fn 'quamolit.examples.finder/reload!) (:target :browser)
+      :modules $ []
+    :folding-fan $ {} (:description "|原有编译入口 compile:folding-fan") (:init-fn 'quamolit.examples.folding-fan/main!) (:reload-fn 'quamolit.examples.folding-fan/reload!) (:target :browser)
+      :modules $ []
+    :gpu-component $ {} (:description "|原有编译入口 compile:gpu-component") (:init-fn 'quamolit.test.gpu-component-fixture/main!) (:reload-fn 'quamolit.test.gpu-component-fixture/reload!) (:target :browser)
+      :modules $ []
+    :icons $ {} (:description "|原有编译入口 compile:icons") (:init-fn 'quamolit.examples.icons/main!) (:reload-fn 'quamolit.examples.icons/reload!) (:target :browser)
+      :modules $ []
+    :layer-composition $ {} (:description "|原有编译入口 compile:layer-composition") (:init-fn 'quamolit.examples.layer-composition/main!) (:reload-fn 'quamolit.bootstrap/reload!) (:target :browser)
+      :modules $ []
+    :layered-dashboard $ {} (:description "|原有编译入口 compile:layered-dashboard") (:init-fn 'quamolit.examples.layered-dashboard/main!) (:reload-fn 'quamolit.examples.layered-dashboard/reload!) (:target :browser)
+      :modules $ []
+    :motion $ {} (:description "|原有编译入口 compile:motion") (:init-fn 'quamolit.test.motion-fixture/main!) (:reload-fn 'quamolit.test.motion-fixture/reload!) (:target :browser)
+      :modules $ []
+    :playback $ {} (:description "|原有编译入口 compile:playback") (:init-fn 'quamolit.test.playback-fixture/main!) (:reload-fn 'quamolit.test.playback-fixture/reload!) (:target :browser)
+      :modules $ []
+    :raining $ {} (:description "|原有编译入口 compile:raining") (:init-fn 'quamolit.examples.raining/main!) (:reload-fn 'quamolit.examples.raining/reload!) (:target :browser)
+      :modules $ []
+    :replay-archive $ {} (:description "|原有编译入口 compile:replay-archive") (:init-fn 'quamolit.test.replay-archive-fixture/main!) (:reload-fn 'quamolit.test.replay-archive-fixture/reload!) (:target :browser)
+      :modules $ []
+    :retained-component $ {} (:description "|原有编译入口 compile:retained-component") (:init-fn 'quamolit.test.retained-component-fixture/main!)
       :reload-fn 'quamolit.test.retained-component-fixture/reload!
       :target :browser
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
+      :modules $ []
     :scene-pointer-browser $ {} (:description "|原有编译入口 compile:scene-pointer-browser")
       :init-fn 'quamolit.test.scene-pointer-browser-fixture/main!
-      :mode :js
       :reload-fn 'quamolit.bootstrap/reload!
       :target :browser
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :signal-weave $ {} (:description "|原有编译入口 compile:signal-weave") (:init-fn 'quamolit.examples.signal-weave/main!) (:mode :js) (:reload-fn 'quamolit.examples.signal-weave/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :solar $ {} (:description "|原有编译入口 compile:solar") (:init-fn 'quamolit.examples.solar/main!) (:mode :js) (:reload-fn 'quamolit.examples.solar/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :table $ {} (:description "|原有编译入口 compile:table") (:init-fn 'quamolit.examples.table/main!) (:mode :js) (:reload-fn 'quamolit.examples.table/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :tidal-bloom $ {} (:description "|原有编译入口 compile:tidal-bloom") (:init-fn 'quamolit.examples.tidal-bloom/main!) (:mode :js) (:reload-fn 'quamolit.examples.tidal-bloom/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :todolist $ {} (:description "|原有编译入口 compile:todolist") (:init-fn 'quamolit.examples.todolist/main!) (:mode :js) (:reload-fn 'quamolit.examples.todolist/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
-    :visual $ {} (:description "|原有编译入口 compile:visual") (:init-fn 'quamolit.test.frame-fixture/main!) (:mode :js) (:reload-fn 'quamolit.test.frame-fixture/reload!) (:target :browser)
-      :modules $ [] |pointed-prompt/ |touch-control/ |js-ffi/
+      :modules $ []
+    :signal-weave $ {} (:description "|原有编译入口 compile:signal-weave") (:init-fn 'quamolit.examples.signal-weave/main!) (:reload-fn 'quamolit.examples.signal-weave/reload!) (:target :browser)
+      :modules $ []
+    :solar $ {} (:description "|原有编译入口 compile:solar") (:init-fn 'quamolit.examples.solar/main!) (:reload-fn 'quamolit.examples.solar/reload!) (:target :browser)
+      :modules $ []
+    :table $ {} (:description "|原有编译入口 compile:table") (:init-fn 'quamolit.examples.table/main!) (:reload-fn 'quamolit.examples.table/reload!) (:target :browser)
+      :modules $ []
+    :tidal-bloom $ {} (:description "|原有编译入口 compile:tidal-bloom") (:init-fn 'quamolit.examples.tidal-bloom/main!) (:reload-fn 'quamolit.examples.tidal-bloom/reload!) (:target :browser)
+      :modules $ []
+    :todolist $ {} (:description "|原有编译入口 compile:todolist") (:init-fn 'quamolit.examples.todolist/main!) (:reload-fn 'quamolit.examples.todolist/reload!) (:target :browser)
+      :modules $ []
+    :visual $ {} (:description "|原有编译入口 compile:visual") (:init-fn 'quamolit.test.frame-fixture/main!) (:reload-fn 'quamolit.test.frame-fixture/reload!) (:target :browser)
+      :modules $ []
   :files $ {}
     'quamolit.alias $ %{} 'FileEntry
       :defs $ {}
@@ -9337,6 +9336,263 @@
         :code $ quote $ ns quamolit.gpu-vec2-translation
           :require (quamolit.motion :as motion) (quamolit.motion-gpu :as motion-gpu)
             calcit.test :refer $ is= is-throws
+    'quamolit.hooks $ %{} 'FileEntry
+      :defs $ {}
+        'DrawablePlugin $ %{} 'CodeEntry
+          :doc "|Minimal QuamolitPlugin adapter wrapping a Shape for uniform .ui projection."
+          :code $ quote $ defstruct DrawablePlugin
+            :node $ Shape (Map Tag Number) (Option Unit)
+              List $ Tuple Number Any
+            :impls QuamolitPlugin
+          :schema $ quote StructDef
+        'DrawablePluginImpl $ %{} 'CodeEntry
+          :doc "|QuamolitPlugin implementation for DrawablePlugin."
+          :code $ quote $ defimpl DrawablePlugin QuamolitPlugin
+            .ui $ fn (self)
+              fn-type $ Fn DrawablePlugin $ ->
+                Shape (Map Tag Number) (Option Unit)
+                  List $ Tuple Number Any
+              :node self
+          :schema $ quote Impl
+        'DrawableTransformable $ %{} 'CodeEntry
+          :doc "|Re-export of quamolit.types/DrawableTransformable for fluent Canvas shape modifiers (.at, .with-alpha, .with-rotation, .with-scale)."
+          :code $ quote $ def DrawableTransformable quamolit.types/DrawableTransformable
+          :schema $ quote Trait
+          :tests $ [] $ %{} 'TestEntry (:name |fluent-transform-chain)
+            :code $ quote $ let
+                base $ Shape :name :rect :style (&{} :w 80 :h 40) :event (empty-drawable-event) :children $ empty-drawable-children
+                transformed $ -> base (.at 12 24) (.with-alpha 0.5) (.with-rotation 0.25) (.with-scale 2)
+              assert |outer-is-group $ &= (:name transformed) :group
+              assert |four-children $ &=
+                &list:count $ :children transformed
+                , 4
+              let
+                  op-pair $ &list:nth (:children transformed) 1
+                  op-raw $ &list:nth op-pair 1
+                match
+                  any:downcast op-raw $ Shape (Map Tag Number) (Option Unit)
+                    List $ Tuple Number Any
+                  (:some s)
+                    do
+                      assert |outer-op-is-scale $ &= (:name s) :native-scale
+                      assert |scale-ratio $ &=
+                        .unwrap $ &map:get (:style s) :ratio
+                        , 2
+                  (:none) (raise |expected-shape)
+            :tags $ #{} :hooks
+        'QuamolitPlugin $ %{} 'CodeEntry
+          :doc "|Uniform view projection trait for reusable animated Quamolit widgets returning a Shape."
+          :code $ quote $ deftrait QuamolitPlugin
+            .ui $ Fn Self $ ->
+              Shape (Map Tag Number) (Option Unit)
+                List $ Tuple Number Any
+          :schema $ quote Trait
+          :tests $ [] $ %{} 'TestEntry (:name |plugin-ui-projection)
+            :code $ quote $ let
+                leaf $ Shape :name :rect :style (&{} :w 40 :h 20) :event (empty-drawable-event) :children $ empty-drawable-children
+                widget $ DrawablePlugin :node leaf
+                projected $ render-plugin widget
+              assert |projected-rect $ &= (:name projected) :rect
+              assert |projected-width $ &=
+                .unwrap $ &map:get (:style projected) :w
+                , 40
+            :tags $ #{} :hooks
+        'QuamolitStateSlot $ %{} 'CodeEntry
+          :doc "|Typed local state handle bound to a cursor in Quamolit's component state tree."
+          :code $ quote $ defstruct QuamolitStateSlot (:generics S)
+            :cursor $ List Tag
+            :value S
+            :initial S
+            :impls QuamolitStateSlotOps
+          :schema $ quote StructDef
+          :tests $ [] $ %{} 'TestEntry (:name |state-slot-lifecycle)
+            :code $ quote $ let
+                root-d! $ fn (op payload)
+                  fn-type $ Fn Tag
+                    Tuple (List Tag) Bool
+                    -> $ Tuple Tag $ Tuple (List Tag) Bool
+                  [] op payload
+                d! $ bind-states-op root-d!
+                branch $ &{} :cursor
+                  any:box $ [] :panel :open
+                  , :data $ any:box false
+                slot $ use-toggle branch false
+                res-set $ .set! slot d! true
+                res-upd $ .update! slot d! not
+                res-rst $ .reset! slot d!
+                res-direct $ dispatch-state! root-d! ([] :panel :open) true
+              assert |initial-value $ &= (.get slot) false
+              assert |cursor-path $ &= (.cursor slot) ([] :panel :open)
+              assert |set-op $ &= (&list:nth res-set 0) :states
+              assert |set-val $ &=
+                &list:nth (&list:nth res-set 1) 1
+                , true
+              assert |update-val $ &=
+                &list:nth (&list:nth res-upd 1) 1
+                , true
+              assert |reset-val $ &=
+                &list:nth (&list:nth res-rst 1) 1
+                , false
+              assert |direct-dispatch $ &=
+                &list:nth (&list:nth res-direct 1) 1
+                , true
+            :tags $ #{} :hooks
+        'QuamolitStateSlotImpl $ %{} 'CodeEntry
+          :doc "|Trait implementation providing .get, .cursor, .set!, .update!, and .reset! on QuamolitStateSlot."
+          :code $ quote $ defimpl QuamolitStateSlot QuamolitStateSlotOps
+            .get $ fn (self)
+              fn-type $ Fn (QuamolitStateSlot S) (-> S) (:generics S)
+              :value self
+            .cursor $ fn (self)
+              fn-type $ Fn (QuamolitStateSlot S)
+                -> $ List Tag
+                :generics S
+              :cursor self
+            .set! $ fn (self d! next-value)
+              fn-type $ Fn (QuamolitStateSlot S)
+                Fn (List Tag) S (-> R) (:features :pass)
+                , S (-> R) (:generics S R)
+              d! (:cursor self) next-value
+            .update! $ fn (self d! updater)
+              fn-type $ Fn (QuamolitStateSlot S)
+                Fn (List Tag) S (-> R) (:features :pass)
+                Fn S (-> S) (:features :pass)
+                -> R
+                :generics S R
+              d! (:cursor self)
+                updater $ :value self
+            .reset! $ fn (self d!)
+              fn-type $ Fn (QuamolitStateSlot S)
+                Fn (List Tag) S (-> R) (:features :pass)
+                -> R
+                :generics S R
+              d! (:cursor self) (:initial self)
+          :schema $ quote Impl
+        'QuamolitStateSlotOps $ %{} 'CodeEntry (:doc "|Operations supported by QuamolitStateSlot<S>.")
+          :code $ quote $ deftrait QuamolitStateSlotOps
+            .get $ Fn (QuamolitStateSlot S) (-> S) (:generics S)
+            .cursor $ Fn (QuamolitStateSlot S)
+              -> $ List Tag
+              :generics S
+            .set! $ Fn (QuamolitStateSlot S)
+              Fn (List Tag) S (-> R) (:features :pass)
+              , S (-> R) (:generics S R)
+            .update! $ Fn (QuamolitStateSlot S)
+              Fn (List Tag) S (-> R) (:features :pass)
+              Fn S (-> S) (:features :pass)
+              -> R
+              :generics S R
+            .reset! $ Fn (QuamolitStateSlot S)
+              Fn (List Tag) S (-> R) (:features :pass)
+              -> R
+              :generics S R
+          :schema $ quote Trait
+        'bind-states-op $ %{} 'CodeEntry
+          :doc "|Adapts a root (d! op op-data) dispatcher into a cursor-scoped (fn (cursor next-value) ...) state dispatcher."
+          :code $ quote $ defn bind-states-op (d!)
+            fn (cursor next-value)
+              fn-type $ Fn (List Tag) S $ -> R
+              d! :states $ state-payload cursor next-value
+          :schema $ quote $ Fn
+            Fn Tag
+              Tuple (List Tag) S
+              -> R
+              :features :pass
+            -> $ Fn (List Tag) S (-> R) (:features :pass)
+            :generics S R
+        'dispatch-state! $ %{} 'CodeEntry
+          :doc "|Dispatches a :states update tuple [cursor next-value] through a root Quamolit dispatcher."
+          :code $ quote $ defn dispatch-state! (d! cursor next-value)
+            d! :states $ state-payload cursor next-value
+          :schema $ quote $ Fn
+            Fn Tag
+              Tuple (List Tag) S
+              -> R
+              :features :pass
+            List Tag
+            , S (-> R) (:generics S R)
+        'read-cursor $ %{} 'CodeEntry
+          :doc "|Extracts the typed :cursor path from a Quamolit component state branch."
+          :code $ quote $ defn read-cursor (states)
+            match (&map:get states :cursor)
+              (:some raw)
+                match
+                  any:downcast raw $ List Tag
+                  (:some path) path
+                  (:none) ([])
+              (:none) ([])
+          :schema $ quote $ Fn (Map Tag Any)
+            -> $ List Tag
+        'render-plugin $ %{} 'CodeEntry
+          :doc "|Projects any QuamolitPlugin implementor into a Shape via .ui."
+          :code $ quote $ defn render-plugin (plugin) (.ui plugin)
+          :schema $ quote $ Fn P
+            -> $ Shape (Map Tag Number) (Option Unit)
+              List $ Tuple Number Any
+            :generics P
+            :where $ P QuamolitPlugin
+        'state-payload $ %{} 'CodeEntry
+          :doc "|Builds a typed [cursor next-value] payload tuple for :states updates."
+          :code $ quote $ defn state-payload (cursor next-value) ([] cursor next-value)
+          :schema $ quote $ Fn (List Tag) S
+            -> $ Tuple (List Tag) S
+            :generics S
+        'use-number $ %{} 'CodeEntry
+          :doc "|Creates a typed numeric QuamolitStateSlot<Number> from a component state branch."
+          :code $ quote $ defn use-number (states initial)
+            let
+                cursor $ read-cursor states
+                current $ match (&map:get states :data)
+                  (:some raw)
+                    match (any:downcast raw Number)
+                      (:some n) n
+                      (:none) initial
+                  (:none) initial
+              QuamolitStateSlot :cursor cursor :value current :initial initial
+          :schema $ quote $ Fn (Map Tag Any) Number
+            -> $ QuamolitStateSlot Number
+          :tests $ [] $ %{} 'TestEntry (:name |use-number-defaults-and-reads)
+            :code $ quote $ let
+                empty-slot $ use-number
+                  &{} :cursor $ any:box $ [] :counter
+                  , 10
+                loaded-slot $ use-number
+                  &{} :cursor
+                    any:box $ [] :counter
+                    , :data $ any:box 42
+                  , 10
+              assert |fallback-to-initial $ &= (.get empty-slot) 10
+              assert |reads-present-number $ &= (.get loaded-slot) 42
+              assert |keeps-cursor $ &= (.cursor loaded-slot) ([] :counter)
+            :tags $ #{} :hooks
+        'use-state $ %{} 'CodeEntry
+          :doc "|Creates a generic typed QuamolitStateSlot<S> from an explicit cursor, optional current value, and initial fallback."
+          :code $ quote $ defn use-state (cursor current initial)
+            let
+                value $ match current
+                  (:some v) v
+                  (:none) initial
+              QuamolitStateSlot :cursor cursor :value value :initial initial
+          :schema $ quote $ Fn (List Tag) (Option S) S
+            -> $ QuamolitStateSlot S
+            :generics S
+        'use-toggle $ %{} 'CodeEntry
+          :doc "|Creates a typed boolean QuamolitStateSlot<Bool> from a component state branch."
+          :code $ quote $ defn use-toggle (states initial)
+            let
+                cursor $ read-cursor states
+                current $ match (&map:get states :data)
+                  (:some raw)
+                    match (any:downcast raw Bool)
+                      (:some flag) flag
+                      (:none) initial
+                  (:none) initial
+              QuamolitStateSlot :cursor cursor :value current :initial initial
+          :schema $ quote $ Fn (Map Tag Any) Bool
+            -> $ QuamolitStateSlot Bool
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns quamolit.hooks $ :require
+          quamolit.types :refer $ Shape empty-drawable-event empty-drawable-children
     'quamolit.host-clock $ %{} 'FileEntry
       :defs $ {}
         'HostClock $ %{} 'CodeEntry
@@ -19728,12 +19984,84 @@
         'Component $ %{} 'CodeEntry
           :code $ quote $ defstruct Component (:generics N T R) (:name N) (:on-tick T) (:tree R)
           :schema $ quote StructDef
+        'DrawableTransformable $ %{} 'CodeEntry
+          :doc "|Fluent immutable Canvas transform modifiers (.at, .with-alpha, .with-rotation, .with-scale) composable via ->."
+          :code $ quote $ deftrait DrawableTransformable
+            .at $ Fn Self Number Number $ ->
+              Shape (Map Tag Number) (Option Unit)
+                List $ Tuple Number Any
+            .with-alpha $ Fn Self Number $ ->
+              Shape (Map Tag Number) (Option Unit)
+                List $ Tuple Number Any
+            .with-rotation $ Fn Self Number $ ->
+              Shape (Map Tag Number) (Option Unit)
+                List $ Tuple Number Any
+            .with-scale $ Fn Self Number $ ->
+              Shape (Map Tag Number) (Option Unit)
+                List $ Tuple Number Any
+          :schema $ quote Trait
         'LegacyNode $ %{} 'CodeEntry
           :code $ quote $ defunion LegacyNode quamolit.types/Shape quamolit.types/Component
           :schema $ quote UnionDef
         'Shape $ %{} 'CodeEntry
-          :code $ quote $ defstruct Shape (:generics S E C) (:name Tag) (:style S) (:event E) (:children C)
+          :code $ quote $ defstruct Shape (:generics S E C) (:name Tag) (:style S) (:event E) (:children C) (:impls DrawableTransformable)
           :schema $ quote StructDef
+        'ShapeDrawableTransformable $ %{} 'CodeEntry
+          :doc "|DrawableTransformable implementation for Quamolit Shape values."
+          :code $ quote $ defimpl Shape DrawableTransformable
+            .at $ fn (self x y)
+              fn-type $ Fn
+                Shape (Map Tag Number) (Option Unit)
+                  List $ Tuple Number Any
+                , Number Number $ ->
+                  Shape (Map Tag Number) (Option Unit)
+                    List $ Tuple Number Any
+              wrap-transform-shape :native-translate (&{} :x x :y y) self
+            .with-alpha $ fn (self opacity)
+              fn-type $ Fn
+                Shape (Map Tag Number) (Option Unit)
+                  List $ Tuple Number Any
+                , Number $ ->
+                  Shape (Map Tag Number) (Option Unit)
+                    List $ Tuple Number Any
+              wrap-transform-shape :native-alpha (&{} :opacity opacity) self
+            .with-rotation $ fn (self angle)
+              fn-type $ Fn
+                Shape (Map Tag Number) (Option Unit)
+                  List $ Tuple Number Any
+                , Number $ ->
+                  Shape (Map Tag Number) (Option Unit)
+                    List $ Tuple Number Any
+              wrap-transform-shape :native-rotate (&{} :angle angle) self
+            .with-scale $ fn (self ratio)
+              fn-type $ Fn
+                Shape (Map Tag Number) (Option Unit)
+                  List $ Tuple Number Any
+                , Number $ ->
+                  Shape (Map Tag Number) (Option Unit)
+                    List $ Tuple Number Any
+              wrap-transform-shape :native-scale (&{} :ratio ratio) self
+          :schema $ quote Impl
+        'drawable-child-entry $ %{} 'CodeEntry
+          :doc "|Builds an indexed [index node] child entry tuple for transformed Shape nodes."
+          :code $ quote $ defn drawable-child-entry (idx node)
+            [] idx $ any:box node
+          :schema $ quote $ Fn Number
+            Shape (Map Tag Number) (Option Unit)
+              List $ Tuple Number Any
+            -> $ Tuple Number Any
+        'empty-drawable-children $ %{} 'CodeEntry (:doc "|Typed empty children list for Shape nodes.")
+          :code $ quote $ defn empty-drawable-children () ([])
+          :schema $ quote $ Fn
+            -> $ List $ Tuple Number Any
+        'empty-drawable-event $ %{} 'CodeEntry (:doc "|Typed empty event option for Shape nodes.")
+          :code $ quote $ defn empty-drawable-event () None
+          :schema $ quote $ Fn
+            -> $ Option Unit
+        'empty-drawable-style $ %{} 'CodeEntry (:doc "|Typed empty numeric style map for Shape nodes.")
+          :code $ quote $ defn empty-drawable-style () (&{})
+          :schema $ quote $ Fn
+            -> $ Map Tag Number
         'read-legacy-node $ %{} 'CodeEntry
           :code $ quote $ defn read-legacy-node (tree)
             let
@@ -19742,6 +20070,21 @@
                 (Shape _) candidate
                 (Component _) candidate
           :schema $ quote $ Fn T (-> LegacyNode) (:generics T) (:features :erased-cache) (:open :reflect)
+        'wrap-transform-shape $ %{} 'CodeEntry
+          :doc "|Wraps a Shape in a :group Shape with :native-save, transform directive, child, and :native-restore."
+          :code $ quote $ defn wrap-transform-shape (op-name op-style child)
+            let
+                no-event $ empty-drawable-event
+                empty-children $ empty-drawable-children
+                save-node $ Shape :name :native-save :style (empty-drawable-style) :event no-event :children empty-children
+                op-node $ Shape :name op-name :style op-style :event no-event :children empty-children
+                restore-node $ Shape :name :native-restore :style (empty-drawable-style) :event no-event :children empty-children
+              Shape :name :group :style (empty-drawable-style) :event no-event :children $ [] (drawable-child-entry 0 save-node) (drawable-child-entry 1 op-node) (drawable-child-entry 2 child) (drawable-child-entry 3 restore-node)
+          :schema $ quote $ Fn Tag (Map Tag Number)
+            Shape (Map Tag Number) (Option Unit)
+              List $ Tuple Number Any
+            -> $ Shape (Map Tag Number) (Option Unit)
+              List $ Tuple Number Any
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.types
     'quamolit.ui-motion $ %{} 'FileEntry
@@ -19825,7 +20168,7 @@
                 recur (rest xs) (rest ys)
                 , false
           :schema $ quote $ Fn C D (-> Bool) (:generics C D)
-            :where (C Sliceable Countable Sequence) (D Sliceable Countable Sequence)
+            :where (C Sliceable Countable Sequence EmptyCheck) (D Sliceable Countable Sequence EmptyCheck)
           :tests $ [] $ %{} 'TestEntry (:name |compares-present-element-identities)
             :code $ quote $ do
               assert= true $ =seq ([] 1 2) ([] 1 2)

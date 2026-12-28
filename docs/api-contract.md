@@ -24,7 +24,7 @@ alpha 阶段也不静默破坏稳定合同。稳定 API 的破坏性修改须在
 类型合同不仅记录 Fn schema：Struct/Enum/Trait 的 schema 本身可能只是 `StructDef`/`EnumDef`/`Trait` 标签，因此同时冻结其真实字段、枚举或方法声明。`make-stagger` 参数使用的 `quamolit.motion/Easing` 也纳入类型合同；这不把整个 Motion namespace 的采样器升级为稳定。门禁还检查这些签名和类型声明引用的项目类型，包括嵌套引用：新增类型必须加入合同，不能只冻结类型名称而遗漏字段、枚举项或方法签名。
 
 <!-- api-inventory:start -->
-全部 95 个项目命名空间（包含旧应用、示例和测试）；分类由 `docs/api-namespaces.json` 显式维护，不按前缀自动批准新增命名空间。
+全部 96 个项目命名空间（包含旧应用、示例和测试）；分类由 `docs/api-namespaces.json` 显式维护，不按前缀自动批准新增命名空间。
 
 | 命名空间 | 稳定性 | 用途 | 替代入口 | 文档/示例 |
 | --- | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ alpha 阶段也不静默破坏稳定合同。稳定 API 的破坏性修改须在
 | `quamolit.gpu-component` | 实验 | 公共计划到 GPU 矩形批次 | — | [说明](../docs/gpu-component-plan.md) |
 | `quamolit.gpu-scalar-program` | 实验 | 标量 Motion 参数与 shader 子集 | — | [说明](../docs/gpu-scalar-program.md) |
 | `quamolit.gpu-vec2-translation` | 实验 | 二维平移 GPU 采样参数 | — | [说明](../docs/gpu-vec2-motion.md) |
+| `quamolit.hooks` | 实验 | 多态插件 trait（QuamolitPlugin）、Canvas 链式变换（DrawableTransformable）与类型化状态槽（QuamolitStateSlot / use-toggle / use-number） | — | [说明](../docs/api-contract.md) |
 | `quamolit.host-clock` | 实验 | 宿主秒到显式动画时间映射 | — | [说明](../docs/host-clock.md) |
 | `quamolit.hud-logs` | 旧（迁移中） | 旧组件/Shape DSL、逐帧更新与绘制期事件；仅保留迁移，不新增依赖 | quamolit.retained-component / quamolit.scene-ir / quamolit.scene-hit（实验） | [说明](../docs/api-contract.md) |
 | `quamolit.image-resource-runner` | 实验 | Canvas 图片异步加载执行器 | — | [说明](../docs/image-resource-runner.md) |

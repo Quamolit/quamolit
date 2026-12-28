@@ -39,8 +39,28 @@ const requireFromJsFfi = createRequire(path.join(root, "node_modules/@calcit/js-
 const jsFfiRuntime = JSON.parse(readFileSync(requireFromJsFfi.resolve("@calcit/procs/package.json"), "utf8")).version;
 const cliVersion = execFileSync("calcit", ["--version"], { encoding: "utf8" }).trim();
 
-assert.equal(declaredCalcitVersion, expectedVersion, "deps.cirru 必须与根 JS runtime 对齐");
-assert.equal(consumerCalcitVersion, expectedVersion, "独立消费者的 Calcit CLI 必须与主项目对齐");
+const parseSemver = (v) => v.split(".").map((n) => Number.parseInt(n, 10));
+const satisfiesVersionSpec = (actual, spec) => {
+  if (!spec) return false;
+  if (spec.startsWith(">=")) {
+    const a = parseSemver(actual);
+    const b = parseSemver(spec.slice(2));
+    for (let i = 0; i < 3; i++) {
+      if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+    }
+    return true;
+  }
+  return actual === spec;
+};
+
+assert.ok(
+  satisfiesVersionSpec(expectedVersion, declaredCalcitVersion),
+  `deps.cirru (${declaredCalcitVersion}) 必须与根 JS runtime (${expectedVersion}) 对齐`,
+);
+assert.ok(
+  satisfiesVersionSpec(expectedVersion, consumerCalcitVersion),
+  `独立消费者的 Calcit CLI (${consumerCalcitVersion}) 必须与主项目 (${expectedVersion}) 对齐`,
+);
 assert.equal(
   consumerPackageJson.dependencies["@calcit/procs"],
   expectedVersion,

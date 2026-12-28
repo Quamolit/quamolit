@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "calcitVersion": "0.76.0",
+  "calcitVersion": "0.80.7",
   "stableTypes": ["quamolit.motion/Easing"],
   "groups": [
     {
@@ -188,6 +188,13 @@
       "status": "experimental",
       "purpose": "二维平移 GPU 采样参数",
       "doc": "docs/gpu-vec2-motion.md",
+      "replacement": null
+    },
+    {
+      "namespace": "quamolit.hooks",
+      "status": "experimental",
+      "purpose": "多态插件 trait（QuamolitPlugin）、Canvas 链式变换（DrawableTransformable）与类型化状态槽（QuamolitStateSlot / use-toggle / use-number）",
+      "doc": "docs/api-contract.md",
       "replacement": null
     },
     {
