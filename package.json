@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "dependencies": {
     "@calcit/js-ffi": "https://github.com/calcit-lang/js-ffi.git#tag=0.2.55",
     "@calcit/procs": "0.80.7",

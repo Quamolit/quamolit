@@ -127,13 +127,11 @@
               not $ map? props
               raise $ calcit.js/new js/Error |Props-expected-to-be-a-map
             Shape :name shape-name :style
-              if (&map:contains? props :style)
-                .unwrap $ &map:get props :style
-                , nil
+              .unwrap-or (&map:get props :style) (&{})
               , :event
-                if (&map:contains? props :event)
-                  .unwrap $ &map:get props :event
-                  , nil
+                match (&map:get props :event)
+                  (:some v) (js-value:from v)
+                  (:none) (js-value:from &unit)
                 , :children children
           :schema $ quote $ Fn Tag P C
             -> $ Shape Dynamic Dynamic Dynamic
@@ -142,19 +140,15 @@
             :open :reflect
         'create-shape $ %{} 'CodeEntry
           :code $ quote $ defn create-shape (shape-name props children)
-            if
-              not $ map? props
-              raise $ calcit.js/new js/Error "|Props expeced to be a map!"
             let
                 event $ match (&map:get props :event)
                   (:some v) (js-value:from v)
-                  (:none) (js-value:from nil)
+                  (:none) (js-value:from &unit)
               Shape :name shape-name :style (&map:dissoc props :event) :event event :children $ arrange-children children
           :schema $ quote $ Fn Tag (Map Tag V) (List C)
             -> $ Shape (Map Tag V) JsValue $ List (Tuple Number C)
             :generics V C
             :features :js-ffi
-            :open :reflect
         'defcomp $ %{} 'CodeEntry
           :code $ quote $ defmacro defcomp (comp-name args & body)
             quasiquote $ defn ~comp-name ~args $ quamolit.alias/normalize-component
@@ -274,21 +268,17 @@
                   (:some fields)
                     and (&map:contains? fields :name) (&map:contains? fields :style) (&map:contains? fields :event) (&map:contains? fields :children)
                   (:none) false
-                Component :name name :on-tick nil :tree ret
+                Component :name name :on-tick &unit :tree ret
               (list? ret)
                 do
                   assert |expected-on-tick-and-tree $ = 2 $ count ret
                   Component :name name :on-tick
-                    .unwrap $ &list:first ret
-                    , :tree $ .unwrap $ &list:last ret
+                    .unwrap-or (&list:first ret) &unit
+                    , :tree $ .unwrap-or (&list:last ret) &unit
               (map? ret)
                 Component :name name :on-tick
-                  if (&map:contains? ret :on-tick)
-                    .unwrap $ &map:get ret :on-tick
-                    , nil
-                  , :tree $ if (&map:contains? ret :tree)
-                    .unwrap $ &map:get ret :tree
-                    , nil
+                  .unwrap-or (&map:get ret :on-tick) &unit
+                  , :tree $ .unwrap-or (&map:get ret :tree) &unit
               true $ raise |unknown-component
           :schema $ quote $ Fn Tag Value
             -> $ Component Dynamic Dynamic Dynamic
@@ -1298,7 +1288,7 @@
                           :v0 $ .unwrap-or (get options :value) 0
                           :x0 0
                       raise |Expected-slider-dispatch-function
-                    , nil
+                    , &unit
                 translate
                   {}
                     :x $ .unwrap-or (nth position 0) 0
@@ -1316,7 +1306,9 @@
                             , :local
                           {}
                             :v0 $ .unwrap-or (get options :value) 0
-                            :x0 $ decode-map-as (.-clientX e) 'Number
+                            :x0 $
+                              js-ffi.browser/mouse-event-host e
+                              , :client-x
                       :mousemove $ fn (e d!)
                         let
                             local $ decode-map-as
@@ -1328,7 +1320,8 @@
                                 , :local
                               Map Dynamic Dynamic
                             dx $ -
-                              decode-map-as (.-clientX e) 'Number
+                                js-ffi.browser/mouse-event-host e
+                                , :client-x
                               decode-map-as
                                 .unwrap-or (get local :x0) 0
                                 , 'Number
@@ -1346,8 +1339,8 @@
                                     not $ &= next-v v
                                   (:none) true
                                 on-change next-v d!
-                                , nil
-                            , nil
+                                , &unit
+                            , &unit
                   text $ {} (:x -36) (:y -20) (:text-align :left) (:size 14)
                     :fill-style $ hsl 330 90 70
                     :text $ str
@@ -1357,7 +1350,7 @@
                             (:some present) present
                             (:none) |Val
                         (:none) |Val
-                      , "|: " $ .!toFixed
+                      , "|: " $ .format
                         decode-map-as
                           match (get options :value)
                             (:some v)
@@ -1367,7 +1360,7 @@
                             (:none) 0
                           , 'Number
                         , 2
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
+          :schema $ quote $ Fn (Map Tag Dynamic) (Map Tag Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :js-ffi
             :open :reflect
@@ -1517,9 +1510,9 @@
       :defs $ {}
         'locate-target $ %{} 'CodeEntry
           :code $ quote $ defn locate-target (tree coord)
-            if (empty? coord) (Some tree)
-              let
-                  first-pos $ .unwrap $ first coord
+            match (first coord)
+              (:none) (Some tree)
+              (:some first-pos)
                 match tree
                   (quamolit.types/Component component)
                     if
@@ -1533,11 +1526,12 @@
                         children $ decode-map-as (:children shape)
                           List $ List Dynamic
                         picked-pair $ find children $ fn (child-pair)
-                          &=
-                            .unwrap $ first child-pair
-                            , first-pos
-                        picked $ picked-pair.map $ fn (pair)
-                          .unwrap $ last pair
+                          match (first child-pair)
+                            (:some k) (&= k first-pos)
+                            (:none) false
+                        picked $ match picked-pair
+                          (:some pair) (last pair)
+                          (:none) None
                       match picked
                         (:some value)
                           recur (quamolit.types/read-legacy-node value) (slice coord 1)
@@ -1662,27 +1656,30 @@
             , &unit
           :schema $ quote $ Fn T (-> Unit) (:generics T) (:features :state) (:open :decode)
         'call-paint $ %{} 'CodeEntry
-          :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?) (; js/console.log tree)
+          :code $ quote $ defn call-paint (tree target dispatch! elapsed tick?)
             let
                 ctx $ js-cast
-                  .get-context (js-cast target 'quamolit.core/CanvasHost) |2d
-                  , 'quamolit.core/CanvasContextHost
-                w $ decode-map-as js/window.innerWidth 'Number
-                h $ decode-map-as js/window.innerHeight 'Number
-                viewer-shift $ decode-map-as
-                  .unwrap $ get @*stage-config :move
-                  List Number
-                viewer-scale $ decode-map-as
-                  .unwrap $ get @*stage-config :scale
-                  , 'Number
+                  .get-context
+                    js-cast target $ quote quamolit.core/CanvasHost
+                    , |2d
+                  quote quamolit.core/CanvasContextHost
+                w $ decode-map-as js/window.innerWidth $ quote Number
+                h $ decode-map-as js/window.innerHeight $ quote Number
+                viewer-shift $ match (get @*stage-config :move)
+                  (:some v)
+                    decode-map-as v $ List Number
+                  (:none) ([] 0 0)
+                viewer-scale $ match (get @*stage-config :scale)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 1
+                shift-x $ .unwrap-or (first viewer-shift) 0
+                shift-y $ .unwrap-or (nth viewer-shift 1) 0
               reset! *touch-event-areas $ []
               .clearRect ctx 0 0 w h
-              ; .!save ctx
               .translate ctx
-                &+ (* 0.5 w)
-                  .unwrap $ first viewer-shift
-                &+ (* 0.5 h)
-                  .unwrap $ nth viewer-shift 1
+                &+ (* 0.5 w) shift-x
+                &+ (* 0.5 h) shift-y
               .scale ctx viewer-scale viewer-scale
               swap! *tracked-transform update :offset $ fn (point)
                 point-add
@@ -1705,16 +1702,16 @@
                   decode-map-as point $ List Number
                   , viewer-shift
               .translate ctx
-                &- (* -0.5 w)
-                  .unwrap $ first viewer-shift
-                &- (* -0.5 h)
-                  .unwrap $ nth viewer-shift 1
-              ; .!restore ctx
+                &- (* -0.5 w) shift-x
+                &- (* -0.5 h) shift-y
               when
                 not $ empty? @*hud-logs
-                paint-logs! ctx @*hud-logs
+                paint-logs!
+                  js-cast ctx $ quote quamolit.render.paint/PaintCanvas2DHost
+                  , @*hud-logs
                 clear-hud-logs!
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic Number Bool (-> Dynamic) (:features :js-ffi :state)
+              , &unit
+          :schema $ quote $ Fn T Target D Number Bool (-> Unit) (:generics T Target D) (:features :js-ffi :state)
         'configure-canvas $ %{} 'CodeEntry
           :code $ quote $ defn configure-canvas (app-container)
             let
@@ -1733,43 +1730,35 @@
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi)
         'find-hit-area $ %{} 'CodeEntry
           :code $ quote $ defn find-hit-area (point areas)
-            if (empty? areas) None $ let
-                x $ .unwrap $ .first areas
-                transform $ :transform x
-                p $ point-minus point $ point-add (:offset x)
-                  point-times (:position x) transform
-                delta $ point-divide p transform
-              if
-                match (:kind x)
-                  :rect $ and
-                    <=
-                      decode-map-as
-                        js/Math.abs $ .unwrap $ nth delta 0
-                        , 'Number
-                      :half-w x
-                    <=
-                      decode-map-as
-                        js/Math.abs $ .unwrap $ nth delta 1
-                        , 'Number
-                      :half-h x
-                  :arc $ <=
-                    +
-                      decode-map-as
-                        js/Math.pow
-                          .unwrap $ nth delta 0
-                          , 2
-                        , 'Number
-                      decode-map-as
-                        js/Math.pow
-                          .unwrap $ nth delta 1
-                          , 2
-                        , 'Number
-                    decode-map-as
-                      js/Math.pow (:r x) 2
-                      , 'Number
-                  _ $ do (js/console.warn |invalid-area-data x) false
-                Some x
-                recur point $ rest areas
+            match (.first areas)
+              (:none) None
+              (:some x)
+                let
+                    transform $ :transform x
+                    p $ point-minus point $ point-add (:offset x)
+                      point-times (:position x) transform
+                    delta $ point-divide p transform
+                    dx $ .unwrap-or (nth delta 0) 0
+                    dy $ .unwrap-or (nth delta 1) 0
+                  if
+                    match (:kind x)
+                      :rect $ and
+                        <=
+                          decode-map-as (js/Math.abs dx) (quote Number)
+                          :half-w x
+                        <=
+                          decode-map-as (js/Math.abs dy) (quote Number)
+                          :half-h x
+                      :arc $ <=
+                        +
+                          decode-map-as (js/Math.pow dx 2) (quote Number)
+                          decode-map-as (js/Math.pow dy 2) (quote Number)
+                        decode-map-as
+                          js/Math.pow (:r x) 2
+                          quote Number
+                      _ $ do (js/console.warn |invalid-area-data x) false
+                    Some x
+                    recur point $ rest areas
           :schema $ quote $ Fn (List Number) (List quamolit.global/TouchArea)
             -> $ Option quamolit.global/TouchArea
             :features :js-ffi
@@ -1782,43 +1771,39 @@
                     []
                     , coord
                   List Dynamic
-              if-let
+              when-let
                 maybe-listener $ match @*element-tree
                   (:empty) None
                   (:node node) (resolve-target node event-name path)
                 if (fn? maybe-listener)
                   do (.preventDefault event) (maybe-listener event dispatch)
                   raise |invalid-legacy-listener
-          :schema $ quote $ Fn Dynamic Tag EventHost Dynamic (-> Dynamic) (:features :js-ffi :state) (:open :reflect)
+              , &unit
+          :schema $ quote $ Fn C Tag EventHost D (-> Unit) (:generics C D) (:features :js-ffi :state) (:open :reflect)
         'on-control-event $ %{} 'CodeEntry
           :code $ quote $ defn on-control-event (elapsed states delta)
-            if
-              decode-map-as
-                .unwrap-or
-                  get
-                    decode-map-as states $ Map Tag Dynamic
-                    , :left-b?
-                  , false
-                , Bool
-              reset-stage-config!
-              let
-                  move $ decode-map-as
-                    .unwrap $ get
-                      decode-map-as states $ Map Tag Dynamic
-                      , :left-move
-                    List Number
-                  scales $ decode-map-as
-                    .unwrap $ get
-                      decode-map-as delta $ Map Tag Dynamic
-                      , :right-move
-                    List Number
-                update-stage-config!
-                  map move $ fn (x)
-                    * x
-                      decode-map-as (js/Math.abs x) 'Number
-                      , 0.02
-                  .unwrap $ nth scales 1
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+            let
+                states-map $ decode-map-as states $ Map Tag Dynamic
+              if
+                decode-map-as
+                  .unwrap-or (get states-map :left-b?) false
+                  , Bool
+                reset-stage-config!
+                let
+                    delta-map $ decode-map-as delta $ Map Tag Dynamic
+                    move $ decode-map-as
+                      .unwrap-or (get states-map :left-move) ([] 0 0)
+                      List Number
+                    scales $ decode-map-as
+                      .unwrap-or (get delta-map :right-move) ([] 0 0)
+                      List Number
+                  update-stage-config!
+                    map move $ fn (x)
+                      * x
+                        decode-map-as (js/Math.abs x) (quote Number)
+                        , 0.02
+                    .unwrap-or (nth scales 1) 0
+          :schema $ quote $ Fn E S D (-> Unit) (:generics E S D) (:features :js-ffi :state)
         'paint-context-at $ %{} 'CodeEntry
           :doc "|Paint directly to a Canvas 2D context at an explicit absolute time in seconds, advancing on-tick callbacks once. Useful for visual fixtures."
           :code $ quote $ defn paint-context-at (tree ctx dispatch! seconds)
@@ -1826,37 +1811,38 @@
                 elapsed $ advance-frame-clock! seconds
               cache-element-tree! tree
               paint ctx tree ([]) dispatch! elapsed true
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic Number (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn T C D Number (-> Unit) (:generics T C D) (:features :js-ffi :state)
         'paint-logs! $ %{} 'CodeEntry
           :code $ quote $ defn paint-logs! (ctx logs)
-            calcit.js/set! (.-fillStyle ctx) "|hsla(0,0%,0%,0.5)"
-            calcit.js/set! (.-textAlign ctx) |left
-            calcit.js/set! (.-textBaseline ctx) |middle
-            calcit.js/set! (.-font ctx) "|12px Monlo, monospace"
-            if
+            calcit.js/js-set ctx :fill-style $ js-value:from "|hsla(0,0%,0%,0.5)"
+            calcit.js/js-set ctx :text-align |left
+            calcit.js/js-set ctx :text-baseline |middle
+            calcit.js/js-set ctx :font "|12px Monlo, monospace"
+            when
               > (.len logs) 80
-              .!fillText ctx
+              ctx .fill-text!
                 str (.len logs) "| logs, showing 80 of them"
                 , 10 10 1000
             -> logs (take 80)
               map-indexed $ fn (idx log)
-                .!fillText ctx log 10
+                ctx .fill-text! log 10
                   + 24 $ * 10 idx
                   , 1000
-          :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
+            , &unit
+          :schema $ quote $ Fn quamolit.render.paint/PaintCanvas2DHost (List String) (-> Unit) (:features :js-ffi)
         'redraw-context $ %{} 'CodeEntry
           :doc "|Paint the current scene on a Canvas 2D context without advancing on-tick callbacks; use after a deterministic step for screenshots."
           :code $ quote $ defn redraw-context (tree ctx dispatch!) (cache-element-tree! tree)
             paint ctx tree ([]) dispatch! 0 false
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn T C D (-> Unit) (:generics T C D) (:features :js-ffi :state)
         'redraw-page $ %{} 'CodeEntry
           :doc "|Repaint a browser canvas without advancing on-tick callbacks; pass a freshly constructed scene after a deterministic step."
           :code $ quote $ defn redraw-page (tree target dispatch!) (cache-element-tree! tree) (call-paint tree target dispatch! 0 false)
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn T Target D (-> Unit) (:generics T Target D) (:features :js-ffi :state)
         'render-page $ %{} 'CodeEntry
           :code $ quote $ defn render-page (tree target dispatch!)
             render-page-at tree target dispatch! $ get-tick
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn T Target D (-> Unit) (:generics T Target D) (:features :js-ffi :state)
         'render-page-at $ %{} 'CodeEntry
           :doc "|Render a browser canvas at an explicit absolute time in seconds, advancing component on-tick callbacks once."
           :code $ quote $ defn render-page-at (tree target dispatch! seconds)
@@ -1864,7 +1850,7 @@
                 elapsed $ advance-frame-clock! seconds
               cache-element-tree! tree
               call-paint tree target dispatch! elapsed true
-          :schema $ quote $ Fn Dynamic Dynamic Dynamic Number (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn T Target D Number (-> Unit) (:generics T Target D) (:features :js-ffi :state)
         'reset-frame-clock! $ %{} 'CodeEntry
           :doc "|Set the absolute animation clock in seconds before deterministic stepping. This does not paint or tick components."
           :code $ quote $ defn reset-frame-clock! (seconds) (reset! *last-tick seconds) &unit
@@ -1872,57 +1858,57 @@
         'reset-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn reset-stage-config! ()
             let
-                move0 $ decode-map-as
-                  .unwrap $ get @*stage-config :move
-                  List Number
-                scale0 $ decode-map-as
-                  .unwrap $ get @*stage-config :scale
-                  , 'Number
+                move0 $ match (get @*stage-config :move)
+                  (:some v)
+                    decode-map-as v $ List Number
+                  (:none) ([] 0 0)
+                scale0 $ match (get @*stage-config :scale)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 1
               when
                 or
                   not= ([] 0 0) move0
                   not= 1 scale0
-                if
+                when
                   not= ([] 0 0) move0
                   swap! *stage-config update :move $ fn (raw-prev)
                     any:box $ let
                         prev $ decode-map-as raw-prev $ List Number
-                      &let
                         l $ decode-map-as (vec-length prev) (quote Number)
-                        if (< l 4) ([] 0 0)
-                          &let
+                      if (< l 4) ([] 0 0)
+                        let
                             move-back $ point-times prev $ [] (&/ -4 l) 0
-                            point-add prev move-back
-                if (not= scale0 1)
+                          point-add prev move-back
+                when (not= scale0 1)
                   swap! *stage-config update :scale $ fn (raw-prev)
                     any:box $ let
                         prev $ decode-map-as raw-prev $ quote Number
-                      let
-                          delta $ - scale0 1
-                        if
-                          > 0.01 $ decode-map-as (js/Math.abs delta) (quote Number)
-                          , 1 $ + prev $ if (> delta 0) -0.01 0.01
-          :schema $ quote $ Fn (-> Dynamic) (:features :js-ffi :state)
+                        delta $ - scale0 1
+                      if
+                        > 0.01 $ decode-map-as (js/Math.abs delta) (quote Number)
+                        , 1 $ + prev $ if (> delta 0) -0.01 0.01
+              , &unit
+          :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'setup-events $ %{} 'CodeEntry
           :code $ quote $ defn setup-events (root-element dispatch)
             let
-                root $ js-cast root-element 'quamolit.core/EventTargetHost
-                window $ js-cast js/window 'quamolit.core/EventTargetHost
+                root $ js-cast root-element $ quote quamolit.core/EventTargetHost
+                window $ js-cast js/window $ quote quamolit.core/EventTargetHost
               .addEventListener root |mousedown $ fn (event)
-                reset! *drag-moving-cache $ Some $ []
-                  decode-map-as (.-clientX event) 'Number
-                  decode-map-as (.-clientY event) 'Number
+                reset! *drag-moving-cache $ Some $ [] (event :clientX) (event :clientY)
                 when-let
                   target $ find-hit-area
                     []
-                      &-
-                        decode-map-as (.-offsetX event) 'Number
-                        &* (decode-map-as js/window.innerWidth 'Number) 0.5
-                      &-
-                        decode-map-as (.-offsetY event) 'Number
-                        &* (decode-map-as js/window.innerHeight 'Number) 0.5
+                      &- (event :offsetX)
+                        &*
+                          decode-map-as js/window.innerWidth $ quote Number
+                          , 0.5
+                      &- (event :offsetY)
+                        &*
+                          decode-map-as js/window.innerHeight $ quote Number
+                          , 0.5
                     , @*touch-event-areas
-                  ; js/console.log |target target
                   let
                       coord $ :coord target
                     reset! *clicked-focus $ if
@@ -1932,38 +1918,39 @@
                 , &unit
               .addEventListener root |mousemove $ fn (event)
                 if
-                  and
-                    or (.-metaKey event) (.-ctrlKey event) (.-shiftKey event)
-                    not $ .none? @*drag-moving-cache
-                  let
-                      prev $ .unwrap @*drag-moving-cache
-                      current $ []
-                        decode-map-as (.-clientX event) 'Number
-                        decode-map-as (.-clientY event) 'Number
-                      delta $ point-minus current prev
-                    reset! *drag-moving-cache $ Some current
-                    swap! *stage-config update :move $ fn (prev)
-                      any:box $ point-add
-                        decode-map-as prev $ List Number
-                        , delta
-                  if-let (coord @*clicked-focus) (handle-event coord :mousemove event dispatch)
+                  or (event :metaKey) (event :ctrlKey) (event :shiftKey)
+                  match @*drag-moving-cache
+                    (:some prev)
+                      let
+                          current $ [] (event :clientX) (event :clientY)
+                          delta $ point-minus current prev
+                        reset! *drag-moving-cache $ Some current
+                        swap! *stage-config update :move $ fn (raw-prev)
+                          any:box $ point-add
+                            decode-map-as raw-prev $ List Number
+                            , delta
+                        , &unit
+                    (:none)
+                      when-let (coord @*clicked-focus) (handle-event coord :mousemove event dispatch)
+                  when-let (coord @*clicked-focus) (handle-event coord :mousemove event dispatch)
                 , &unit
               .addEventListener root |mouseup $ fn (event) (reset! *drag-moving-cache None)
                 when-let (coord @*clicked-focus) (handle-event coord :mouseup event dispatch) (reset! *clicked-focus None)
                   when-let
                     target $ find-hit-area
                       []
-                        &-
-                          decode-map-as (.-offsetX event) 'Number
-                          &* (decode-map-as js/window.innerWidth 'Number) 0.5
-                        &-
-                          decode-map-as (.-offsetY event) 'Number
-                          &* (decode-map-as js/window.innerHeight 'Number) 0.5
+                        &- (event :offsetX)
+                          &*
+                            decode-map-as js/window.innerWidth $ quote Number
+                            , 0.5
+                        &- (event :offsetY)
+                          &*
+                            decode-map-as js/window.innerHeight $ quote Number
+                            , 0.5
                       , @*touch-event-areas
-                    if
+                    when
                       &= coord $ :coord target
                       handle-event coord :click event dispatch
-                      , &unit
                 , &unit
               .addEventListener root |mouseleave $ fn (event)
                 when-let (coord @*clicked-focus) (handle-event coord :click event dispatch) (handle-event coord :mouseup event dispatch) (reset! *clicked-focus None)
@@ -1985,48 +1972,42 @@
               .addEventListener window |click $ fn (event) (clear-prompt!) &unit
               .addEventListener window |resize $ fn (event) (configure-canvas root-element) &unit
               .addEventListener window |wheel $ fn (event)
-                if
-                  or (.-metaKey event) (.-ctrlKey event) (.-shiftKey event)
+                when
+                  or (event :metaKey) (event :ctrlKey) (event :shiftKey)
                   let
-                      dy $ * 0.001 $ decode-map-as (.-deltaY event) 'Number
-                      scale $ decode-map-as
-                        .unwrap $ get @*stage-config :scale
-                        , 'Number
+                      delta-y $ event :deltaY
+                      dy $ * 0.001 delta-y
+                      scale $ match (get @*stage-config :scale)
+                        (:some v)
+                          decode-map-as v $ quote Number
+                        (:none) 1
                       pointer $ point-minus
+                        [] (event :clientX) (event :clientY)
                         []
-                          decode-map-as (.-clientX event) 'Number
-                          decode-map-as (.-clientY event) 'Number
-                        []
-                          * 0.5 $ decode-map-as js/window.innerWidth 'Number
-                          * 0.5 $ decode-map-as js/window.innerHeight 'Number
+                          * 0.5 $ decode-map-as js/window.innerWidth $ quote Number
+                          * 0.5 $ decode-map-as js/window.innerHeight $ quote Number
                     when
                       not $ or
-                        and (<= scale 0.1)
-                          <
-                            decode-map-as (.-deltaY event) 'Number
-                            , 0
-                        and (>= scale 4)
-                          >
-                            decode-map-as (.-deltaY event) 'Number
-                            , 0
+                        and (<= scale 0.1) (< delta-y 0)
+                        and (>= scale 4) (> delta-y 0)
                       swap! *stage-config update :move $ fn (raw-pos)
                         any:box $ let
                             pos $ decode-map-as raw-pos $ List Number
-                          let
-                              shift $ point-minus pointer pos
-                            point-minus pos $ point-times shift $ [] (/ dy scale) 0
+                            shift $ point-minus pointer pos
+                          point-minus pos $ point-times shift $ [] (/ dy scale) 0
                       swap! *stage-config update :scale $ fn (raw-scale)
-                        any:box $ let
-                            x $ decode-map-as raw-scale $ quote Number
-                          + x dy
+                        any:box $ +
+                          decode-map-as raw-scale $ quote Number
+                          , dy
                 , &unit
-          :schema $ quote $ Fn JsObject Dynamic (-> Unit) (:features :js-ffi :state)
+          :schema $ quote $ Fn JsObject D (-> Unit) (:generics D) (:features :js-ffi :state)
         'update-stage-config! $ %{} 'CodeEntry
           :code $ quote $ defn update-stage-config! (move scale-change)
             let
-                scale0 $ decode-map-as
-                  .unwrap $ get @*stage-config :scale
-                  , 'Number
+                scale0 $ match (get @*stage-config :scale)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 1
               when
                 and
                   or
@@ -2039,16 +2020,15 @@
                     point-add
                       point-minus prev $ point-scale
                         []
-                          .unwrap $ nth move 0
-                          negate $ .unwrap $ nth move 1
+                          .unwrap-or (nth move 0) 0
+                          negate $ .unwrap-or (nth move 1) 0
                         , 0.05
                       point-scale prev $ / (* 0.01 scale-change) scale0
                 swap! *stage-config update :scale $ fn (raw-prev)
                   any:box $ let
                       prev $ decode-map-as raw-prev $ quote Number
-                    let
-                        next $ &+ prev $ * 0.01 scale-change
-                      &max 0.2 $ &min next 8
+                      next $ &+ prev $ * 0.01 scale-change
+                    &max 0.2 $ &min next 8
               , &unit
           :schema $ quote $ Fn (List Number) Number (-> Unit) (:features :state)
       :ns $ %{} 'NsEntry $ :code
@@ -2067,12 +2047,14 @@
         'gc-states $ %{} 'CodeEntry
           :code $ quote $ defn gc-states (store op-data)
             let
-                cursor $ decode-map-as
-                  .unwrap $ &list:first op-data
-                  List Dynamic
-                fields $ decode-map-as
-                  .unwrap $ &list:last op-data
-                  List Dynamic
+                cursor $ match (&list:first op-data)
+                  (:some raw)
+                    decode-map-as raw $ List Dynamic
+                  (:none) ([])
+                fields $ match (&list:last op-data)
+                  (:some raw)
+                    decode-map-as raw $ List Dynamic
+                  (:none) ([])
               update-in-map store
                 concat ([] :states) cursor
                 fn (maybe-dict)
@@ -2081,7 +2063,7 @@
                       maybe-dict.unwrap-or $ {}
                       Map Dynamic Dynamic
                     conj fields :data
-          :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
+          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:features :js-ffi) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-mixed-keys-and-first-last-payload)
             :code $ quote $ let
                 store $ {} $ :states
@@ -2121,14 +2103,17 @@
         'update-states $ %{} 'CodeEntry
           :code $ quote $ defn update-states (store op-data)
             let
-                cursor $ decode-map-as
-                  .unwrap $ &list:first op-data
-                  List Dynamic
-                data $ .unwrap $ &list:last op-data
+                cursor $ match (&list:first op-data)
+                  (:some raw)
+                    decode-map-as raw $ List Dynamic
+                  (:none) ([])
+                data $ match (&list:last op-data)
+                  (:some raw) raw
+                  (:none) (raise |missing-state-data)
               update-in-map store
                 concat ([] :states) cursor $ [] :data
                 fn (_prev) data
-          :schema $ quote $ Fn Dynamic (List Dynamic) (-> Dynamic) (:features :js-ffi)
+          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:features :js-ffi) (:open :decode)
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.cursor
     'quamolit.device-recovery $ %{} 'FileEntry
@@ -8100,11 +8085,11 @@
                       &doseq
                         cursor $ decode-map-as (:children shape)
                           List $ List Dynamic
-                        tick-tree
-                          .unwrap $ last cursor
-                          , dispatch! elapsed
+                        when-let
+                          child $ last cursor
+                          tick-tree child dispatch! elapsed
                       , &unit
-          :schema $ quote $ Fn Dynamic Dynamic Number (-> Unit) (:open :reflect)
+          :schema $ quote $ Fn Dynamic D Number (-> Unit) (:generics D) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |parent-before-child)
             :code $ quote $ let
                 seen $ ref $ assert-type ([]) (List Tag)
@@ -9742,10 +9727,10 @@
         'hud-log-list $ %{} 'CodeEntry
           :code $ quote $ defn hud-log-list (xs)
             swap! *hud-logs conj $ xs .join-string "|, "
-          :schema $ quote $ Fn (List Dynamic)
+          :schema $ quote $ Fn (List T)
             -> $ List String
+            :generics T
             :features :state
-            :open :host
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.hud-logs
     'quamolit.image-resource-runner $ %{} 'FileEntry
@@ -10320,11 +10305,11 @@
                     , 0
                   (> x 1) 1
                   true x
-              true $ js/console.warn "|invalid value to bound:" x
-          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:features :js-ffi) (:open :reflect)
+              true $ do (js/console.warn "|invalid value to bound:" x) 0
+          :schema $ quote $ Fn Input (-> Number) (:generics Input) (:features :js-ffi) (:open :reflect)
         'bound-opacity $ %{} 'CodeEntry
           :code $ quote $ defn bound-opacity (x) (bound-01 x)
-          :schema $ quote $ Fn Input (-> Dynamic) (:generics Input) (:open :reflect)
+          :schema $ quote $ Fn Input (-> Number) (:generics Input) (:open :reflect)
         'bound-x $ %{} 'CodeEntry
           :code $ quote $ defn bound-x (left right x)
             decode-map-as
@@ -10391,8 +10376,8 @@
         'point-negate $ %{} 'CodeEntry
           :code $ quote $ defn point-negate (a)
             []
-              negate $ .unwrap $ nth a 0
-              negate $ .unwrap $ nth a 1
+              negate $ .unwrap-or (nth a 0) 0
+              negate $ .unwrap-or (nth a 1) 0
           :schema $ quote $ Fn (List Number)
             -> $ List Number
         'point-scale $ %{} 'CodeEntry
@@ -10423,8 +10408,8 @@
         'vec-length $ %{} 'CodeEntry
           :code $ quote $ defn vec-length (point)
             let
-                x $ .unwrap $ nth point 0
-                y $ .unwrap $ nth point 1
+                x $ .unwrap-or (nth point 0) 0
+                y $ .unwrap-or (nth point 1) 0
               sqrt $ &+ (&* x x) (&* y y)
           :schema $ quote $ Fn (List Number) (-> Number)
       :ns $ %{} 'NsEntry $ :code
@@ -13204,8 +13189,9 @@
                   :x x
                   :y y
               group ({}) (rect style-bg) (text style-text)
-          :schema $ quote $ Fn (Map Tag Dynamic)
+          :schema $ quote $ Fn (Map Tag V)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :generics V
             :features :js-ffi
         'input $ %{} 'CodeEntry
           :code $ quote $ defcomp input (style)
@@ -13252,8 +13238,9 @@
                     (:none) 400
               group ({}) (rect style-bg)
                 translate style-place-text $ text style-text
-          :schema $ quote $ Fn Dynamic
+          :schema $ quote $ Fn S
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
+            :generics S
             :open :decode
         'rotate $ %{} 'CodeEntry
           :code $ quote $ defmacro rotate (props & children)
@@ -13309,7 +13296,7 @@
                     get state :text
                     , .unwrap-or |
                   , 'String
-              [] nil $ input $ assoc (assoc props :text text) :event
+              [] &unit $ input $ assoc (assoc props :text text) :event
                 &{} :keydown $ fn (event d!)
                   if (fn? d!)
                     let
@@ -13323,7 +13310,7 @@
                           _ $ str text $ keycode->key (event :key-code) (event :shift-key?)
                       d! cursor $ assoc state :text next-text
                     raise |Expected-textbox-dispatch-function
-          :schema $ quote $ Fn (Map Dynamic Dynamic) (Map Dynamic Dynamic)
+          :schema $ quote $ Fn (Map Tag Dynamic) (Map Tag Dynamic)
             -> $ quamolit.types/Component Dynamic Dynamic Dynamic
             :features :js-ffi
             :open :reflect
@@ -13356,6 +13343,31 @@
         '*image-pool $ %{} 'CodeEntry
           :code $ quote $ defref *image-pool ({})
           :schema $ quote $ Ref (Map String js-ffi.browser/ImageHost)
+        'PaintCanvas2DHost $ %{} 'CodeEntry
+          :code $ quote $ deftrait PaintCanvas2DHost (:fill-style JsValue) (:stroke-style JsValue) (:line-width Number) (:line-cap String) (:line-join String) (:miter-limit Number) (:global-alpha Number) (:text-align String) (:text-baseline String) (:font String)
+            .save! $ Fn PaintCanvas2DHost $ -> Unit
+            .restore! $ Fn PaintCanvas2DHost $ -> Unit
+            .begin-path! $ Fn PaintCanvas2DHost $ -> Unit
+            .close-path! $ Fn PaintCanvas2DHost $ -> Unit
+            .fill! $ Fn PaintCanvas2DHost $ -> Unit
+            .stroke! $ Fn PaintCanvas2DHost $ -> Unit
+            .translate! $ Fn PaintCanvas2DHost Number Number $ -> Unit
+            .scale! $ Fn PaintCanvas2DHost Number Number $ -> Unit
+            .rotate! $ Fn PaintCanvas2DHost Number $ -> Unit
+            .move-to! $ Fn PaintCanvas2DHost Number Number $ -> Unit
+            .line-to! $ Fn PaintCanvas2DHost Number Number $ -> Unit
+            .quadratic-curve-to! $ Fn PaintCanvas2DHost Number Number Number Number $ -> Unit
+            .bezier-curve-to! $ Fn PaintCanvas2DHost Number Number Number Number Number Number $ -> Unit
+            .arc! $ Fn PaintCanvas2DHost Number Number Number Number Number Bool $ -> Unit
+            .rect! $ Fn PaintCanvas2DHost Number Number Number Number $ -> Unit
+            .clear-rect! $ Fn PaintCanvas2DHost Number Number Number Number $ -> Unit
+            .fill-text! $ Fn PaintCanvas2DHost String Number Number Number $ -> Unit
+            .stroke-text! $ Fn PaintCanvas2DHost String Number Number Number $ -> Unit
+            .draw-image! $ Fn PaintCanvas2DHost js-ffi.browser/ImageHost Number Number Number Number Number Number Number Number $ -> Unit
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :names $ {} (:arc! |arc) (:begin-path! |beginPath) (:bezier-curve-to! |bezierCurveTo) (:clear-rect! |clearRect) (:close-path! |closePath) (:draw-image! |drawImage) (:fill! |fill) (:fill-style |fillStyle) (:fill-text! |fillText) (:font |font) (:global-alpha |globalAlpha) (:line-cap |lineCap) (:line-join |lineJoin) (:line-to! |lineTo) (:line-width |lineWidth) (:miter-limit |miterLimit) (:move-to! |moveTo) (:quadratic-curve-to! |quadraticCurveTo) (:rect! |rect) (:restore! |restore) (:rotate! |rotate) (:save! |save) (:scale! |scale) (:stroke! |stroke) (:stroke-style |strokeStyle) (:stroke-text! |strokeText) (:text-align |textAlign) (:text-baseline |textBaseline) (:translate! |translate)
+            :writable $ #{} :fill-style :font :global-alpha :line-cap :line-join :line-width :miter-limit :stroke-style :text-align :text-baseline
+          :schema $ quote Trait
         'PaintRectContext $ %{} 'CodeEntry
           :code $ quote $ deftrait PaintRectContext
             .beginPath $ Fn quamolit.render.paint/PaintRectContext $ -> Unit
@@ -13393,41 +13405,67 @@
               , fallback $ if (number? value) value $ raise |invalid-legacy-style-number
           :schema $ quote $ Fn Input Number (-> Number) (:generics Input) (:open :reflect)
         'paint $ %{} 'CodeEntry
-          :code $ quote $ defn paint (ctx tree coord dispatch! elapsed tick?) (; js/console.log |paint tree)
-            paint-tree-with ctx tree coord dispatch! elapsed tick? $ fn (a b c) (paint-one a b c)
-          :schema $ quote $ Fn Dynamic Dynamic (List Dynamic) Dynamic Number Bool (-> Unit) (:features :js-ffi :state)
+          :code $ quote $ defn paint (ctx tree coord dispatch! elapsed tick?)
+            let
+                canvas-ctx $ js-cast ctx $ quote quamolit.render.paint/PaintCanvas2DHost
+              paint-tree-with canvas-ctx tree coord dispatch! elapsed tick? $ fn (a b c) (paint-one a b c)
+          :schema $ quote $ Fn C T (List Dynamic) D Number Bool (-> Unit) (:generics C T D) (:features :js-ffi :state)
         'paint-alpha $ %{} 'CodeEntry
           :code $ quote $ defn paint-alpha (ctx style)
             let
                 base-alpha $ decode-map-as
-                  .unwrap $ &map:get @*tracked-transform :alpha
-                  , 'Number
+                  .unwrap-or (&map:get @*tracked-transform :alpha) 1
+                  quote Number
                 opacity $ * base-alpha $ decode-map-as
                   match (&map:get style :opacity)
                     (:some legacy-value) (bound-opacity legacy-value)
                     (:none) 1
-                  , 'Number
-              calcit.js/set! (.-globalAlpha ctx) opacity
+                  quote Number
+              calcit.js/js-set ctx :global-alpha opacity
               swap! *tracked-transform assoc :alpha opacity
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi :state)
         'paint-arc $ %{} 'CodeEntry
           :code $ quote $ defn paint-arc (ctx style coord event)
             let
-                x $ .unwrap-or (&map:get style :x) 0
-                y $ .unwrap-or (&map:get style :y) 0
-                r $ .unwrap-or (&map:get style :r) 40
-                s-angle $ * pi-ratio $ decode-map-as
-                  .unwrap-or (&map:get style :s-angle) 0
-                  , 'Number
-                e-angle $ * pi-ratio $ decode-map-as
-                  .unwrap-or (&map:get style :e-angle) 300
-                  , 'Number
-                line-width $ .unwrap-or (&map:get style :line-width) 4
-                counterclockwise $ .unwrap-or (&map:get style :counterclockwise) false
-                line-cap $ .unwrap-or (&map:get style :line-cap) |round
-                miter-limit $ .unwrap-or (&map:get style :miter-limit) 8
-              .!beginPath ctx
-              .!arc ctx x y r s-angle e-angle counterclockwise
+                x $ match (&map:get style :x)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 0
+                y $ match (&map:get style :y)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 0
+                r $ match (&map:get style :r)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 40
+                s-angle $ * pi-ratio $ match (&map:get style :s-angle)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 0
+                e-angle $ * pi-ratio $ match (&map:get style :e-angle)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 300
+                line-width $ match (&map:get style :line-width)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 4
+                counterclockwise $ match (&map:get style :counterclockwise)
+                  (:some v)
+                    decode-map-as v $ quote Bool
+                  (:none) false
+                line-cap $ match (&map:get style :line-cap)
+                  (:some v)
+                    decode-map-as v $ quote String
+                  (:none) |round
+                miter-limit $ match (&map:get style :miter-limit)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 8
+              ctx .begin-path!
+              ctx .arc! x y r s-angle e-angle counterclockwise
               when
                 not $ js-value:nullish? $ js-value:from event
                 let
@@ -13443,136 +13481,166 @@
                           (List nums) nums
                           (Number _) ([] 0 0)
                       (:none) ([] 0 0)
-                    area $ quamolit.global/TouchArea :kind :arc :half-w 0 :half-h 0 :r (decode-map-as r 'Number) :transform t-val :offset o-val :coord (js-value:from coord) :position $ [] (decode-map-as x 'Number) (decode-map-as y 'Number)
+                    area $ quamolit.global/TouchArea :kind :arc :half-w 0 :half-h 0 :r r :transform t-val :offset o-val :coord (js-value:from coord) :position $ [] x y
                   reset! *touch-event-areas $ prepend @*touch-event-areas area
-              when (&map:contains? style :fill-style)
-                calcit.js/set! (.-fillStyle ctx)
-                  .unwrap $ &map:get style :fill-style
-                .!fill ctx
-              when (&map:contains? style :stroke-style)
-                calcit.js/set! (.-lineWidth ctx) line-width
-                calcit.js/set! (.-strokeStyle ctx)
-                  .unwrap $ &map:get style :stroke-style
-                calcit.js/set! (.-lineCap ctx) line-cap
-                calcit.js/set! (.-miterLimit ctx) miter-limit
-                .!stroke ctx
+              when-let
+                fill-style $ &map:get style :fill-style
+                calcit.js/js-set ctx :fill-style $ js-value:from fill-style
+                ctx .fill!
+              when-let
+                stroke-style $ &map:get style :stroke-style
+                calcit.js/js-set ctx :line-width line-width
+                calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
+                calcit.js/js-set ctx :line-cap line-cap
+                calcit.js/js-set ctx :miter-limit miter-limit
+                ctx .stroke!
               , &unit
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) C E (-> Unit) (:generics V C E) (:features :js-ffi :state)
         'paint-image $ %{} 'CodeEntry
           :code $ quote $ defn paint-image (ctx style coord)
             let
-                sx $ match (get style :sx)
+                sx $ decode-map-as
+                  match (get style :sx)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                sy $ decode-map-as
+                  match (get style :sy)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                sw $ decode-map-as
+                  match (get style :sw)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 40
+                    (:none) 40
+                  quote Number
+                sh $ decode-map-as
+                  match (get style :sh)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 40
+                    (:none) 40
+                  quote Number
+                dx $ decode-map-as
+                  match (get style :dx)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                dy $ decode-map-as
+                  match (get style :dy)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                dw $ decode-map-as
+                  match (get style :dw)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 40
+                    (:none) 40
+                  quote Number
+                dh $ decode-map-as
+                  match (get style :dh)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 40
+                    (:none) 40
+                  quote Number
+                src $ match (get style :src)
                   (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                sy $ match (get style :sy)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                sw $ match (get style :sw)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 40
-                  (:none) 40
-                sh $ match (get style :sh)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 40
-                  (:none) 40
-                dx $ match (get style :dx)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                dy $ match (get style :dy)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                dw $ match (get style :dw)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 40
-                  (:none) 40
-                dh $ match (get style :dh)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 40
-                  (:none) 40
-                image $ get-image $ decode-map-as
-                  .unwrap $ get style :src
-                  , 'String
-              .!drawImage ctx image sx sy sw sh dx dy dw dh
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) Dynamic (-> Dynamic) (:features :js-ffi :state)
+                    decode-map-as v $ quote String
+                  (:none) (raise |missing-image-src)
+                image $ get-image src
+              ctx .draw-image! image sx sy sw sh dx dy dw dh
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) C (-> Unit) (:generics V C) (:features :js-ffi :state)
         'paint-line $ %{} 'CodeEntry
           :code $ quote $ defn paint-line (ctx style)
             let
-                x0 $ .unwrap-or (&map:get style :x0) 0
-                y0 $ .unwrap-or (&map:get style :y0) 0
-                x1 $ .unwrap-or (&map:get style :x1) 40
-                y1 $ .unwrap-or (&map:get style :y1) 40
-                line-width $ match (&map:get style :line-width)
-                  (:some legacy-value)
-                    match (quamolit.util.detect/legacy-option legacy-value)
-                      (:some present) present
-                      (:none) 4
-                  (:none) 4
+                x0 $ match (&map:get style :x0)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 0
+                y0 $ match (&map:get style :y0)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 0
+                x1 $ match (&map:get style :x1)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 40
+                y1 $ match (&map:get style :y1)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 40
+                line-width $ decode-map-as
+                  match (&map:get style :line-width)
+                    (:some legacy-value)
+                      match (quamolit.util.detect/legacy-option legacy-value)
+                        (:some present) present
+                        (:none) 4
+                    (:none) 4
+                  quote Number
                 stroke-style $ match (&map:get style :stroke-style)
                   (:some legacy-value)
                     match (quamolit.util.detect/legacy-option legacy-value)
                       (:some present) present
                       (:none) (hsl 200 70 50)
                   (:none) (hsl 200 70 50)
-                line-cap $ match (&map:get style :line-cap)
-                  (:some legacy-value)
-                    match (quamolit.util.detect/legacy-option legacy-value)
-                      (:some present) present
-                      (:none) |round
-                  (:none) |round
-                line-join $ match (&map:get style :line-join)
-                  (:some legacy-value)
-                    match (quamolit.util.detect/legacy-option legacy-value)
-                      (:some present) present
-                      (:none) |round
-                  (:none) |round
-                miter-limit $ match (&map:get style :miter-limit)
-                  (:some legacy-value)
-                    match (quamolit.util.detect/legacy-option legacy-value)
-                      (:some present) present
-                      (:none) 8
-                  (:none) 8
-              .!beginPath ctx
-              .!moveTo ctx x0 y0
-              .!lineTo ctx x1 y1
-              calcit.js/set! (.-lineWidth ctx) line-width
-              calcit.js/set! (.-strokeStyle ctx) stroke-style
-              calcit.js/set! (.-lineCap ctx) line-cap
-              calcit.js/set! (.-miterLimit ctx) miter-limit
-              .!stroke ctx
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
+                line-cap $ decode-map-as
+                  match (&map:get style :line-cap)
+                    (:some legacy-value)
+                      match (quamolit.util.detect/legacy-option legacy-value)
+                        (:some present) present
+                        (:none) |round
+                    (:none) |round
+                  quote String
+                miter-limit $ decode-map-as
+                  match (&map:get style :miter-limit)
+                    (:some legacy-value)
+                      match (quamolit.util.detect/legacy-option legacy-value)
+                        (:some present) present
+                        (:none) 8
+                    (:none) 8
+                  quote Number
+              ctx .begin-path!
+              ctx .move-to! x0 y0
+              ctx .line-to! x1 y1
+              calcit.js/js-set ctx :line-width line-width
+              calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
+              calcit.js/js-set ctx :line-cap line-cap
+              calcit.js/js-set ctx :miter-limit miter-limit
+              ctx .stroke!
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi)
         'paint-one $ %{} 'CodeEntry
           :code $ quote $ defn paint-one (ctx directive coord)
             let
                 op $ :name directive
                 style $ decode-map-as (:style directive) (Map Tag Dynamic)
                 event $ :event directive
-              ; js/console.log :paint-one op style
               cond
                   identical? op :line
                   paint-line ctx style
                 (identical? op :text) (paint-text ctx style)
-                (identical? op :rect)
-                  paint-rect (unsafe-coerce ctx JsObject) style coord event
+                (identical? op :rect) (paint-rect ctx style coord event)
                 (identical? op :native-save) (paint-save ctx style)
                 (identical? op :native-restore) (paint-restore ctx style)
                 (identical? op :native-translate) (paint-translate ctx style)
@@ -13582,57 +13650,69 @@
                 (identical? op :path) (paint-path ctx style)
                 (identical? op :arc) (paint-arc ctx style coord event)
                 (identical? op :image) (paint-image ctx style coord)
-                (identical? op :group) nil
-                true $ js/console.log "|painting not implemented" directive
-          :schema $ quote $ Fn Dynamic Shape (List Dynamic) (-> Dynamic) (:features :js-ffi :state)
+                (identical? op :group) &unit
+                true $ do (js/console.log "|painting not implemented" directive) &unit
+          :schema $ quote $ Fn PaintCanvas2DHost Shape (List C) (-> Unit) (:generics C) (:features :js-ffi :state)
         'paint-path $ %{} 'CodeEntry
           :code $ quote $ defn paint-path (ctx style)
             let
-                points $ decode-map-as
-                  .unwrap $ &map:get style :points
-                  List $ List Number
-                first-point $ .unwrap $ &list:first points
-              .!beginPath ctx
-              .!moveTo ctx
-                .unwrap $ &list:first first-point
-                .unwrap $ &list:last first-point
+                points $ match (&map:get style :points)
+                  (:some raw)
+                    decode-map-as raw $ List $ List Number
+                  (:none) (raise |missing-path-points)
+                first-point $ match (&list:first points)
+                  (:some pt) pt
+                  (:none) (raise |empty-path-points)
+              ctx .begin-path!
+              ctx .move-to!
+                .unwrap-or (&list:first first-point) 0
+                .unwrap-or (&list:last first-point) 0
               &doseq
                 coords $ rest points
                 match (count coords)
-                  2 $ .!lineTo ctx
-                    .unwrap $ nth coords 0
-                    .unwrap $ nth coords 1
-                  4 $ .!quadraticCurveTo ctx
-                    .unwrap $ nth coords 0
-                    .unwrap $ nth coords 1
-                    .unwrap $ nth coords 2
-                    .unwrap $ nth coords 3
-                  6 $ .!bezierCurveTo ctx
-                    .unwrap $ nth coords 0
-                    .unwrap $ nth coords 1
-                    .unwrap $ nth coords 2
-                    .unwrap $ nth coords 3
-                    .unwrap $ nth coords 4
-                    .unwrap $ nth coords 5
+                  2 $ ctx .line-to!
+                    .unwrap-or (nth coords 0) 0
+                    .unwrap-or (nth coords 1) 0
+                  4 $ ctx .quadratic-curve-to!
+                    .unwrap-or (nth coords 0) 0
+                    .unwrap-or (nth coords 1) 0
+                    .unwrap-or (nth coords 2) 0
+                    .unwrap-or (nth coords 3) 0
+                  6 $ ctx .bezier-curve-to!
+                    .unwrap-or (nth coords 0) 0
+                    .unwrap-or (nth coords 1) 0
+                    .unwrap-or (nth coords 2) 0
+                    .unwrap-or (nth coords 3) 0
+                    .unwrap-or (nth coords 4) 0
+                    .unwrap-or (nth coords 5) 0
                   _ $ raise |not-supported-coords
-              when (&map:contains? style :stroke-style)
-                calcit.js/set! (.-lineWidth ctx)
-                  .unwrap-or (&map:get style :line-width) 4
-                calcit.js/set! (.-strokeStyle ctx)
-                  .unwrap $ &map:get style :stroke-style
-                calcit.js/set! (.-lineCap ctx)
-                  .unwrap-or (&map:get style :line-cap) |round
-                calcit.js/set! (.-lineJoin ctx)
-                  .unwrap-or (&map:get style :line-join) |round
-                calcit.js/set! (.-milterLimit ctx)
-                  .unwrap-or (&map:get style :milter-limit) 8
-                .!stroke ctx
-              when (&map:contains? style :fill-style)
-                calcit.js/set! (.-fillStyle ctx)
-                  .unwrap $ &map:get style :fill-style
-                .!closePath ctx
-                .!fill ctx
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
+              when-let
+                stroke-style $ &map:get style :stroke-style
+                calcit.js/js-set ctx :line-width $ match (&map:get style :line-width)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 4
+                calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
+                calcit.js/js-set ctx :line-cap $ match (&map:get style :line-cap)
+                  (:some v)
+                    decode-map-as v $ quote String
+                  (:none) |round
+                calcit.js/js-set ctx :line-join $ match (&map:get style :line-join)
+                  (:some v)
+                    decode-map-as v $ quote String
+                  (:none) |round
+                calcit.js/js-set ctx :miter-limit $ match (&map:get style :milter-limit)
+                  (:some v)
+                    decode-map-as v $ quote Number
+                  (:none) 8
+                ctx .stroke!
+              when-let
+                fill-style $ &map:get style :fill-style
+                calcit.js/js-set ctx :fill-style $ js-value:from fill-style
+                ctx .close-path!
+                ctx .fill!
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi)
         'paint-rect $ %{} 'CodeEntry
           :code $ quote $ defn paint-rect (ctx style coord event)
             let
@@ -13677,28 +13757,29 @@
                       &+ x $ &* 0.5 w
                       &+ y $ &* 0.5 h
                   reset! *touch-event-areas $ prepend @*touch-event-areas area
-              when (&map:contains? style :fill-style)
+              when-let
+                fill-style $ &map:get style :fill-style
                 let
-                    fill-host $ js-cast ctx 'quamolit.render.paint/PaintRectFillContext
-                  calcit.js/js-set fill-host |fillStyle $ js-value:from $ .unwrap (&map:get style :fill-style)
+                    fill-host $ js-cast ctx $ quote quamolit.render.paint/PaintRectFillContext
+                  calcit.js/js-set fill-host |fillStyle $ js-value:from fill-style
                   .fill fill-host
-              when (&map:contains? style :stroke-style)
+              when-let
+                stroke-style $ &map:get style :stroke-style
                 let
-                    stroke-host $ js-cast ctx 'quamolit.render.paint/PaintRectStrokeContext
-                  calcit.js/js-set stroke-host |strokeStyle $ js-value:from $ .unwrap (&map:get style :stroke-style)
+                    stroke-host $ js-cast ctx $ quote quamolit.render.paint/PaintRectStrokeContext
+                  calcit.js/js-set stroke-host |strokeStyle $ js-value:from stroke-style
                   calcit.js/js-set stroke-host |lineWidth line-width
                   .stroke stroke-host
               , &unit
-          :schema $ quote $ Fn JsObject (Map Tag V) C E (-> Unit) (:generics V C E) (:features :js-ffi :state)
+          :schema $ quote $ Fn Ctx (Map Tag V) C E (-> Unit) (:generics Ctx V C E) (:features :js-ffi :state)
         'paint-restore $ %{} 'CodeEntry
-          :code $ quote $ defn paint-restore (ctx style) (.!restore ctx)
+          :code $ quote $ defn paint-restore (ctx style) (ctx .restore!)
             if (empty? @*transforms-memory) (js/console.warn |nothing-to-restore)
               do
-                reset! *tracked-transform $
-                  last @*transforms-memory
-                  , .unwrap-or $ {}
+                reset! *tracked-transform $ .unwrap-or (last @*transforms-memory) ({})
                 swap! *transforms-memory butlast
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+            , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost S (-> Unit) (:generics S) (:features :js-ffi :state)
         'paint-rotate $ %{} 'CodeEntry
           :code $ quote $ defn paint-rotate (ctx style)
             let
@@ -13709,18 +13790,19 @@
                         (:some present) present
                         (:none) 30
                     (:none) 30
-                  , 'Number
-              .!rotate ctx angle
+                  quote Number
+              ctx .rotate! angle
               swap! *tracked-transform update :transform $ fn (point)
                 point-times
                   decode-map-as point $ List Number
                   []
-                    decode-map-as (js/Math.cos angle) 'Number
-                    decode-map-as (js/Math.sin angle) 'Number
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
+                    decode-map-as (js/Math.cos angle) (quote Number)
+                    decode-map-as (js/Math.sin angle) (quote Number)
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi :state)
         'paint-save $ %{} 'CodeEntry
-          :code $ quote $ defn paint-save (ctx style) (.!save ctx) (swap! *transforms-memory conj @*tracked-transform)
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi :state)
+          :code $ quote $ defn paint-save (ctx style) (ctx .save!) (swap! *transforms-memory conj @*tracked-transform) &unit
+          :schema $ quote $ Fn PaintCanvas2DHost S (-> Unit) (:generics S) (:features :js-ffi :state)
         'paint-scale $ %{} 'CodeEntry
           :code $ quote $ defn paint-scale (ctx style)
             let
@@ -13731,93 +13813,88 @@
                         (:some present) present
                         (:none) 1.2
                     (:none) 1.2
-                  , 'Number
-              .!scale ctx ratio ratio
+                  quote Number
+              ctx .scale! ratio ratio
               swap! *tracked-transform update :transform $ fn (point)
                 point-times
                   decode-map-as point $ List Number
                   [] ratio 0
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi :state)
         'paint-text $ %{} 'CodeEntry
           :code $ quote $ defn paint-text (ctx style)
-            calcit.js/set! (.-fillStyle ctx)
-              match (get style :fill-style)
-                (:some v)
-                  match (quamolit.util.detect/legacy-option v)
-                    (:some present) present
-                    (:none) (hsl 0 0 0)
-                (:none) (hsl 0 0 0)
-            calcit.js/set! (.-textAlign ctx)
-              match (get style :text-align)
-                (:some v)
-                  match (quamolit.util.detect/legacy-option v)
-                    (:some present) present
+            let
+                fill-style $ match (get style :fill-style)
+                  (:some v)
+                    match (quamolit.util.detect/legacy-option v)
+                      (:some present) present
+                      (:none) (hsl 0 0 0)
+                  (:none) (hsl 0 0 0)
+                text-align $ decode-map-as
+                  match (get style :text-align)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) |center
                     (:none) |center
-                (:none) |center
-            calcit.js/set! (.-textBaseline ctx)
-              match (get style :base-line)
-                (:some v)
-                  match (quamolit.util.detect/legacy-option v)
-                    (:some present) present
+                  quote String
+                base-line $ decode-map-as
+                  match (get style :base-line)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) |middle
                     (:none) |middle
-                (:none) |middle
-            calcit.js/set! (.-font ctx)
-              str
-                match (get style :size)
+                  quote String
+                font-str $ str
+                  match (get style :size)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 20
+                    (:none) 20
+                  , "|px " $ match (get style :font-family)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) |Optima
+                    (:none) |Optima
+                text-str $ match (get style :text)
                   (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 20
-                  (:none) 20
-                , "|px " $ match (get style :font-family)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) |Optima
-                  (:none) |Optima
-            when (contains? style :fill-style)
-              .!fillText ctx
-                .unwrap-or (get style :text) |
-                match (get style :x)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                match (get style :y)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                match (get style :max-width)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 400
-                  (:none) 400
-            when (contains? style :stroke-style)
-              .!strokeText ctx
-                .unwrap-or (get style :text) |
-                match (get style :x)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                match (get style :y)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 0
-                  (:none) 0
-                match (get style :max-width)
-                  (:some v)
-                    match (quamolit.util.detect/legacy-option v)
-                      (:some present) present
-                      (:none) 400
-                  (:none) 400
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
+                    decode-map-as v $ quote String
+                  (:none) |
+                x $ decode-map-as
+                  match (get style :x)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                y $ decode-map-as
+                  match (get style :y)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 0
+                    (:none) 0
+                  quote Number
+                max-width $ decode-map-as
+                  match (get style :max-width)
+                    (:some v)
+                      match (quamolit.util.detect/legacy-option v)
+                        (:some present) present
+                        (:none) 400
+                    (:none) 400
+                  quote Number
+              calcit.js/js-set ctx :fill-style $ js-value:from fill-style
+              calcit.js/js-set ctx :text-align text-align
+              calcit.js/js-set ctx :text-baseline base-line
+              calcit.js/js-set ctx :font font-str
+              when (contains? style :fill-style) (ctx .fill-text! text-str x y max-width)
+              when (contains? style :stroke-style) (ctx .stroke-text! text-str x y max-width)
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi)
         'paint-translate $ %{} 'CodeEntry
           :code $ quote $ defn paint-translate (ctx style)
             let
@@ -13828,7 +13905,7 @@
                         (:some present) present
                         (:none) 0
                     (:none) 0
-                  , 'Number
+                  quote Number
                 y $ decode-map-as
                   match (get style :y)
                     (:some v)
@@ -13836,17 +13913,18 @@
                         (:some present) present
                         (:none) 0
                     (:none) 0
-                  , 'Number
+                  quote Number
                 transform $ decode-map-as
-                  .unwrap $ get @*tracked-transform :transform
+                  .unwrap-or (get @*tracked-transform :transform) ([] 1 0)
                   List Number
                 delta $ point-times transform $ [] x y
-              .!translate ctx x y
+              ctx .translate! x y
               swap! *tracked-transform update :offset $ fn (point)
                 point-add
                   decode-map-as point $ List Number
                   , delta
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi :state)
+              , &unit
+          :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi :state)
         'paint-tree-only-with $ %{} 'CodeEntry
           :doc "|Paint a scene without invoking on-tick callbacks or advancing frame time."
           :code $ quote $ defn paint-tree-only-with (ctx tree coord paint-leaf)
@@ -13863,10 +13941,11 @@
                       &doseq
                         cursor $ decode-map-as (:children shape)
                           List $ List Dynamic
-                        paint-tree-only-with ctx
-                          .unwrap $ last cursor
-                          append coord $ .unwrap $ first cursor
-                          , paint-leaf
+                        when-let
+                          child $ &list:last cursor
+                          when-let
+                            key $ &list:first cursor
+                            paint-tree-only-with ctx child (append coord key) paint-leaf
                       , &unit
           :schema $ quote $ Fn C Dynamic (List Dynamic)
             Fn C Shape (List Dynamic) (-> R) (:features :js-ffi)
@@ -13902,10 +13981,10 @@
           :code $ quote $ defn paint-tree-with (ctx tree coord dispatch! elapsed tick? paint-leaf)
             when tick? $ tick-tree tree dispatch! elapsed
             paint-tree-only-with ctx tree coord paint-leaf
-          :schema $ quote $ Fn C Dynamic (List Dynamic) Dynamic Number Bool
+          :schema $ quote $ Fn C T (List Dynamic) D Number Bool
             Fn C Shape (List Dynamic) (-> R) (:features :js-ffi)
             -> Unit
-            :generics C R
+            :generics C T D R
             :features :js-ffi
           :tests $ [] $ %{} 'TestEntry (:name |tick-versus-redraw)
             :code $ quote $ let
@@ -15030,12 +15109,17 @@
       :defs $ {}
         'append-changed-revisions $ %{} 'CodeEntry
           :code $ quote $ defn append-changed-revisions (remain lasts currents acc)
-            if (empty? remain) acc $ let
-                key $ -> (first remain) .unwrap
-                prev $ -> (first lasts) .unwrap
-                curr $ -> (first currents) .unwrap
-              recur (rest remain) (rest lasts) (rest currents)
-                if (= prev curr) acc $ append acc key
+            match (first remain)
+              (:none) acc
+              (:some key)
+                match (first lasts)
+                  (:none) acc
+                  (:some prev)
+                    match (first currents)
+                      (:none) acc
+                      (:some curr)
+                        recur (rest remain) (rest lasts) (rest currents)
+                          if (= prev curr) acc $ append acc key
           :schema $ quote $ Fn (List String) (List Number) (List Number) (List String)
             -> $ List String
         'revision-keys $ %{} 'CodeEntry
@@ -17747,7 +17831,7 @@
         'pointer-event-host $ %{} 'CodeEntry
           :doc "|临时平台边界：expect-object 只验证非空对象，unsafe-coerce 显式信任浏览器派发的 PointerEventHost 契约，不证明其字段形状；只暴露 #34 所需原始字段，上游 js-ffi #149 发布后替换。"
           :code $ quote $ defn pointer-event-host (value)
-            unsafe-coerce (contract/expect-object |PointerEvent.host value) 'quamolit.scene-pointer-browser/PointerEventHost
+            js-cast value $ quote quamolit.scene-pointer-browser/PointerEventHost
           :schema $ quote $ Fn T (-> PointerEventHost) (:generics T) (:features :js-ffi)
         'pointer-id-from-event $ %{} 'CodeEntry
           :code $ quote $ defn pointer-id-from-event (event) (.-pointer-id event)
@@ -17758,14 +17842,14 @@
             let
                 bounds $ surface .get-pointer-bounds
                 pointer-id $ .-pointer-id event
-                x $ - (.-client-x event) (.-left bounds)
-                y $ - (.-client-y event) (.-top bounds)
+                x $ - (.-client-x event) (bounds :left)
+                y $ - (.-client-y event) (bounds :top)
               pointer/PointerInput :pointer-id pointer-id :phase phase :x x :y y
           :schema $ quote $ Fn PointerSurfaceHost pointer/PointerPhase PointerEventHost (-> pointer/PointerInput) (:features :js-ffi)
         'pointer-surface-host $ %{} 'CodeEntry
           :doc "|临时平台边界：expect-object 只验证非空对象，unsafe-coerce 显式信任浏览器元素的 PointerSurfaceHost 契约，不证明其方法形状。上游 js-ffi #149 发布等价接口后删除；事件路由和捕获决策仍为 Calcit。"
           :code $ quote $ defn pointer-surface-host (value)
-            unsafe-coerce (contract/expect-object |PointerSurface.host value) 'quamolit.scene-pointer-browser/PointerSurfaceHost
+            js-cast value $ quote quamolit.scene-pointer-browser/PointerSurfaceHost
           :schema $ quote $ Fn T (-> PointerSurfaceHost) (:generics T) (:features :js-ffi)
         'reconcile-pointer-surface! $ %{} 'CodeEntry
           :doc "|提交新HitPlan后立即协调逻辑hover/capture并恰好一次释放DOM捕获；不等待PointerEvent，不绘制或修改Scene。"
@@ -17785,8 +17869,8 @@
                     let
                         bounds $ surface .get-pointer-bounds
                       Some $ motion/Vec2 :x
-                        - (:x client) (.-left bounds)
-                        , :y $ - (:y client) (.-top bounds)
+                        - (:x client) (bounds :left)
+                        , :y $ - (:y client) (bounds :top)
                 reconciled $ pointer/reconcile-pointer-state-at plan state local
               when (:capture-released reconciled) (release-state-native-capture! surface state)
               , reconciled
@@ -18411,12 +18495,12 @@
             let
                 tween $ ScalarTween :start 0 :duration 1 :from 10 :to 20 :easing $ Easing :linear
                 descriptor $ ScalarDescriptor :id |old-fade :version 1 :motion $ ScalarMotion :tween tween
+                _exports $ [] (any:box webgpu-batches/clear!) (any:box webgpu-batches/read-pixel!) (any:box webgpu-batches/read-translation!)
               assert |invalid-bound-scene-fixture $ scene-ir/validate-scene $ bound-scene-document-at 0
-              assert |missing-webgpu-host-exports $ and (fn? webgpu-batches/clear!) (fn? webgpu-batches/read-pixel!) (fn? webgpu-batches/read-translation!)
+              assert |missing-webgpu-host-exports $ = 3 $ count _exports
               [] (sample-scalar descriptor 1) (sample-scalar descriptor 0) (sample-scalar descriptor 0.5) (sample-scalar descriptor 0.25) (sample-scalar descriptor 1)
           :schema $ quote $ Fn
             -> $ List Number
-            :open :reflect
         'presence-document $ %{} 'CodeEntry
           :code $ quote $ defn presence-document (mode)
             let
@@ -20158,15 +20242,15 @@
       :defs $ {}
         '=seq $ %{} 'CodeEntry
           :code $ quote $ defn =seq (xs ys)
-            let
-                xs-empty? $ empty? xs
-                ys-empty? $ empty? ys
-              if (and xs-empty? ys-empty?) true $ if (or xs-empty? ys-empty?) false $ if
-                identical?
-                  .unwrap $ first xs
-                  .unwrap $ first ys
-                recur (rest xs) (rest ys)
-                , false
+            match (first xs)
+              (:none) (empty? ys)
+              (:some x)
+                match (first ys)
+                  (:none) false
+                  (:some y)
+                    if (identical? x y)
+                      recur (rest xs) (rest ys)
+                      , false
           :schema $ quote $ Fn C D (-> Bool) (:generics C D)
             :where (C Sliceable Countable Sequence EmptyCheck) (D Sliceable Countable Sequence EmptyCheck)
           :tests $ [] $ %{} 'TestEntry (:name |compares-present-element-identities)
@@ -20234,14 +20318,15 @@
       :defs $ {}
         'new-ref $ %{} 'CodeEntry
           :code $ quote $ defn new-ref (x) (calcit.js/js-array x)
-          :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
+          :schema $ quote $ Fn T (-> JsObject) (:generics T) (:features :js-ffi)
         'ref-get $ %{} 'CodeEntry
           :code $ quote $ defn ref-get (o) (.-0 o)
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
         'ref-set! $ %{} 'CodeEntry
           :code $ quote $ defn ref-set! (o v)
             calcit.js/set! (.-0 o) v
-          :schema $ quote $ Fn Dynamic Dynamic (-> Dynamic) (:features :js-ffi)
+            , v
+          :schema $ quote $ Fn Dynamic T (-> T) (:generics T) (:features :js-ffi)
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.util.ref
     'quamolit.util.string $ %{} 'FileEntry
@@ -20710,8 +20795,8 @@
                           source $ :source image
                           texture $ lookup (:id source) (:version source)
                         assert |texture-size-mismatch $ and
-                          &= (calcit.js/js-get texture :width) (:width source)
-                          &= (calcit.js/js-get texture :height) (:height source)
+                          &= (texture :width) (:width source)
+                          &= (texture :height) (:height source)
                         BoundImage :texture texture :parameters $ checked-parameters image scope width height
                     _ $ raise |unsupported-webgpu-image-node
           :schema $ quote $ Fn scene/SceneDocument
