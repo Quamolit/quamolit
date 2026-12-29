@@ -167,12 +167,29 @@ test("提交实例计划立即协调原生捕获；保留、释放与重复提�
   assert.equal(releases, 2);
 });
 
-test("trusted pointer host boundaries retain object guards without claiming shape validation", () => {
-  for (const adapt of [pointerEventHost, pointerSurfaceHost]) {
+test("trusted pointer host boundaries validate host objects and preserve identity", () => {
+  const cases = [
+    [pointerEventHost, { pointerId: 1, clientX: 0, clientY: 0, preventDefault() {} }],
+    [
+      pointerSurfaceHost,
+      {
+        getBoundingClientRect() {
+          return { left: 0, top: 0 };
+        },
+        hasPointerCapture() {
+          return false;
+        },
+        setPointerCapture() {},
+        releasePointerCapture() {},
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    ],
+  ];
+  for (const [adapt, trustedHost] of cases) {
     for (const value of [null, undefined, 0, false, "element"]) {
-      assert.throws(() => adapt(value), /Pointer(Event|Surface)\.host/);
+      assert.throws(() => adapt(value), /Pointer(Event|Surface)(Host|\.host)/);
     }
-    const trustedHost = {};
     assert.equal(adapt(trustedHost), trustedHost, "adapter preserves the trusted browser object identity");
   }
 });
