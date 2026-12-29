@@ -431,9 +431,10 @@
             when
               > (:width arc) 0
               context .save!
-              calcit.js/js-set context :stroke-style $ color-css $ :stroke arc
-              calcit.js/js-set context :line-width $ :width arc
-              calcit.js/js-set context :line-cap |round
+              calcit.js/set! (.-stroke-style context)
+                color-css $ :stroke arc
+              calcit.js/set! (.-line-width context) (:width arc)
+              calcit.js/set! (.-line-cap context) |round
               context .begin-path!
               context .arc! (:cx arc) (:cy arc) (:radius arc) (:start-angle arc) (:end-angle arc) (:counterclockwise arc)
               context .stroke!
@@ -444,9 +445,11 @@
           :code $ quote $ defn draw-circle! (context circle)
             assert |invalid-scene-circle $ scene/valid-circle? circle
             context .save!
-            calcit.js/js-set context :fill-style $ color-css $ :fill circle
-            calcit.js/js-set context :stroke-style $ color-css $ :stroke circle
-            calcit.js/js-set context :line-width $ :width circle
+            calcit.js/set! (.-fill-style context)
+              color-css $ :fill circle
+            calcit.js/set! (.-stroke-style context)
+              color-css $ :stroke circle
+            calcit.js/set! (.-line-width context) (:width circle)
             context .begin-path!
             context .arc! (:cx circle) (:cy circle) (:radius circle) 0 (* 2 &PI) false
             context .close-path!
@@ -479,11 +482,12 @@
           :code $ quote $ defn draw-cubic-path! (context path)
             assert |invalid-scene-cubic-path $ scene/valid-cubic-path? path
             context .save!
-            calcit.js/js-set context :stroke-style $ color-css $ :stroke path
-            calcit.js/js-set context :line-width $ :width path
-            calcit.js/js-set context :line-cap |butt
-            calcit.js/js-set context :line-join |miter
-            calcit.js/js-set context :miter-limit 10
+            calcit.js/set! (.-stroke-style context)
+              color-css $ :stroke path
+            calcit.js/set! (.-line-width context) (:width path)
+            calcit.js/set! (.-line-cap context) |butt
+            calcit.js/set! (.-line-join context) |miter
+            calcit.js/set! (.-miter-limit context) 10
             context .begin-path!
             let
                 start $ :start path
@@ -520,12 +524,14 @@
           :code $ quote $ defn draw-polygon! (context polygon)
             assert |invalid-scene-polygon $ scene/valid-polygon? polygon
             context .save!
-            calcit.js/js-set context :fill-style $ color-css $ :fill polygon
-            calcit.js/js-set context :stroke-style $ color-css $ :stroke polygon
-            calcit.js/js-set context :line-width $ :width polygon
-            calcit.js/js-set context :line-cap |butt
-            calcit.js/js-set context :line-join |miter
-            calcit.js/js-set context :miter-limit 10
+            calcit.js/set! (.-fill-style context)
+              color-css $ :fill polygon
+            calcit.js/set! (.-stroke-style context)
+              color-css $ :stroke polygon
+            calcit.js/set! (.-line-width context) (:width polygon)
+            calcit.js/set! (.-line-cap context) |butt
+            calcit.js/set! (.-line-join context) |miter
+            calcit.js/set! (.-miter-limit context) 10
             context .begin-path!
             let
                 start $ &list:nth (:points polygon) 0
@@ -579,10 +585,11 @@
             when
               > (:width path) 0
               context .save!
-              calcit.js/js-set context :stroke-style $ color-css $ :stroke path
-              calcit.js/js-set context :line-width $ :width path
-              calcit.js/js-set context :line-cap |round
-              calcit.js/js-set context :line-join |round
+              calcit.js/set! (.-stroke-style context)
+                color-css $ :stroke path
+              calcit.js/set! (.-line-width context) (:width path)
+              calcit.js/set! (.-line-cap context) |round
+              calcit.js/set! (.-line-join context) |round
               context .begin-path!
               let
                   start $ &list:nth (:points path) 0
@@ -601,11 +608,13 @@
             context .save!
             match
               try-js $ do
-                calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
-                calcit.js/js-set context :text-align |left
-                calcit.js/js-set context :text-baseline |middle
-                calcit.js/js-set context :direction |ltr
-                calcit.js/js-set context :fill-style $ color-css $ :fill text
+                calcit.js/set! (.-font context)
+                  str (:size text) "|px " $ font-family-css $ :font text
+                calcit.js/set! (.-text-align context) |left
+                calcit.js/set! (.-text-baseline context) |middle
+                calcit.js/set! (.-direction context) |ltr
+                calcit.js/set! (.-fill-style context)
+                  color-css $ :fill text
                 context .fill-text! (:text text) (:x text) (:y text)
               (:ok __v) __v
               (:err __err)
@@ -651,10 +660,11 @@
             let
                 metrics $ match
                   try-js $ do
-                    calcit.js/js-set context :font $ str (:size text) "|px " $ font-family-css (:font text)
-                    calcit.js/js-set context :text-align |left
-                    calcit.js/js-set context :text-baseline |middle
-                    calcit.js/js-set context :direction |ltr
+                    calcit.js/set! (.-font context)
+                      str (:size text) "|px " $ font-family-css $ :font text
+                    calcit.js/set! (.-text-align context) |left
+                    calcit.js/set! (.-text-baseline context) |middle
+                    calcit.js/set! (.-direction context) |ltr
                     let
                         native $ js-cast
                           context .measure-text $ :text text
@@ -1016,7 +1026,7 @@
                 style $ -> default-style (merge more-style)
                   assoc :text $ str text-str
               text style
-          :schema $ quote $ Fn Dynamic (Map Tag Dynamic) (-> Dynamic) (:features :js-ffi)
+          :schema $ quote $ Fn D (Map Tag Dynamic) (-> Dynamic) (:generics D) (:features :js-ffi)
         'default-style $ %{} 'CodeEntry
           :code $ quote $ def default-style
             {} (:x 0) (:y 0)
@@ -1298,12 +1308,15 @@
                     :event $ {}
                       :mousedown $ fn (e d!)
                         ref-set!
-                          .unwrap $ get
-                            match state
-                              (:some data)
-                                if (map? data) data $ raise |Expected-slider-state-or-options-map
-                              (:none) (raise |Expected-slider-state-or-options-map)
-                            , :local
+                          match
+                            get
+                              match state
+                                (:some data)
+                                  if (map? data) data $ raise |Expected-slider-state-or-options-map
+                                (:none) (raise |Expected-slider-state-or-options-map)
+                              , :local
+                            (:some local-ref) local-ref
+                            (:none) (raise |Missing-slider-local-ref)
                           {}
                             :v0 $ .unwrap-or (get options :value) 0
                             :x0 $
@@ -1312,12 +1325,15 @@
                       :mousemove $ fn (e d!)
                         let
                             local $ decode-map-as
-                              ref-get $ .unwrap $ get
-                                match state
-                                  (:some data)
-                                    if (map? data) data $ raise |Expected-slider-state-or-options-map
-                                  (:none) (raise |Expected-slider-state-or-options-map)
-                                , :local
+                              ref-get $ match
+                                get
+                                  match state
+                                    (:some data)
+                                      if (map? data) data $ raise |Expected-slider-state-or-options-map
+                                    (:none) (raise |Expected-slider-state-or-options-map)
+                                  , :local
+                                (:some local-ref) local-ref
+                                (:none) (raise |Missing-slider-local-ref)
                               Map Dynamic Dynamic
                             dx $ -
                                 js-ffi.browser/mouse-event-host e
@@ -1720,12 +1736,12 @@
                 dpr $ if (js-present? raw-dpr) (decode-map-as raw-dpr 'Number) 1
                 width $ decode-map-as js/window.innerWidth 'Number
                 height $ decode-map-as js/window.innerHeight 'Number
-                style $ canvas :style
+                style $ js-cast (canvas :style) 'quamolit.core/CanvasStyleHost
                 ctx $ js-cast (canvas .get-context |2d) 'quamolit.core/CanvasContextHost
-              calcit.js/js-set canvas :width $ * dpr width
-              calcit.js/js-set canvas :height $ * dpr height
-              calcit.js/js-set style :width $ str width |px
-              calcit.js/js-set style :height $ str height |px
+              calcit.js/set! (.-width canvas) (* dpr width)
+              calcit.js/set! (.-height canvas) (* dpr height)
+              calcit.js/set! (.-width style) (str width |px)
+              calcit.js/set! (.-height style) (str height |px)
               ctx .scale dpr dpr
           :schema $ quote $ Fn JsObject (-> Unit) (:features :js-ffi)
         'find-hit-area $ %{} 'CodeEntry
@@ -1814,10 +1830,10 @@
           :schema $ quote $ Fn T C D Number (-> Unit) (:generics T C D) (:features :js-ffi :state)
         'paint-logs! $ %{} 'CodeEntry
           :code $ quote $ defn paint-logs! (ctx logs)
-            calcit.js/js-set ctx :fill-style $ js-value:from "|hsla(0,0%,0%,0.5)"
-            calcit.js/js-set ctx :text-align |left
-            calcit.js/js-set ctx :text-baseline |middle
-            calcit.js/js-set ctx :font "|12px Monlo, monospace"
+            calcit.js/set! (.-fill-style ctx) (js-value:from "|hsla(0,0%,0%,0.5)")
+            calcit.js/set! (.-text-align ctx) |left
+            calcit.js/set! (.-text-baseline ctx) |middle
+            calcit.js/set! (.-font ctx) "|12px Monlo, monospace"
             when
               > (.len logs) 80
               ctx .fill-text!
@@ -2063,7 +2079,7 @@
                       maybe-dict.unwrap-or $ {}
                       Map Dynamic Dynamic
                     conj fields :data
-          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:features :js-ffi) (:open :decode)
+          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-mixed-keys-and-first-last-payload)
             :code $ quote $ let
                 store $ {} $ :states
@@ -2098,7 +2114,6 @@
           :schema $ quote $ Fn Dynamic (List Dynamic)
             Fn (Option Dynamic) (-> Dynamic)
             -> Dynamic
-            :features :js-ffi
             :open :decode
         'update-states $ %{} 'CodeEntry
           :code $ quote $ defn update-states (store op-data)
@@ -2113,7 +2128,7 @@
               update-in-map store
                 concat ([] :states) cursor $ [] :data
                 fn (_prev) data
-          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:features :js-ffi) (:open :decode)
+          :schema $ quote $ Fn S (List O) (-> Dynamic) (:generics S O) (:open :decode)
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.cursor
     'quamolit.device-recovery $ %{} 'FileEntry
@@ -7490,9 +7505,9 @@
                   next-tick $ + 1 $ :tick previous
                 assert |missing-simulation-input $ contains? input-log next-tick
                 let
-                    input $
-                      get input-log next-tick
-                      , .unwrap
+                    input $ match (get input-log next-tick)
+                      (:some value) value
+                      (:none) (raise |missing-simulation-input)
                   recur (step-simulation previous next-tick input update-state) target-tick input-log (- max-steps 1) update-state
           :schema $ quote $ Fn (SimulationState S) Number (Map Number I) Number
             Fn S I Number Number $ -> S
@@ -7643,7 +7658,9 @@
           :doc "|只执行字体install/release动作，其他种类和load/wake/error留给应用；重复应用不重复安装/释放。"
           :code $ quote $ defn apply-font-registry-actions! (host actions)
             if (empty? actions) host $ let
-                wrapped $ -> actions first .unwrap
+                wrapped $ match (first actions)
+                  (:some value) value
+                  (:none) (raise |empty-font-registry-actions)
                 next $ match wrapped $
                   :resource resource-id action
                   if
@@ -7798,7 +7815,10 @@
                 matches $ filter (:handles host)
                   fn (handle)
                     and (:installed? handle) (font-handle-matches? handle resource-id generation)
-              if (empty? matches) None $ Some $ :loaded (-> matches first .unwrap)
+              match (first matches)
+                (:some handle)
+                  Some $ :loaded handle
+                (:none) None
           :schema $ quote $ Fn FontResourceHost resource/ResourceIdentity Number
             -> $ Option LoadedFont
         'load-font! $ %{} 'CodeEntry
@@ -8631,11 +8651,15 @@
           :code $ quote $ defn collect-instance-parameters (motions index parameters)
             if (empty? motions) (InstanceParametersResult :ready parameters)
               match
-                prepare-instance-axis index 0 $ -> (get motions 0) .unwrap
+                prepare-instance-axis index 0 $ match (get motions 0)
+                  (:some value) value
+                  (:none) (raise |empty-instance-motions)
                 (:fallback reason) (InstanceParametersResult :fallback reason)
                 (:ready x)
                   match
-                    prepare-instance-axis index 1 $ -> (get motions 0) .unwrap
+                    prepare-instance-axis index 1 $ match (get motions 0)
+                      (:some value) value
+                      (:none) (raise |empty-instance-motions)
                     (:fallback reason) (InstanceParametersResult :fallback reason)
                     (:ready y)
                       recur (rest motions) (inc index)
@@ -8765,7 +8789,9 @@
           :schema $ quote $ Fn retained/ComponentPlan gpu/RectFrame (List ScalarParameter) (-> ProgramResult)
         'first-slot $ %{} 'CodeEntry
           :code $ quote $ defn first-slot (slots)
-            -> (get slots 0) .unwrap
+            match (get slots 0)
+              (:some value) value
+              (:none) (raise |empty-instance-slots)
           :schema $ quote $ Fn (List retained/BoundScalar) (-> retained/BoundScalar)
         'install-instance-program! $ %{} 'CodeEntry
           :code $ quote $ defn install-instance-program! (host program time)
@@ -9771,7 +9797,9 @@
         'apply-image-actions $ %{} 'CodeEntry
           :code $ quote $ defn apply-image-actions (host actions)
             if (empty? actions) host $ let
-                action $ -> actions first .unwrap
+                action $ match (first actions)
+                  (:some value) value
+                  (:none) (raise |empty-image-actions)
                 next $ match action
                   (:release generation) (release-image-generation host generation)
                   (:install generation descriptor) (install-image-generation host generation descriptor)
@@ -9865,7 +9893,9 @@
           :code $ quote $ defn enqueue-image-actions (queue runtime-generation actions)
             if (empty? actions) (ImageActionQueueResult :queue queue :backpressured 0)
               let
-                  action $ -> actions first .unwrap
+                  action $ match (first actions)
+                    (:some value) value
+                    (:none) (raise |empty-image-actions)
                   current $ match action
                     (:load generation descriptor)
                       do
@@ -9935,7 +9965,10 @@
             let
                 installed $ filter (:handles host)
                   fn (handle) (:installed? handle)
-              if (empty? installed) None $ Some $ :image (-> installed first .unwrap)
+              match (first installed)
+                (:some handle)
+                  Some $ :image handle
+                (:none) None
           :schema $ quote $ Fn ImageResourceHost
             -> $ Option browser/ImageHost
         'installed-image-resource $ %{} 'CodeEntry
@@ -9945,7 +9978,10 @@
                   fn (handle)
                     and (:installed? handle)
                       = (:identity handle) resource-id
-              if (empty? installed) None $ Some $ :image (-> installed first .unwrap)
+              match (first installed)
+                (:some handle)
+                  Some $ :image handle
+                (:none) None
           :schema $ quote $ Fn ImageResourceHost resource/ResourceIdentity
             -> $ Option browser/ImageHost
         'release-image-generation $ %{} 'CodeEntry
@@ -10222,7 +10258,9 @@
               and
                 = 1 $ .len nodes
                 let
-                    node $ .unwrap $ nth nodes 0
+                    node $ match (nth nodes 0)
+                      (:some value) value
+                      (:none) (raise |missing-layer-node)
                   and
                     empty? $ :parent node
                     empty? $ :bindings node
@@ -10241,7 +10279,9 @@
           :code $ quote $ defn hit-test-layers (plans x y)
             assert |invalid-layer-pointer $ and (motion/finite-number? x) (motion/finite-number? y)
             if (empty? plans) None $ let
-                layer $ .unwrap $ first plans
+                layer $ match (first plans)
+                  (:some value) value
+                  (:none) (raise |empty-layer-plans)
               match
                 hit/hit-test-plan (:plan layer) x y
                 (:hit result)
@@ -10535,7 +10575,9 @@
         'first-keyframe $ %{} 'CodeEntry
           :doc "|Return the first keyframe; caller validates a non-empty ordered track."
           :code $ quote $ defn first-keyframe (frames)
-            -> (first frames) .unwrap
+            match (first frames)
+              (:some value) value
+              (:none) (raise |empty-keyframes)
           :schema $ quote $ Fn (List ScalarKeyframe) (-> ScalarKeyframe)
         'interpolate-color $ %{} 'CodeEntry
           :doc "|Interpolate straight-alpha colors; hidden RGB is not premultiplied away."
@@ -10611,7 +10653,9 @@
         'last-keyframe $ %{} 'CodeEntry
           :doc "|Return the last keyframe; caller validates a non-empty ordered track."
           :code $ quote $ defn last-keyframe (frames)
-            -> (last frames) .unwrap
+            match (last frames)
+              (:some value) value
+              (:none) (raise |empty-keyframes)
           :schema $ quote $ Fn (List ScalarKeyframe) (-> ScalarKeyframe)
         'linear-to-srgb $ %{} 'CodeEntry
           :doc "|Encode a normalized linear-light channel to sRGB."
@@ -10721,9 +10765,10 @@
                 assert |empty-cpu-gpu-diagnostic $ not $ empty? reason
             assert |missing-cpu-callback $ contains? (:samplers registry) (:callback-id descriptor)
             let
-                sampler $
+                sampler $ match
                   get (:samplers registry) (:callback-id descriptor)
-                  , .unwrap
+                  (:some value) value
+                  (:none) (raise |missing-cpu-callback)
                 result $ sampler time
               assert |invalid-cpu-motion-result $ finite-number? result
               , result
@@ -11350,7 +11395,10 @@
                 callback-id $ :callback-id descriptor
               assert |missing-cpu-function-callback $ contains? (:samplers registry) callback-id
               let
-                  sampler $ .unwrap $ get (:samplers registry) callback-id
+                  sampler $ match
+                    get (:samplers registry) callback-id
+                    (:some value) value
+                    (:none) (raise |missing-cpu-function-callback)
                   value $ sampler (:input request) (:time request)
                 assert |invalid-cpu-function-output $ valid-output value
                 CpuFunctionFrame :descriptor-id (:id descriptor) :descriptor-version (:version descriptor) :callback-id callback-id :time (:time request) :versions (:versions request) :value value
@@ -11908,19 +11956,27 @@
           :schema $ quote $ Fn PresenceItem Number Number motion/Easing (-> PresenceItem)
         'first-entry $ %{} 'CodeEntry
           :code $ quote $ defn first-entry (entries)
-            -> (first entries) .unwrap
+            match (first entries)
+              (:some value) value
+              (:none) (raise |empty-presence-entries)
           :schema $ quote $ Fn (List scene-diff/SceneEntry) (-> scene-diff/SceneEntry)
         'first-item $ %{} 'CodeEntry
           :code $ quote $ defn first-item (items)
-            -> (first items) .unwrap
+            match (first items)
+              (:some value) value
+              (:none) (raise |empty-presence-items)
           :schema $ quote $ Fn (List PresenceItem) (-> PresenceItem)
         'first-resource-ref $ %{} 'CodeEntry
           :code $ quote $ defn first-resource-ref (refs)
-            -> (first refs) .unwrap
+            match (first refs)
+              (:some value) value
+              (:none) (raise |empty-presence-resource-refs)
           :schema $ quote $ Fn (List InstanceResourceRef) (-> InstanceResourceRef)
         'first-source $ %{} 'CodeEntry
           :code $ quote $ defn first-source (sources)
-            -> (first sources) .unwrap
+            match (first sources)
+              (:some value) value
+              (:none) (raise |empty-presence-sources)
           :schema $ quote $ Fn (List scene-ir/InstanceSource) (-> scene-ir/InstanceSource)
         'gather-instance-sources $ %{} 'CodeEntry
           :code $ quote $ defn gather-instance-sources (items)
@@ -12632,7 +12688,11 @@
           :code $ quote $ defn acquire-instance-sources (registry sources actions)
             if (empty? sources) (resource/registry-transition registry actions)
               let
-                  source $ assert-type (-> sources first .unwrap) scene/InstanceSource
+                  source $ assert-type
+                    match (first sources)
+                      (:some value) value
+                      (:none) (raise |empty-instance-sources)
+                    , scene/InstanceSource
                   acquired $ resource/acquire-registry registry (instance-resource-identity source) (instance-resource-bytes source)
                 recur (:registry acquired) (rest sources)
                   concat actions $ :actions acquired
@@ -12697,7 +12757,11 @@
           :code $ quote $ defn release-instance-sources (registry sources actions)
             if (empty? sources) (resource/registry-transition registry actions)
               let
-                  source $ assert-type (-> sources first .unwrap) scene/InstanceSource
+                  source $ assert-type
+                    match (first sources)
+                      (:some value) value
+                      (:none) (raise |empty-instance-sources)
+                    , scene/InstanceSource
                   released $ resource/release-registry registry $ instance-resource-identity source
                 recur (:registry released) (rest sources)
                   concat actions $ :actions released
@@ -12790,7 +12854,11 @@
         'close-handle-loop! $ %{} 'CodeEntry
           :code $ quote $ defn close-handle-loop! (handles released)
             if (empty? handles) released $ let
-                handle $ assert-type (-> handles first .unwrap) PresenceGpuHandle
+                handle $ assert-type
+                  match (first handles)
+                    (:some value) value
+                    (:none) (raise |empty-presence-handles)
+                  , PresenceGpuHandle
                 _ $ gpu/dispose! $ :batch handle
               recur (rest handles) (inc released)
           :schema $ quote $ Fn (List PresenceGpuHandle) Number (-> Number) (:features :js-ffi)
@@ -12860,7 +12928,9 @@
         'draw-presence-buffer! $ %{} 'CodeEntry
           :code $ quote $ defn draw-presence-buffer! (host resource-id width height fill alpha)
             gpu/draw!
-              .unwrap $ installed-batch host resource-id
+              match (installed-batch host resource-id)
+                (:some batch) batch
+                (:none) (raise |missing-installed-presence-batch)
               , width height fill alpha (gpu/no-translation) None
           :schema $ quote $ Fn PresenceGpuHost resource/ResourceIdentity Number Number gpu/RectColor Number (-> gpu/RectMetrics) (:features :js-ffi)
         'empty-gpu-handles $ %{} 'CodeEntry
@@ -12898,7 +12968,9 @@
                 (:load generation requested)
                   let
                       _ $ assert |mismatched-presence-resource-load $ = resource-id requested
-                      source $ .unwrap $ source-for-identity references resource-id
+                      source $ match (source-for-identity references resource-id)
+                        (:some value) value
+                        (:none) (raise |missing-presence-resource-source)
                     calcit.js/js-await $ load-presence-buffer! host device-generation canvas device format table source generation
                 (:install generation installed)
                   let
@@ -12936,7 +13008,11 @@
         'installed-batch-loop $ %{} 'CodeEntry
           :code $ quote $ defn installed-batch-loop (handles resource-id)
             if (empty? handles) None $ let
-                handle $ assert-type (-> handles first .unwrap) PresenceGpuHandle
+                handle $ assert-type
+                  match (first handles)
+                    (:some value) value
+                    (:none) (raise |empty-presence-handles)
+                  , PresenceGpuHandle
               if
                 and
                   = resource-id $ :identity handle
@@ -13014,7 +13090,11 @@
           :code $ quote $ defn release-handle-loop! (handles retained resource-id generation)
             if (empty? handles) (ReleaseResult :handles retained :released? false :bytes 0)
               let
-                  handle $ assert-type (-> handles first .unwrap) PresenceGpuHandle
+                  handle $ assert-type
+                    match (first handles)
+                      (:some value) value
+                      (:none) (raise |empty-presence-handles)
+                    , PresenceGpuHandle
                 if (same-handle? handle resource-id generation)
                   let
                       _ $ gpu/dispose! $ :batch handle
@@ -13044,7 +13124,9 @@
               if (not= device-generation active-device-generation)
                 PresenceLoadTaskResult :device-generation device-generation :identity resource-id :resource-generation resource-generation :outcome $ PresenceLoadTaskOutcome :ignored
                 let
-                    source $ .unwrap $ source-for-identity references resource-id
+                    source $ match (source-for-identity references resource-id)
+                      (:some value) value
+                      (:none) (raise |missing-presence-resource-source)
                     loaded $ calcit.js/js-await $ load-presence-buffer-safe! host device-generation canvas device format table source resource-generation
                   match loaded
                     (:ready handle uploaded-bytes)
@@ -13421,7 +13503,7 @@
                     (:some legacy-value) (bound-opacity legacy-value)
                     (:none) 1
                   quote Number
-              calcit.js/js-set ctx :global-alpha opacity
+              calcit.js/set! (.-global-alpha ctx) opacity
               swap! *tracked-transform assoc :alpha opacity
               , &unit
           :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi :state)
@@ -13485,14 +13567,14 @@
                   reset! *touch-event-areas $ prepend @*touch-event-areas area
               when-let
                 fill-style $ &map:get style :fill-style
-                calcit.js/js-set ctx :fill-style $ js-value:from fill-style
+                calcit.js/set! (.-fill-style ctx) (js-value:from fill-style)
                 ctx .fill!
               when-let
                 stroke-style $ &map:get style :stroke-style
-                calcit.js/js-set ctx :line-width line-width
-                calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
-                calcit.js/js-set ctx :line-cap line-cap
-                calcit.js/js-set ctx :miter-limit miter-limit
+                calcit.js/set! (.-line-width ctx) line-width
+                calcit.js/set! (.-stroke-style ctx) (js-value:from stroke-style)
+                calcit.js/set! (.-line-cap ctx) line-cap
+                calcit.js/set! (.-miter-limit ctx) miter-limit
                 ctx .stroke!
               , &unit
           :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) C E (-> Unit) (:generics V C E) (:features :js-ffi :state)
@@ -13623,10 +13705,10 @@
               ctx .begin-path!
               ctx .move-to! x0 y0
               ctx .line-to! x1 y1
-              calcit.js/js-set ctx :line-width line-width
-              calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
-              calcit.js/js-set ctx :line-cap line-cap
-              calcit.js/js-set ctx :miter-limit miter-limit
+              calcit.js/set! (.-line-width ctx) line-width
+              calcit.js/set! (.-stroke-style ctx) (js-value:from stroke-style)
+              calcit.js/set! (.-line-cap ctx) line-cap
+              calcit.js/set! (.-miter-limit ctx) miter-limit
               ctx .stroke!
               , &unit
           :schema $ quote $ Fn PaintCanvas2DHost (Map Tag V) (-> Unit) (:generics V) (:features :js-ffi)
@@ -13688,27 +13770,31 @@
                   _ $ raise |not-supported-coords
               when-let
                 stroke-style $ &map:get style :stroke-style
-                calcit.js/js-set ctx :line-width $ match (&map:get style :line-width)
-                  (:some v)
-                    decode-map-as v $ quote Number
-                  (:none) 4
-                calcit.js/js-set ctx :stroke-style $ js-value:from stroke-style
-                calcit.js/js-set ctx :line-cap $ match (&map:get style :line-cap)
-                  (:some v)
-                    decode-map-as v $ quote String
-                  (:none) |round
-                calcit.js/js-set ctx :line-join $ match (&map:get style :line-join)
-                  (:some v)
-                    decode-map-as v $ quote String
-                  (:none) |round
-                calcit.js/js-set ctx :miter-limit $ match (&map:get style :milter-limit)
-                  (:some v)
-                    decode-map-as v $ quote Number
-                  (:none) 8
+                calcit.js/set! (.-line-width ctx)
+                  match (&map:get style :line-width)
+                    (:some v)
+                      decode-map-as v $ quote Number
+                    (:none) 4
+                calcit.js/set! (.-stroke-style ctx) (js-value:from stroke-style)
+                calcit.js/set! (.-line-cap ctx)
+                  match (&map:get style :line-cap)
+                    (:some v)
+                      decode-map-as v $ quote String
+                    (:none) |round
+                calcit.js/set! (.-line-join ctx)
+                  match (&map:get style :line-join)
+                    (:some v)
+                      decode-map-as v $ quote String
+                    (:none) |round
+                calcit.js/set! (.-miter-limit ctx)
+                  match (&map:get style :milter-limit)
+                    (:some v)
+                      decode-map-as v $ quote Number
+                    (:none) 8
                 ctx .stroke!
               when-let
                 fill-style $ &map:get style :fill-style
-                calcit.js/js-set ctx :fill-style $ js-value:from fill-style
+                calcit.js/set! (.-fill-style ctx) (js-value:from fill-style)
                 ctx .close-path!
                 ctx .fill!
               , &unit
@@ -13760,15 +13846,15 @@
               when-let
                 fill-style $ &map:get style :fill-style
                 let
-                    fill-host $ js-cast ctx $ quote quamolit.render.paint/PaintRectFillContext
-                  calcit.js/js-set fill-host |fillStyle $ js-value:from fill-style
+                    fill-host $ js-cast ctx 'quamolit.render.paint/PaintRectFillContext
+                  calcit.js/set! (.-fillStyle fill-host) (js-value:from fill-style)
                   .fill fill-host
               when-let
                 stroke-style $ &map:get style :stroke-style
                 let
-                    stroke-host $ js-cast ctx $ quote quamolit.render.paint/PaintRectStrokeContext
-                  calcit.js/js-set stroke-host |strokeStyle $ js-value:from stroke-style
-                  calcit.js/js-set stroke-host |lineWidth line-width
+                    stroke-host $ js-cast ctx 'quamolit.render.paint/PaintRectStrokeContext
+                  calcit.js/set! (.-strokeStyle stroke-host) (js-value:from stroke-style)
+                  calcit.js/set! (.-lineWidth stroke-host) line-width
                   .stroke stroke-host
               , &unit
           :schema $ quote $ Fn Ctx (Map Tag V) C E (-> Unit) (:generics Ctx V C E) (:features :js-ffi :state)
@@ -13887,10 +13973,10 @@
                         (:none) 400
                     (:none) 400
                   quote Number
-              calcit.js/js-set ctx :fill-style $ js-value:from fill-style
-              calcit.js/js-set ctx :text-align text-align
-              calcit.js/js-set ctx :text-baseline base-line
-              calcit.js/js-set ctx :font font-str
+              calcit.js/set! (.-fill-style ctx) (js-value:from fill-style)
+              calcit.js/set! (.-text-align ctx) text-align
+              calcit.js/set! (.-text-baseline ctx) base-line
+              calcit.js/set! (.-font ctx) font-str
               when (contains? style :fill-style) (ctx .fill-text! text-str x y max-width)
               when (contains? style :stroke-style) (ctx .stroke-text! text-str x y max-width)
               , &unit
@@ -14033,7 +14119,9 @@
           :code $ quote $ defn nearest-checkpoint (checkpoints target best)
             if (empty? checkpoints) best $ let
                 candidate $ assert-type
-                  -> (first checkpoints) .unwrap
+                  match (first checkpoints)
+                    (:some value) value
+                    (:none) (raise |empty-checkpoints)
                   fixed/SimulationState S
                 next-best $ if
                   <= (:tick candidate) target
@@ -14243,7 +14331,11 @@
         'close-registry-actions $ %{} 'CodeEntry
           :code $ quote $ defn close-registry-actions (entries actions)
             if (empty? entries) actions $ let
-                entry $ assert-type (-> entries first .unwrap) RegistryEntry
+                entry $ assert-type
+                  match (first entries)
+                    (:some value) value
+                    (:none) (raise |empty-registry-entries)
+                  , RegistryEntry
                 closed $ close-resource $ :state entry
                 resource-id $ :identity $ :state entry
               recur (rest entries)
@@ -14281,7 +14373,11 @@
           :code $ quote $ defn evict-first-idle (entries retained)
             assert |resource-registry-capacity-exhausted $ not $ empty? entries
             let
-                entry $ assert-type (-> entries first .unwrap) RegistryEntry
+                entry $ assert-type
+                  match (first entries)
+                    (:some value) value
+                    (:none) (raise |resource-registry-capacity-exhausted)
+                  , RegistryEntry
               if
                 = 0 $ :references entry
                 let
@@ -14320,7 +14416,11 @@
           :code $ quote $ defn find-entry (entries descriptor)
             assert |missing-resource-registry-entry $ not $ empty? entries
             let
-                entry $ assert-type (-> entries first .unwrap) RegistryEntry
+                entry $ assert-type
+                  match (first entries)
+                    (:some value) value
+                    (:none) (raise |missing-resource-registry-entry)
+                  , RegistryEntry
               if (same-identity? entry descriptor) entry $ recur (rest entries) descriptor
           :schema $ quote $ Fn (List RegistryEntry) ResourceIdentity (-> RegistryEntry)
         'image-resource $ %{} 'CodeEntry
@@ -14381,7 +14481,11 @@
             if (empty? entries)
               RegistryRebuild :entries retained :resident-bytes resident-bytes :loads loads :actions actions
               let
-                  entry $ assert-type (-> entries first .unwrap) RegistryEntry
+                  entry $ assert-type
+                    match (first entries)
+                      (:some value) value
+                      (:none) (raise |empty-registry-entries)
+                    , RegistryEntry
                   descriptor $ :identity $ :state entry
                   closed $ close-resource $ :state entry
                   closed-actions $ wrap-actions descriptor $ :actions closed
@@ -14599,7 +14703,9 @@
                 running-match $ find-running-load (:running queue) device-generation descriptor resource-generation
               if (.some? pending-match)
                 let
-                    previous $ pending-match .unwrap
+                    previous $ match pending-match
+                      (:some value) value
+                      (:none) (raise |missing-pending-load-match)
                     promoted $ if
                       > (priority-rank priority)
                         priority-rank $ :priority previous
@@ -14613,7 +14719,9 @@
                     next $ ResourceLoadQueue :concurrency-limit (:concurrency-limit queue) :pending-limit (:pending-limit queue) :next-token (:next-token queue) :next-sequence (:next-sequence queue) :pending next-pending :running $ :running queue
                   ResourceLoadEnqueue :queue next :outcome $ ResourceLoadEnqueueOutcome :deduplicated promoted
                 if (.some? running-match)
-                  ResourceLoadEnqueue :queue queue :outcome $ ResourceLoadEnqueueOutcome :deduplicated $ running-match .unwrap
+                  ResourceLoadEnqueue :queue queue :outcome $ ResourceLoadEnqueueOutcome :deduplicated $ match running-match
+                    (:some value) value
+                    (:none) (raise |missing-running-load-match)
                   let
                       next-pending $ filter (:pending queue)
                         fn (task)
@@ -14639,7 +14747,11 @@
         'find-pending-load $ %{} 'CodeEntry
           :code $ quote $ defn find-pending-load (tasks device-generation descriptor resource-generation)
             if (empty? tasks) None $ let
-                task $ assert-type (-> tasks first .unwrap) ResourceLoadTask
+                task $ assert-type
+                  match (first tasks)
+                    (:some value) value
+                    (:none) (raise |empty-pending-loads)
+                  , ResourceLoadTask
               if (same-load-request? task device-generation descriptor resource-generation) (Some task)
                 recur (rest tasks) device-generation descriptor resource-generation
           :schema $ quote $ Fn (List ResourceLoadTask) Number resource/ResourceIdentity Number
@@ -14647,7 +14759,11 @@
         'find-running-load $ %{} 'CodeEntry
           :code $ quote $ defn find-running-load (slots device-generation descriptor resource-generation)
             if (empty? slots) None $ let
-                slot $ assert-type (-> slots first .unwrap) ResourceLoadSlot
+                slot $ assert-type
+                  match (first slots)
+                    (:some value) value
+                    (:none) (raise |empty-running-loads)
+                  , ResourceLoadSlot
                 task $ :task slot
               if
                 and
@@ -14670,7 +14786,11 @@
               if (empty? matched)
                 ResourceLoadFinish :queue queue :outcome $ ResourceLoadFinishOutcome :unknown
                 let
-                    slot $ assert-type (-> matched first .unwrap) ResourceLoadSlot
+                    slot $ assert-type
+                      match (first matched)
+                        (:some value) value
+                        (:none) (raise |missing-matched-load-slot)
+                      , ResourceLoadSlot
                   ResourceLoadFinish :queue next :outcome $ if (:cancelled? slot)
                     ResourceLoadFinishOutcome :discarded $ :task slot
                     ResourceLoadFinishOutcome :accepted $ :task slot
@@ -14727,7 +14847,11 @@
               ResourceLoadTake :queue queue :task None
               let
                   ordered $ sort (:pending queue) task-order
-                  task $ assert-type (-> ordered first .unwrap) ResourceLoadTask
+                  task $ assert-type
+                    match (first ordered)
+                      (:some value) value
+                      (:none) (raise |empty-pending-loads)
+                    , ResourceLoadTask
                   next-pending $ filter (:pending queue)
                     fn (candidate)
                       not= (:token candidate) (:token task)
@@ -14886,7 +15010,9 @@
             -> $ List scene/Matrix2D
         'node-at $ %{} 'CodeEntry
           :code $ quote $ defn node-at (nodes index)
-            -> (get nodes index) .unwrap
+            match (get nodes index)
+              (:some value) value
+              (:none) (raise |missing-retained-node)
           :schema $ quote $ Fn (List scene/SceneNode) Number (-> scene/SceneNode)
         'sample-plan-at $ %{} 'CodeEntry
           :doc "|仅时间更新入口，支持乱序/重复/倒放；输入变更必须调用 update-component-plan 并提升相关版本。"
@@ -15295,15 +15421,21 @@
           :schema $ quote $ Fn (List motion/ScalarDescriptor) String Number (-> motion/ScalarDescriptor)
         'first-binding $ %{} 'CodeEntry
           :code $ quote $ defn first-binding (bindings)
-            -> (first bindings) .unwrap
+            match (first bindings)
+              (:some value) value
+              (:none) (raise |empty-scene-bindings)
           :schema $ quote $ Fn (List scene-ir/ScalarBinding) (-> scene-ir/ScalarBinding)
         'first-descriptor $ %{} 'CodeEntry
           :code $ quote $ defn first-descriptor (descriptors)
-            -> (first descriptors) .unwrap
+            match (first descriptors)
+              (:some value) value
+              (:none) (raise |empty-scene-descriptors)
           :schema $ quote $ Fn (List motion/ScalarDescriptor) (-> motion/ScalarDescriptor)
         'first-node $ %{} 'CodeEntry
           :code $ quote $ defn first-node (nodes)
-            -> (first nodes) .unwrap
+            match (first nodes)
+              (:some value) value
+              (:none) (raise |empty-scene-nodes)
           :schema $ quote $ Fn (List scene-ir/SceneNode) (-> scene-ir/SceneNode)
         'resolve-bindings $ %{} 'CodeEntry
           :code $ quote $ defn resolve-bindings (bindings content descriptors time)
@@ -15721,7 +15853,9 @@
           :schema $ quote $ Fn (List SceneEntry) (List IdentitySegment) (-> SceneEntry)
         'first-entry $ %{} 'CodeEntry
           :code $ quote $ defn first-entry (entries)
-            -> (first entries) .unwrap
+            match (first entries)
+              (:some value) value
+              (:none) (raise |empty-scene-diff-entries)
           :schema $ quote $ Fn (List SceneEntry) (-> SceneEntry)
         'geometry-signature $ %{} 'CodeEntry
           :code $ quote $ defn geometry-signature (content)
@@ -16125,7 +16259,9 @@
         'compile-cubic-parts $ %{} 'CodeEntry
           :code $ quote $ defn compile-cubic-parts (remaining start previous-guide width result)
             if (empty? remaining) result $ let
-                segment $ -> (first remaining) (.unwrap)
+                segment $ match (first remaining)
+                  (:some value) value
+                  (:none) (raise |empty-cubic-segments)
                 control-1 $ :control-1 segment
                 control-2 $ :control-2 segment
                 end $ :end segment
@@ -16210,7 +16346,9 @@
         'compiled-cubic-hit? $ %{} 'CodeEntry
           :code $ quote $ defn compiled-cubic-hit? (parts x y)
             if (empty? parts) false $ let
-                part $ -> (first parts) (.unwrap)
+                part $ match (first parts)
+                  (:some value) value
+                  (:none) (raise |empty-cubic-parts)
               if
                 or
                   open-stroke-scan? (:points part) (:start part) (:width part) x y
@@ -16279,7 +16417,9 @@
             -> $ List motion/Vec2
         'first-point $ %{} 'CodeEntry
           :code $ quote $ defn first-point (points)
-            -> (first points) (.unwrap)
+            match (first points)
+              (:some value) value
+              (:none) (raise |empty-points)
           :schema $ quote $ Fn (List motion/Vec2) (-> motion/Vec2)
         'flat-cubic? $ %{} 'CodeEntry
           :code $ quote $ defn flat-cubic? (start control-1 control-2 end width first? last?)
@@ -16737,7 +16877,9 @@
           :code $ quote $ defn scan-candidates (nodes candidates visited x y)
             if (empty? candidates) (HitOutcome :miss visited)
               let
-                  candidate $ -> (first candidates) (.unwrap)
+                  candidate $ match (first candidates)
+                    (:some value) value
+                    (:none) (raise |empty-hit-candidates)
                   node $ :node candidate
                   target $ effective-target nodes node
                 if
@@ -17075,12 +17217,16 @@
         'first-binding $ %{} 'CodeEntry
           :doc "|Typed first element helper for a nonempty binding list."
           :code $ quote $ defn first-binding (bindings)
-            -> (first bindings) .unwrap
+            match (first bindings)
+              (:some value) value
+              (:none) (raise |empty-scene-bindings)
           :schema $ quote $ Fn (List ScalarBinding) (-> ScalarBinding)
         'first-node $ %{} 'CodeEntry
           :doc "|Typed first element helper for a nonempty node list."
           :code $ quote $ defn first-node (nodes)
-            -> (first nodes) .unwrap
+            match (first nodes)
+              (:some value) value
+              (:none) (raise |empty-scene-nodes)
           :schema $ quote $ Fn (List SceneNode) (-> SceneNode)
         'font-host-family $ %{} 'CodeEntry (:doc "|字体来源版本对应的宿主别名，加载和绘制共用；不含宿主状态，空family仍只用通用回退。")
           :code $ quote $ defn font-host-family (font)
@@ -17588,7 +17734,10 @@
             match dispatch
               (:none) state
               (:routed route)
-                capture-target state route $ :target $ -> (:targets route) (first) (.unwrap)
+                capture-target state route $ :target $ match
+                  first $ :targets route
+                  (:some value) value
+                  (:none) (raise |empty-routed-targets)
           :schema $ quote $ Fn PointerState PointerDispatch (-> PointerState)
         'capture-target $ %{} 'CodeEntry
           :doc "|仅允许捕获最近一次 PointerRoute 目标链中的逻辑 target，同时保留原 source 节点用于画布外继续路由。"
@@ -17747,7 +17896,10 @@
                   :hover-node |
               (:routed route)
                 let
-                    first-target $ -> (:targets route) (first) (.unwrap)
+                    first-target $ match
+                      first $ :targets route
+                      (:some value) value
+                      (:none) (raise |empty-routed-targets)
                   struct-with
                     struct-with state $ :hover-target $ :target first-target
                     :hover-node $ :source-node route
@@ -17771,7 +17923,9 @@
         'target-chain-has? $ %{} 'CodeEntry
           :code $ quote $ defn target-chain-has? (targets target)
             if (empty? targets) false $ if
-              = target $ :target $ -> (first targets) (.unwrap)
+              = target $ :target $ match (first targets)
+                (:some value) value
+                (:none) (raise |empty-target-chain)
               , true $ recur (rest targets) target
           :schema $ quote $ Fn (List EventTarget) String (-> Bool)
       :ns $ %{} 'NsEntry $ :code
@@ -19137,7 +19291,9 @@
         'verify-sequence $ %{} 'CodeEntry
           :code $ quote $ defn verify-sequence (times plan)
             if (empty? times) plan $ let
-                time $ -> (first times) .unwrap
+                time $ match (first times)
+                  (:some value) value
+                  (:none) (raise |empty-verify-times)
                 next $ update-plan plan time 40 false 100
               assert= (reference-at time 40 false 100) (:scene next)
               recur (rest times) next
@@ -19752,7 +19908,10 @@
             match dispatch
               (:none) |
               (:routed route)
-                :target $ -> (:targets route) (first) (.unwrap)
+                :target $ match
+                  first $ :targets route
+                  (:some value) value
+                  (:none) (raise |empty-routed-targets)
           :schema $ quote $ Fn pointer/PointerDispatch (-> String)
         'exercise-browser-capture! $ %{} 'CodeEntry
           :code $ quote $ defn exercise-browser-capture! (surface down-event move-event up-event)
@@ -19926,7 +20085,9 @@
             -> $ List TransitionEvent
         'first-event $ %{} 'CodeEntry
           :code $ quote $ defn first-event (events)
-            -> (first events) .unwrap
+            match (first events)
+              (:some value) value
+              (:none) (raise |empty-transition-events)
           :schema $ quote $ Fn (List TransitionEvent) (-> TransitionEvent)
         'interrupt-transition $ %{} 'CodeEntry (:doc "|在打断时间采样旧意图，并以该值作为新意图的 from。")
           :code $ quote $ defn interrupt-transition (intent to at duration easing)
@@ -20316,16 +20477,26 @@
         quote $ ns quamolit.util.keyboard
     'quamolit.util.ref $ %{} 'FileEntry
       :defs $ {}
+        'RefCellHost $ %{} 'CodeEntry
+          :code $ quote $ deftrait RefCellHost (:0 Dynamic)
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :writable $ #{} :0
+          :schema $ quote Trait
         'new-ref $ %{} 'CodeEntry
           :code $ quote $ defn new-ref (x) (calcit.js/js-array x)
           :schema $ quote $ Fn T (-> JsObject) (:generics T) (:features :js-ffi)
         'ref-get $ %{} 'CodeEntry
-          :code $ quote $ defn ref-get (o) (.-0 o)
+          :code $ quote $ defn ref-get (o)
+            let
+                cell $ js-cast o 'quamolit.util.ref/RefCellHost
+              .-0 cell
           :schema $ quote $ Fn Dynamic (-> Dynamic) (:features :js-ffi)
         'ref-set! $ %{} 'CodeEntry
           :code $ quote $ defn ref-set! (o v)
-            calcit.js/set! (.-0 o) v
-            , v
+            let
+                cell $ js-cast o 'quamolit.util.ref/RefCellHost
+              calcit.js/set! (.-0 cell) v
+              , v
           :schema $ quote $ Fn Dynamic T (-> T) (:generics T) (:features :js-ffi)
       :ns $ %{} 'NsEntry $ :code
         quote $ ns quamolit.util.ref
@@ -20439,26 +20610,26 @@
         'draw-cleared! $ %{} 'CodeEntry
           :code $ quote $ defn draw-cleared! (batch width height fill alpha motion instance-count clear)
             let
-                translation $ if (.some? motion)
-                  let
-                      tween $ .unwrap motion
-                      from $ :from tween
-                      to $ :to tween
-                    js-object
-                      :from $ js-object
-                        :x $ :x from
-                        :y $ :y from
-                      :to $ js-object
-                        :x $ :x to
-                        :y $ :y to
-                      :time $ :time tween
-                      :start $ :start tween
-                      :duration $ :duration tween
-                      :easing $ :easing tween
-                  , js/undefined
-                draw-count $ if (.some? instance-count)
-                  js-value:from $ .unwrap instance-count
-                  js-value:from js/undefined
+                translation $ match motion
+                  (:some tween)
+                    let
+                        from $ :from tween
+                        to $ :to tween
+                      js-object
+                        :from $ js-object
+                          :x $ :x from
+                          :y $ :y from
+                        :to $ js-object
+                          :x $ :x to
+                          :y $ :y to
+                        :time $ :time tween
+                        :start $ :start tween
+                        :duration $ :duration tween
+                        :easing $ :easing tween
+                  (:none) js/undefined
+                draw-count $ match instance-count
+                  (:some count) (js-value:from count)
+                  (:none) (js-value:from js/undefined)
                 options $ js-object (:width width) (:height height)
                   :fill $ js-object
                     :r $ :r fill
@@ -20723,7 +20894,9 @@
                 acquired $ resource/acquire-registry (resource/initial-registry bytes) resource-id bytes
                 queued $ textures/enqueue-texture-actions (load-queue/initial-load-queue 1 4) generation $ :actions acquired
                 taken $ load-queue/take-load $ :queue queued
-                task $ -> (:task taken) .unwrap
+                task $ match (:task taken)
+                  (:some value) value
+                  (:none) (raise |missing-texture-load-task)
                 result $ calcit.js/js-await $ textures/run-texture-load-task! descriptor device task
                 completed $ textures/complete-texture-load! (textures/initial-texture-resource-host) (:registry acquired) (:queue taken) result
                 host $ :host completed
@@ -20828,10 +21001,11 @@
           :schema $ quote $ Fn scene/SceneDocument scene/Matrix2D Bool (-> ImageRenderDecision)
         'runtime-texture $ %{} 'CodeEntry
           :code $ quote $ defn runtime-texture (runtime id version)
-            ->
+            match
               textures/installed-texture (:resources runtime)
                 resource/resource (resource/ResourceKind :texture) id version
-              .unwrap
+              (:some value) value
+              (:none) (raise |missing-installed-runtime-texture)
           :schema $ quote $ Fn ImageRuntime String Number (-> textures/WebGpuTextureHost)
         'scope-for $ %{} 'CodeEntry
           :code $ quote $ defn scope-for (nodes id view width height)
@@ -20983,7 +21157,9 @@
         'apply-texture-actions! $ %{} 'CodeEntry
           :code $ quote $ defn apply-texture-actions! (host actions)
             if (empty? actions) host $ let
-                action $ -> actions first .unwrap
+                action $ match (first actions)
+                  (:some value) value
+                  (:none) (raise |empty-texture-actions)
                 next $ match action $
                   :resource resource-id resource-action
                   do
@@ -21063,7 +21239,9 @@
           :code $ quote $ defn enqueue-texture-actions (queue device-generation actions)
             if (empty? actions) (TextureActionQueueResult :queue queue :backpressured 0)
               let
-                  action $ -> actions first .unwrap
+                  action $ match (first actions)
+                    (:some value) value
+                    (:none) (raise |empty-texture-actions)
                   current $ match action $
                     :resource resource-id resource-action
                     do
@@ -21110,13 +21288,20 @@
                     and
                       = resource-id $ :identity handle
                       :installed? handle
-              if (empty? matched) None $ Some $ :texture (-> matched first .unwrap)
+              match (first matched)
+                (:some handle)
+                  Some $ :texture handle
+                (:none) None
           :schema $ quote $ Fn TextureResourceHost resource/ResourceIdentity
             -> $ Option WebGpuTextureHost
         'live-texture-bytes $ %{} 'CodeEntry
           :code $ quote $ defn live-texture-bytes (handles total)
             if (empty? handles) total $ let
-                handle $ assert-type (-> handles first .unwrap) TextureResourceHandle
+                handle $ assert-type
+                  match (first handles)
+                    (:some value) value
+                    (:none) (raise |empty-texture-handles)
+                  , TextureResourceHandle
               recur (rest handles)
                 + total $ :bytes handle
           :schema $ quote $ Fn (List TextureResourceHandle) Number (-> Number)
@@ -21152,7 +21337,11 @@
           :code $ quote $ defn release-texture-loop! (handles retained resource-id generation)
             if (empty? handles) (TextureReleaseResult :handles retained :released? false :bytes 0)
               let
-                  handle $ assert-type (-> handles first .unwrap) TextureResourceHandle
+                  handle $ assert-type
+                    match (first handles)
+                      (:some value) value
+                      (:none) (raise |empty-texture-handles)
+                    , TextureResourceHandle
                 if
                   and
                     = resource-id $ :identity handle
