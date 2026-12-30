@@ -23,9 +23,9 @@ jobs:
       QUAMOLIT_CONSUMER_REF: ${{ github.event.pull_request.head.sha || github.sha }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
 
@@ -184,7 +184,7 @@ jobs:
 
       - name: Upload image Scene reports and Folding Fan frames
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: webgpu-image-scene-evidence
           path: test-results/gpu-images/
@@ -245,7 +245,7 @@ jobs:
 
       - name: Upload public GPU component evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-gpu-component-${{ github.run_id }}
           path: test-results/gpu-component/
@@ -254,7 +254,7 @@ jobs:
 
       - name: Upload isolated consumer evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-consumer-${{ github.run_id }}
           path: test-results/consumer/
@@ -279,7 +279,7 @@ jobs:
 
       - name: Upload Curve fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-curve-${{ github.run_id }}
           path: test-results/curve/
@@ -322,7 +322,7 @@ jobs:
 
       - name: Upload layer composition evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-layer-composition-${{ github.run_id }}
           path: test-results/layer-composition/
@@ -331,7 +331,7 @@ jobs:
 
       - name: Upload Metric Flow fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-tidal-bloom-${{ github.run_id }}
           path: test-results/tidal-bloom/
@@ -340,7 +340,7 @@ jobs:
 
       - name: Upload Signal Weave fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-signal-weave-${{ github.run_id }}
           path: test-results/signal-weave/
@@ -349,7 +349,7 @@ jobs:
 
       - name: Upload Cohort Pulse fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-cohort-pulse-${{ github.run_id }}
           path: test-results/cohort-pulse/
@@ -358,7 +358,7 @@ jobs:
 
       - name: Upload Layered Signals fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-layered-dashboard-${{ github.run_id }}
           path: test-results/layered-dashboard/
@@ -373,7 +373,7 @@ jobs:
 
       - name: Upload Solar fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-solar-${{ github.run_id }}
           path: test-results/solar/
@@ -388,7 +388,7 @@ jobs:
 
       - name: Upload Icons fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-icons-${{ github.run_id }}
           path: test-results/icons/
@@ -403,7 +403,7 @@ jobs:
 
       - name: Upload Raining fixed-tick evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-raining-${{ github.run_id }}
           path: test-results/raining/
@@ -418,7 +418,7 @@ jobs:
 
       - name: Upload Finder fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-finder-${{ github.run_id }}
           path: test-results/finder/
@@ -433,7 +433,7 @@ jobs:
 
       - name: Upload Table interaction evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-table-${{ github.run_id }}
           path: test-results/table/
@@ -448,7 +448,7 @@ jobs:
 
       - name: Upload Drag demo interaction evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-drag-demo-${{ github.run_id }}
           path: test-results/drag-demo/
@@ -463,7 +463,7 @@ jobs:
 
       - name: Upload Folding Fan fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-folding-fan-${{ github.run_id }}
           path: test-results/folding-fan/
@@ -484,7 +484,7 @@ jobs:
 
       - name: Upload Clock fixed-time evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-clock-${{ github.run_id }}
           path: test-results/clock/
@@ -493,7 +493,7 @@ jobs:
 
       - name: Upload TodoList fixed-time and interaction evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-todolist-${{ github.run_id }}
           path: test-results/todolist/
@@ -502,7 +502,7 @@ jobs:
 
       - name: Upload demo site and navigation evidence
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-demos-${{ github.run_id }}
           path: |
@@ -514,7 +514,7 @@ jobs:
 
       - name: Upload retained component demonstration
         if: always() && inputs.mutation != 'color'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-retained-component-${{ github.run_id }}
           path: test-results/retained-component/
@@ -547,7 +547,7 @@ jobs:
 
       - name: Upload actual, expected, diff and input manifest on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-visual-failure-${{ github.run_id }}
           path: |

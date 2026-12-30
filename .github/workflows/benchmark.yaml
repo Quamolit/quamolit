@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - run: corepack enable
@@ -64,7 +64,7 @@ jobs:
           yarn bench --fixture text-path --out test-results/bench-text
       - name: Upload raw samples and report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: quamolit-bench-smoke-${{ github.run_id }}
           path: test-results/bench-*/

@@ -22,9 +22,9 @@ jobs:
       QUAMOLIT_CONSUMER_REF: ${{ github.event.pull_request.head.sha || github.sha }}
     timeout-minutes: 20
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
 
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version: 24
 
@@ -76,7 +76,7 @@ jobs:
 
     - name: Publish PR preview
       if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-      uses: Pendect/action-rsyncer@b7f90f4f8ed893d4e3f852f7a73180631f63d4bd # v2.0.0
+      uses: Pendect/action-rsyncer@v2.0.0
       env:
         DEPLOY_KEY: ${{ secrets.rsync_private_key }}
       with:
